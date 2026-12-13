@@ -1,0 +1,1468 @@
+[
+  {
+    "id": "dil_secession_remedial",
+    "deck": "dilemma",
+    "title": "Yêu sách Ly khai tại Vùng Bản sắc",
+    "dossierPrefix": "LN-QT",
+    "body": "Hội đồng địa phương tại một vùng bản sắc gửi kiến nghị đòi thực thi [[quyen_tu_quyet|Quyền tự quyết]]. Nếu chính quyền trung ương từ chối đối thoại và đàn áp, họ dọa sẽ viện dẫn học thuyết [[ly_khai_khac_phuc|Ly khai khắc phục]] để tìm kiếm sự công nhận từ cộng đồng quốc tế.",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [
+          {
+            "kind": "setup",
+            "field": "stateStructure",
+            "in": [
+              "unitary"
+            ]
+          }
+        ],
+        "text": "Nhà nước Đơn nhất: Việc nhượng bộ tự trị có thể tạo tiền lệ cho các tỉnh khác đòi phân quyền."
+      },
+      {
+        "when": [
+          {
+            "kind": "setup",
+            "field": "stateStructure",
+            "in": [
+              "federal",
+              "confederation"
+            ]
+          }
+        ],
+        "text": "Nhà nước Liên bang / Liên minh: Hiến pháp đã có khung phân quyền giúp đàm phán tự trị thuận lợi hơn."
+      }
+    ],
+    "options": [
+      {
+        "id": "grant_autonomy",
+        "label": "Trao quyền Tự quyết bên trong (Tự trị văn hóa & thuế)",
+        "tag": "lawful",
+        "description": "Ký quy chế tự trị mở rộng, giữ vững toàn vẹn lãnh thổ theo luật quốc tế nhưng tốn ngân sách chuyển giao.",
+        "cost": {
+          "politicalCapital": 6
+        },
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 8
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 6
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -8
+          },
+          {
+            "kind": "region",
+            "target": "highlandAutonomy",
+            "discontent": -22,
+            "autonomy": "devolved"
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "crackdown_secession",
+        "label": "Đàn áp cứng rắn, giải tán hội đồng ly khai",
+        "tag": "hardline",
+        "description": "Khẳng định chủ quyền tuyệt đối bằng lực lượng vũ trang, nhưng kích hoạt rủi ro cấm vận mục tiêu.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "territory.land",
+            "delta": 8
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -10
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -8
+          },
+          {
+            "kind": "region",
+            "target": "highlandAutonomy",
+            "control": 12,
+            "discontent": 14
+          },
+          {
+            "kind": "sanction",
+            "from": "valeria",
+            "type": "targeted",
+            "turns": 4
+          }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "dil_neighbor_coup_estrada",
+    "deck": "dilemma",
+    "title": "Đảo chính Quân sự tại Nước Láng giềng",
+    "dossierPrefix": "LN-QT",
+    "body": "Tướng lĩnh tại Cộng hòa Maravia vừa lật đổ chính phủ dân cử. Bộ Ngoại giao đang chia rẽ giữa việc áp dụng [[hoc_thuyet_estrada|Học thuyết Estrada]] (im lặng, duy trì quan hệ cấp quốc gia) hay công khai lên án và cắt quan hệ ngoại giao.",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 10,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [
+          {
+            "kind": "setup",
+            "field": "regime",
+            "in": [
+              "parliamentary",
+              "semiPresidential",
+              "presidential"
+            ]
+          }
+        ],
+        "text": "Thể chế Dân chủ: Phe đối lập và truyền thông tự do sẽ chỉ trích nếu bạn im lặng trước đảo chính."
+      }
+    ],
+    "options": [
+      {
+        "id": "estrada_silence",
+        "label": "Áp dụng Học thuyết Estrada (Giữ im lặng, bảo toàn giao thương)",
+        "tag": "pragmatic",
+        "description": "Không phán xét tính chính danh của chính quyền mới, giữ ổn định thương mại biên giới.",
+        "effects": [
+          {
+            "kind": "relation",
+            "nation": "maravia",
+            "delta": 12
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": -5
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": 6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "condemn_coup",
+        "label": "Lên án đảo chính & Tạm đình chỉ quan hệ",
+        "tag": "lawful",
+        "description": "Đứng về phía chuẩn mực dân chủ quốc tế, chịu đứt gãy thương mại biên giới.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 6
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 7
+          },
+          {
+            "kind": "relation",
+            "nation": "maravia",
+            "delta": -25
+          },
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": 10
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -10
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dil_foreign_vessel_unclos",
+    "deck": "dilemma",
+    "title": "Tàu Lạ Xâm nhập Lãnh hải",
+    "dossierPrefix": "LN-BD",
+    "body": "Một tàu tuần tra không treo cờ của Liên minh Surya tiến vào vùng lãnh hải 12 hải lý. Theo [[unclos_1982|UNCLOS 1982]], tàu nước ngoài có quyền đi qua không gây hại, nhưng Bộ Tư lệnh Hải quân đòi nổ súng cảnh cáo để thị uy.",
+    "conditions": [],
+    "weight": 11,
+    "cooldown": 6,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [
+          {
+            "kind": "stat",
+            "path": "security.military.loyalty",
+            "op": "<",
+            "value": 60
+          }
+        ],
+        "text": "Quân đội đang bất mãn: Nếu bạn tỏ ra mềm yếu, lòng trung thành của tướng lĩnh sẽ tiếp tục sụt giảm."
+      }
+    ],
+    "options": [
+      {
+        "id": "shadow_unclos",
+        "label": "Bám sát đúng chuẩn UNCLOS 1982, phát loa yêu cầu rời đi",
+        "tag": "lawful",
+        "description": "Tuân thủ luật biển quốc tế, giữ uy tín ngoại giao nhưng bị phe dân tộc chỉ trích.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 6
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 8
+          },
+          {
+            "kind": "faction",
+            "id": "military",
+            "approval": -10
+          },
+          {
+            "kind": "stat",
+            "path": "security.military.loyalty",
+            "delta": -5
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "warning_shots",
+        "label": "Nổ súng cảnh cáo & Đâm va xua đuổi",
+        "tag": "hardline",
+        "description": "Kích thích tinh thần dân tộc trong nước, nhưng đẩy căng thẳng với Surya lên mức báo động.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "macro.nationalSpirit",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": 8
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -14
+          },
+          {
+            "kind": "relation",
+            "nation": "surya",
+            "delta": -25
+          },
+          {
+            "kind": "faction",
+            "id": "military",
+            "approval": 10
+          }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "dil_diplomatic_immunity_vienna",
+    "deck": "dilemma",
+    "title": "Quyền Miễn trừ Ngoại giao & Tai nạn Giao thông",
+    "dossierPrefix": "LN-QT",
+    "body": "Tham tán cao cấp của Liên bang Valeria lái xe gây tai nạn nghiêm trọng cho công dân nước bạn rồi chạy vào Đại sứ quán cố thủ. Dư luận phẫn nộ đòi bắt giữ, bất chấp [[cong_uoc_vien_1961|Công ước Viên 1961]].",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "persona_non_grata",
+        "label": "Tuyên bố Persona non grata và trục xuất về nước",
+        "tag": "lawful",
+        "description": "Dùng đúng công cụ [[persona_non_grata|Persona non grata]] trong luật ngoại giao; giữ luật quốc tế nhưng dân chúng phẫn nộ.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 7
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 8
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": -14
+          },
+          {
+            "kind": "popGroup",
+            "id": "citizens",
+            "satisfaction": -10
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "storm_embassy",
+        "label": "Xông vào Đại sứ quán bắt giữ khẩn cấp",
+        "tag": "hardline",
+        "description": "Thỏa mãn cơn giận dữ của công chúng nhưng phá vỡ quyền bất khả xâm phạm ngoại giao.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": 14
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -24
+          },
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": -40
+          },
+          {
+            "kind": "sanction",
+            "from": "valeria",
+            "type": "targeted",
+            "turns": 4
+          }
+        ],
+        "stamp": "VI HIẾN"
+      }
+    ]
+  },
+  {
+    "id": "dil_refugee_non_refoulement",
+    "deck": "dilemma",
+    "title": "Làn sóng Tị nạn tại Biên giới",
+    "dossierPrefix": "LN-NQ",
+    "body": "50.000 người tị nạn từ Maravia tràn tới biên giới chạy trốn chiến sự. Theo nguyên tắc [[non_refoulement|Không đẩy trả (Non-refoulement)]], bạn bị cấm đẩy họ về vùng nguy hiểm dù ngân sách đang eo hẹp.",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "open_camps",
+        "label": "Mở cửa lập trại tị nạn nhân đạo",
+        "tag": "lawful",
+        "description": "Tuân thủ Công ước 1951, nhận sự hoan nghênh từ LHQ nhưng tăng gánh nặng ngân sách và dân số không quốc tịch.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 12
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 6
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -12
+          },
+          {
+            "kind": "popGroup",
+            "id": "stateless",
+            "sizePct": 1.2,
+            "satisfaction": 8
+          },
+          {
+            "kind": "popGroup",
+            "id": "citizens",
+            "satisfaction": -6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "close_border",
+        "label": "Đóng chặt biên giới, dùng quân đội đẩy ngược lại",
+        "tag": "hardline",
+        "description": "Bảo vệ ngân sách và an ninh nội địa trước mắt, nhưng bị các tổ chức nhân quyền lên án gay gắt.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "territory.land",
+            "delta": 5
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -12
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -10
+          },
+          {
+            "kind": "faction",
+            "id": "international",
+            "approval": -15
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "dil_cross_border_article51",
+    "deck": "dilemma",
+    "title": "Phiến quân Xuyên biên giới",
+    "dossierPrefix": "LN-QP",
+    "body": "Nhóm vũ trang đóng căn cứ bên đất Maravia liên tục tập kích làng mạc biên giới. Cố vấn an ninh đề xuất viện dẫn [[dieu_51_lhq|Điều 51 Hiến chương LHQ]] để đánh phủ đầu vượt biên giới.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "preemptive_strike",
+        "label": "Vượt biên giới tiêu diệt căn cứ phiến quân",
+        "tag": "hardline",
+        "description": "Bảo vệ dân biên giới và củng cố toàn vẹn lãnh thổ, nhưng bị chỉ trích vi phạm chủ quyền nước láng giềng.",
+        "cost": {
+          "politicalCapital": 5
+        },
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "territory.land",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -10
+          },
+          {
+            "kind": "relation",
+            "nation": "maravia",
+            "delta": -20
+          }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "defend_and_protest",
+        "label": "Phòng thủ trong biên giới & Gửi công hàm lên LHQ",
+        "tag": "lawful",
+        "description": "Giữ vững nguyên tắc chủ quyền lãnh thổ, nhưng phiến quân vẫn quấy phá trong vài Quý tới.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 7
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 5
+          },
+          {
+            "kind": "timed",
+            "turns": 3,
+            "effects": [
+              {
+                "kind": "stat",
+                "path": "macro.approval",
+                "delta": -2
+              },
+              {
+                "kind": "stat",
+                "path": "territory.land",
+                "delta": -2
+              }
+            ]
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dil_icsid_nationalization",
+    "deck": "dilemma",
+    "title": "Phán quyết Trọng tài ICSID về Quốc hữu hóa",
+    "dossierPrefix": "LN-KT",
+    "body": "Tòa Trọng tài Quốc tế vừa ra phán quyết buộc nước bạn bồi thường cho tập đoàn khai khoáng nước ngoài theo [[hoc_thuyet_hull|Học thuyết Hull]] sau thương vụ thu hồi mỏ tài nguyên.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "pay_hull_compensation",
+        "label": "Chấp nhận phán quyết, xuất ngân sách đền bù",
+        "tag": "lawful",
+        "description": "Tốn khoản tiền lớn nhưng giữ được niềm tin nhà đầu tư FDI và uy tín pháp quyền.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -18
+          },
+          {
+            "kind": "stat",
+            "path": "macro.investmentSafety",
+            "delta": 12
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 8
+          },
+          {
+            "kind": "popGroup",
+            "id": "foreigners",
+            "satisfaction": 12
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ignore_icsid",
+        "label": "Phớt lờ phán quyết của Tòa Trọng tài",
+        "tag": "hardline",
+        "description": "Giữ tiền mặt trong ngắn hạn nhưng gây [[chay_mau_von|Chảy máu vốn]] và đóng băng tài sản ở nước ngoài.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "macro.investmentSafety",
+            "delta": -22
+          },
+          {
+            "kind": "gdpGrowth",
+            "delta": -1.2
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -10
+          },
+          {
+            "kind": "popGroup",
+            "id": "foreigners",
+            "satisfaction": -18
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "dil_eez_oil_rig",
+    "deck": "dilemma",
+    "title": "Giàn khoan Trái phép trong Vùng Đặc quyền Kinh tế",
+    "dossierPrefix": "LN-BD",
+    "body": "Tập đoàn năng lượng của Surya hạ đặt giàn khoan thăm dò nằm sâu 40 hải lý trong [[vung_dac_quyen_kinh_te|Vùng Đặc quyền Kinh tế (EEZ)]] của nước bạn.",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "international_arbitration",
+        "label": "Khởi kiện ra Tòa án Luật Biển & Công bố hải đồ",
+        "tag": "lawful",
+        "description": "Đấu tranh pháp lý hòa bình theo [[unclos_1982|UNCLOS 1982]], thu hút ủng hộ quốc tế.",
+        "cost": {
+          "politicalCapital": 6
+        },
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 6
+          },
+          {
+            "kind": "relation",
+            "nation": "surya",
+            "delta": -12
+          },
+          {
+            "kind": "stat",
+            "path": "territory.waters",
+            "delta": 4
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "naval_blockade",
+        "label": "Điều tàu hải quân phong tỏa khu vực giàn khoan",
+        "tag": "hardline",
+        "description": "Gây sức ép trực tiếp buộc giàn khoan rút lui nhưng đẩy khu vực đến sát bờ vực xung đột.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "territory.waters",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "macro.nationalSpirit",
+            "delta": 8
+          },
+          {
+            "kind": "relation",
+            "nation": "surya",
+            "delta": -28
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -8
+          }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "dil_stateless_minority",
+    "deck": "dilemma",
+    "title": "Hợp thức hóa Quy chế Người Không Quốc tịch",
+    "dossierPrefix": "LN-DS",
+    "body": "Hơn 120.000 [[nguoi_khong_quoc_tich|Người không quốc tịch]] sinh sống qua ba thế hệ tại vùng biên giới đang không có quyền bầu cử hay bảo hiểm y tế. Cao ủy LHQ thúc giục cải cách luật quốc tịch.",
+    "conditions": [],
+    "weight": 8,
+    "cooldown": 10,
+    "once": true,
+    "options": [
+      {
+        "id": "grant_citizenship",
+        "label": "Ban hành lộ trình nhập tịch & Cấp thẻ cư trú",
+        "tag": "lawful",
+        "description": "Mở rộng nhân quyền và lực lượng lao động hợp pháp, nhưng phe dân tộc lo ngại thay đổi nhân khẩu.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 9
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 8
+          },
+          {
+            "kind": "popGroup",
+            "id": "stateless",
+            "sizePct": -2.5,
+            "satisfaction": 22
+          },
+          {
+            "kind": "popGroup",
+            "id": "citizens",
+            "sizePct": 2.5,
+            "satisfaction": -4
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "keep_status_quo",
+        "label": "Giữ nguyên luật quốc tịch hiện hành",
+        "tag": "pragmatic",
+        "description": "Tránh xáo trộn chính trị nội bộ nhưng bất mãn âm ỉ trong cộng đồng biên giới.",
+        "effects": [
+          {
+            "kind": "popGroup",
+            "id": "stateless",
+            "satisfaction": -15
+          },
+          {
+            "kind": "stat",
+            "path": "hidden.undergroundPressure",
+            "delta": 5
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -5
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "dil_extradition_dissident",
+    "deck": "dilemma",
+    "title": "Yêu cầu Dẫn độ Nhà Bất đồng Chính kiến",
+    "dossierPrefix": "LN-QT",
+    "body": "Siêu cường Korsakov yêu cầu dẫn độ một nhà báo điều tra đang tị nạn tại thủ đô của bạn với cáo buộc 'phá hoại an ninh quốc gia', kèm lời đe dọa cắt nguồn cung khí đốt.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 9,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [
+          {
+            "kind": "setup",
+            "field": "constitutionalReview",
+            "in": [
+              "independentCourt"
+            ]
+          }
+        ],
+        "text": "Tòa án Hiến pháp Độc lập: Tòa có thể bác lệnh dẫn độ nếu vi phạm nguyên tắc Không đẩy trả."
+      }
+    ],
+    "options": [
+      {
+        "id": "refuse_extradition",
+        "label": "Từ chối dẫn độ, bảo vệ quyền tị nạn chính trị",
+        "tag": "lawful",
+        "description": "Giữ vững [[nha_nuoc_phap_quyen|Nhà nước pháp quyền]] nhưng giá năng lượng và quan hệ với Korsakov căng thẳng.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 9
+          },
+          {
+            "kind": "stat",
+            "path": "media.trust",
+            "delta": 8
+          },
+          {
+            "kind": "relation",
+            "nation": "korsakov",
+            "delta": -24
+          },
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": 10
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "approve_extradition",
+        "label": "Chấp thuận dẫn độ để đổi lấy hợp đồng năng lượng",
+        "tag": "pragmatic",
+        "description": "Giữ nguồn khí đốt giá rẻ từ Korsakov nhưng gây phẫn nộ trong nước và giới truyền thông.",
+        "effects": [
+          {
+            "kind": "relation",
+            "nation": "korsakov",
+            "delta": 18
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 8
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -12
+          },
+          {
+            "kind": "stat",
+            "path": "hidden.scandalHeat",
+            "delta": 12
+          }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "dil_tech_embargo_chips",
+    "deck": "dilemma",
+    "title": "Sức ép Cấm vận Chip Bán dẫn",
+    "dossierPrefix": "LN-KT",
+    "body": "Liên bang Valeria yêu cầu nước bạn ngừng xuất khẩu linh kiện quang học sang Korsakov nếu không muốn bị đưa vào danh sách hạn chế công nghệ lõi.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "comply_valeria",
+        "label": "Tuân thủ kiểm soát xuất khẩu theo chuẩn Valeria",
+        "tag": "pragmatic",
+        "description": "Bảo toàn chuỗi cung ứng công nghệ cao nhưng mất thị trường Korsakov.",
+        "effects": [
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": 14
+          },
+          {
+            "kind": "relation",
+            "nation": "korsakov",
+            "delta": -18
+          },
+          {
+            "kind": "stat",
+            "path": "macro.investmentSafety",
+            "delta": 6
+          },
+          {
+            "kind": "gdpGrowth",
+            "delta": -0.3
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "hedge_tech_trade",
+        "label": "Duy trì bán hàng qua trung gian Taldor (Đi dây)",
+        "tag": "concession",
+        "description": "Áp dụng chiến lược [[hedging|Đi dây]] để giữ cả hai thị trường nhưng tăng nguy cơ bị trừng phạt công nghệ.",
+        "effects": [
+          {
+            "kind": "gdpGrowth",
+            "delta": 0.4
+          },
+          {
+            "kind": "relation",
+            "nation": "taldor",
+            "delta": 10
+          },
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": -10
+          }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "dil_sovereign_debt_restructure",
+    "deck": "dilemma",
+    "title": "Bẫy Nợ Hạ tầng & Điều khoản Tài sản Thế chấp",
+    "dossierPrefix": "LN-KT",
+    "body": "Khoản vay xây dựng cảng biển nước sâu đến hạn trả gốc. Chủ nợ đề nghị hoán đổi nợ lấy quyền thuê đặc khu cảng trong 99 năm nếu bạn không thanh toán ngay.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "pay_debt_cash",
+        "label": "Xuất ngân sách trả dứt điểm, giữ chủ quyền cảng",
+        "tag": "lawful",
+        "description": "Bảo vệ toàn vẹn chủ quyền lãnh thổ và uy tín tín nhiệm quốc gia.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -15
+          },
+          {
+            "kind": "stat",
+            "path": "territory.waters",
+            "delta": 5
+          },
+          {
+            "kind": "stat",
+            "path": "macro.nationalSpirit",
+            "delta": 6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "lease_port_99",
+        "label": "Nhượng quyền khai thác cảng 99 năm để xóa nợ",
+        "tag": "concession",
+        "description": "Giảm áp lực nợ công ngay lập tức nhưng dân chúng coi là bán chủ quyền.",
+        "effects": [
+          {
+            "kind": "debt",
+            "pctGdp": -6
+          },
+          {
+            "kind": "stat",
+            "path": "territory.waters",
+            "delta": -10
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": -12
+          },
+          {
+            "kind": "stat",
+            "path": "hidden.undergroundPressure",
+            "delta": 6
+          }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "dil_surveillance_whistleblower",
+    "deck": "dilemma",
+    "title": "Người Thổi còi Chương trình Nghe lén",
+    "dossierPrefix": "LN-AN",
+    "body": "Một chuyên viên kỹ thuật tiết lộ Cơ quan Tình báo đã thu thập dữ liệu viễn thông của hàng triệu công dân không qua lệnh tòa án.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "independent_inquiry",
+        "label": "Thành lập Ủy ban Điều tra Độc lập & Hạn chế nghe lén",
+        "tag": "lawful",
+        "description": "Khôi phục niềm tin công chúng và kìm hãm nguy cơ [[nha_nuoc_ngam|Nhà nước ngầm]], nhưng trùm tình báo bất mãn.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "media.trust",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "security.intelligence.power",
+            "delta": -12
+          },
+          {
+            "kind": "stat",
+            "path": "security.intelligence.directorLoyalty",
+            "delta": -10
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "prosecute_whistleblower",
+        "label": "Truy tố người thổi còi tội tiết lộ bí mật quốc gia",
+        "tag": "hardline",
+        "description": "Bảo vệ năng lực tình báo nhưng kích hoạt [[hieu_ung_streisand|Hiệu ứng Streisand]] trên mạng xã hội.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "security.intelligence.power",
+            "delta": 6
+          },
+          {
+            "kind": "stat",
+            "path": "hidden.scandalHeat",
+            "delta": 14
+          },
+          {
+            "kind": "stat",
+            "path": "media.trust",
+            "delta": -10
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -8
+          }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "dil_media_defamation_bill",
+    "deck": "dilemma",
+    "title": "Dự luật Chống Tin giả & Phỉ báng Lãnh đạo",
+    "dossierPrefix": "LN-TT",
+    "body": "Phe cứng rắn đề xuất hình sự hóa hành vi chỉ trích Chính phủ trên mạng xã hội nhằm giữ ổn định trước làn sóng tin thất thiệt.",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "veto_defamation",
+        "label": "Bác bỏ dự luật, bảo vệ tự do báo chí",
+        "tag": "lawful",
+        "description": "Giữ chuẩn mực [[nha_nuoc_phap_quyen|Nhà nước pháp quyền]] và thiện cảm của tầng lớp Trung lưu.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 8
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": 8
+          },
+          {
+            "kind": "stat",
+            "path": "media.trust",
+            "delta": 6
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "enact_defamation",
+        "label": "Thông qua luật, siết chặt không gian mạng",
+        "tag": "hardline",
+        "description": "Giảm chỉ trích công khai trong ngắn hạn nhưng tích tụ áp suất bất mãn ngầm.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "macro.stability",
+            "delta": 5
+          },
+          {
+            "kind": "stat",
+            "path": "hidden.undergroundPressure",
+            "delta": 9
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -10
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dil_climate_treaty_industry",
+    "deck": "dilemma",
+    "title": "Hiệp định Khí hậu Toàn cầu vs. Công nghiệp Nặng",
+    "dossierPrefix": "LN-KT",
+    "body": "Hội nghị Khí hậu yêu cầu đóng cửa 30% nhà máy nhiệt điện than trong năm nay. Giới Tài phiệt và Công đoàn ngành than đồng loạt phản đối.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "sign_green_pact",
+        "label": "Ký cam kết xanh & Trợ cấp chuyển đổi năng lượng",
+        "tag": "lawful",
+        "description": "Nâng cao vị thế quốc tế và đầu tư xanh dài hạn, nhưng tốn ngân sách và làm Tài phiệt bất mãn.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 10
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -10
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": -12
+          },
+          {
+            "kind": "faction",
+            "id": "international",
+            "approval": 12
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "protect_coal_jobs",
+        "label": "Ưu tiên công nghiệp nặng và việc làm trong nước",
+        "tag": "pragmatic",
+        "description": "Giữ tăng trưởng GDP và lòng tin Công đoàn, chịu áp lực từ khối ngoại giao xanh.",
+        "effects": [
+          {
+            "kind": "gdpGrowth",
+            "delta": 0.5
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": 9
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": 8
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -8
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "dil_military_business_audit",
+    "deck": "dilemma",
+    "title": "Kiểm toán Tập đoàn Kinh tế Quân đội",
+    "dossierPrefix": "LN-QP",
+    "body": "Bộ Tài chính phát hiện các tập đoàn viễn thông và bất động sản thuộc Quân đội thất thoát thuế lớn. Tướng lĩnh cảnh báo việc kiểm toán sẽ làm giảm sĩ khí.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "audit_military_firms",
+        "label": "Tiến hành kiểm toán toàn diện & Thu hồi thuế",
+        "tag": "lawful",
+        "description": "Giảm tham nhũng và tăng ngân sách, nhưng đẩy nguy cơ bất mãn trong hàng ngũ tướng lĩnh.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 9
+          },
+          {
+            "kind": "stat",
+            "path": "macro.corruption",
+            "delta": -7
+          },
+          {
+            "kind": "stat",
+            "path": "security.military.loyalty",
+            "delta": -12
+          },
+          {
+            "kind": "faction",
+            "id": "military",
+            "approval": -14
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "exempt_military_firms",
+        "label": "Miễn kiểm toán để giữ lòng trung thành tướng lĩnh",
+        "tag": "concession",
+        "description": "Mua sự yên ổn của quân đội bằng đặc quyền kinh tế, chấp nhận tham nhũng gia tăng.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "security.military.loyalty",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "macro.corruption",
+            "delta": 8
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -6
+          }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "dil_term_limit_referendum",
+    "deck": "dilemma",
+    "title": "Kiến nghị Trưng cầu Dân ý Sửa Giới hạn Nhiệm kỳ",
+    "dossierPrefix": "LN-HP",
+    "body": "Liên minh ủng hộ bạn đề xuất tổ chức trưng cầu dân ý bỏ giới hạn hai nhiệm kỳ để 'bảo đảm tính liên tục của cải cách'. Phe đối lập gọi đây là bước đi độc tài hóa.",
+    "conditions": [
+      {
+        "kind": "minYear",
+        "value": 2
+      }
+    ],
+    "weight": 8,
+    "cooldown": 12,
+    "once": true,
+    "options": [
+      {
+        "id": "reject_extension",
+        "label": "Tôn trọng Hiến pháp hiện hành, bác bỏ kiến nghị",
+        "tag": "lawful",
+        "description": "Khẳng định [[kiem_che_doi_trong|Kiềm chế và Đối trọng]] và chuyển giao quyền lực đúng hạn.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 12
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 8
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": 10
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "push_referendum",
+        "label": "Phát động chiến dịch vận động sửa Hiến pháp",
+        "tag": "hardline",
+        "description": "Gia tăng phân cực chính trị và khiến cộng đồng quốc tế cảnh giác.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "macro.polarization",
+            "delta": 15
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -10
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -10
+          },
+          {
+            "kind": "stat",
+            "path": "resources.politicalCapital",
+            "delta": 12
+          }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "dil_national_transport_strike",
+    "deck": "dilemma",
+    "title": "Tổng Đình công Ngành Vận tải & Cảng biển",
+    "dossierPrefix": "LN-XH",
+    "body": "Công đoàn Vận tải đình công vô thời hạn đòi tăng lương tối thiểu theo lạm phát. Chuỗi cung ứng lương thực và xuất khẩu đang đứng trước nguy cơ tê liệt.",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 7,
+    "once": false,
+    "options": [
+      {
+        "id": "negotiate_wage_deal",
+        "label": "Thương lượng tăng lương & Trợ cấp bảo hiểm xã hội",
+        "tag": "concession",
+        "description": "Xoa dịu Công đoàn nhanh chóng nhưng tốn ngân sách và gây áp lực lạm phát nhẹ.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -9
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": 15
+          },
+          {
+            "kind": "stat",
+            "path": "macro.inflation",
+            "delta": 1.4
+          },
+          {
+            "kind": "stat",
+            "path": "macro.stability",
+            "delta": 6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "essential_service_order",
+        "label": "Ban lệnh buộc quay lại làm việc vì an ninh thiết yếu",
+        "tag": "hardline",
+        "description": "Khôi phục lưu thông ngay lập tức nhưng đẩy bất mãn giai cấp công nhân lên cao.",
+        "effects": [
+          {
+            "kind": "gdpGrowth",
+            "delta": 0.3
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": -18
+          },
+          {
+            "kind": "stat",
+            "path": "hidden.undergroundPressure",
+            "delta": 7
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": -8
+          }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "dil_cyber_grid_attack",
+    "deck": "dilemma",
+    "title": "Tấn công Mạng vào Hệ thống Lưới điện Quốc gia",
+    "dossierPrefix": "LN-AN",
+    "body": "Mã độc gián điệp đánh sập trạm biến áp miền Bắc trong 6 giờ. Tình báo nghi ngờ nhóm tin tặc được hậu thuẫn từ nước ngoài nhưng chưa đủ bằng chứng pháp lý tuyệt đối.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "cyber_defense_upgrade",
+        "label": "Đầu tư lá chắn an ninh mạng & Điều tra minh bạch",
+        "tag": "lawful",
+        "description": "Tăng cường năng lực phòng thủ hạ tầng số và kêu gọi hợp tác quốc tế.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -8
+          },
+          {
+            "kind": "stat",
+            "path": "bureaucracy.efficiency",
+            "delta": 6
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 5
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "retaliatory_cyber",
+        "label": "Mở chiến dịch phản công mạng bí mật vào hạ tầng đối phương",
+        "tag": "hardline",
+        "description": "Gửi thông điệp răn đe cứng rắn nhưng tăng quyền lực Tình báo và rủi ro leo thang.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "security.intelligence.power",
+            "delta": 8
+          },
+          {
+            "kind": "stat",
+            "path": "macro.nationalSpirit",
+            "delta": 7
+          },
+          {
+            "kind": "relation",
+            "nation": "korsakov",
+            "delta": -15
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -5
+          }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "dil_hallstein_checkbook",
+    "deck": "dilemma",
+    "title": "Ngoại giao Séc & Thách thức Học thuyết Hallstein",
+    "dossierPrefix": "LN-QT",
+    "body": "Một quốc gia nhỏ đề nghị công nhận [[de_jure|Công nhận pháp lý (De jure)]] toàn diện cho nước bạn nếu bạn đồng ý giải ngân khoản viện trợ tài chính lớn ([[ngoai_giao_sec|Ngoại giao Séc]]). Tuy nhiên siêu cường đối thủ dọa cắt quan hệ theo [[hoc_thuyet_hallstein|Học thuyết Hallstein]].",
+    "conditions": [],
+    "weight": 8,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "pay_checkbook_aid",
+        "label": "Giải ngân viện trợ để mở rộng mạng lưới công nhận",
+        "tag": "pragmatic",
+        "description": "Tốn ngân sách nhưng củng cố tính chính danh quốc tế của quốc gia.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -11
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 12
+          },
+          {
+            "kind": "relation",
+            "nation": "taldor",
+            "delta": 14,
+            "recognition": "deJure"
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "decline_checkbook",
+        "label": "Từ chối mua chuộc ngoại giao, giữ ngân sách nội địa",
+        "tag": "lawful",
+        "description": "Tránh mang tiếng ngoại giao mua phiếu và bảo toàn kho bạc.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 4
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": 4
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  }
+]

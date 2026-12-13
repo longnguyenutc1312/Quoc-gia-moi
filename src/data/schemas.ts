@@ -8,7 +8,7 @@ export const CodexEntrySchema = z.object({
   category: z.enum(['quocTe', 'hienPhap', 'chinhTri', 'kinhTe', 'hanhChinh']),
 });
 
-export const CodexListSchema = z.array(CodexEntrySchema).min(25);
+export const CodexListSchema = z.array(CodexEntrySchema).min(45);
 
 const MinistryIdSchema = z.enum(['finance', 'interior', 'defense', 'justice', 'foreign']);
 const FactionIdSchema = z.enum([
@@ -235,6 +235,9 @@ export const EventCardSchema = z.object({
 });
 
 export const ConflictMemoListSchema = z.array(EventCardSchema).min(6);
+export const DilemmaListSchema = z.array(EventCardSchema).min(20);
+export const CrisisListSchema = z.array(EventCardSchema).length(5);
+export const DiplomacyEventListSchema = z.array(EventCardSchema).min(6);
 
 export const HeadlineTemplateSchema = z.object({
   id: z.string().min(1),

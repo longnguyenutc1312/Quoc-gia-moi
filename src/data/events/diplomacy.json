@@ -1,0 +1,393 @@
+[
+  {
+    "id": "dip_ally_entanglement",
+    "deck": "diplomacy",
+    "title": "Nghĩa vụ Đồng minh & Rủi ro Bị kéo vào Chiến tranh",
+    "dossierPrefix": "NG-LM",
+    "body": "Một thành viên trong Minh ước Phòng thủ yêu cầu kích hoạt điều khoản phòng thủ tập thể. Bạn phải đối mặt với bài toán [[entanglement|Rủi ro bị kéo vào chiến tranh (Entanglement)]].",
+    "conditions": [],
+    "weight": 8,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "honor_alliance",
+        "label": "Gửi quân tiếp viện & Ngân sách theo đúng Hiệp ước",
+        "tag": "lawful",
+        "description": "Giữ chữ tín đồng minh nhưng tốn ngân sách và khiến dân chúng bất bình vì chiến tranh xa lạ.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -10
+          },
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": 15
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": -8
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "symbolic_aid_only",
+        "label": "Chỉ gửi viện trợ nhân đạo tượng trưng",
+        "tag": "pragmatic",
+        "description": "Tránh sa lầy quân sự nhưng đồng minh nghi ngờ độ tin cậy của bạn.",
+        "effects": [
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": -12
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": 4
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "dip_hedging_pressure",
+    "deck": "diplomacy",
+    "title": "Sức ép Chọn phe giữa Hai Siêu cường",
+    "dossierPrefix": "NG-CB",
+    "body": "Cả Valeria lẫn Korsakov đều gửi tối hậu thư ngoại giao buộc nước bạn chấm dứt chính sách [[hedging|Đi dây cân bằng (Hedging)]] và ký cam kết ưu tiên chiến lược.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "keep_hedging",
+        "label": "Kiên định Ngoại giao Đa phương, từ chối chọn phe",
+        "tag": "pragmatic",
+        "description": "Giữ chủ quyền đối ngoại nhưng cả hai siêu cường đều tạm thời lạnh nhạt.",
+        "cost": {
+          "politicalCapital": 6
+        },
+        "effects": [
+          {
+            "kind": "relation",
+            "nation": "taldor",
+            "delta": 12
+          },
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": -6
+          },
+          {
+            "kind": "relation",
+            "nation": "korsakov",
+            "delta": -6
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "lean_valeria",
+        "label": "Ngả về Khối Dân chủ Valeria",
+        "tag": "concession",
+        "description": "Nhận ưu đãi đầu tư từ phương Tây nhưng căng thẳng với láng giềng Korsakov.",
+        "effects": [
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": 18
+          },
+          {
+            "kind": "relation",
+            "nation": "korsakov",
+            "delta": -20
+          },
+          {
+            "kind": "stat",
+            "path": "macro.investmentSafety",
+            "delta": 8
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dip_targeted_sanctions_ultimatum",
+    "deck": "diplomacy",
+    "title": "Tối hậu thư Cấm vận Mục tiêu",
+    "dossierPrefix": "NG-CV",
+    "body": "Liên minh Dân chủ cảnh báo sẽ áp đặt [[cam_van_muc_tieu|Cấm vận mục tiêu]] đóng băng tài sản nước ngoài của giới Tài phiệt và Tướng lĩnh nếu Chính phủ không trả tự do cho các tù nhân chính trị.",
+    "conditions": [
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "op": "<",
+        "value": 55
+      }
+    ],
+    "weight": 8,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "release_prisoners",
+        "label": "Ân xá tù nhân chính trị để gỡ nguy cơ cấm vận",
+        "tag": "concession",
+        "description": "Làm dịu căng thẳng quốc tế và bảo vệ tài sản Tài phiệt nhưng giảm uy thế phe cứng rắn.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 7
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 10
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": 8
+          },
+          {
+            "kind": "stat",
+            "path": "security.police.strength",
+            "delta": -6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "defy_sanctions",
+        "label": "Bác bỏ tối hậu thư, coi là can thiệp nội bộ",
+        "tag": "hardline",
+        "description": "Khẳng định chủ quyền nhưng chấp nhận lệnh cấm vận mục tiêu và bất mãn từ Tài phiệt.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "macro.nationalSpirit",
+            "delta": 8
+          },
+          {
+            "kind": "sanction",
+            "from": "valeria",
+            "type": "targeted",
+            "turns": 4
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": -12
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "dip_wto_tariff_dispute",
+    "deck": "diplomacy",
+    "title": "Tranh chấp Thuế quan tại WTO",
+    "dossierPrefix": "NG-TM",
+    "body": "Hiệp hội doanh nghiệp nội địa yêu cầu áp thuế chống bán phá giá 35% lên hàng nhập khẩu từ Ostria, dù điều này có thể bị kiện lên WTO.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "follow_wto_rules",
+        "label": "Giữ thuế suất tự do theo cam kết WTO",
+        "tag": "lawful",
+        "description": "Bảo toàn quan hệ với Ostria và chuỗi cung ứng giá rẻ cho người tiêu dùng.",
+        "effects": [
+          {
+            "kind": "relation",
+            "nation": "ostria",
+            "delta": 12
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": 6
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": -7
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "impose_protective_tariff",
+        "label": "Áp thuế bảo hộ 35% cho doanh nghiệp nội địa",
+        "tag": "hardline",
+        "description": "Làm hài lòng Tài phiệt và Công đoàn sản xuất nhưng tăng lạm phát và căng thẳng với Ostria.",
+        "effects": [
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": 10
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": 6
+          },
+          {
+            "kind": "relation",
+            "nation": "ostria",
+            "delta": -15
+          },
+          {
+            "kind": "stat",
+            "path": "macro.inflation",
+            "delta": 1.2
+          }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "dip_imf_austerity_review",
+    "deck": "diplomacy",
+    "title": "Đoàn Thanh tra IMF Đánh giá Kỷ luật Tài khóa",
+    "dossierPrefix": "NG-TC",
+    "body": "Phái đoàn IMF yêu cầu cắt giảm 15% trợ cấp năng lượng để giải ngân đợt tín dụng tiếp theo theo chương trình [[that_lung_buoc_bung|Thắt lưng buộc bụng]].",
+    "conditions": [
+      {
+        "kind": "flag",
+        "flag": "imfAusterityActive",
+        "equals": true
+      }
+    ],
+    "weight": 10,
+    "cooldown": 6,
+    "once": false,
+    "options": [
+      {
+        "id": "comply_imf_cuts",
+        "label": "Cắt trợ cấp theo cam kết IMF",
+        "tag": "pragmatic",
+        "description": "Nhận đợt giải ngân mới và giữ tín nhiệm quốc tế nhưng dân lao động chịu giá điện nước tăng.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 12
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": -14
+          },
+          {
+            "kind": "stat",
+            "path": "macro.stability",
+            "delta": -6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "reject_imf_cuts",
+        "label": "Bảo vệ trợ cấp xã hội, đình chỉ thỏa thuận IMF",
+        "tag": "concession",
+        "description": "Giữ lòng dân nhưng bị cắt dòng vốn ngoại và sụt uy tín tài chính.",
+        "effects": [
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": 10
+          },
+          {
+            "kind": "stat",
+            "path": "macro.investmentSafety",
+            "delta": -10
+          },
+          {
+            "kind": "flag",
+            "flag": "imfAusterityActive",
+            "value": false
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "dip_recognition_summit",
+    "deck": "diplomacy",
+    "title": "Hội nghị Thượng đỉnh Công nhận Ngoại giao",
+    "dossierPrefix": "NG-CN",
+    "body": "Cộng hòa Taldor đề nghị đăng cai hội nghị trung gian giúp nước bạn nâng cấp quan hệ từ [[de_facto|De facto]] lên [[de_jure|Công nhận pháp lý (De jure)]] với các đối tác khu vực.",
+    "conditions": [],
+    "weight": 8,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "attend_summit",
+        "label": "Tham dự tích cực & Ký Tuyên bố Thân thiện",
+        "tag": "lawful",
+        "description": "Củng cố mạnh mẽ vị thế quốc tế và mở rộng giao thương.",
+        "cost": {
+          "politicalCapital": 6
+        },
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 10
+          },
+          {
+            "kind": "relation",
+            "nation": "ostria",
+            "delta": 8,
+            "recognition": "deJure"
+          },
+          {
+            "kind": "relation",
+            "nation": "taldor",
+            "delta": 10,
+            "recognition": "deJure"
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "skip_summit",
+        "label": "Tập trung giải quyết nội trị, cử đại diện cấp thấp",
+        "tag": "pragmatic",
+        "description": "Tiết kiệm Vốn chính trị nhưng bỏ lỡ cơ hội nâng tầm ngoại giao.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -3
+          },
+          {
+            "kind": "stat",
+            "path": "resources.politicalCapital",
+            "delta": 4
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  }
+]

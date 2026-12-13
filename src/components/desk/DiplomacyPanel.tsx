@@ -1,0 +1,256 @@
+import { Building2, Globe2, Handshake, ShieldAlert } from 'lucide-react';
+import { toast } from 'sonner';
+import { NATIONS } from '@/data/nations';
+import { ORGANIZATIONS } from '@/data/organizations';
+import { useGameStore } from '@/store/useGameStore';
+import { CodexText } from '@/components/codex/CodexText';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+
+const RECOGNITION_LABELS = {
+  unrecognized: 'Chưa công nhận',
+  adHoc: 'Ad hoc',
+  deFacto: 'De facto',
+  deJure: 'De jure',
+};
+
+const SANCTION_LABELS = {
+  targeted: 'Cấm vận mục tiêu',
+  economic: 'Cấm vận kinh tế',
+  technology: 'Cấm vận công nghệ',
+  swiftCutoff: 'Ngắt SWIFT',
+};
+
+export function DiplomacyPanel() {
+  const game = useGameStore((s) => s.game);
+  const improveNationRelation = useGameStore((s) => s.improveNationRelation);
+  const requestNationRecognition = useGameStore((s) => s.requestNationRecognition);
+  const applyOrganization = useGameStore((s) => s.applyOrganization);
+  const requestImfBailout = useGameStore((s) => s.requestImfBailout);
+  const toggleHedging = useGameStore((s) => s.toggleHedging);
+  const negotiateSanctionRelief = useGameStore((s) => s.negotiateSanctionRelief);
+
+  if (!game) return null;
+
+  const { diplomacy } = game;
+
+  return (
+    <div className="space-y-4">
+      {/* Tổng quan Vị thế & Chiến lược */}
+      <Card>
+        <CardHeader className="pb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <CardTitle className="text-sm font-serif flex items-center gap-2">
+              <Globe2 className="h-4 w-4 text-primary" />
+              Vị thế Pháp lý &amp; Chiến lược Đối ngoại
+            </CardTitle>
+            <Badge variant="outline" className="text-xs">
+              Công nhận toàn cầu: {RECOGNITION_LABELS[diplomacy.recognitionLevel]}
+            </Badge>
+          </div>
+          <CardDescription className="text-xs">
+            Quản trị quan hệ với 6 quốc gia, gia nhập tổ chức quốc tế và hóa giải cấm vận.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="space-y-0.5">
+            <div className="font-semibold">
+              Chiến lược <CodexText text="[[hedging|Đi dây cân bằng (Hedging)]]" />
+            </div>
+            <div className="text-muted-foreground">
+              {diplomacy.hedging
+                ? 'Đang kích hoạt: hưởng lợi từ nhiều khối nhưng không thể vào liên minh quân sự.'
+                : 'Đang tắt: có thể chọn phe hoặc gia nhập Minh ước Phòng thủ.'}
+            </div>
+          </div>
+          <Button
+            size="sm"
+            variant={diplomacy.hedging ? 'default' : 'outline'}
+            onClick={() => {
+              const res = toggleHedging();
+              if (!res.ok) toast.error(res.error);
+              else toast.success(diplomacy.hedging ? 'Đã tắt chiến lược Đi dây.' : 'Đã kích hoạt chiến lược Đi dây.');
+            }}
+          >
+            {diplomacy.hedging ? 'Đang Đi dây (Tắt)' : 'Bật Đi dây'}
+          </Button>
+        </CardContent>
+      </Card>
+
+      {/* Cấm vận đang hiệu lực */}
+      {diplomacy.sanctions.length > 0 && (
+        <Card className="border-red-500/50 bg-red-500/5">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-serif flex items-center gap-2 text-red-700 dark:text-red-300">
+              <ShieldAlert className="h-4 w-4" />
+              Lệnh Cấm vận Đang Hiệu lực ({diplomacy.sanctions.length})
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            {diplomacy.sanctions.map((s) => (
+              <div
+                key={s.id}
+                className="flex flex-wrap items-center justify-between gap-2 rounded border bg-card p-2.5 text-xs"
+              >
+                <div>
+                  <span className="font-semibold">{SANCTION_LABELS[s.type]}</span>{' '}
+                  <span className="text-muted-foreground">
+                    từ {s.from.toUpperCase()} • {s.turnsLeft !== null ? `còn ${s.turnsLeft} Quý` : 'Vô thời hạn'}
+                  </span>
+                </div>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="h-7 text-xs"
+                  onClick={() => {
+                    const res = negotiateSanctionRelief(s.id);
+                    if (!res.ok) toast.error(res.error);
+                    else toast.success('Đã đàm phán dỡ bỏ lệnh cấm vận.');
+                  }}
+                >
+                  Đàm phán gỡ (-10 PC)
+                </Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
+
+      {/* 6 Quốc gia */}
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-serif flex items-center gap-2">
+            <Handshake className="h-4 w-4 text-primary" />
+            Quan hệ Song phương (6 Quốc gia)
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          {NATIONS.map((meta) => {
+            const rel = diplomacy.nations[meta.id];
+            if (!rel) return null;
+
+            return (
+              <div key={meta.id} className="rounded-md border p-3 text-xs space-y-2">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="font-semibold">{meta.name}</div>
+                    <div className="text-[11px] text-muted-foreground">{meta.role}</div>
+                  </div>
+                  <Badge variant="outline" className="text-[10px]">
+                    {RECOGNITION_LABELS[rel.recognition]}
+                  </Badge>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 rounded bg-muted/40 p-2 text-[11px]">
+                  <div>
+                    Quan hệ:{' '}
+                    <span className={`font-bold ${rel.relation < 0 ? 'text-red-600' : 'text-emerald-600'}`}>
+                      {rel.relation > 0 ? `+${rel.relation}` : rel.relation}
+                    </span>
+                  </div>
+                  <div>
+                    Căng thẳng:{' '}
+                    <span className={`font-bold ${rel.tension >= 60 ? 'text-red-600' : ''}`}>
+                      {rel.tension}%
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="flex-1 h-7 text-[11px]"
+                    onClick={() => {
+                      const res = improveNationRelation(meta.id);
+                      if (!res.ok) toast.error(res.error);
+                      else toast.success(`Đã cử phái đoàn tới ${meta.shortName}.`);
+                    }}
+                  >
+                    Cải thiện (-5 PC)
+                  </Button>
+                  {rel.recognition !== 'deJure' && (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      className="flex-1 h-7 text-[11px]"
+                      onClick={() => {
+                        const res = requestNationRecognition(meta.id);
+                        if (!res.ok) toast.error(res.error);
+                        else toast.success(`Đã nâng cấp công nhận với ${meta.shortName}.`);
+                      }}
+                    >
+                      Xin công nhận (-8 PC)
+                    </Button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </CardContent>
+      </Card>
+
+      {/* Tổ chức quốc tế */}
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-serif flex items-center gap-2">
+            <Building2 className="h-4 w-4 text-primary" />
+            Tổ chức Quốc tế &amp; Liên minh
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          {ORGANIZATIONS.map((org) => {
+            const status = diplomacy.organizations[org.id]?.status ?? 'none';
+            const isMember = status === 'member';
+
+            return (
+              <div key={org.id} className="rounded-md border p-3 text-xs space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold">
+                    {org.name} ({org.acronym})
+                  </span>
+                  <Badge variant={isMember ? 'success' : 'outline'} className="text-[10px]">
+                    {isMember ? 'Thành viên' : 'Chưa gia nhập'}
+                  </Badge>
+                </div>
+                <p className="text-[11px] text-muted-foreground">{org.description}</p>
+                <div className="text-[11px] space-y-0.5">
+                  <div className="text-emerald-700 dark:text-emerald-400">Lợi ích: {org.benefits}</div>
+                  <div className="text-amber-700 dark:text-amber-400">Đánh đổi: {org.tradeoffs}</div>
+                </div>
+                {!isMember ? (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="w-full h-7 text-xs"
+                    onClick={() => {
+                      const res = applyOrganization(org.id);
+                      if (!res.ok) toast.error(res.error);
+                      else toast.success(`Đã gia nhập ${org.acronym}.`);
+                    }}
+                  >
+                    Nộp đơn gia nhập (-{org.pcCost} PC)
+                  </Button>
+                ) : org.id === 'imf' ? (
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    className="w-full h-7 text-xs"
+                    onClick={() => {
+                      const res = requestImfBailout();
+                      if (!res.ok) toast.error(res.error);
+                      else toast.warning('Đã nhận gói cứu trợ IMF kèm Thắt lưng buộc bụng.');
+                    }}
+                  >
+                    Vay cứu trợ IMF (Thắt lưng buộc bụng)
+                  </Button>
+                ) : null}
+              </div>
+            );
+          })}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

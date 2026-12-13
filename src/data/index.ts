@@ -1,10 +1,16 @@
 import codexRaw from './codex.json';
 import policiesRaw from './policies.json';
 import conflictMemosRaw from './events/conflictMemos.json';
+import dilemmasRaw from './events/dilemmas.json';
+import crisesRaw from './events/crises.json';
+import diplomacyEventsRaw from './events/diplomacy.json';
 import headlinesRaw from './headlines.json';
 import {
   CodexListSchema,
   ConflictMemoListSchema,
+  CrisisListSchema,
+  DilemmaListSchema,
+  DiplomacyEventListSchema,
   HeadlinesDataSchema,
   PolicyListSchema,
   type HeadlinesData,
@@ -24,6 +30,8 @@ export * from './regions';
 export * from './factions';
 export * from './ministries';
 export * from './parties';
+export * from './nations';
+export * from './organizations';
 export * from './schemas';
 
 export const CODEX_LIST: CodexEntry[] = CodexListSchema.parse(codexRaw);
@@ -41,6 +49,25 @@ export const POLICY_MAP: Record<string, PolicyNode> = Object.fromEntries(
 export const CONFLICT_MEMOS: EventCard[] = ConflictMemoListSchema.parse(
   conflictMemosRaw,
 ) as EventCard[];
+
+export const DILEMMAS: EventCard[] = DilemmaListSchema.parse(dilemmasRaw) as EventCard[];
+
+export const CRISES: EventCard[] = CrisisListSchema.parse(crisesRaw) as EventCard[];
+
+export const DIPLOMACY_EVENTS: EventCard[] = DiplomacyEventListSchema.parse(
+  diplomacyEventsRaw,
+) as EventCard[];
+
+export const ALL_EVENTS: EventCard[] = [
+  ...CONFLICT_MEMOS,
+  ...DILEMMAS,
+  ...CRISES,
+  ...DIPLOMACY_EVENTS,
+];
+
+export const EVENT_MAP: Record<string, EventCard> = Object.fromEntries(
+  ALL_EVENTS.map((e) => [e.id, e]),
+);
 
 export const CONFLICT_MEMO_MAP: Record<string, EventCard> = Object.fromEntries(
   CONFLICT_MEMOS.map((m) => [m.id, m]),

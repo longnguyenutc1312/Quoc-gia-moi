@@ -4,9 +4,55 @@ import { computeDerivedModifiers } from '@/engine/modifiers';
 
 export function checkOutcome(
   state: GameState,
-  flags?: { coalitionCollapsed?: boolean; playerLostElection?: boolean },
+  flags?: {
+    coalitionCollapsed?: boolean;
+    playerLostElection?: boolean;
+    coupTriggered?: 'coup' | 'partyPurge' | null;
+    deepStateCoup?: boolean;
+  },
 ): Outcome | null {
   if (state.outcome) return state.outcome;
+
+  // 0. Thua — Đảo chính quân sự / Thanh trừng nội bộ / Đảo chính cung đình
+  if (flags?.coupTriggered === 'coup') {
+    return {
+      kind: 'gameOver',
+      reason: 'coup',
+      turn: state.calendar.turn,
+      summary:
+        'Các tướng lĩnh quân đội phát động đảo chính quân sự lật đổ chính phủ do bất mãn kéo dài.',
+    };
+  }
+  if (flags?.coupTriggered === 'partyPurge') {
+    return {
+      kind: 'gameOver',
+      reason: 'partyPurge',
+      turn: state.calendar.turn,
+      summary:
+        'Phe quân đội và bảo thủ trong đảng cầm quyền tiến hành thanh trừng nội bộ, phế truất lãnh đạo.',
+    };
+  }
+  if (flags?.deepStateCoup) {
+    return {
+      kind: 'gameOver',
+      reason: 'palaceCoup',
+      turn: state.calendar.turn,
+      summary:
+        'Giám đốc Tình báo cùng mạng lưới Nhà nước ngầm đạo diễn cuộc đảo chính êm ái buộc bạn phải từ chức.',
+    };
+  }
+
+  // 0b. Thua — Tan rã lãnh thổ do ly khai hàng loạt
+  const lostRegions = Object.values(state.regions).filter((r) => r.control <= 0).length;
+  if (lostRegions >= 2 || state.territory.land <= 10) {
+    return {
+      kind: 'gameOver',
+      reason: 'secessionCollapse',
+      turn: state.calendar.turn,
+      summary:
+        'Nhiều vùng lãnh thổ ly khai mất kiểm soát hoàn toàn, quốc gia đứng trước nguy cơ tan rã.',
+    };
+  }
 
   // 1. Thua — Cách mạng lật đổ
   if (state.macro.stability <= 0 || state.hidden.undergroundPressure >= 100) {

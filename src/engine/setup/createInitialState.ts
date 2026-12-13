@@ -8,7 +8,8 @@ import { clamp, round1 } from '@/engine/core/math';
 import { computeDerivedModifiers } from '@/engine/modifiers';
 import { computePopulationStat, computeTerritoryStat } from '@/engine/stats/coreStats';
 import { isAuthoritarianRegime } from '@/engine/setup/validateSetup';
-import { drawConflictMemos } from '@/engine/events/deck';
+import { createInitialDiplomacyState } from '@/engine/diplomacy/relations';
+import { drawConflictMemos, drawTurnEvents } from '@/engine/events/deck';
 
 function createInitialNewbornState(setup: NationSetup): NewbornState | null {
   if (setup.gameMode !== 'newborn' || !setup.scenario) return null;
@@ -120,7 +121,6 @@ export function createInitialState(setup: NationSetup): GameState {
   };
 
   const parties = createPartiesForSystem(setup);
-  const recognitionLevel = newbornScenario ? newbornScenario.startingRecognition : 'deJure';
   const hasElection = setup.electoralSystem !== 'none';
 
   const snapshot: TurnSnapshot = {
@@ -285,15 +285,7 @@ export function createInitialState(setup: NationSetup): GameState {
       },
       war: null,
     },
-    diplomacy: {
-      nations: {},
-      organizations: {},
-      sanctions: [],
-      alliance: null,
-      patron: null,
-      hedging: false,
-      recognitionLevel,
-    },
+    diplomacy: createInitialDiplomacyState(setup),
     newborn: createInitialNewbornState(setup),
     events: {
       hand: [],
@@ -314,9 +306,13 @@ export function createInitialState(setup: NationSetup): GameState {
     outcome: null,
   };
 
-  const { drawn, nextRngState } = drawConflictMemos(initialState, 1);
-  initialState.events.hand = drawn;
-  initialState.rngState = nextRngState;
+  const memoDraw = drawConflictMemos(initialState, 1);
+  initialState.events.hand = memoDraw.drawn;
+  initialState.rngState = memoDraw.nextRngState;
+
+  const dilemmaDraw = drawTurnEvents(initialState, 1);
+  initialState.events.hand = [...initialState.events.hand, ...dilemmaDraw.drawn];
+  initialState.rngState = dilemmaDraw.nextRngState;
 
   return initialState;
 }

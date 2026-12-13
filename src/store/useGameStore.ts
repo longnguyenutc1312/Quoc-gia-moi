@@ -6,17 +6,26 @@ import type {
   GameState,
   GameStatus,
   MediaModelId,
+  MilitaryState,
   MinistryId,
   NationSetup,
+  PoliceState,
   SpinId,
   TaxRates,
 } from '@/types';
-import { CONFLICT_MEMO_MAP } from '@/data';
+import { applyToOrganization, requestImfBailout } from '@/engine/diplomacy/organizations';
+import { requestRecognition } from '@/engine/diplomacy/recognition';
+import { improveNationRelation, toggleHedging } from '@/engine/diplomacy/relations';
+import { negotiateSanctionRelief } from '@/engine/diplomacy/sanctions';
+import { resolveEventCard } from '@/engine/events/deck';
+import { handleRegionSecession } from '@/engine/regions';
+import { adjustIntelPower, replaceIntelDirector } from '@/engine/security/intelligence';
+import { setMilitaryDoctrine } from '@/engine/security/military';
+import { setPoliceModel } from '@/engine/security/police';
+import { negotiateCeasefire } from '@/engine/security/war';
 import { launchAntiCorruptionCampaign, setRecruitmentModel } from '@/engine/bureaucracy';
-import { clamp, round1, round2 } from '@/engine/core/math';
+import { clamp, round2 } from '@/engine/core/math';
 import { executePrintMoney } from '@/engine/economy/debt';
-import { evaluateConditions } from '@/engine/events/conditions';
-import { applyEffects } from '@/engine/events/effects';
 import { appeaseFaction } from '@/engine/factions';
 import {
   introduceBill,
@@ -83,7 +92,23 @@ interface GameStoreState {
   chooseSpin: (spin: SpinId) => ActionResult;
   appeaseFaction: (factionId: FactionId) => ActionResult;
   clearLastElectionResult: () => void;
+  resolveEvent: (eventId: string, optionId: string) => ActionResult;
   resolveConflictMemo: (eventId: string, optionId: string) => ActionResult;
+  setMilitaryDoctrine: (doctrine: MilitaryState['doctrine']) => ActionResult;
+  setPoliceModel: (model: PoliceState['model']) => ActionResult;
+  adjustIntelPower: (delta: number) => ActionResult;
+  replaceIntelDirector: () => ActionResult;
+  negotiateCeasefire: () => ActionResult;
+  handleRegionSecession: (
+    regionId: string,
+    action: 'crackdown' | 'autonomy' | 'referendum',
+  ) => ActionResult & { seceded?: boolean };
+  improveNationRelation: (nationId: string) => ActionResult;
+  requestNationRecognition: (nationId: string) => ActionResult;
+  applyOrganization: (orgId: string) => ActionResult;
+  requestImfBailout: () => ActionResult;
+  toggleHedging: () => ActionResult;
+  negotiateSanctionRelief: (sanctionId: string) => ActionResult;
   endTurn: () => { completedYear: number | null };
   enableEndlessMode: () => void;
   resetAutosave: () => void;
@@ -384,60 +409,150 @@ export const useGameStore = create<GameStoreState>()(
         });
       },
 
-      resolveConflictMemo: (eventId, optionId) => {
+      resolveEvent: (eventId, optionId) => {
         const current = get().game;
         if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
-
-        const card = CONFLICT_MEMO_MAP[eventId];
-        const option = card?.options.find((o) => o.id === optionId);
-        if (!card || !option) {
-          return { ok: false, error: 'Không tìm thấy phương án xử lý.' };
-        }
-
-        const pcCost = option.cost?.politicalCapital ?? 0;
-        const cashCost = round1(
-          (option.cost?.pctAnnualRevenue ?? 0) * current.economy.annualRevenueBaseline,
-        );
-        if (current.resources.politicalCapital < pcCost) {
-          return { ok: false, error: `Cần ${pcCost} Vốn chính trị.` };
-        }
-        if (current.resources.treasury < cashCost) {
-          return { ok: false, error: `Cần ${cashCost} tỷ Ngân sách.` };
-        }
-
-        let next = structuredClone(current);
-        next.resources.politicalCapital = round1(next.resources.politicalCapital - pcCost);
-        next.resources.treasury = round1(next.resources.treasury - cashCost);
-
-        next = applyEffects(next, option.effects, { source: card.title });
-        if (option.setupModifiers) {
-          for (const mod of option.setupModifiers) {
-            if (evaluateConditions(next, mod.when)) {
-              next = applyEffects(next, mod.effects, { source: card.title });
-            }
-          }
-        }
-
-        next.events.hand = next.events.hand.filter((h) => h.eventId !== eventId);
-        next.events.resolvedLog.push({
-          eventId,
-          optionId,
-          turn: next.calendar.turn,
-        });
-        if (card.cooldown > 0) {
-          next.events.cooldowns[eventId] = card.cooldown;
-        }
-        next.log = [
-          {
-            turn: next.calendar.turn,
-            category: 'event' as const,
-            text: `Phân xử "${card.title}": ${option.label}.`,
-          },
-          ...next.log,
-        ].slice(0, 50);
-
+        const res = resolveEventCard(current, eventId, optionId);
+        if (!res.ok) return { ok: false, error: res.error };
         set((draft) => {
-          draft.game = next;
+          draft.game = res.state;
+          if (res.state.outcome) draft.screen = res.state.outcome.kind;
+        });
+        return { ok: true };
+      },
+
+      resolveConflictMemo: (eventId, optionId) => {
+        return get().resolveEvent(eventId, optionId);
+      },
+
+      setMilitaryDoctrine: (doctrine) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = setMilitaryDoctrine(current, doctrine);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      setPoliceModel: (model) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = setPoliceModel(current, model);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      adjustIntelPower: (delta) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = adjustIntelPower(current, delta);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      replaceIntelDirector: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = replaceIntelDirector(current);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      negotiateCeasefire: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = negotiateCeasefire(current);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      handleRegionSecession: (regionId, action) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = handleRegionSecession(current, regionId, action);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true, seceded: res.seceded };
+      },
+
+      improveNationRelation: (nationId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = improveNationRelation(current, nationId);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      requestNationRecognition: (nationId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = requestRecognition(current, nationId);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      applyOrganization: (orgId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = applyToOrganization(current, orgId);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      requestImfBailout: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = requestImfBailout(current);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      toggleHedging: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = toggleHedging(current);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      negotiateSanctionRelief: (sanctionId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = negotiateSanctionRelief(current, sanctionId);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
         });
         return { ok: true };
       },
@@ -482,6 +597,7 @@ export const useGameStore = create<GameStoreState>()(
     {
       name: 'quoc-gia-moi:autosave',
       version: 2,
+      migrate: (persistedState) => persistedState as GameStoreState,
       partialize: (state) => ({
         game: state.game,
         turnStartEconomy: state.turnStartEconomy,

@@ -1,9 +1,10 @@
-import { Coins, Home, PlusCircle, Volume2, VolumeX, Zap } from 'lucide-react';
+import { BookOpen, Coins, Home, PlusCircle, Volume2, VolumeX, Zap } from 'lucide-react';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
 import { selectTheme } from '@/store/selectors';
 import { THEME_LABELS } from '@/theme/themes';
 import { formatBillion, formatQuarterYear } from '@/lib/format';
+import { CodexBrowser } from '@/components/codex/CodexBrowser';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { FlagSvg } from '@/components/setup/FlagSvg';
@@ -14,6 +15,7 @@ export function TopBar() {
   const openSetup = useGameStore((s) => s.openSetup);
   const soundEnabled = useUiStore((s) => s.soundEnabled);
   const toggleSound = useUiStore((s) => s.toggleSound);
+  const openCodex = useUiStore((s) => s.openCodex);
 
   if (!game) return null;
 
@@ -54,6 +56,17 @@ export function TopBar() {
           </div>
 
           <Button
+            variant="outline"
+            size="sm"
+            className="h-8 gap-1 text-xs"
+            onClick={() => openCodex()}
+            title="Mở Bách khoa Pháp lý & Chính trị"
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            <span className="hidden md:inline">Bách khoa</span>
+          </Button>
+
+          <Button
             variant="ghost"
             size="icon"
             className="h-8 w-8"
@@ -79,6 +92,7 @@ export function TopBar() {
           </Button>
         </div>
       </div>
+      <CodexBrowser />
     </header>
   );
 }

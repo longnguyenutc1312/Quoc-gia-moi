@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRightCircle, Coins, GitBranch, Scale } from 'lucide-react';
+import { AlertCircle, ArrowRightCircle, Coins, GitBranch, Globe2, Scale, Shield } from 'lucide-react';
 import { toast } from 'sonner';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore, type DeskTab } from '@/store/useUiStore';
@@ -13,8 +13,12 @@ import { BillCard } from './BillCard';
 import { BriefingReport } from './BriefingReport';
 import { BudgetPanel } from './BudgetPanel';
 import { ConflictMemo } from './ConflictMemo';
+import { CrisisCard } from './CrisisCard';
+import { DiplomacyPanel } from './DiplomacyPanel';
+import { EventCard } from './EventCard';
 import { MediaSpinPanel } from './MediaSpinPanel';
 import { PolicyTree } from './PolicyTree';
+import { SecurityPanel } from './SecurityPanel';
 import { TaxPanel } from './TaxPanel';
 
 export function Desk() {
@@ -49,10 +53,10 @@ export function Desk() {
   return (
     <div className="space-y-4">
       <Tabs value={deskTab} onValueChange={(v) => setDeskTab(v as DeskTab)}>
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 h-auto">
           <TabsTrigger value="urgent" className="gap-1.5 py-1.5">
             <AlertCircle className="h-3.5 w-3.5" />
-            <span className="truncate">Hồ sơ &amp; Tờ trình</span>
+            <span className="truncate">Hồ sơ</span>
             {pendingMemosCount > 0 && (
               <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
                 {pendingMemosCount}
@@ -61,7 +65,7 @@ export function Desk() {
           </TabsTrigger>
           <TabsTrigger value="economy" className="gap-1.5 py-1.5">
             <Coins className="h-3.5 w-3.5" />
-            <span className="truncate">Thuế &amp; Ngân sách</span>
+            <span className="truncate">Kinh tế</span>
             {pendingChanges.length > 0 && (
               <Badge variant="warning" className="ml-0.5 h-4 px-1 text-[10px]">
                 {pendingChanges.length}
@@ -70,23 +74,43 @@ export function Desk() {
           </TabsTrigger>
           <TabsTrigger value="policies" className="gap-1.5 py-1.5">
             <GitBranch className="h-3.5 w-3.5" />
-            <span className="truncate">Cây Chính sách</span>
+            <span className="truncate">Chính sách</span>
             <Badge variant="outline" className="ml-0.5 h-4 px-1 text-[10px]">
               {activePoliciesCount}/30
             </Badge>
           </TabsTrigger>
           <TabsTrigger value="legislature" className="gap-1.5 py-1.5">
             <Scale className="h-3.5 w-3.5" />
-            <span className="truncate">Tam quyền &amp; Báo chí</span>
+            <span className="truncate">Tam quyền</span>
             {pendingBillsCount > 0 && (
               <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
                 {pendingBillsCount}
               </Badge>
             )}
           </TabsTrigger>
+          <TabsTrigger value="security" className="gap-1.5 py-1.5">
+            <Shield className="h-3.5 w-3.5" />
+            <span className="truncate">An ninh</span>
+            {game.security.war && (
+              <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
+                !
+              </Badge>
+            )}
+          </TabsTrigger>
+          <TabsTrigger value="diplomacy" className="gap-1.5 py-1.5">
+            <Globe2 className="h-3.5 w-3.5" />
+            <span className="truncate">Đối ngoại</span>
+            {game.diplomacy.sanctions.length > 0 && (
+              <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
+                {game.diplomacy.sanctions.length}
+              </Badge>
+            )}
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="urgent" className="space-y-4">
+          <CrisisCard />
+          <EventCard />
           <ConflictMemo />
           <BriefingReport />
         </TabsContent>
@@ -103,6 +127,14 @@ export function Desk() {
         <TabsContent value="legislature" className="space-y-4">
           <BillCard />
           <MediaSpinPanel />
+        </TabsContent>
+
+        <TabsContent value="security" className="space-y-4">
+          <SecurityPanel />
+        </TabsContent>
+
+        <TabsContent value="diplomacy" className="space-y-4">
+          <DiplomacyPanel />
         </TabsContent>
       </Tabs>
 

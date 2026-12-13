@@ -264,5 +264,103 @@
     "short": "Chiến lược đối ngoại thực dụng không chọn phe tuyệt đối, duy trì hợp tác và nhận viện trợ từ cả các siêu cường đối nghịch.",
     "source": "Quan hệ Quốc tế",
     "category": "quocTe"
+  },
+  {
+    "id": "ly_khai_khac_phuc",
+    "term": "Ly khai khắc phục (Remedial Secession)",
+    "short": "Học thuyết luật quốc tế cho phép một nhóm dân cư bị tước đoạt quyền tự quyết bên trong và bị đàn áp có hệ thống có quyền tách ra lập quốc gia riêng như biện pháp cuối cùng.",
+    "source": "Luật Quốc tế & Án lệ Quebec",
+    "category": "quocTe"
+  },
+  {
+    "id": "persona_non_grata",
+    "term": "Persona non grata",
+    "short": "Tuyên bố một nhà ngoại giao nước ngoài là 'người không được hoan nghênh', buộc họ phải rời khỏi nước sở tại theo Công ước Viên 1961 mà không cần tước quyền miễn trừ để bắt giữ.",
+    "source": "Điều 9 Công ước Viên 1961",
+    "category": "quocTe"
+  },
+  {
+    "id": "cong_uoc_vien_1961",
+    "term": "Công ước Viên 1961 về Quan hệ Ngoại giao",
+    "short": "Điều ước quốc tế nền tảng quy định quyền bất khả xâm phạm của trụ sở cơ quan đại diện ngoại giao và quyền miễn trừ xét xử của viên chức ngoại giao.",
+    "source": "Công ước Viên 1961",
+    "category": "quocTe"
+  },
+  {
+    "id": "non_refoulement",
+    "term": "Nguyên tắc Không đẩy trả (Non-refoulement)",
+    "short": "Cấm quốc gia trục xuất hoặc đẩy trả người tị nạn về nơi tính mạng hoặc tự do của họ bị đe dọa vì chủng tộc, tôn giáo, quốc tịch hoặc chính kiến.",
+    "source": "Điều 33 Công ước Tị nạn 1951",
+    "category": "quocTe"
+  },
+  {
+    "id": "dieu_51_lhq",
+    "term": "Điều 51 Hiến chương LHQ (Quyền Tự vệ)",
+    "short": "Cho phép quốc gia sử dụng vũ lực để tự vệ chính đáng khi bị tấn công vũ trang, nhưng phải báo cáo ngay cho Hội đồng Bảo an và tuân thủ nguyên tắc tương xứng.",
+    "source": "Hiến chương Liên Hợp Quốc",
+    "category": "quocTe"
+  },
+  {
+    "id": "hoc_thuyet_hull",
+    "term": "Học thuyết Hull & Trọng tài ICSID",
+    "short": "Chuẩn mực bồi thường khi quốc hữu hóa tài sản nhà đầu tư nước ngoài: phải nhanh chóng, đầy đủ và hiệu quả; tranh chấp thường giải quyết tại Tòa Trọng tài ICSID.",
+    "source": "Luật Đầu tư Quốc tế",
+    "category": "quocTe"
+  },
+  {
+    "id": "vung_dac_quyen_kinh_te",
+    "term": "Vùng Đặc quyền Kinh tế (EEZ)",
+    "short": "Vùng biển rộng tối đa 200 hải lý tính từ đường cơ sở, nơi quốc gia ven biển có quyền chủ quyền về thăm dò, khai thác tài nguyên sinh vật và khoáng sản.",
+    "source": "Phần V UNCLOS 1982",
+    "category": "quocTe"
+  },
+  {
+    "id": "nguoi_khong_quoc_tich",
+    "term": "Người không quốc tịch (Stateless)",
+    "short": "Cá nhân không được bất kỳ quốc gia nào coi là công dân theo pháp luật nước đó, dẫn đến thiếu giấy tờ tùy thân, quyền bầu cử và tiếp cận an sinh.",
+    "source": "Công ước 1954 về Người không quốc tịch",
+    "category": "quocTe"
+  },
+  {
+    "id": "entanglement",
+    "term": "Rủi ro bị kéo vào chiến tranh (Entanglement)",
+    "short": "Mặt trái của liên minh quân sự: khi đồng minh gây hấn hoặc bị tấn công, quốc gia thành viên bị ràng buộc nghĩa vụ tham chiến dù không phục vụ lợi ích trực tiếp.",
+    "source": "Quan hệ Quốc tế",
+    "category": "quocTe"
+  },
+  {
+    "id": "cam_van_muc_tieu",
+    "term": "Cấm vận mục tiêu (Targeted Sanctions)",
+    "short": "Biện pháp đóng băng tài sản cá nhân và cấm nhập cảnh nhằm trực tiếp vào quan chức, tướng lĩnh và tài phiệt thân cận thay vì trừng phạt toàn bộ nền kinh tế.",
+    "source": "Thực tiễn Ngoại giao Hiện đại",
+    "category": "quocTe"
+  },
+  {
+    "id": "rally_round_flag",
+    "term": "Hiệu ứng Tụ tập dưới lá cờ (Rally 'round the flag)",
+    "short": "Hiện tượng dư luận trong nước tạm thời đoàn kết, tăng mạnh tỷ lệ ủng hộ lãnh đạo khi quốc gia đối mặt chiến tranh biên giới hoặc áp lực bên ngoài.",
+    "source": "Khoa học Chính trị",
+    "category": "chinhTri"
+  },
+  {
+    "id": "nha_nuoc_ngam",
+    "term": "Nhà nước ngầm (Deep State)",
+    "short": "Mạng lưới quan chức an ninh, tình báo và quân đội nắm giữ hồ sơ mật, hoạt động ngoài tầm kiểm soát dân cử và có thể thao túng hoặc ép lãnh đạo từ chức.",
+    "source": "An ninh & Tình báo",
+    "category": "chinhTri"
+  },
+  {
+    "id": "hieu_ung_streisand",
+    "term": "Hiệu ứng Streisand",
+    "short": "Nỗ lực che giấu, kiểm duyệt hoặc bưng bít một thông tin bất lợi lại phản tác dụng, khiến công chúng càng tò mò và thông tin lan truyền bùng nổ trên mạng xã hội.",
+    "source": "Truyền thông & Dư luận",
+    "category": "chinhTri"
+  },
+  {
+    "id": "that_lung_buoc_bung",
+    "term": "Thắt lưng buộc bụng (Austerity)",
+    "short": "Gói điều kiện kinh tế do chủ nợ (như IMF) áp đặt khi cho vay cứu trợ: buộc chính phủ cắt giảm chi tiêu công, giảm phúc lợi và tăng thuế để thu hẹp thâm hụt.",
+    "source": "Kinh tế Vĩ mô & IMF",
+    "category": "kinhTe"
   }
 ]

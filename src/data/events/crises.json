@@ -1,0 +1,571 @@
+[
+  {
+    "id": "crisis_pandemic",
+    "deck": "crisis",
+    "title": "KHẨN CẤP: Đại dịch X Bùng phát Toàn quốc",
+    "dossierPrefix": "KH-YT",
+    "body": "Một chủng virus đường hô hấp mới lây lan nhanh tại các đô thị cảng biển. Hệ thống bệnh viện đứng trước nguy cơ quá tải, đòi hỏi quyết định cân bằng giữa tính mạng người dân và tăng trưởng kinh tế.",
+    "conditions": [
+      {
+        "kind": "minYear",
+        "value": 2
+      }
+    ],
+    "weight": 10,
+    "cooldown": 16,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [
+          {
+            "kind": "setup",
+            "field": "stateStructure",
+            "in": [
+              "unitary"
+            ]
+          }
+        ],
+        "text": "Nhà nước Đơn nhất: Lệnh phong tỏa được áp dụng đồng bộ toàn quốc ngay lập tức."
+      },
+      {
+        "when": [
+          {
+            "kind": "setup",
+            "field": "stateStructure",
+            "in": [
+              "federal",
+              "confederation"
+            ]
+          }
+        ],
+        "text": "Nhà nước Liên bang / Liên minh: Một số bang có thể từ chối phong tỏa, làm dịch kéo dài hơn."
+      },
+      {
+        "when": [
+          {
+            "kind": "mediaModel",
+            "in": [
+              "stateCensorship"
+            ]
+          }
+        ],
+        "text": "Bẫy Mù thông tin: Kiểm duyệt báo chí khiến báo cáo ca nhiễm từ địa phương bị chậm 1 Quý."
+      }
+    ],
+    "options": [
+      {
+        "id": "pandemic_lockdown",
+        "label": "Kích hoạt Tình trạng Khẩn cấp & Phong tỏa Toàn quốc",
+        "tag": "hardline",
+        "description": "Chặn đứng chuỗi lây nhiễm nhanh nhưng làm GDP sụt mạnh và Tài phiệt phản đối.",
+        "effects": [
+          {
+            "kind": "gdpGrowth",
+            "delta": -2.4
+          },
+          {
+            "kind": "stat",
+            "path": "macro.stability",
+            "delta": 8
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": -15
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": -8
+          }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "pandemic_stimulus",
+        "label": "Bơm Gói Cứu trợ Khổng lồ & Chống dịch Mềm",
+        "tag": "concession",
+        "description": "Giữ lòng Công đoàn và Trung lưu (+15%) nhưng thâm hụt ngân sách và tăng nợ công mạnh.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -22
+          },
+          {
+            "kind": "debt",
+            "pctGdp": 8
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": 14
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": 12
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "pandemic_coverup",
+        "label": "Giấu dịch & Tuyên truyền Trấn an",
+        "tag": "pragmatic",
+        "description": "Không tốn ngân sách ngay lập tức nhưng kích hoạt [[hieu_ung_streisand|Hiệu ứng Streisand]] khi số ca lộ ra.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "macro.stability",
+            "delta": -18
+          },
+          {
+            "kind": "stat",
+            "path": "media.trust",
+            "delta": -18
+          },
+          {
+            "kind": "stat",
+            "path": "hidden.scandalHeat",
+            "delta": 20
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": -14
+          }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "crisis_financial_meltdown",
+    "deck": "crisis",
+    "title": "KHẨN CẤP: Sụp đổ Tài chính & Cơn sốt Lạm phát",
+    "dossierPrefix": "KH-KT",
+    "body": "Nợ công và lạm phát vượt ngưỡng kiểm soát khiến dòng vốn ngoại tháo chạy, trái phiếu chính phủ mất giá và nguy cơ vỡ nợ cận kề.",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 14,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [
+          {
+            "kind": "policy",
+            "policyId": "fin_central_bank_indep",
+            "enacted": true
+          }
+        ],
+        "text": "Ngân hàng Trung ương Độc lập: NHTW tự động nâng lãi suất kiềm chế lạm phát, bảo vệ tín nhiệm quốc tế."
+      },
+      {
+        "when": [
+          {
+            "kind": "setup",
+            "field": "regime",
+            "in": [
+              "parliamentary"
+            ]
+          }
+        ],
+        "text": "Chính thể Đại nghị: Nếu tín nhiệm giảm sâu, đảng đối tác có thể rút khỏi liên minh ngay lập tức."
+      }
+    ],
+    "options": [
+      {
+        "id": "meltdown_imf",
+        "label": "Vay cứu trợ IMF (Chấp nhận Thắt lưng buộc bụng)",
+        "tag": "pragmatic",
+        "description": "Nhận ngay khoản tiền mặt lớn thoát vỡ nợ nhưng phải thực thi [[that_lung_buoc_bung|Thắt lưng buộc bụng]].",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 28
+          },
+          {
+            "kind": "stat",
+            "path": "macro.inflation",
+            "delta": -3.5
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": -20
+          },
+          {
+            "kind": "stat",
+            "path": "macro.stability",
+            "delta": -12
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "meltdown_windfall_tax",
+        "label": "Đánh thuế Khẩn cấp lên Tài phiệt & Tập đoàn lớn",
+        "tag": "hardline",
+        "description": "Được Công đoàn ủng hộ (+18%) nhưng kích hoạt [[chay_mau_von|Chảy máu vốn]] và [[duong_cong_laffer|Đường cong Laffer]].",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 15
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": 18
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": -25
+          },
+          {
+            "kind": "stat",
+            "path": "macro.investmentSafety",
+            "delta": -16
+          }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "meltdown_print",
+        "label": "Tự ý In tiền để Trả nợ Nội địa",
+        "tag": "concession",
+        "description": "Bơm thanh khoản tức thì nhưng châm ngòi [[sieu_lam_phat|Siêu lạm phát]] ở các Quý sau.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 22
+          },
+          {
+            "kind": "stat",
+            "path": "macro.inflation",
+            "delta": 12
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": -22
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -10
+          }
+        ],
+        "stamp": "VI HIẾN"
+      }
+    ]
+  },
+  {
+    "id": "crisis_regional_secession",
+    "deck": "crisis",
+    "title": "KHẨN CẤP: Phong trào Ly khai Vùng miền Bùng phát",
+    "dossierPrefix": "KH-LK",
+    "body": "Bất mãn kéo dài tại vùng bản sắc đã bùng phát thành phong trào ly khai vũ trang và biểu tình chiếm giữ tòa thị chính địa phương.",
+    "conditions": [
+      {
+        "kind": "region",
+        "anyIdentityDiscontentAbove": 75
+      }
+    ],
+    "weight": 12,
+    "cooldown": 12,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [
+          {
+            "kind": "setup",
+            "field": "stateStructure",
+            "in": [
+              "unitary"
+            ]
+          }
+        ],
+        "text": "Nhà nước Đơn nhất: Áp lực tập quyền khiến phong trào ly khai dễ nhận được sự đồng cảm quốc tế."
+      }
+    ],
+    "options": [
+      {
+        "id": "secession_military_crackdown",
+        "label": "Điều Quân đội & Cảnh sát Đàn áp Thẳng tay",
+        "tag": "hardline",
+        "description": "Tái lập kiểm soát ngay lập tức nhưng kích hoạt [[cam_van_muc_tieu|Cấm vận mục tiêu]] từ siêu cường.",
+        "effects": [
+          {
+            "kind": "region",
+            "target": "highlandAutonomy",
+            "control": 22,
+            "discontent": -10
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -15
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -12
+          },
+          {
+            "kind": "sanction",
+            "from": "valeria",
+            "type": "targeted",
+            "turns": 5
+          }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "secession_devolution",
+        "label": "Nhượng bộ: Trao quyền Tự trị Rộng rãi",
+        "tag": "concession",
+        "description": "Dập tắt nguy cơ ly khai và giữ ổn định nhưng giảm nguồn thu thuế từ vùng đó.",
+        "effects": [
+          {
+            "kind": "region",
+            "target": "highlandAutonomy",
+            "discontent": -35,
+            "autonomy": "autonomous"
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 10
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -8
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "secession_referendum",
+        "label": "Tổ chức Trưng cầu Dân ý dưới Giám sát Quốc tế",
+        "tag": "lawful",
+        "description": "Cơ hội giải quyết chính danh, nhưng có 30% rủi ro vùng này bỏ phiếu tách khỏi quốc gia.",
+        "chance": {
+          "p": 0.7,
+          "success": [
+            {
+              "kind": "region",
+              "target": "highlandAutonomy",
+              "discontent": -40,
+              "control": 15
+            },
+            {
+              "kind": "stat",
+              "path": "core.diplomacy",
+              "delta": 12
+            },
+            {
+              "kind": "stat",
+              "path": "macro.stability",
+              "delta": 10
+            }
+          ],
+          "failure": [
+            {
+              "kind": "region",
+              "target": "highlandAutonomy",
+              "control": -100
+            },
+            {
+              "kind": "stat",
+              "path": "territory.land",
+              "delta": -20
+            },
+            {
+              "kind": "stat",
+              "path": "macro.stability",
+              "delta": -18
+            }
+          ]
+        },
+        "effects": [],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "crisis_border_war",
+    "deck": "crisis",
+    "title": "KHẨN CẤP: Xung đột Biên giới & Chiến tranh Cục bộ",
+    "dossierPrefix": "KH-CT",
+    "body": "Căng thẳng biên giới với nước láng giềng đã vượt ngưỡng kiểm soát sau các vụ đụng độ pháo binh. Mặt trận biên giới đang cần quyết định chiến lược tối cao.",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 14,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [
+          {
+            "kind": "stat",
+            "path": "security.military.combatPower",
+            "op": "<",
+            "value": 50
+          }
+        ],
+        "text": "Cảnh báo Năng lực Tác chiến: Nếu đang áp dụng [[coup_proofing|Coup-proofing]], sức chiến đấu thực tế bị giảm 40%."
+      }
+    ],
+    "options": [
+      {
+        "id": "war_total_mobilization",
+        "label": "Tổng động viên Quân đội & Kích hoạt Thế trận Biên giới",
+        "tag": "hardline",
+        "description": "Kích hoạt hiệu ứng [[rally_round_flag|Tụ tập dưới lá cờ]] (+20% Ổn định & Tín nhiệm 2 lượt đầu), nhưng hao hụt ngân sách nặng.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "macro.stability",
+            "delta": 12
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": 12
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -15
+          },
+          {
+            "kind": "stat",
+            "path": "security.military.loyalty",
+            "delta": 10
+          }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "war_un_ceasefire",
+        "label": "Nhượng bộ Nhỏ để Cầu viện Hội đồng Bảo an LHQ",
+        "tag": "lawful",
+        "description": "Tránh sa lầy chiến tranh tiêu hao nhưng phe cứng rắn và Quân đội phản đối gay gắt.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "territory.land",
+            "delta": -5
+          },
+          {
+            "kind": "faction",
+            "id": "military",
+            "approval": -15
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": -10
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "crisis_leaked_dossier",
+    "deck": "crisis",
+    "title": "KHẨN CẤP: Hồ sơ Mật Bị Rò rỉ Toàn cầu",
+    "dossierPrefix": "KH-TM",
+    "body": "Hàng trăm nghìn tài liệu mật phanh phui tham nhũng nội các và chiến dịch nghe lén đối lập vừa bị tung lên truyền thông quốc tế.",
+    "conditions": [
+      {
+        "kind": "stat",
+        "path": "hidden.scandalHeat",
+        "op": ">=",
+        "value": 55
+      }
+    ],
+    "weight": 10,
+    "cooldown": 14,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [
+          {
+            "kind": "setup",
+            "field": "constitutionalReview",
+            "in": [
+              "independentCourt"
+            ]
+          }
+        ],
+        "text": "Tòa án Hiến pháp Độc lập: Nguy cơ kích hoạt thủ tục Luận tội nếu bê bối không được xử lý minh bạch."
+      }
+    ],
+    "options": [
+      {
+        "id": "dossier_scapegoat",
+        "label": "Bổ nhiệm Công tố viên Độc lập & Hy sinh Bộ trưởng Tham nhũng",
+        "tag": "lawful",
+        "description": "Hạ nhiệt bê bối nhanh chóng nhưng mất lực lượng đồng minh trong bộ máy hành chính.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "hidden.scandalHeat",
+            "delta": -28
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 8
+          },
+          {
+            "kind": "faction",
+            "id": "bureaucracy",
+            "approval": -14
+          },
+          {
+            "kind": "stat",
+            "path": "macro.corruption",
+            "delta": -6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "dossier_censor_all",
+        "label": "Ra lệnh Phong tỏa Truyền thông & Chụp mũ Thế lực Thù địch",
+        "tag": "hardline",
+        "description": "Ngăn báo chí trong nước đưa tin nhưng kích hoạt [[hieu_ung_streisand|Hiệu ứng Streisand]] và sụp đổ niềm tin.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "media.trust",
+            "delta": -20
+          },
+          {
+            "kind": "stat",
+            "path": "hidden.undergroundPressure",
+            "delta": 14
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -12
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -8
+          }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  }
+]

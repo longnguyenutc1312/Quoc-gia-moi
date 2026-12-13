@@ -1,14 +1,17 @@
 import { useState } from 'react';
+import { toast } from 'sonner';
 import { EEZ_SVG_PATH, REGIONS } from '@/data/regions';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
 import { formatNumber } from '@/lib/format';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CodexText } from '@/components/codex/CodexText';
 
-function getRegionFill(control: number, discontent: number): string {
-  if (discontent >= 65 || control < 50) return '#dc2626';
+function getRegionFill(control: number, discontent: number, insurgency: number): string {
+  if (control <= 0) return '#475569';
+  if (discontent >= 65 || insurgency >= 25 || control < 50) return '#ef4444';
   if (discontent >= 35 || control < 72) return '#eab308';
   return '#16a34a';
 }
@@ -21,6 +24,7 @@ const AUTONOMY_LABELS = {
 
 export function NationMap() {
   const game = useGameStore((s) => s.game);
+  const handleRegionSecession = useGameStore((s) => s.handleRegionSecession);
   const selectedRegionId = useUiStore((s) => s.selectedRegionId);
   const setSelectedRegionId = useUiStore((s) => s.setSelectedRegionId);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -65,7 +69,9 @@ export function NationMap() {
             {/* 6 vùng lãnh thổ */}
             {REGIONS.map((def) => {
               const region = game.regions[def.id];
-              const fill = region ? getRegionFill(region.control, region.discontent) : '#16a34a';
+              const fill = region
+                ? getRegionFill(region.control, region.discontent, region.insurgency)
+                : '#16a34a';
               const isSelected = activeRegion?.id === def.id;
 
               return (
@@ -124,7 +130,58 @@ export function NationMap() {
             </div>
             <div className="text-[11px] text-muted-foreground">
               Quy chế: <span className="text-foreground">{AUTONOMY_LABELS[activeRegion.autonomy]}</span>
+              {activeRegion.insurgency > 0 && (
+                <span className="ml-2 text-red-600 font-semibold">
+                  • Nổi dậy: {activeRegion.insurgency}%
+                </span>
+              )}
             </div>
+            {(activeRegion.discontent >= 55 || activeRegion.insurgency > 0) && activeRegion.control > 0 && (
+              <div className="pt-1.5 border-t space-y-1.5">
+                <div className="text-[10px] font-semibold text-red-600">
+                  Xử lý bất ổn / nguy cơ ly khai:
+                </div>
+                <div className="grid grid-cols-3 gap-1">
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    className="h-6 px-1.5 text-[10px]"
+                    onClick={() => {
+                      const res = handleRegionSecession(activeRegion.id, 'crackdown');
+                      if (!res.ok) toast.error(res.error);
+                      else toast.warning(`Đã điều quân trấn áp ${activeRegion.name}.`);
+                    }}
+                  >
+                    Đàn áp
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="h-6 px-1.5 text-[10px]"
+                    onClick={() => {
+                      const res = handleRegionSecession(activeRegion.id, 'autonomy');
+                      if (!res.ok) toast.error(res.error);
+                      else toast.success(`Đã trao tự trị cho ${activeRegion.name}.`);
+                    }}
+                  >
+                    Tự trị
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    className="h-6 px-1.5 text-[10px]"
+                    onClick={() => {
+                      const res = handleRegionSecession(activeRegion.id, 'referendum');
+                      if (!res.ok) toast.error(res.error);
+                      else if (res.seceded) toast.error(`${activeRegion.name} đã bỏ phiếu tách!`);
+                      else toast.success(`${activeRegion.name} bỏ phiếu ở lại!`);
+                    }}
+                  >
+                    Trưng cầu
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </CardContent>

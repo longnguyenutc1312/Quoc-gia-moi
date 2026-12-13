@@ -7,7 +7,11 @@ import { calculateBudgetSummary } from '@/engine/economy/budget';
 import { applyFiscalResolution } from '@/engine/economy/debt';
 import { computeNextGdp } from '@/engine/economy/gdp';
 import { computeNextInflation } from '@/engine/economy/inflation';
-import { drawConflictMemos } from '@/engine/events/deck';
+import { recomputeRecognitionLevel } from '@/engine/diplomacy/recognition';
+import { tickRelations } from '@/engine/diplomacy/relations';
+import { tickSanctions } from '@/engine/diplomacy/sanctions';
+import { checkAndTriggerCrises, tickActiveCrises } from '@/engine/events/crises';
+import { drawTurnEvents } from '@/engine/events/deck';
 import {
   checkCoalitionStability,
   evaluateBudgetPromises,
@@ -17,6 +21,10 @@ import { applyMediaTick } from '@/engine/media';
 import { computeDerivedModifiers } from '@/engine/modifiers';
 import { tickPolicies, tickTimedEffects } from '@/engine/policies/implementation';
 import { updateRegions } from '@/engine/regions';
+import { tickIntelligence } from '@/engine/security/intelligence';
+import { tickMilitary } from '@/engine/security/military';
+import { tickPolice } from '@/engine/security/police';
+import { tickWar } from '@/engine/security/war';
 import { refreshCoreStats } from '@/engine/stats/coreStats';
 import { applyMinistryAndMacroDrift } from '@/engine/stats/drift';
 import { checkOutcome } from '@/engine/victory';
@@ -80,8 +88,19 @@ export function endTurn(state: GameState): GameState {
   next = applyMinistryAndMacroDrift(next, derived);
   next = applyMediaTick(next);
 
-  // 6. Vùng miền & Chỉ số cốt lõi
+  // 6. Vùng miền, An ninh/Quốc phòng, Đối ngoại & Chỉ số cốt lõi
   next = updateRegions(next, derived);
+  const milRes = tickMilitary(next, derived);
+  next = milRes.state;
+  next = tickPolice(next);
+  const intelRes = tickIntelligence(next);
+  next = intelRes.state;
+  next = tickWar(next);
+
+  next = tickRelations(next);
+  next = tickSanctions(next);
+  next.diplomacy.recognitionLevel = recomputeRecognitionLevel(next);
+
   next.core = refreshCoreStats(next.core, next.population, next.territory);
 
   // 7. Vốn chính trị (PC)
@@ -123,13 +142,15 @@ export function endTurn(state: GameState): GameState {
   const outcome = checkOutcome(next, {
     coalitionCollapsed: coalitionCheck.collapsed,
     playerLostElection,
+    coupTriggered: milRes.coupTriggered,
+    deepStateCoup: intelRes.deepStateCoup,
   });
   if (outcome) {
     next.outcome = outcome;
     next.status = outcome.kind;
   }
 
-  // 10. Chuyển lịch & Rút Tờ trình Xung đột cho Quý mới (nếu còn chỗ)
+  // 10. Chuyển lịch, Khủng hoảng & Rút Thẻ Sự kiện cho Quý mới
   const nextCalendar = advanceCalendar(next.calendar);
   next.calendar = nextCalendar;
   // Giữ nguyên turnsUntilElection vừa được cập nhật ở bước 8 nếu vừa chạy bầu cử
@@ -138,18 +159,11 @@ export function endTurn(state: GameState): GameState {
   }
 
   if (!outcome) {
-    const slotsAvailable = Math.max(0, 2 - next.events.hand.length);
-    const drawCount =
-      slotsAvailable > 0
-        ? nextCalendar.quarter === 2 || nextCalendar.quarter === 3
-          ? Math.min(2, slotsAvailable)
-          : 1
-        : 0;
-    if (drawCount > 0) {
-      const { drawn, nextRngState } = drawConflictMemos(next, drawCount);
-      next.events.hand = [...next.events.hand, ...drawn];
-      next.rngState = nextRngState;
-    }
+    next = tickActiveCrises(next);
+    next = checkAndTriggerCrises(next);
+    const { drawn, nextRngState } = drawTurnEvents(next, 2);
+    next.events.hand = [...next.events.hand, ...drawn];
+    next.rngState = nextRngState;
   }
 
   // 11. Ghi Snapshot

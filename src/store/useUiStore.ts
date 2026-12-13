@@ -1,7 +1,13 @@
 import { create } from 'zustand';
 import type { Effect } from '@/types';
 
-export type DeskTab = 'urgent' | 'economy' | 'policies' | 'legislature';
+export type DeskTab =
+  | 'urgent'
+  | 'economy'
+  | 'policies'
+  | 'legislature'
+  | 'security'
+  | 'diplomacy';
 export type MobileTab = 'map' | 'desk' | 'institutions';
 export type StampVariant = 'red' | 'blue';
 
@@ -19,6 +25,8 @@ interface UiStoreState {
   selectedRegionId: string;
   hoveredOptionEffects: Effect[] | null;
   annualReportTurn: number | null;
+  codexOpen: boolean;
+  codexSearch: string;
   setDeskTab: (tab: DeskTab) => void;
   setMobileTab: (tab: MobileTab) => void;
   triggerStamp: (text: string, variant?: StampVariant, durationMs?: number) => void;
@@ -28,6 +36,9 @@ interface UiStoreState {
   setHoveredOptionEffects: (effects: Effect[] | null) => void;
   openAnnualReport: (turn: number) => void;
   closeAnnualReport: () => void;
+  openCodex: (search?: string) => void;
+  closeCodex: () => void;
+  setCodexSearch: (search: string) => void;
 }
 
 let stampSeq = 0;
@@ -40,6 +51,8 @@ export const useUiStore = create<UiStoreState>((set) => ({
   selectedRegionId: 'capitalRegion',
   hoveredOptionEffects: null,
   annualReportTurn: null,
+  codexOpen: false,
+  codexSearch: '',
 
   setDeskTab: (deskTab) => set({ deskTab }),
   setMobileTab: (mobileTab) => set({ mobileTab }),
@@ -61,4 +74,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   setHoveredOptionEffects: (hoveredOptionEffects) => set({ hoveredOptionEffects }),
   openAnnualReport: (annualReportTurn) => set({ annualReportTurn }),
   closeAnnualReport: () => set({ annualReportTurn: null }),
+  openCodex: (search = '') => set({ codexOpen: true, codexSearch: search }),
+  closeCodex: () => set({ codexOpen: false }),
+  setCodexSearch: (codexSearch) => set({ codexSearch }),
 }));
