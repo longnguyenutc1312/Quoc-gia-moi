@@ -1,0 +1,118 @@
+Hệ thống Tài nguyên Chiến lược, Biến đổi Khí hậu & An ninh Năng lượng đóng vai trò là nền tảng vật chất và địa lý của quốc gia. Nó biến bản đồ đất nước không chỉ là nơi quản lý hành chính, mà là một bàn cờ tài nguyên nơi người chơi phải đánh đổi giữa tăng trưởng kinh tế nhanh và sự sinh tồn dài hạn về môi trường, an ninh chuỗi cung ứng.
+Dưới đây là thiết kế chi tiết 4 cơ chế cốt lõi và bộ công thức toán học (dạng Plain Text dễ copy vào .txt):
+
+1. Lời nguyền Tài nguyên & Bệnh Hà Lan (Resource Curse & Dutch Disease)
+
+Nếu quốc gia của bạn sở hữu các mỏ tài nguyên giá trị cao (Dầu khí, Đất hiếm, Kim loại quý), bạn sẽ có một "tấm séc khổng lồ" ngay từ đầu, nhưng kèm theo 3 cạm bẫy kinh điển:
+• Hiệu ứng Bệnh Hà Lan (Dutch Disease): Khi xuất khẩu tài nguyên mang lại quá nhiều ngoại tệ, đồng nội tệ tự động tăng giá mạnh (tỷ giá \(E\) tăng). Điều này làm hàng hóa sản xuất và nông nghiệp trong nước trở nên đắt đỏ, bóp chết các ngành công nghiệp chế tạo và công nghệ lõi (Core_Tech)—biến đất nước thành nền kinh tế chỉ biết đào xúc bán thô.
+• Bùng phát Tham nhũng & Suy yếu Pháp quyền: Khi nhà nước có nguồn thu khổng lồ từ mỏ tài nguyên mà không cần thu thuế dân, chính phủ mất động lực lắng nghe người dân \(\rightarrow \) Pháp quyền (RoL) giảm tự nhiên, Tham nhũng (C) tăng vọt và Lòng dân suy yếu vì khế ước xã hội dựa trên thuế bị phá vỡ.
+• Tâm điểm Địa chính trị (Mục tiêu Can thiệp): Sở hữu tài nguyên chiến lược (đặc biệt là Đất hiếm hoặc Dầu mỏ) khiến các siêu cường tìm cách gây sức ép, ép ký hợp đồng độc quyền hoặc tài trợ phe đối lập để lật đổ nếu bạn không chịu chia phần.
+
+2. An ninh Năng lượng & Bẫy Nhập khẩu (Energy Security)
+
+Mọi hoạt động của GDP, Hạ tầng và Quân đội đều cần Năng lượng. Bạn phải chọn một trong 3 cơ cấu năng lượng:
+1. Năng lượng Hóa thạch (Than đá, Dầu khí):
+	• Ưu điểm: Chi phí rẻ nhất, dễ triển khai, giúp g_GDP tăng nhanh trong ngắn hạn.
+	• Nhược điểm: Tạo ra lượng Khí thải Carbon (Emissions) khổng lồ. Nếu phải nhập khẩu dầu/khí từ nước ngoài, bạn dễ bị nước xuất khẩu "khóa van" tống tiền khi có căng thẳng ngoại giao.
+2. Năng lượng Tái tạo (Điện gió, Mặt trời):
+	• Ưu điểm: Giảm mạnh khí thải, miễn nhiễm với khủng hoảng giá dầu thế giới, tăng Vị thế Quốc tế.
+	• Nhược điểm: Chi phí đầu tư ban đầu (G_infra) rất lớn, tính ổn định lưới điện thấp nếu thiếu công nghệ lưu trữ (Core_Tech).
+3. Điện Hạt nhân (Nuclear Power):
+	• Ưu điểm: Nguồn cung năng lượng khổng lồ, ổn định tuyệt đối và phát thải bằng 0.
+	• Nhược điểm: Tốn thời gian xây dựng (8–12 Quý), yêu cầu Core_Tech cao; nếu Tham nhũng cao hoặc Pháp quyền thấp, bạn đối mặt với rủi ro Sự cố Hạt nhân thảm khốc.
+
+3. Biến đổi Khí hậu & Hàng rào Thuế Carbon Quốc tế
+
+Chỉ số Rủi ro Khí hậu (Climate_Risk) chạy xuyên suốt ván chơi và trừng phạt người chơi theo 2 hướng:
+• Tác động Nội địa (Thiên tai & Mất đất): Khi Climate_Risk vượt ngưỡng 60%, tần suất bão lũ, hạn hán và nước biển dâng tăng mạnh—trực tiếp phá hủy cơ sở hạ tầng, làm mất diện tích đất canh tác (Toàn vẹn lãnh thổ giảm), gây khủng hoảng lương thực và tạo ra làn sóng "Người tị nạn khí hậu" đổ về các đô thị.
+• Tác động Quốc tế (Thuế Biên giới Carbon - CBAM): Các khối kinh tế phát triển sẽ áp đặt Thuế Carbon lên hàng hóa xuất khẩu của bạn nếu nền công nghiệp của bạn quá ô nhiễm—làm giảm trực tiếp doanh thu xuất khẩu và sức hấp dẫn FDI.
+
+4. Công thức Toán học Tài nguyên, Năng lượng & Khí hậu (Plain Text dễ copy vào .txt)
+
+text
+========================================================================
+MỞ RỘNG: TÀI NGUYÊN CHIẾN LƯỢC, AN NINH NĂNG LƯỢNG & BIẾN ĐỔI KHÍ HẬU
+========================================================================
+
+1. BIẾN TRẠNG THÁI & ĐẦU VÀO MỚI
+------------------------------------------------------------------------
+Biến trạng thái vật chất:
+- Res_Stock    : Trữ lượng tài nguyên chiến lược còn lại (0.0 đến 100.0)
+- Energy_Demand: Nhu cầu năng lượng của nền kinh tế (Tỷ lệ thuận với GDP_nom)
+- Energy_Supply: Tổng nguồn cung năng lượng hiện có
+- Green_Ratio  : Tỷ trọng năng lượng sạch / tái tạo (0.0 đến 1.0)
+- Climate_Risk : Chỉ số rủi ro biến đổi khí hậu & ô nhiễm (0.0 đến 100.0)
+
+Biến chính sách người chơi điều chỉnh:
+- Res_Exploit  : Tốc độ khai thác tài nguyên xuất khẩu (0.0 = Bảo tồn, 1.0 = Tối đa)
+- G_green      : Ngân sách chuyển dịch năng lượng xanh & chống biến đổi khí hậu
+- Energy_Import: Tỷ lệ nhập khẩu năng lượng từ nước ngoài (0.0 đến 1.0)
+
+========================================================================
+2. LỜI NGUYỀN TÀI NGUYÊN & BỆNH HÀ LAN (RESOURCE CURSE)
+========================================================================
+* Doanh thu xuất khẩu tài nguyên trong Quý (Res_Rev):
+  (Chỉ có thu khi Res_Stock > 0)
+  Res_Extracted = min(Res_Stock, 2.5 * Res_Exploit)
+  Res_Stock     = Res_Stock - Res_Extracted
+  Res_Rev       = Res_Extracted * 4.0   (Tỷ USD cộng thẳng vào Ngân sách Rev)
+
+* Hiệu ứng Bệnh Hà Lan (Dutch Disease - Làm nội tệ tăng giá, hại công nghệ):
+  - Nếu (Res_Rev / GDP_nom_prev) > 0.15:
+      E          = E + 0.05              (Nội tệ tăng giá, giảm sức cạnh tranh xuất khẩu)
+      Delta_Tech = Delta_Tech - 0.80     (Kìm hãm công nghiệp chế tạo & công nghệ lõi)
+      C          = min(1.0, C + 0.015)   (Tham nhũng tăng tự nhiên do nguồn tiền dễ dãi)
+      Delta_RoL  = Delta_RoL - 1.5       (Giảm động lực cải cách pháp quyền)
+
+========================================================================
+3. AN NINH NĂNG LƯỢNG (ENERGY SECURITY)
+========================================================================
+* Cân bằng Cung - Cầu Năng lượng:
+  Energy_Demand = GDP_nom_prev * 0.10
+  Energy_Gap    = max(0, Energy_Demand - Energy_Supply)
+
+* Phạt Thiếu hụt Năng lượng (Cắt điện luân phiên -> Suy giảm GDP & Lòng dân):
+  Nếu Energy_Gap > 0:
+      Shortage_Ratio = Energy_Gap / Energy_Demand
+      g_GDP          = g_GDP - 0.05 * Shortage_Ratio
+      Delta_Pop      = Delta_Pop - 12.0 * Shortage_Ratio
+
+* Rủi ro Phụ thuộc Nhập khẩu Năng lượng:
+  - Nếu Energy_Import > 0.50 và xảy ra khủng hoảng ngoại giao/cấm vận:
+      Energy_Supply giảm đột ngột 40% -> Kích hoạt khủng hoảng thiếu điện ngay lập tức.
+
+========================================================================
+4. BIẾN ĐỔI KHÍ HẬU & THUẾ CARBON QUỐC TẾ (CLIMATE & CBAM)
+========================================================================
+* Cập nhật Tỷ trọng Năng lượng Xanh (Green_Ratio):
+  Green_Ratio = clamp(Green_Ratio + 1.2 * (G_green / GDP_nom_prev) - 0.005, 0.0, 1.0)
+
+* Tích lũy Rủi ro Khí hậu (Climate_Risk):
+  (Tăng bởi quy mô GDP dùng năng lượng hóa thạch và khai thác tài nguyên)
+  Fossil_Impact = (GDP_nom_prev * 0.002) * (1.0 - Green_Ratio) + (0.5 * Res_Exploit)
+  Climate_Risk  = clamp(Climate_Risk + Fossil_Impact - 1.5 * (G_green / GDP_nom_prev), 0.0, 100.0)
+
+* Thuế Biên giới Carbon Quốc tế (CBAM - Đánh vào xuất khẩu ô nhiễm):
+  - Nếu Green_Ratio < 0.30 và Quốc gia có ký FTA với các nước phát triển:
+      Rev       = Rev * (1.0 - 0.10 * (0.30 - Green_Ratio))  (Mất doanh thu thuế xuất khẩu)
+      Delta_Dip = Delta_Dip - 2.0
+
+* Kích hoạt Thiên tai & Mất Đất (Disaster Trigger):
+  - Xác suất thiên tai lớn mỗi Quý = max(0, (Climate_Risk - 40.0) / 100.0)
+  - Nếu nổ ra Thiên tai:
+      + Ngân sách mất khẩn cấp: -5% GDP_nom_prev (chi phí khắc phục)
+      + Toàn vẹn lãnh thổ giảm: -5.0 điểm (ngập lụt, sạt lở)
+      + Lòng dân giảm        : -8.0 điểm (nếu không đủ ngân sách cứu trợ)
+========================================================================
+Hãy thận trọng khi sử dụng mã.
+
+5. Hai Thẻ Sự kiện Khủng hoảng Tài nguyên & Khí hậu (Dilemmas)
+
+• Thẻ: "Mỏ Đất Hiếm Trăm Tỷ Đô" (The Rare Earth Dilemma)
+	• Tình huống: Các nhà địa chất vừa phát hiện trữ lượng đất hiếm khổng lồ tại vùng rừng nguyên sinh nhạy cảm về môi trường. Một tập đoàn của Siêu cường đề nghị bao tiêu toàn bộ nếu bạn cấp phép khai thác ngay.
+	• Chọn A (Khai thác thần tốc để thu ngoại tệ): Res_Stock +40, nhận ngay khoản tiền mặt lớn và tăng Vị thế Quốc tế với siêu cường đó; nhưng kích hoạt Bệnh Hà Lan, Climate_Risk +20% và người dân địa phương biểu tình vì ô nhiễm nguồn nước.
+	• Chọn B (Khai thác hạn chế & Gắn điều kiện chuyển giao công nghệ chế biến sâu): Thu tiền chậm hơn, siêu cường phật ý; nhưng tránh được Lời nguyền tài nguyên và cộng trực tiếp +15 điểm vào Core_Tech.
+• Thẻ: "Tối hậu thư Chuyển dịch Xanh & Đóng cửa Điện than"
+	• Tình huống: Liên minh các nước phát triển tuyên bố sẽ áp thuế Carbon 25% lên hàng xuất khẩu của bạn trừ khi bạn cam kết đóng cửa 50% nhà máy nhiệt điện than trong 3 năm tới.
+	• Chọn A (Ký cam kết Xanh hóa): Tránh được thuế Carbon, giữ vững FDI và Vị thế Quốc tế; nhưng Energy_Supply sụt giảm gây thiếu điện cục bộ trong 4 Quý tới và Công đoàn ngành than đình công dữ dội.
+	• Chọn B (Từ chối cam kết để bảo vệ tăng trưởng): Giữ nguồn điện giá rẻ cho công nghiệp và lòng tin của Công đoàn; nhưng xuất khẩu sụt giảm vì thuế Carbon và Climate_Risk tiếp tục leo thang.

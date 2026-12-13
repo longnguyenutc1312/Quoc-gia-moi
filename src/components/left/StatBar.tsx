@@ -6,20 +6,42 @@ interface StatBarProps {
   label: string;
   value: number;
   delta?: number;
+  previewDelta?: number;
   approx?: boolean;
   subtitle?: string;
 }
 
-export function StatBar({ label, value, delta = 0, approx = false, subtitle }: StatBarProps) {
+export function StatBar({
+  label,
+  value,
+  delta = 0,
+  previewDelta = 0,
+  approx = false,
+  subtitle,
+}: StatBarProps) {
   const indicatorColor =
     value >= 65 ? 'bg-emerald-600' : value >= 35 ? 'bg-amber-500' : 'bg-rose-600';
 
   return (
     <div className="space-y-1">
-      <div className="flex items-center justify-between text-xs">
-        <span className="font-medium text-foreground">{label}</span>
-        <div className="flex items-center gap-1.5">
-          {Math.abs(delta) >= 0.1 && (
+      <div className="flex items-center justify-between text-xs gap-1">
+        <span className="font-medium text-foreground truncate">{label}</span>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {Math.abs(previewDelta) >= 0.1 && (
+            <span
+              title="Dự báo thay đổi khi Kết thúc Quý"
+              className={cn(
+                'inline-flex items-center rounded px-1 py-0.5 text-[10px] font-semibold',
+                previewDelta > 0
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                  : 'bg-rose-500/15 text-rose-700 dark:text-rose-300',
+              )}
+            >
+              {previewDelta > 0 ? '↑' : '↓'}
+              {Math.abs(previewDelta).toFixed(1)}
+            </span>
+          )}
+          {Math.abs(delta) >= 0.1 && Math.abs(previewDelta) < 0.1 && (
             <span
               className={cn(
                 'inline-flex items-center text-[11px] font-semibold',

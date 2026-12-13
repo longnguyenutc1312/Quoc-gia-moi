@@ -30,4 +30,43 @@ export const BALANCE = {
   PC_BASE_INCOME: 2,
   PC_APPROVAL_DIVISOR: 20,
   INTEL_ACCURACY_THRESHOLD: 70,
+
+  // Kinh tế & Thuế khóa (Phase 2)
+  TAX_BASE_SHARE: {
+    corporate: 0.26,
+    income: 0.24,
+    vat: 0.38,
+    property: 0.22,
+  },
+  LAFFER_THRESHOLD: 0.25,
+  LAFFER_COEFF: 7.02,
+  CAPITAL_FLIGHT_CORP_TAX: 0.38,
+  CAPITAL_FLIGHT_PROP_TAX: 0.25,
+  SOCIAL_CONTRACT_BREACH_SATISFACTION: 25,
+  SOCIAL_CONTRACT_TAX_PENALTY: 0.2,
+
+  // Ngân sách & Tham nhũng
+  CORRUPTION_LEAK_PER_POINT: 0.005,
+  BUDGET_CUT_THRESHOLD: 60,
+  BUDGET_INVEST_THRESHOLD: 100,
+  MAX_PAYROLL_SHARE: 80,
+
+  // In tiền & Nợ công
+  PRINT_MONEY_SHARE: 0.15,
+  PRINT_MONEY_INFLATION_SPIKE: 5.0,
+  CREDIT_INTEREST_RATES: {
+    AAA: 0.02,
+    AA: 0.03,
+    A: 0.04,
+    BBB: 0.055,
+    BB: 0.075,
+    B: 0.1,
+    CCC: 0.14,
+    D: 0.2,
+  },
+
+  // Nhóm lợi ích
+  FACTION_PUNISH_APPROVAL: 25,
+  FACTION_PUNISH_POWER: 60,
+  FACTION_PUNISH_COOLDOWN: 3,
 } as const;

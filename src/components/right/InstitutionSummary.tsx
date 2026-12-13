@@ -88,13 +88,21 @@ export function InstitutionSummary() {
         <CardContent className="space-y-2.5">
           {FACTIONS.map((meta) => {
             const st = game.factions[meta.id];
+            const danger = st.approval < 25 && st.power > 60;
             return (
               <div key={meta.id} className="space-y-1">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium">{meta.name}</span>
-                  <span className="text-[11px] text-muted-foreground">
-                    Ủng hộ {st.approval}% • Lực {st.power}
-                  </span>
+                <div className="flex items-center justify-between text-xs gap-1">
+                  <span className="font-medium truncate">{meta.name}</span>
+                  <div className="flex items-center gap-1 shrink-0">
+                    {danger && (
+                      <Badge variant="destructive" className="text-[9px] px-1 py-0">
+                        Bất mãn
+                      </Badge>
+                    )}
+                    <span className="text-[11px] text-muted-foreground">
+                      {Math.round(st.approval)}% • Lực {Math.round(st.power)}
+                    </span>
+                  </div>
                 </div>
                 <Progress
                   value={st.approval}

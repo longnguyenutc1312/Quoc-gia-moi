@@ -1,0 +1,99 @@
+Hệ thống Cố vấn & Nhân vật Nội các có "Cái tôi" (Cabinet AI) biến các thanh trượt ngân sách và dự luật khô khan thành những cuộc đấu trí con người đầy kịch tính (tương tự Suzerain hoặc Yes, Prime Minister). Thay vì chỉ tương tác với những cái tên Bộ ngành vô tri, người chơi phải quản lý 5 con người cụ thể với tham vọng, hệ tư tưởng và mức độ nguy hiểm riêng.
+
+1. Bộ 4 Chỉ số Cốt lõi của từng Bộ trưởng (Character Stats)
+
+Mỗi nhân vật trong Nội các sở hữu 4 thông số ẩn/hiện quyết định hành vi của họ:
+1. Năng lực Chuyên môn (Competence: 1 – 10): Quyết định trực tiếp hiệu suất thực thi của Bộ đó. Một Bộ trưởng Tài chính có Competence = 9 sẽ giúp giảm thất thoát thuế và tăng g_GDP; ngược lại, một kẻ bất tài (Competence = 2) sẽ làm lãng phí ngân sách dù bạn rót bao nhiêu tiền.
+2. Lòng trung thành (Loyalty: 0 – 100): Mức độ gắn bó với cá nhân bạn. Giảm khi bạn bác bỏ tờ trình của họ, cắt ngân sách Bộ của họ, hoặc đi ngược hệ tư tưởng của họ.
+3. Tham vọng Quyền lực (Ambition: 1 – 10): Kẻ có Ambition cao luôn nhòm ngó chiếc ghế Tổng thống/Thủ tướng của bạn. Họ sẵn sàng nhận công về mình khi chính sách thành công và đổ lỗi cho bạn khi thất bại.
+4. Hệ tư tưởng & Phe phái (Ideology): Thị trường Tự do, Dân tộc Cứng rắn, Phúc lợi Xã hội, Kỹ trị Cải cách, hoặc Thân hữu Lợi ích nhóm.
+
+2. Bốn Nghịch lý Nhân sự (Bài toán Bổ nhiệm)
+
+Khi chọn người vào ghế Bộ trưởng (hoặc thay thế sau bê bối), bạn luôn phải đối mặt với sự đánh đổi:
+• Người Tài nhưng Tham vọng (Competence 9 / Loyalty 35 / Ambition 9): Giúp Bộ đó hoạt động xuất sắc, xử lý khủng hoảng cực nhanh. Rủi ro: Khi Lòng dân của bạn tụt xuống dưới 40%, chính người này sẽ đứng ra tách đảng, tuồn tài liệu mật cho báo chí, hoặc kích động bỏ phiếu bất tín nhiệm để thay thế bạn.
+• Kẻ Trung thành Bất tài (Competence 2 / Loyalty 95 / Ambition 2): Răm rắp nghe lệnh, không bao giờ phản bội, giúp bạn thông qua các sắc lệnh nhạy cảm. Rủi ro: Hiệu suất Bộ tụt dốc, Tham nhũng tăng ngầm do họ không quản lý nổi cấp dưới.
+• Chính trị gia Liên minh (Trong chính thể Đại nghị): Bạn buộc phải nhường ghế Bộ Ngoại giao hoặc Tài chính cho lãnh đạo một đảng nhỏ để giữ đa số ghế Quốc hội. Nếu bạn sa thải người này, liên minh tan vỡ và Game Over ngay lập tức.
+• Tướng lĩnh Diều hâu / Trùm Tình báo: Nếu bạn để họ nắm giữ chiếc ghế quá lâu mà không luân chuyển, họ sẽ xây dựng được "vương quốc riêng" trong lực lượng vũ trang—tăng nguy cơ Đảo chính.
+
+3. Cơ chế "Tờ trình Gây sức ép" & "Đâm sau lưng" (Cabinet AI Behaviors)
+
+Mỗi Quý, AI của các Bộ trưởng sẽ tự động đánh giá quyết định của bạn và kích hoạt các hành động tương tác:
+• Gửi Tối hậu thư Chính sách: Nếu bạn cắt ngân sách Quốc phòng 2 Quý liên tiếp, Bộ trưởng Quốc phòng sẽ đặt lên bàn một tờ trình đòi tăng ngân sách kèm lời đe dọa ngầm ("Quân đội đang mất kiên nhẫn...").
+• Cơ chế "Cù nhầy" & Phá ngầm (Sabotage): Khi một Bộ trưởng có Loyalty < 40, họ sẽ cố tình làm chậm tiến độ thực thi dự luật của bạn thêm 1–2 Quý, hoặc làm rò rỉ thông tin bất lợi cho báo chí đối lập.
+• Xin từ chức Công khai (Resignation Bomb): Một Bộ trưởng có uy tín cao nếu bất mãn cực độ sẽ tổ chức họp báo từ chức ngay trước kỳ bầu cử hoặc giữa lúc khủng hoảng, làm Lòng dân của bạn tụt ngay lập tức -15%.
+• Kỹ năng "Vật tế thần" (Scapegoating): Khi một Bộ gây ra bê bối lớn (như vỡ quỹ lương hưu, tham nhũng dự án công hoặc để tàu lạ xâm phạm lãnh hải), bạn có thể sa thải Bộ trưởng đó để dập tắt cơn giận của dư luận (giữ lại Lòng dân), nhưng cái giá là Loyalty của toàn bộ Nội các còn lại sẽ giảm mạnh vì họ thấy bạn sẵn sàng vắt chanh bỏ vỏ.
+
+4. Công thức Toán học cho Cabinet AI (Định dạng Plain Text dễ copy vào .txt)
+
+text
+========================================================================
+MỞ RỘNG: HỆ THỐNG CỐ VẤN & NHÂN VẬT NỘI CÁC (CABINET AI LOGIC)
+========================================================================
+
+1. THUỘC TÍNH MỖI BỘ TRƯỞNG (MINISTER ATTRIBUTES)
+------------------------------------------------------------------------
+Mỗi Bộ ngành (Tài chính, Nội vụ, Quốc phòng, Tư pháp, Ngoại giao) có 1 nhân vật:
+- Comp      : Năng lực chuyên môn (1.0 đến 10.0)
+- Loyalty   : Lòng trung thành với người chơi (0.0 đến 100.0)
+- Ambition  : Tham vọng quyền lực (1.0 đến 10.0)
+- Corrupt_M : Mức độ tham nhũng cá nhân (0.0 đến 1.0)
+- Ideology  : Hệ tư tưởng ("MARKET", "WELFARE", "HAWK", "REFORM", "CRONY")
+
+========================================================================
+2. TÁC ĐỘNG CỦA BỘ TRƯỞNG LÊN HIỆU SUẤT BỘ NGÀNH (MINISTRY EFFICIENCY)
+========================================================================
+* Hệ số Hiệu suất thực thi của Bộ (Eff_M - từ 0.5 đến 1.5):
+  (Nhân trực tiếp vào tác dụng của ngân sách và chính sách thuộc Bộ đó)
+  Eff_M = 0.50 + (Comp / 10.0) - (0.30 * Corrupt_M)
+
+  Ví dụ áp dụng:
+  - Bộ Tài chính : Rev_thực_tế = Rev * Eff_Finance
+  - Bộ Quốc phòng: Sức_chiến_đấu = Base_Mil * Eff_Defense
+  - Bộ Tư pháp   : Delta_RoL = Delta_RoL_base * Eff_Justice
+
+* Tác động lên Tham nhũng Quốc gia (C):
+  C_total = clamp(C_base + Trung_bình(Corrupt_M của 5 Bộ trưởng) * 0.25, 0.0, 1.0)
+
+========================================================================
+3. BIẾN ĐỘNG LÒNG TRUNG THÀNH MỖI QUÝ (LOYALTY DYNAMICS)
+========================================================================
+* Thay đổi Loyalty của Bộ trưởng i trong Quý (Delta_Loy_i):
+  Delta_Loy_i = +2.0 * (Ngân_sách_Bộ_i / Ngân_sách_Yêu_cầu - 1.0)
+              + Ideology_Match_Bonus   (+5.0 nếu bạn thông qua luật hợp ý họ, 
+                                        -8.0 nếu thông qua luật trái ý họ)
+              - 0.5 * Ambition         (Kẻ tham vọng luôn tự giảm trung thành theo thời gian)
+
+  Loyalty_i = clamp(Loyalty_i + Delta_Loy_i, 0.0, 100.0)
+
+========================================================================
+4. KÍCH HOẠT HÀNH VI PHẢN BỘI & ĐÂM SAU LƯNG (AI TRIGGERS)
+========================================================================
+Mỗi cuối Quý, hệ thống quét toàn bộ 5 Bộ trưởng để kiểm tra các ngưỡng:
+
+1) Rò rỉ Hồ sơ Mật (Leak Sabotage):
+   - Điều kiện: Loyalty_i < 35 VÀ Ambition >= 6
+   - Hậu quả  : Xác suất 40% tuồn tin xấu cho báo chí -> Lòng dân (Pop) -10.0.
+
+2) Từ chức Công khai (Public Resignation):
+   - Điều kiện: Loyalty_i < 20
+   - Hậu quả  : Bộ trưởng tự ý từ chức, chỉ trích chính phủ -> Lòng dân -15.0, 
+                Vốn chính trị (PC) -10.0, buộc phải bổ nhiệm người mới.
+
+3) Âm mưu Đảo chính / Lật đổ (Coup / Leadership Challenge):
+   - Nếu là Bộ trưởng Quốc phòng: Loyalty < 15 VÀ Ambition >= 7 -> Kích hoạt Đảo chính Quân sự.
+   - Nếu là Bộ trưởng Dân sự (Tài chính/Ngoại giao): Loyalty < 15 VÀ Ambition >= 8 
+     VÀ Lòng_dân_người_chơi < 40 -> Kích hoạt Bỏ phiếu Bất tín nhiệm / Tách đảng.
+
+4) Hiệu ứng "Vắt chanh bỏ vỏ" khi Sa thải (Scapegoat Penalty):
+   - Khi người chơi chủ động sa thải 1 Bộ trưởng để dập bê bối:
+     + Giảm ngay 50% thiệt hại Lòng dân từ bê bối đó.
+     + Toàn bộ 4 Bộ trưởng còn lại bị trừ: Loyalty = Loyalty - 12.0.
+========================================================================
+Hãy thận trọng khi sử dụng mã.
+
+5. Ví dụ 3 Nhân vật Mẫu trong Nội các (Để đưa vào dữ liệu JSON)
+
+• Bộ trưởng Tài chính – TS. Trần Minh Khôi (Kỹ trị Thị trường): Comp: 9, Loyalty: 45, Ambition: 8, Ideology: MARKET. Đặc điểm: Giúp tăng trưởng GDP và hút FDI cực tốt, nhưng sẽ ngầm phá hoại và đe dọa từ chức nếu bạn tăng thuế doanh nghiệp quá 35% hoặc in tiền.
+• Bộ trưởng Quốc phòng – Đại tướng Lê Vũ (Dân tộc Cứng rắn): Comp: 8, Loyalty: 50, Ambition: 7, Ideology: HAWK. Đặc điểm: Giữ vững toàn vẹn lãnh thổ và vùng biển EEZ, nhưng cực kỳ ghét việc nhượng bộ ngoại giao hay trao quyền tự trị cho vùng ly khai.
+• Bộ trưởng Nội vụ – Bà Nguyễn Thu Hà (Thân hữu Dân túy): Comp: 4, Loyalty: 90, Ambition: 3, Ideology: WELFARE. Đặc điểm: Tuyệt đối trung thành, giúp giữ lòng dân cao khi phát trợ cấp, nhưng năng lực quản lý yếu khiến tham nhũng vặt và thủ tục hành chính (Red_Tape) tăng đều mỗi Quý.

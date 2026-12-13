@@ -1,6 +1,7 @@
 import { BALANCE } from '@/data/balance';
 import { useGameStore } from '@/store/useGameStore';
 import { selectFiscalHealth } from '@/store/selectors';
+import { usePreviewImpact } from '@/hooks/usePreviewImpact';
 import { formatBillion } from '@/lib/format';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -8,6 +9,7 @@ import { StatBar } from './StatBar';
 
 export function CoreStatsPanel() {
   const game = useGameStore((s) => s.game);
+  const { coreDeltas } = usePreviewImpact();
   if (!game) return null;
 
   const prev = game.history.length > 1 ? game.history[game.history.length - 2] : null;
@@ -31,6 +33,7 @@ export function CoreStatsPanel() {
           label="Lòng dân & Khế ước"
           value={game.core.population}
           delta={prev ? game.core.population - prev.core.population : 0}
+          previewDelta={coreDeltas.population}
           approx={lowIntel}
           subtitle={`Công dân: ${game.population.citizens.satisfaction}% hài lòng`}
         />
@@ -38,22 +41,26 @@ export function CoreStatsPanel() {
           label="Toàn vẹn Lãnh thổ"
           value={game.core.territory}
           delta={prev ? game.core.territory - prev.core.territory : 0}
+          previewDelta={coreDeltas.territory}
           subtitle={`Đất ${game.territory.land}% • Biển ${game.territory.waters}% • Trời ${game.territory.airspace}%`}
         />
         <StatBar
           label="Tính hợp pháp & Pháp quyền"
           value={game.core.ruleOfLaw}
           delta={prev ? game.core.ruleOfLaw - prev.core.ruleOfLaw : 0}
+          previewDelta={coreDeltas.ruleOfLaw}
         />
         <StatBar
           label="Vị thế Quốc tế"
           value={game.core.diplomacy}
           delta={prev ? game.core.diplomacy - prev.core.diplomacy : 0}
+          previewDelta={coreDeltas.diplomacy}
           subtitle={`Công nhận: ${game.diplomacy.recognitionLevel}`}
         />
         <StatBar
           label="Sức khỏe Tài khóa"
           value={fiscalHealth}
+          previewDelta={coreDeltas.fiscalHealth}
           subtitle={`Quỹ hiện có: ${formatBillion(game.resources.treasury)}`}
         />
       </CardContent>

@@ -5,6 +5,7 @@ import { MobileTabBar } from './MobileTabBar';
 import { NationMap } from '@/components/left/NationMap';
 import { CoreStatsPanel } from '@/components/left/CoreStatsPanel';
 import { MacroPanel } from '@/components/left/MacroPanel';
+import { HistoryChart } from '@/components/left/HistoryChart';
 import { Desk } from '@/components/desk/Desk';
 import { InstitutionSummary } from '@/components/right/InstitutionSummary';
 
@@ -21,6 +22,7 @@ export function DashboardLayout() {
             <NationMap />
             <CoreStatsPanel />
             <MacroPanel />
+            <HistoryChart />
           </section>
 
           {/* Cột giữa: Bàn làm việc Nguyên thủ */}

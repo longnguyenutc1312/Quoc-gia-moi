@@ -1,0 +1,187 @@
+import { AlertTriangle, Banknote, Lock } from 'lucide-react';
+import { toast } from 'sonner';
+import type { TaxRates } from '@/types';
+import { BALANCE } from '@/data/balance';
+import { useGameStore } from '@/store/useGameStore';
+import { useUiStore } from '@/store/useUiStore';
+import { usePreviewImpact } from '@/hooks/usePreviewImpact';
+import { canPrintMoney } from '@/engine/economy/debt';
+import { computeDerivedModifiers } from '@/engine/modifiers';
+import { formatBillion } from '@/lib/format';
+import { playStampSound } from '@/lib/sound';
+import { CodexText } from '@/components/codex/CodexText';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Slider } from '@/components/ui/slider';
+
+interface TaxMeta {
+  key: keyof TaxRates;
+  label: string;
+  maxPct: number;
+  note: string;
+  lafferSensitive?: boolean;
+}
+
+const TAX_ITEMS: TaxMeta[] = [
+  {
+    key: 'corporate',
+    label: 'Thuế Doanh nghiệp (TNDN)',
+    maxPct: 65,
+    note: 'Tạo nguồn thu lớn và được lòng Công đoàn, nhưng vượt 38–40% gây Chảy máu vốn & tụt thu theo Đường cong Laffer.',
+    lafferSensitive: true,
+  },
+  {
+    key: 'income',
+    label: 'Thuế Thu nhập Cá nhân (TNCN)',
+    maxPct: 60,
+    note: 'Tăng thu trực tiếp, tác động mạnh đến tầng lớp Trung lưu.',
+  },
+  {
+    key: 'vat',
+    label: 'Thuế Tiêu dùng (VAT)',
+    maxPct: 30,
+    note: 'Ổn định và khó trốn nhất, nhưng đánh nặng vào người thu nhập thấp và đẩy lạm phát.',
+  },
+  {
+    key: 'property',
+    label: 'Thuế Tài sản & Bất động sản',
+    maxPct: 55,
+    note: 'Thu từ tài sản lớn; vượt ngưỡng 25–40% dễ kích hoạt trốn thuế và rút vốn.',
+    lafferSensitive: true,
+  },
+];
+
+export function TaxPanel() {
+  const game = useGameStore((s) => s.game);
+  const setTaxRate = useGameStore((s) => s.setTaxRate);
+  const printMoney = useGameStore((s) => s.printMoney);
+  const soundEnabled = useUiStore((s) => s.soundEnabled);
+  const triggerStamp = useUiStore((s) => s.triggerStamp);
+  const { budgetSummary } = usePreviewImpact();
+
+  if (!game || !budgetSummary) return null;
+
+  const derived = computeDerivedModifiers(game.setup);
+  const printCheck = canPrintMoney(game, derived);
+  const { taxResult, totalRevenue } = budgetSummary;
+
+  const handlePrintMoney = () => {
+    const res = printMoney();
+    if (!res.ok) {
+      toast.error(res.error ?? 'Không thể phát hành tiền tệ.');
+      return;
+    }
+    if (soundEnabled) playStampSound();
+    triggerStamp('PHÁT HÀNH TIỀN', 'red');
+    toast.warning('Đã bơm tiền khẩn cấp vào Ngân sách. Cảnh báo áp lực lạm phát!');
+  };
+
+  return (
+    <Card>
+      <CardHeader className="pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <CardTitle className="text-base font-serif">Chính sách Thuế khóa &amp; Tiền tệ</CardTitle>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              <CodexText text="Thuế suất quá cao vượt đỉnh [[duong_cong_laffer|Đường cong Laffer]] (~40%) sẽ gây [[chay_mau_von|Chảy máu vốn]] và làm giảm tổng thu thực tế." />
+            </p>
+          </div>
+          <Badge variant="outline" className="text-xs font-bold">
+            Thu dự kiến: {formatBillion(totalRevenue)}/Quý
+          </Badge>
+        </div>
+      </CardHeader>
+
+      <CardContent className="space-y-4">
+        {taxResult.capitalFlight && (
+          <div className="flex items-start gap-2 rounded-md border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs text-rose-700 dark:text-rose-300">
+            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+            <div>
+              <strong>Cảnh báo Chảy máu vốn &amp; Bẫy Laffer:</strong> Thuế Doanh nghiệp (&gt;
+              {Math.round(BALANCE.CAPITAL_FLIGHT_CORP_TAX * 100)}%) hoặc Tài sản (&gt;
+              {Math.round(BALANCE.CAPITAL_FLIGHT_PROP_TAX * 100)}%) đang vượt ngưỡng tối ưu, gây
+              thất thoát{' '}
+              <strong>{formatBillion(taxResult.lafferLoss)}/Quý</strong> và kìm hãm GDP.
+            </div>
+          </div>
+        )}
+
+        {taxResult.socialContractPenalty && (
+          <div className="flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs text-amber-800 dark:text-amber-300">
+            <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+            <div>
+              <strong>Vỡ Khế ước xã hội:</strong> Hài lòng Công dân dưới 25% khiến người dân phản
+              kháng đóng thuế (giảm 20% số thu).
+            </div>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {TAX_ITEMS.map((item) => {
+            const pct = Math.round(game.economy.taxes[item.key] * 100);
+            const rev = taxResult.revenue[item.key];
+            const isOverLaffer =
+              (item.key === 'corporate' && pct > 40) || (item.key === 'property' && pct > 40);
+
+            return (
+              <div key={item.key} className="rounded-md border bg-card/60 p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold">{item.label}</span>
+                  <div className="flex items-center gap-1.5">
+                    {isOverLaffer && (
+                      <Badge variant="destructive" className="text-[10px]">
+                        Vượt đỉnh Laffer
+                      </Badge>
+                    )}
+                    <span className="text-xs font-bold tabular-nums">{pct}%</span>
+                  </div>
+                </div>
+
+                <Slider
+                  value={[pct]}
+                  min={2}
+                  max={item.maxPct}
+                  step={1}
+                  aria-label={item.label}
+                  onValueChange={([v]) => setTaxRate(item.key, v / 100)}
+                />
+
+                <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                  <span>Thu dự kiến:</span>
+                  <span className="font-semibold text-foreground">{formatBillion(rev)}</span>
+                </div>
+                <p className="text-[11px] text-muted-foreground leading-snug">{item.note}</p>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border bg-muted/40 p-3">
+          <div className="space-y-0.5 text-xs">
+            <div className="font-semibold flex items-center gap-1.5">
+              <Banknote className="h-3.5 w-3.5 text-amber-600" />
+              Công cụ Tiền tệ: Phát hành tiền khẩn cấp
+            </div>
+            <div className="text-[11px] text-muted-foreground">
+              {printCheck.ok
+                ? `Bơm ngay +${formatBillion(game.economy.annualRevenueBaseline * BALANCE.PRINT_MONEY_SHARE)} vào ngân sách nhưng tăng lạm phát +${BALANCE.PRINT_MONEY_INFLATION_SPIKE}%.`
+                : printCheck.reason}
+            </div>
+          </div>
+
+          <Button
+            variant={printCheck.ok ? 'destructive' : 'outline'}
+            size="sm"
+            disabled={!printCheck.ok}
+            onClick={handlePrintMoney}
+            className="gap-1.5"
+          >
+            {!printCheck.ok && <Lock className="h-3.5 w-3.5" />}
+            In tiền cứu thâm hụt
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

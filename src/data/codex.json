@@ -194,5 +194,75 @@
     "short": "Lập lực lượng cận vệ đối trọng và chia rẽ tướng lĩnh giúp giảm nguy cơ đảo chính nhưng làm giảm mạnh sức chiến đấu khi có chiến tranh thật.",
     "source": "Nghiên cứu Quan hệ Dân sự - Quân sự",
     "category": "chinhTri"
+  },
+  {
+    "id": "chay_mau_von",
+    "term": "Chảy máu vốn (Capital Flight)",
+    "short": "Hiện tượng doanh nghiệp và nhà đầu tư rút vốn, chuyển trụ sở ra nước ngoài khi thuế quá cao hoặc môi trường pháp lý bất ổn.",
+    "source": "Kinh tế học Quốc tế",
+    "category": "kinhTe"
+  },
+  {
+    "id": "ngan_hang_trung_uong",
+    "term": "Ngân hàng Trung ương Độc lập",
+    "short": "Cơ quan điều hành chính sách tiền tệ tách biệt khỏi chính phủ, giúp neo giữ lạm phát thấp nhưng tước bỏ quyền tự ý in tiền bù thâm hụt.",
+    "source": "Kinh tế học Tiền tệ",
+    "category": "kinhTe"
+  },
+  {
+    "id": "sieu_lam_phat",
+    "term": "Siêu lạm phát",
+    "short": "Tình trạng tiền tệ mất giá nhanh do in tiền ồ ạt bù đắp thâm hụt ngân sách, làm xói mòn sức mua của tầng lớp trung lưu và lao động.",
+    "source": "Kinh tế học Vĩ mô",
+    "category": "kinhTe"
+  },
+  {
+    "id": "chinh_phu_dien_tu",
+    "term": "Chính phủ điện tử (E-Gov)",
+    "short": "Số hóa và tự động hóa thủ tục hành chính công nhằm cắt giảm rừng thủ tục, triệt tiêu tham nhũng vặt và tăng hiệu quả thu thuế.",
+    "source": "Quản trị Công hiện đại",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "che_do_thuc_tai",
+    "term": "Chế độ Thực tài (Meritocracy)",
+    "short": "Tuyển dụng và thăng tiến công chức qua thi cử dựa trên năng lực, giữ thái độ trung lập chính trị để bảo đảm hiệu suất thực thi.",
+    "source": "Luật Công vụ so sánh",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "che_do_than_huu",
+    "term": "Chế độ Thân hữu (Patronage)",
+    "short": "Bổ nhiệm ghế công chức theo lòng trung thành chính trị hoặc quan hệ thân hữu; tăng sự phục tùng nhưng dễ phát sinh tham nhũng và phình biên chế.",
+    "source": "Khoa học Chính trị",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "thiet_quan_luat",
+    "term": "Thiết quân luật",
+    "short": "Chế độ trao quyền kiểm soát trật tự xã hội cho quân đội trong tình trạng khẩn cấp, đình chỉ nhiều quyền dân sự và làm suy giảm pháp quyền.",
+    "source": "Luật Hiến pháp & An ninh",
+    "category": "hienPhap"
+  },
+  {
+    "id": "lawfare",
+    "term": "Tư pháp Công cụ (Lawfare)",
+    "short": "Việc sử dụng hệ thống tòa án và luật an ninh như một vũ khí chính trị để loại bỏ đối thủ hoặc hợp thức hóa quyền lực hành pháp.",
+    "source": "Khoa học Chính trị",
+    "category": "hienPhap"
+  },
+  {
+    "id": "ngoai_giao_sec",
+    "term": "Ngoại giao Séc",
+    "short": "Chiến lược dùng viện trợ tài chính và đầu tư trực tiếp để đổi lấy sự công nhận ngoại giao hoặc phiếu ủng hộ từ các quốc gia nhỏ.",
+    "source": "Quan hệ Quốc tế",
+    "category": "quocTe"
+  },
+  {
+    "id": "hedging",
+    "term": "Cân bằng Nước lớn (Hedging)",
+    "short": "Chiến lược đối ngoại thực dụng không chọn phe tuyệt đối, duy trì hợp tác và nhận viện trợ từ cả các siêu cường đối nghịch.",
+    "source": "Quan hệ Quốc tế",
+    "category": "quocTe"
   }
 ]

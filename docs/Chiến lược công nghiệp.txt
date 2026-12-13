@@ -1,0 +1,115 @@
+Đưa hệ sinh thái doanh nghiệp (Kỳ lân, Startup, Tập đoàn lõi công nghệ) và dòng vốn FDI vào game sẽ tạo ra chiều sâu chiến lược công nghiệp (Industrial Policy) cực kỳ hấp dẫn—nơi bạn phải chọn giữa việc làm công xưởng gia công cho nước ngoài hay chấp nhận đau đớn ngắn hạn để tự chủ công nghệ.
+Dưới đây là thiết kế cơ chế và công thức toán học (dạng Plain Text) để bạn tích hợp thẳng vào hệ thống hiện tại:
+
+1. Phân tầng Hệ sinh thái Doanh nghiệp & Vốn FDI
+
+Thay vì coi doanh nghiệp là một khối đồng nhất, hãy chia thành 4 động cơ tăng trưởng với những cái giá phải trả khác nhau:
+• Dòng vốn FDI (Tập đoàn đa quốc gia):
+	• Điều kiện hút: Yêu cầu Pháp quyền (RoL) cao, Thuế doanh nghiệp (\(T_{corp}\)) thấp và Hạ tầng (\(G_{infra}\)) tốt.
+	• Lợi ích: Tăng GDP Danh nghĩa, giảm Thất nghiệp và mang lại ngoại tệ cực nhanh.
+	• Rủi ro ("Bẫy thu nhập trung bình"): Nếu chỉ ưu đãi thuế mà không ép chuyển giao công nghệ, bạn sẽ chỉ làm gia công giá rẻ. Khi lương công nhân tăng lên, FDI sẽ lập tức rút sang nước khác rẻ hơn.
+• Công ty Mới nổi / Startup:
+	• Điều kiện: Cần môi trường ít thủ tục (Red tape thấp), vốn mồi (R&D) và internet/tài chính mở.
+	• Lợi ích: Tạo ra sự năng động cho nền kinh tế; mỗi Quý có tỷ lệ % tiến hóa thành Kỳ lân.
+	• Rủi ro: Tỷ lệ phá sản cao nếu lãi suất (R) tăng đột biến.
+• Công ty Kỳ lân (Unicorns - Độc quyền công nghệ/nền tảng):
+	• Lợi ích: Kéo tốc độ tăng trưởng \(g_{GDP}\) nhảy vọt, tăng mạnh Vị thế Quốc tế và thu hút nhân tài nước ngoài.
+	• Rủi ro ("Quá lớn để sụp đổ" - Too Big to Fail): Kỳ lân nhanh chóng biến thành Nhóm lợi ích tài phiệt mới. Họ bóp chết các công ty nhỏ, thao túng truyền thông, né thuế qua công ty con ở nước ngoài, và sẽ dùng chiêu "rút trụ sở" nếu bạn định đánh thuế chống độc quyền.
+• Tập đoàn Nắm Lõi Kỹ thuật (Deep Tech / National Champions - Bán dẫn, AI, Quốc phòng, Năng lượng):
+	• Lợi ích ("Lá chắn công nghệ"): Khi đạt cấp độ nắm giữ công nghệ lõi toàn cầu, bạn mở khóa vũ khí "Lá chắn Silicon"—các siêu cường sẽ không dám cấm vận hoặc bỏ mặc bạn bị xâm lược vì chuỗi cung ứng của chính họ phụ thuộc vào công ty nước bạn (cực kỳ đắt giá cho chế độ Newborn State).
+	• Rủi ro: Ngốn ngân sách R&D khổng lồ trong nhiều năm mà chưa có lãi ngay, dễ bị nước lớn điệp viên đánh cắp công nghệ hoặc áp đặt lệnh hạn chế xuất khẩu.
+
+2. Công thức Toán học Mở rộng (Định dạng Plain Text dễ copy vào .txt)
+
+text
+========================================================================
+MỞ RỘNG: HỆ SINH THÁI DOANH NGHIỆP, CÔNG NGHỆ LÕI & DÒNG VỐN FDI
+========================================================================
+
+1. BIẾN ĐẦU VÀO & TRẠNG THÁI MỚI
+------------------------------------------------------------------------
+Biến chính sách người chơi điều chỉnh thêm:
+- G_rd         : Ngân sách tài trợ R&D & Đổi mới sáng tạo (Tỷ USD)
+- Tech_Transfer: Chính sách ép FDI chuyển giao công nghệ (0 = Không ép, 1 = Bắt buộc)
+- Antitrust    : Mức độ siết luật Chống độc quyền (0.0 đến 1.0)
+
+Biến trạng thái mới của Quốc gia:
+- FDI_stock    : Tổng vốn FDI đang cắm rễ tại quốc gia (Tỷ USD)
+- Unicorns     : Số lượng công ty Kỳ lân hiện có (Số nguyên >= 0)
+- Core_Tech    : Chỉ số Năng lực Công nghệ lõi (từ 0.0 đến 100.0)
+- Red_Tape     : Mức độ rườm rà thủ tục hành chính (0.0 đến 1.0)
+
+========================================================================
+2. DÒNG CHẢY VỐN FDI (THU HÚT & CHẢY MÁU VỐN)
+========================================================================
+* Sức hấp dẫn đầu tư (FDI_attract - từ -1.0 đến +1.0):
+  FDI_attract = 0.40 * (RoL - 0.5) 
+              + 0.30 * (0.25 - T_corp) 
+              + 0.20 * (G_infra / GDP_nom_prev) 
+              - 0.25 * Red_Tape 
+              - 0.15 * Tech_Transfer
+
+* Biến động vốn FDI trong Quý (Delta_FDI):
+  (Lưu ý: Nếu FDI_attract < 0, vốn ngoại sẽ rút chạy khỏi đất nước)
+  Delta_FDI = FDI_stock * (0.15 * FDI_attract - 0.10 * max(0, Pi - 0.08))
+  FDI_stock = max(0, FDI_stock + Delta_FDI)
+
+========================================================================
+3. TIẾN HÓA CÔNG TY MỚI NỔI -> KỲ LÂN (UNICORNS)
+========================================================================
+* Điểm ươm tạo Startup (Startup_Score):
+  Startup_Score = 10.0 * (G_rd / GDP_nom_prev) 
+                + 0.20 * (1 - Red_Tape) 
+                - 0.30 * (R - 0.05) 
+                - 0.25 * Antitrust
+
+* Xác suất sinh ra 1 Kỳ lân mới trong Quý (Prob_Unicorn):
+  Prob_Unicorn = clamp(Startup_Score, 0.0, 0.80)
+  (Hệ thống tung xúc xắc: nếu random(0, 1) < Prob_Unicorn -> Unicorns = Unicorns + 1)
+
+* Tác dụng phụ của Kỳ lân (Tăng bất bình đẳng & Tham nhũng vận động hành lang):
+  Nếu Unicorns > 0 và Antitrust < 0.3:
+      Gini = Gini + 0.3 * Unicorns
+      C    = min(1.0, C + 0.005 * Unicorns)  (Tham nhũng / Lợi ích nhóm tăng)
+
+========================================================================
+4. NĂNG LỰC CÔNG NGHỆ LÕI (CORE TECH & LÁ CHẮN SILICON)
+========================================================================
+* Tích lũy Công nghệ lõi mỗi Quý (Delta_Tech):
+  (Đến từ đầu tư R&D + Học lỏm/Chuyển giao từ FDI + Đóng góp của Kỳ lân)
+  Delta_Tech = 25.0 * (G_rd / GDP_nom_prev) 
+             + 0.02 * FDI_stock * (0.2 + 0.8 * Tech_Transfer) 
+             + 0.40 * Unicorns 
+             - 0.50   (Tốc độ lạc hậu tự nhiên của công nghệ mỗi Quý)
+
+  Core_Tech  = clamp(Core_Tech + Delta_Tech, 0.0, 100.0)
+
+* Hiệu ứng "Lá chắn Silicon" (Silicon Shield):
+  Nếu Core_Tech >= 75.0:
+      - Kháng cự Cấm vận: Giảm 60% thiệt hại nếu bị Siêu cường cấm vận.
+      - Răn đe Quân sự: Tự động cộng +25 điểm Vị thế Quốc tế (Diplomacy).
+      - Hút nhân tài: Giảm 50% tác hại của "Chảy máu chất xám".
+
+========================================================================
+5. CẬP NHẬT LẠI CÔNG THỨC TĂNG TRƯỞNG GDP (G_GDP)
+========================================================================
+Thay thế công thức g_GDP cũ bằng công thức mới có sự đóng góp của 3 động cơ:
+
+  g_GDP_new = g_GDP_old 
+            + 0.025 * (FDI_stock / GDP_nom_prev)   (Động cơ FDI)
+            + 0.002 * Unicorns                     (Động cơ Kỳ lân)
+            + 0.0003 * Core_Tech                   (Động cơ Công nghệ lõi)
+========================================================================
+Hãy thận trọng khi sử dụng mã.
+
+3. Thêm 2 Thẻ Sự kiện Khủng hoảng Công nghệ (Dilemmas)
+
+Để gắn cơ chế này vào vòng lặp chơi hàng Quý, bạn có thể thêm 2 tình huống cực kỳ thực tế sau vào bộ bài:
+• Thẻ: "Chảy máu chất xám & Kỳ lân chuyển trụ sở"
+	• Tình huống: Công ty Kỳ lân lớn nhất nước bạn tuyên bố sẽ dời trụ sở sang Mỹ/Singapore để dễ gọi vốn và né luật chống độc quyền trong nước.
+	• Chọn A (Giữ chân bằng đặc quyền): Miễn thuế 5 năm và nới lỏng luật độc quyền. → Giữ lại được Unicorns, GDP tăng, nhưng Gini và Tham nhũng tăng, các công ty nhỏ bất mãn.
+	• Chọn B (Siết pháp quyền & Đánh thuế ra đi): Ép nộp thuế chuyển nhượng vốn khổng lồ và giữ nguyên luật chống độc quyền. → Mất 1 Unicorns, FDI giảm nhẹ, nhưng thu về một cục Ngân sách lớn và tăng Pháp quyền.
+• Thẻ: "Tối hậu thư Công nghệ từ Siêu cường"
+	• Tình huống: Siêu cường A yêu cầu các công ty công nghệ lõi (Core_Tech > 50) của nước bạn phải ngừng bán chip/thiết bị cho đối thủ của họ là Siêu cường B.
+	• Chọn A (Nghe theo Siêu cường A): Được bảo vệ an ninh và nhận gói tài trợ R&D, nhưng mất 30% doanh thu xuất khẩu công nghệ (Ngân sách & GDP giảm) và bị Siêu cường B trả đũa.
+	• Chọn B (Tự chủ trung lập): Tiếp tục bán hàng cho cả hai bên. → Doanh thu công nghệ tăng vọt, nhưng bị Siêu cường A đe dọa rút vốn FDI_stock và cắt nguồn cung nguyên liệu đầu v

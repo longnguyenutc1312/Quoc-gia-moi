@@ -7,6 +7,7 @@ import { clamp, round1 } from '@/engine/core/math';
 import { computeDerivedModifiers } from '@/engine/modifiers';
 import { computePopulationStat, computeTerritoryStat } from '@/engine/stats/coreStats';
 import { isAuthoritarianRegime } from '@/engine/setup/validateSetup';
+import { drawConflictMemos } from '@/engine/events/deck';
 
 function createInitialParties(setup: NationSetup): Party[] {
   if (setup.electoralSystem === 'none') {
@@ -186,7 +187,7 @@ export function createInitialState(setup: NationSetup): GameState {
     corruption,
   };
 
-  return {
+  const initialState: GameState = {
     version: BALANCE.GAME_VERSION,
     status: 'playing',
     setup: { ...setup },
@@ -365,4 +366,10 @@ export function createInitialState(setup: NationSetup): GameState {
     ],
     outcome: null,
   };
+
+  const { drawn, nextRngState } = drawConflictMemos(initialState, 1);
+  initialState.events.hand = drawn;
+  initialState.rngState = nextRngState;
+
+  return initialState;
 }

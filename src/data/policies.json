@@ -1,0 +1,743 @@
+[
+  {
+    "id": "fin_b1_t1",
+    "ministry": "finance",
+    "branch": 1,
+    "tier": 1,
+    "name": "Đặc khu Kinh tế & Ưu đãi Đầu tư",
+    "description": "Thành lập đặc khu ưu đãi thuế cho doanh nghiệp công nghệ và xuất khẩu, thu hút [[unclos_1982|vốn FDI]] nhưng giảm nhẹ thu ngân sách ngắn hạn.",
+    "pcCost": 6,
+    "budgetCost": 8,
+    "upkeep": 1.0,
+    "baseLag": 2,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": [],
+    "excludes": ["fin_b2_t1", "fin_b2_t2", "fin_b2_t3"],
+    "minFunding": 80,
+    "effects": [
+      { "kind": "popGroup", "id": "foreigners", "satisfaction": 8, "sizePct": 10 },
+      { "kind": "stat", "path": "macro.investmentSafety", "delta": 6 }
+    ],
+    "ongoing": [
+      { "kind": "gdpGrowth", "delta": 0.4 }
+    ],
+    "factionReactions": { "oligarchs": 10, "international": 6, "labor": -4 }
+  },
+  {
+    "id": "fin_b1_t2",
+    "ministry": "finance",
+    "branch": 1,
+    "tier": 2,
+    "name": "Ngân hàng Trung ương Độc lập",
+    "description": "Trao quyền tự chủ cho [[ngan_hang_trung_uong|Ngân hàng Trung ương]] nhằm neo giữ lạm phát thấp và tăng tín nhiệm quốc tế, đổi lại khóa hoàn toàn quyền tự ý in tiền.",
+    "pcCost": 10,
+    "budgetCost": 6,
+    "upkeep": 0.5,
+    "baseLag": 2,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": ["fin_b1_t1"],
+    "excludes": ["fin_b2_t1", "fin_b2_t2", "fin_b2_t3"],
+    "minFunding": 100,
+    "effects": [
+      { "kind": "stat", "path": "core.diplomacy", "delta": 5 },
+      { "kind": "stat", "path": "macro.investmentSafety", "delta": 8 },
+      { "kind": "stat", "path": "macro.inflation", "delta": -1.2 }
+    ],
+    "ongoing": [
+      { "kind": "stat", "path": "macro.inflation", "delta": -0.3 }
+    ],
+    "factionReactions": { "international": 10, "middleClass": 6, "oligarchs": 5 }
+  },
+  {
+    "id": "fin_b1_t3",
+    "ministry": "finance",
+    "branch": 1,
+    "tier": 3,
+    "name": "Trung tâm Tài chính Quốc tế",
+    "description": "Xây dựng hành lang pháp lý chuẩn quốc tế miễn nhiễm [[chay_mau_von|Chảy máu vốn]] và thu hút dòng vốn toàn cầu. Không thể triển khai nếu đang áp dụng [[lawfare|Tư pháp Công cụ]].",
+    "pcCost": 16,
+    "budgetCost": 16,
+    "upkeep": 2.0,
+    "baseLag": 3,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": ["fin_b1_t2"],
+    "excludes": ["fin_b2_t1", "fin_b2_t2", "fin_b2_t3", "jus_b2_t1", "jus_b2_t2", "jus_b2_t3"],
+    "minFunding": 115,
+    "effects": [
+      { "kind": "stat", "path": "core.diplomacy", "delta": 8 },
+      { "kind": "stat", "path": "macro.investmentSafety", "delta": 12 },
+      { "kind": "popGroup", "id": "foreigners", "satisfaction": 10, "sizePct": 15 }
+    ],
+    "ongoing": [
+      { "kind": "gdpGrowth", "delta": 0.7 },
+      { "kind": "treasury", "pctAnnualRevenue": 0.04 }
+    ],
+    "factionReactions": { "oligarchs": 12, "international": 12, "middleClass": 4 }
+  },
+  {
+    "id": "fin_b2_t1",
+    "ministry": "finance",
+    "branch": 2,
+    "tier": 1,
+    "name": "Bảo hộ Nội địa & Thuế Nhập khẩu",
+    "description": "Áp thuế bảo hộ hàng hóa nhập khẩu và trợ giá sản xuất trong nước, củng cố lòng tin của công dân bản địa nhưng làm giảm thiện cảm đối ngoại.",
+    "pcCost": 6,
+    "budgetCost": 6,
+    "upkeep": 1.0,
+    "baseLag": 2,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": [],
+    "excludes": ["fin_b1_t1", "fin_b1_t2", "fin_b1_t3"],
+    "minFunding": 80,
+    "effects": [
+      { "kind": "popGroup", "id": "citizens", "satisfaction": 6 },
+      { "kind": "stat", "path": "core.diplomacy", "delta": -4 }
+    ],
+    "ongoing": [
+      { "kind": "stat", "path": "macro.nationalSpirit", "delta": 0.4 }
+    ],
+    "factionReactions": { "labor": 8, "international": -6, "oligarchs": -3 }
+  },
+  {
+    "id": "fin_b2_t2",
+    "ministry": "finance",
+    "branch": 2,
+    "tier": 2,
+    "name": "Quốc hữu hóa Ngành Lõi",
+    "description": "Nhà nước trực tiếp nắm quyền chi phối năng lượng và viễn thông để kiểm soát nguồn thu trực tiếp, nhưng làm tăng nguy cơ [[che_do_than_huu|tham nhũng]] và ngại đầu tư.",
+    "pcCost": 11,
+    "budgetCost": 14,
+    "upkeep": 1.5,
+    "baseLag": 3,
+    "sensitive": true,
+    "constitutional": false,
+    "requires": ["fin_b2_t1"],
+    "excludes": ["fin_b1_t1", "fin_b1_t2", "fin_b1_t3"],
+    "minFunding": 100,
+    "effects": [
+      { "kind": "stat", "path": "macro.corruption", "delta": 5 },
+      { "kind": "stat", "path": "macro.investmentSafety", "delta": -8 }
+    ],
+    "ongoing": [
+      { "kind": "treasury", "pctAnnualRevenue": 0.05 },
+      { "kind": "stat", "path": "macro.corruption", "delta": 0.4 }
+    ],
+    "factionReactions": { "bureaucracy": 8, "labor": 6, "oligarchs": -12 }
+  },
+  {
+    "id": "fin_b2_t3",
+    "ministry": "finance",
+    "branch": 2,
+    "tier": 3,
+    "name": "Mạng lưới Kinh tế Xám & Đô la hóa",
+    "description": "Thiết lập kênh thanh toán ngoại tệ song song giúp quốc gia mới nổi duy trì giao thương khi chưa có mã SWIFT hoặc đang chịu cấm vận.",
+    "pcCost": 14,
+    "budgetCost": 10,
+    "upkeep": 1.5,
+    "baseLag": 3,
+    "sensitive": true,
+    "constitutional": false,
+    "requires": ["fin_b2_t2"],
+    "excludes": ["fin_b1_t1", "fin_b1_t2", "fin_b1_t3"],
+    "minFunding": 115,
+    "newbornOnly": true,
+    "effects": [
+      { "kind": "stat", "path": "macro.inflation", "delta": -1.5 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 }
+    ],
+    "ongoing": [
+      { "kind": "treasury", "pctAnnualRevenue": 0.04 }
+    ],
+    "factionReactions": { "oligarchs": 6, "international": -8 }
+  },
+  {
+    "id": "int_b1_t1",
+    "ministry": "interior",
+    "branch": 1,
+    "tier": 1,
+    "name": "Đạo luật Quốc tịch Mở rộng (Zero Option)",
+    "description": "Cấp quyền công dân bình đẳng cho toàn bộ cư dân đang sinh sống trên lãnh thổ, củng cố [[nha_nuoc_phap_quyen|Pháp quyền]] và nâng cao uy tín quốc tế.",
+    "pcCost": 7,
+    "budgetCost": 6,
+    "upkeep": 0.5,
+    "baseLag": 2,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": [],
+    "excludes": ["int_b2_t1", "int_b2_t2", "int_b2_t3"],
+    "minFunding": 80,
+    "effects": [
+      { "kind": "popGroup", "id": "stateless", "satisfaction": 18 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": 5 },
+      { "kind": "stat", "path": "core.diplomacy", "delta": 5 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "international": 10, "middleClass": -3 }
+  },
+  {
+    "id": "int_b1_t2",
+    "ministry": "interior",
+    "branch": 1,
+    "tier": 2,
+    "name": "Y tế & Giáo dục Miễn phí Toàn dân",
+    "description": "Đảm bảo an sinh phổ quát giúp [[khe_uoc_xa_hoi|Khế ước xã hội]] vững chắc vượt ngưỡng an toàn, nhưng tạo gánh nặng chi thường xuyên đáng kể.",
+    "pcCost": 10,
+    "budgetCost": 16,
+    "upkeep": 3.5,
+    "baseLag": 3,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": ["int_b1_t1"],
+    "excludes": ["int_b2_t1", "int_b2_t2", "int_b2_t3"],
+    "minFunding": 100,
+    "effects": [
+      { "kind": "popGroup", "id": "citizens", "satisfaction": 12 },
+      { "kind": "stat", "path": "macro.stability", "delta": 6 }
+    ],
+    "ongoing": [
+      { "kind": "popGroup", "id": "citizens", "satisfaction": 0.8 },
+      { "kind": "stat", "path": "macro.approval", "delta": 0.6 }
+    ],
+    "factionReactions": { "labor": 14, "middleClass": 8, "oligarchs": -6 }
+  },
+  {
+    "id": "int_b1_t3",
+    "ministry": "interior",
+    "branch": 1,
+    "tier": 3,
+    "name": "Chính phủ Điện tử (E-Gov) Toàn diện",
+    "description": "Triển khai [[chinh_phu_dien_tu|Chính phủ điện tử]] tự động hóa 100% dịch vụ công, xóa bỏ rừng thủ tục và cắt giảm mạnh tham nhũng vặt.",
+    "pcCost": 14,
+    "budgetCost": 18,
+    "upkeep": 1.5,
+    "baseLag": 3,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": ["int_b1_t2"],
+    "excludes": ["int_b2_t1", "int_b2_t2", "int_b2_t3"],
+    "minFunding": 115,
+    "effects": [
+      { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 14 },
+      { "kind": "stat", "path": "macro.corruption", "delta": -8 }
+    ],
+    "ongoing": [
+      { "kind": "stat", "path": "macro.corruption", "delta": -0.4 }
+    ],
+    "factionReactions": { "middleClass": 12, "oligarchs": 6, "bureaucracy": -8 }
+  },
+  {
+    "id": "int_b2_t1",
+    "ministry": "interior",
+    "branch": 2,
+    "tier": 1,
+    "name": "Đạo luật Quốc tịch Sàng lọc",
+    "description": "Áp đặt tiêu chuẩn ngôn ngữ và lý lịch để cấp quyền công dân, tăng sự hài lòng của công dân gốc nhưng thu hẹp quyền nhóm không quốc tịch.",
+    "pcCost": 6,
+    "budgetCost": 5,
+    "upkeep": 0.5,
+    "baseLag": 2,
+    "sensitive": true,
+    "constitutional": false,
+    "requires": [],
+    "excludes": ["int_b1_t1", "int_b1_t2", "int_b1_t3"],
+    "minFunding": 80,
+    "effects": [
+      { "kind": "popGroup", "id": "citizens", "satisfaction": 6 },
+      { "kind": "popGroup", "id": "stateless", "satisfaction": -12 },
+      { "kind": "stat", "path": "core.diplomacy", "delta": -4 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "international": -8, "military": 4 }
+  },
+  {
+    "id": "int_b2_t2",
+    "ministry": "interior",
+    "branch": 2,
+    "tier": 2,
+    "name": "Luật Quản lý Báo chí & Mạng xã hội",
+    "description": "Siết chặt cấp phép truyền thông nhằm giảm phản ứng dây chuyền khi tăng thuế, nhưng làm suy giảm độ chính xác thông tin thực tế.",
+    "pcCost": 10,
+    "budgetCost": 8,
+    "upkeep": 1.2,
+    "baseLag": 2,
+    "sensitive": true,
+    "constitutional": false,
+    "requires": ["int_b2_t1"],
+    "excludes": ["int_b1_t1", "int_b1_t2", "int_b1_t3"],
+    "minFunding": 100,
+    "effects": [
+      { "kind": "stat", "path": "media.trust", "delta": -10 },
+      { "kind": "stat", "path": "resources.intelAccuracy", "delta": -10 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -6 }
+    ],
+    "ongoing": [
+      { "kind": "stat", "path": "hidden.undergroundPressure", "delta": 1.5 }
+    ],
+    "factionReactions": { "middleClass": -8, "international": -10, "bureaucracy": 5 }
+  },
+  {
+    "id": "int_b2_t3",
+    "ministry": "interior",
+    "branch": 2,
+    "tier": 3,
+    "name": "An sinh Có điều kiện & Điểm Công dân",
+    "description": "Chỉ phân bổ trợ cấp cho cá nhân đạt điểm tuân thủ xã hội cao, tối đa hóa kiểm soát nội bộ nhưng gia tăng áp suất bất mãn ngầm.",
+    "pcCost": 15,
+    "budgetCost": 12,
+    "upkeep": 1.0,
+    "baseLag": 3,
+    "sensitive": true,
+    "constitutional": false,
+    "requires": ["int_b2_t2"],
+    "excludes": ["int_b1_t1", "int_b1_t2", "int_b1_t3"],
+    "minFunding": 115,
+    "effects": [
+      { "kind": "stat", "path": "macro.stability", "delta": 8 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -8 }
+    ],
+    "ongoing": [
+      { "kind": "stat", "path": "hidden.undergroundPressure", "delta": 2.0 }
+    ],
+    "factionReactions": { "labor": -10, "international": -10, "military": 6 }
+  },
+  {
+    "id": "def_b1_t1",
+    "ministry": "defense",
+    "branch": 1,
+    "tier": 1,
+    "name": "Tuần duyên & Hải quân Bảo vệ EEZ",
+    "description": "Hiện đại hóa lực lượng tuần tra bảo vệ vùng đặc quyền kinh tế theo [[unclos_1982|Công ước UNCLOS 1982]], bảo toàn nguồn thu tài nguyên biển.",
+    "pcCost": 6,
+    "budgetCost": 10,
+    "upkeep": 1.5,
+    "baseLag": 2,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": [],
+    "excludes": ["def_b2_t1", "def_b2_t2", "def_b2_t3"],
+    "minFunding": 80,
+    "effects": [
+      { "kind": "stat", "path": "territory.waters", "delta": 10 },
+      { "kind": "stat", "path": "security.military.combatPower", "delta": 6 }
+    ],
+    "ongoing": [
+      { "kind": "treasury", "pctAnnualRevenue": 0.02 }
+    ],
+    "factionReactions": { "military": 8, "international": 3 }
+  },
+  {
+    "id": "def_b1_t2",
+    "ministry": "defense",
+    "branch": 1,
+    "tier": 2,
+    "name": "Lưới Phòng không & Kiểm soát Không phận",
+    "description": "Trang bị radar cảnh giới và phòng không hiện đại đạt chuẩn hàng không dân dụng quốc tế, bảo vệ vùng trời và duy trì dòng chuyên gia nước ngoài.",
+    "pcCost": 10,
+    "budgetCost": 14,
+    "upkeep": 2.0,
+    "baseLag": 3,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": ["def_b1_t1"],
+    "excludes": ["def_b2_t1", "def_b2_t2", "def_b2_t3"],
+    "minFunding": 100,
+    "effects": [
+      { "kind": "stat", "path": "territory.airspace", "delta": 10 },
+      { "kind": "stat", "path": "security.military.combatPower", "delta": 8 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "military": 10, "oligarchs": 4 }
+  },
+  {
+    "id": "def_b1_t3",
+    "ministry": "defense",
+    "branch": 1,
+    "tier": 3,
+    "name": "Quân đội Chuyên nghiệp & Phi chính trị hóa",
+    "description": "Xây dựng lực lượng chính quy thiện chiến (+50% sức chiến đấu) tuyệt đối trung thành với Hiến pháp, không đảo chính nhưng từ chối đàn áp biểu tình dân sự.",
+    "pcCost": 15,
+    "budgetCost": 18,
+    "upkeep": 2.5,
+    "baseLag": 4,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": ["def_b1_t2"],
+    "excludes": ["def_b2_t1", "def_b2_t2", "def_b2_t3"],
+    "minFunding": 115,
+    "effects": [
+      { "kind": "stat", "path": "security.military.combatPower", "delta": 20 },
+      { "kind": "stat", "path": "security.military.loyalty", "delta": 12 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": 6 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "military": 12, "international": 8, "middleClass": 6 }
+  },
+  {
+    "id": "def_b2_t1",
+    "ministry": "defense",
+    "branch": 2,
+    "tier": 1,
+    "name": "Lực lượng Cận vệ Đối trọng",
+    "description": "Áp dụng học thuyết [[coup_proofing|Chống đảo chính]]: lập lực lượng vũ trang riêng trực thuộc phủ nguyên thủ, giảm 50% nguy cơ đảo chính nhưng nhân đôi chi phí quốc phòng.",
+    "pcCost": 7,
+    "budgetCost": 10,
+    "upkeep": 2.5,
+    "baseLag": 2,
+    "sensitive": true,
+    "constitutional": false,
+    "requires": [],
+    "excludes": ["def_b1_t1", "def_b1_t2", "def_b1_t3"],
+    "minFunding": 80,
+    "effects": [
+      { "kind": "stat", "path": "security.military.combatPower", "delta": -10 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "military": -6, "bureaucracy": 4 }
+  },
+  {
+    "id": "def_b2_t2",
+    "ministry": "defense",
+    "branch": 2,
+    "tier": 2,
+    "name": "Mạng lưới Cảnh sát Mật & Phản gián",
+    "description": "Mở rộng quyền hạn giám sát nội địa để vô hiệu hóa sớm các nhóm ly khai, nhưng làm gia tăng áp suất bất mãn ngầm trong xã hội.",
+    "pcCost": 11,
+    "budgetCost": 12,
+    "upkeep": 2.0,
+    "baseLag": 2,
+    "sensitive": true,
+    "constitutional": false,
+    "requires": ["def_b2_t1"],
+    "excludes": ["def_b1_t1", "def_b1_t2", "def_b1_t3"],
+    "minFunding": 100,
+    "effects": [
+      { "kind": "stat", "path": "territory.land", "delta": 6 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -8 }
+    ],
+    "ongoing": [
+      { "kind": "stat", "path": "hidden.undergroundPressure", "delta": 2.0 }
+    ],
+    "factionReactions": { "middleClass": -10, "international": -8 }
+  },
+  {
+    "id": "def_b2_t3",
+    "ministry": "defense",
+    "branch": 2,
+    "tier": 3,
+    "name": "Đạo luật Thiết quân luật Thường trực",
+    "description": "Ban hành [[thiet_quan_luat|Thiết quân luật]] giữ kiểm soát lãnh thổ ở mức tối đa, nhưng khiến Pháp quyền và Vị thế Quốc tế lao dốc nghiêm trọng.",
+    "pcCost": 16,
+    "budgetCost": 14,
+    "upkeep": 2.5,
+    "baseLag": 2,
+    "sensitive": true,
+    "constitutional": true,
+    "requires": ["def_b2_t2"],
+    "excludes": ["def_b1_t1", "def_b1_t2", "def_b1_t3"],
+    "minFunding": 115,
+    "effects": [
+      { "kind": "stat", "path": "territory.land", "delta": 12 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -18 },
+      { "kind": "stat", "path": "core.diplomacy", "delta": -12 }
+    ],
+    "ongoing": [
+      { "kind": "stat", "path": "hidden.undergroundPressure", "delta": 3.0 }
+    ],
+    "factionReactions": { "military": 10, "middleClass": -14, "international": -16 }
+  },
+  {
+    "id": "jus_b1_t1",
+    "ministry": "justice",
+    "branch": 1,
+    "tier": 1,
+    "name": "Minh bạch hóa Tài sản Quan chức",
+    "description": "Bắt buộc công khai kê khai tài sản toàn bộ quan chức cấp cao, làm giảm tham nhũng rõ rệt nhưng gây bất mãn trong bộ máy quan liêu cũ.",
+    "pcCost": 7,
+    "budgetCost": 5,
+    "upkeep": 0.5,
+    "baseLag": 2,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": [],
+    "excludes": ["jus_b2_t1", "jus_b2_t2", "jus_b2_t3"],
+    "minFunding": 80,
+    "effects": [
+      { "kind": "stat", "path": "macro.corruption", "delta": -6 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": 5 }
+    ],
+    "ongoing": [
+      { "kind": "stat", "path": "macro.corruption", "delta": -0.3 }
+    ],
+    "factionReactions": { "middleClass": 8, "bureaucracy": -10 }
+  },
+  {
+    "id": "jus_b1_t2",
+    "ministry": "justice",
+    "branch": 1,
+    "tier": 2,
+    "name": "Củng cố Tòa án Hiến pháp Độc lập",
+    "description": "Đảm bảo quyền tài phán độc lập cho [[toa_an_hien_phap|Tòa án Hiến pháp]], thúc đẩy mạnh FDI và Pháp quyền dù sắc lệnh hành pháp dễ bị kiểm tra chặt.",
+    "pcCost": 11,
+    "budgetCost": 8,
+    "upkeep": 1.0,
+    "baseLag": 3,
+    "sensitive": false,
+    "constitutional": true,
+    "requires": ["jus_b1_t1"],
+    "excludes": ["jus_b2_t1", "jus_b2_t2", "jus_b2_t3"],
+    "minFunding": 100,
+    "effects": [
+      { "kind": "stat", "path": "judiciary.courtIndependence", "delta": 14 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": 10 },
+      { "kind": "stat", "path": "macro.investmentSafety", "delta": 8 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "international": 10, "middleClass": 8, "oligarchs": 5 }
+  },
+  {
+    "id": "jus_b1_t3",
+    "ministry": "justice",
+    "branch": 1,
+    "tier": 3,
+    "name": "Luật Bảo vệ Người tố cáo & Chống tham nhũng",
+    "description": "Thiết lập cơ chế chống tham nhũng chuyên trách độc lập giúp triệt tiêu tham nhũng lớn, nhưng cần kiểm soát để tránh tâm lý sợ sai trong công vụ.",
+    "pcCost": 15,
+    "budgetCost": 12,
+    "upkeep": 1.5,
+    "baseLag": 3,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": ["jus_b1_t2"],
+    "excludes": ["jus_b2_t1", "jus_b2_t2", "jus_b2_t3"],
+    "minFunding": 115,
+    "effects": [
+      { "kind": "stat", "path": "macro.corruption", "delta": -10 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": 8 }
+    ],
+    "ongoing": [
+      { "kind": "stat", "path": "macro.corruption", "delta": -0.5 }
+    ],
+    "factionReactions": { "middleClass": 12, "international": 8, "bureaucracy": -8 }
+  },
+  {
+    "id": "jus_b2_t1",
+    "ministry": "justice",
+    "branch": 2,
+    "tier": 1,
+    "name": "Quyền Bổ nhiệm Thẩm phán Trực tiếp",
+    "description": "Chuyển quyền bổ nhiệm thẩm phán tối cao về cho nhánh hành pháp theo mô hình [[lawfare|Tư pháp Công cụ]], khóa hoàn toàn Trung tâm Tài chính Quốc tế.",
+    "pcCost": 8,
+    "budgetCost": 6,
+    "upkeep": 0.5,
+    "baseLag": 2,
+    "sensitive": true,
+    "constitutional": true,
+    "requires": [],
+    "excludes": ["jus_b1_t1", "jus_b1_t2", "jus_b1_t3", "fin_b1_t3"],
+    "minFunding": 80,
+    "effects": [
+      { "kind": "stat", "path": "judiciary.courtIndependence", "delta": -18 },
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -8 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "international": -10, "middleClass": -6, "bureaucracy": 4 }
+  },
+  {
+    "id": "jus_b2_t2",
+    "ministry": "justice",
+    "branch": 2,
+    "tier": 2,
+    "name": "Đạo luật An ninh Quốc gia Mở rộng",
+    "description": "Cho phép cơ quan công tố áp dụng biện pháp tố tụng đặc biệt đối với đối thủ chính trị, ổn định quyền lực nhưng gia tăng tham nhũng.",
+    "pcCost": 12,
+    "budgetCost": 9,
+    "upkeep": 1.2,
+    "baseLag": 2,
+    "sensitive": true,
+    "constitutional": true,
+    "requires": ["jus_b2_t1"],
+    "excludes": ["jus_b1_t1", "jus_b1_t2", "jus_b1_t3", "fin_b1_t3"],
+    "minFunding": 100,
+    "effects": [
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -10 },
+      { "kind": "stat", "path": "macro.corruption", "delta": 5 },
+      { "kind": "stat", "path": "macro.stability", "delta": 4 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "military": 6, "international": -12, "middleClass": -8 }
+  },
+  {
+    "id": "jus_b2_t3",
+    "ministry": "justice",
+    "branch": 2,
+    "tier": 3,
+    "name": "Sửa đổi Hiến pháp Bỏ giới hạn Nhiệm kỳ",
+    "description": "Loại bỏ hoàn toàn giới hạn nhiệm kỳ nguyên thủ, mở đường cầm quyền dài hạn nhưng kích hoạt phản ứng ngoại giao gay gắt.",
+    "pcCost": 20,
+    "budgetCost": 10,
+    "upkeep": 0.5,
+    "baseLag": 3,
+    "sensitive": true,
+    "constitutional": true,
+    "requires": ["jus_b2_t2"],
+    "excludes": ["jus_b1_t1", "jus_b1_t2", "jus_b1_t3", "fin_b1_t3"],
+    "minFunding": 115,
+    "effects": [
+      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -15 },
+      { "kind": "stat", "path": "core.diplomacy", "delta": -14 },
+      { "kind": "stat", "path": "macro.polarization", "delta": 12 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "international": -18, "middleClass": -12 }
+  },
+  {
+    "id": "for_b1_t1",
+    "ministry": "foreign",
+    "branch": 1,
+    "tier": 1,
+    "name": "Gia nhập Tổ chức Phi chính trị (FIFA/IOC/.xx)",
+    "description": "Theo đuổi ngoại giao văn hóa – kỹ thuật để từng bước đạt công nhận thực tế [[de_facto|De facto]] và kết nối cộng đồng quốc tế.",
+    "pcCost": 6,
+    "budgetCost": 6,
+    "upkeep": 0.8,
+    "baseLag": 2,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": [],
+    "excludes": ["for_b2_t1", "for_b2_t2", "for_b2_t3"],
+    "minFunding": 80,
+    "effects": [
+      { "kind": "stat", "path": "core.diplomacy", "delta": 7 },
+      { "kind": "stat", "path": "macro.nationalSpirit", "delta": 6 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "international": 8, "middleClass": 5 }
+  },
+  {
+    "id": "for_b1_t2",
+    "ministry": "foreign",
+    "branch": 1,
+    "tier": 2,
+    "name": "Đàm phán Kế thừa Nợ công & Ký FTA",
+    "description": "Chấp nhận [[ke_thua_quoc_gia|Kế thừa quốc gia]] một phần nghĩa vụ nợ để đổi lấy hiệp định thương mại tự do và tiến gần ngưỡng [[de_jure|De jure]].",
+    "pcCost": 11,
+    "budgetCost": 10,
+    "upkeep": 1.2,
+    "baseLag": 3,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": ["for_b1_t1"],
+    "excludes": ["for_b2_t1", "for_b2_t2", "for_b2_t3"],
+    "minFunding": 100,
+    "effects": [
+      { "kind": "stat", "path": "core.diplomacy", "delta": 10 },
+      { "kind": "debt", "pctGdp": 0.04 }
+    ],
+    "ongoing": [
+      { "kind": "gdpGrowth", "delta": 0.5 }
+    ],
+    "factionReactions": { "international": 12, "oligarchs": 8 }
+  },
+  {
+    "id": "for_b1_t3",
+    "ministry": "foreign",
+    "branch": 1,
+    "tier": 3,
+    "name": "Liên minh Quân sự & Ô An ninh Đa phương",
+    "description": "Gia nhập hiệp ước phòng thủ tập thể giúp tiết kiệm gánh nặng quốc phòng và răn đe xâm lược, nhưng ràng buộc nghĩa vụ tham chiến đồng minh.",
+    "pcCost": 15,
+    "budgetCost": 14,
+    "upkeep": 1.5,
+    "baseLag": 3,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": ["for_b1_t2"],
+    "excludes": ["for_b2_t1", "for_b2_t2", "for_b2_t3"],
+    "minFunding": 115,
+    "effects": [
+      { "kind": "stat", "path": "core.diplomacy", "delta": 10 },
+      { "kind": "stat", "path": "territory.land", "delta": 6 },
+      { "kind": "stat", "path": "security.military.combatPower", "delta": 10 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "international": 10, "military": 6 }
+  },
+  {
+    "id": "for_b2_t1",
+    "ministry": "foreign",
+    "branch": 2,
+    "tier": 1,
+    "name": "Chiến lược Ngoại giao Séc",
+    "description": "Triển khai [[ngoai_giao_sec|Ngoại giao Séc]]: sử dụng viện trợ trực tiếp để tranh thủ sự ủng hộ ngoại giao từ các đảo quốc và nước nhỏ.",
+    "pcCost": 6,
+    "budgetCost": 12,
+    "upkeep": 2.0,
+    "baseLag": 2,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": [],
+    "excludes": ["for_b1_t1", "for_b1_t2", "for_b1_t3"],
+    "minFunding": 80,
+    "effects": [
+      { "kind": "stat", "path": "core.diplomacy", "delta": 8 }
+    ],
+    "ongoing": [],
+    "factionReactions": { "international": 4, "middleClass": -3 }
+  },
+  {
+    "id": "for_b2_t2",
+    "ministry": "foreign",
+    "branch": 2,
+    "tier": 2,
+    "name": "Chính sách Cân bằng Nước lớn (Hedging)",
+    "description": "Thực thi [[hedging|Cân bằng Nước lớn]] không chọn bên tuyệt đối, khai thác viện trợ kinh tế từ cả các cường quốc cạnh tranh.",
+    "pcCost": 11,
+    "budgetCost": 8,
+    "upkeep": 1.0,
+    "baseLag": 2,
+    "sensitive": false,
+    "constitutional": false,
+    "requires": ["for_b2_t1"],
+    "excludes": ["for_b1_t1", "for_b1_t2", "for_b1_t3"],
+    "minFunding": 100,
+    "effects": [
+      { "kind": "stat", "path": "core.diplomacy", "delta": 6 },
+      { "kind": "treasury", "pctAnnualRevenue": 0.08 }
+    ],
+    "ongoing": [
+      { "kind": "treasury", "pctAnnualRevenue": 0.03 }
+    ],
+    "factionReactions": { "oligarchs": 6, "international": 4 }
+  },
+  {
+    "id": "for_b2_t3",
+    "ministry": "foreign",
+    "branch": 2,
+    "tier": 3,
+    "name": "Thỏa thuận Siêu cường Bảo trợ",
+    "description": "Nhượng quyền sử dụng căn cứ chiến lược để đổi lấy ô bảo trợ an ninh và viện trợ tài chính ổn định từ một siêu cường.",
+    "pcCost": 16,
+    "budgetCost": 8,
+    "upkeep": 1.0,
+    "baseLag": 3,
+    "sensitive": true,
+    "constitutional": false,
+    "requires": ["for_b2_t2"],
+    "excludes": ["for_b1_t1", "for_b1_t2", "for_b1_t3"],
+    "minFunding": 115,
+    "effects": [
+      { "kind": "stat", "path": "territory.land", "delta": 8 },
+      { "kind": "stat", "path": "macro.stability", "delta": 6 },
+      { "kind": "stat", "path": "macro.nationalSpirit", "delta": -8 }
+    ],
+    "ongoing": [
+      { "kind": "treasury", "pctAnnualRevenue": 0.05 }
+    ],
+    "factionReactions": { "military": 8, "middleClass": -6 }
+  }
+]

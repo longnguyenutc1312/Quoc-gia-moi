@@ -1,0 +1,112 @@
+import type {
+  Bureaucracy,
+  DerivedModifiers,
+  FiscalReport,
+  GameState,
+  MinistryId,
+} from '@/types';
+import { BALANCE } from '@/data/balance';
+import { MINISTRIES, POLICY_MAP } from '@/data';
+import { clamp, round1, round2 } from '@/engine/core/math';
+import { getAnnualInterestRate } from './debt';
+import { calculateTaxRevenue, type TaxRevenueResult } from './taxes';
+
+export type FundingTier = 'cut' | 'maintain' | 'invest';
+
+export function getFundingTier(pct: number): FundingTier {
+  if (pct < BALANCE.BUDGET_CUT_THRESHOLD) return 'cut';
+  if (pct > BALANCE.BUDGET_INVEST_THRESHOLD) return 'invest';
+  return 'maintain';
+}
+
+export function computePayrollShare(bureaucracy: Bureaucracy, corruption: number): number {
+  const patronageAdd = bureaucracy.recruitment === 'patronage' ? 14 : 0;
+  const sizeFactor = (bureaucracy.size - 40) * 0.35;
+  const corruptionFactor = corruption * 0.45;
+  const eGovReduction = bureaucracy.eGov ? 8 : 0;
+  return round1(clamp(22 + patronageAdd + sizeFactor + corruptionFactor - eGovReduction, 15, BALANCE.MAX_PAYROLL_SHARE));
+}
+
+export interface BudgetSummary {
+  taxResult: TaxRevenueResult;
+  report: FiscalReport;
+  totalRevenue: number;
+  totalSpending: number;
+  payrollShare: number;
+}
+
+export function calculateBudgetSummary(
+  state: GameState,
+  derived: DerivedModifiers,
+  printedThisTurn = 0,
+): BudgetSummary {
+  const taxResult = calculateTaxRevenue(state, derived);
+  const adminMult = clamp(derived.values.adminCostMult, 0.5, 2.0);
+  const coupProofDefenseMult =
+    state.security.military.doctrine === 'counterweightGuard' ||
+    state.security.military.doctrine === 'divideRule'
+      ? 2.0
+      : 1.0;
+
+  const ministrySpending = {} as Record<MinistryId, number>;
+  let ministryTotal = 0;
+
+  for (const meta of MINISTRIES) {
+    const pct = clamp(state.economy.budget[meta.id] ?? 100, 0, 150) / 100;
+    const defenseMult = meta.id === 'defense' ? coupProofDefenseMult : 1;
+    const cost = round2(meta.baseQuarterlyCost * pct * adminMult * defenseMult);
+    ministrySpending[meta.id] = cost;
+    ministryTotal += cost;
+  }
+
+  let policyUpkeep = 0;
+  for (const enacted of Object.values(state.policies.enacted)) {
+    if (!enacted.active) continue;
+    const node = POLICY_MAP[enacted.id];
+    if (node) policyUpkeep += node.upkeep;
+  }
+
+  const payrollShare = computePayrollShare(state.bureaucracy, state.macro.corruption);
+  // Chi thường xuyên (lương bộ máy + duy trì chính sách) tỷ lệ theo payrollShare
+  const payrollCost = round2(
+    (ministryTotal * (payrollShare / 100) * 0.55) + policyUpkeep,
+  );
+
+  const annualRate = getAnnualInterestRate(state.macro.creditRating, state.core.ruleOfLaw);
+  const quarterlyInterest = round2(
+    (state.macro.publicDebt * annualRate) / BALANCE.QUARTERS_PER_YEAR,
+  );
+
+  const rawSpending = ministryTotal + payrollCost + quarterlyInterest;
+  const corruptionLeak = round2(
+    rawSpending * (state.macro.corruption * BALANCE.CORRUPTION_LEAK_PER_POINT),
+  );
+  const totalSpending = round1(rawSpending + corruptionLeak);
+
+  const balance = round1(taxResult.totalRevenue - totalSpending);
+  const cashAfterBalance = state.resources.treasury + balance + printedThisTurn;
+  const borrowed = cashAfterBalance < 0 ? round1(Math.abs(cashAfterBalance)) : 0;
+
+  const report: FiscalReport = {
+    turn: state.calendar.turn,
+    revenue: taxResult.revenue,
+    lafferLoss: taxResult.lafferLoss,
+    corruptionLeak,
+    spending: {
+      ...ministrySpending,
+      payroll: payrollCost,
+      interest: quarterlyInterest,
+    },
+    balance,
+    borrowed,
+    printed: printedThisTurn,
+  };
+
+  return {
+    taxResult,
+    report,
+    totalRevenue: taxResult.totalRevenue,
+    totalSpending,
+    payrollShare,
+  };
+}

@@ -1,0 +1,104 @@
+Hệ thống "Di sản Hậu nhiệm kỳ" & Lịch sử viết lại (Legacy & Historiography) chính là "phần thưởng tinh thần" đắt giá nhất giúp trò chơi có giá trị chơi lại (replayability) cực cao. Thay vì chỉ hiện một bảng điểm khô khan khi hết game, hệ thống này sẽ đối chiếu giữa "Những gì bạn làm lúc cầm quyền" và "Hậu quả 30–50 năm sau" để phán xét bạn dưới góc nhìn của sử gia.
+Dưới đây là thiết kế chi tiết 4 cơ chế cốt lõi và bộ công thức chấm điểm Di sản (dạng Plain Text dễ copy vào .txt):
+
+1. Cơ chế "Bức Màn Thời Gian" (30-Year Fast-Forward Simulation)
+
+Khi bạn rời ghế (do hết nhiệm kỳ, nghỉ hưu, qua đời hoặc bị lật đổ), game sẽ chạy nhanh một đoạn mô phỏng ngầm 30 năm (120 Quý) tiếp theo dựa trên nền tảng mà bạn đã để lại:
+• Kích hoạt "Bom nổ chậm": Nếu lúc cầm quyền bạn vay nợ công 150% GDP để phát tiền lấy lòng dân, hoặc đốt tài nguyên và để tỷ lệ sinh tụt đáy, sử gia sẽ ghi nhận cuộc khủng hoảng vỡ nợ/già hóa dân số xảy ra ở năm thứ 10 sau khi bạn nghỉ hưu và đổ lỗi trực tiếp cho nhiệm kỳ của bạn.
+• Thu hoạch "Quả ngọt dài hạn": Ngược lại, nếu bạn chấp nhận bị chửi rủa trong nhiệm kỳ vì dồn tiền vào G_edu (Giáo dục), G_rd (Công nghệ lõi) và xây dựng Tòa án Hiến pháp độc lập, 30 năm sau đất nước hóa rồng \(\rightarrow \) Sử gia sẽ minh oan và tôn vinh bạn là "Người đặt nền móng vĩ đại".
+
+2. Ma trận Danh hiệu Sử học (Historical Archetypes)
+
+Hệ thống sẽ phân tích toàn bộ lịch sử hành động của bạn để gán cho bạn một Danh hiệu chính thức trong Sách Giáo khoa Lịch sử (kèm theo 12–16 danh hiệu ẩn để người chơi sưu tầm):
+
+Danh hiệu Lịch sử	Điều kiện kích hoạt (Hành vi lúc cầm quyền)	Nhận định trong Sách Giáo khoa (30 năm sau)
+Người Kiến Tạo Pháp Quyền	RoL > 85%, không dùng Thiết quân luật, tôn trọng phán quyết của Tòa án Hiến pháp.	"Ông/Bà đã đặt Hiến pháp lên trên quyền lực cá nhân, tạo ra một thể chế vững chắc tồn tại hàng thế kỷ."
+Kiến Trúc Sư Thần Kỳ Kinh Tế	GDP_ppp tăng gấp đôi, Core_Tech > 75, Gini < 38.	"Dưới sự chèo lái tài tình, quốc gia đã vượt qua bẫy thu nhập trung bình để vươn lên thành cường quốc công nghệ."
+Bạo Chúa Thực Dụng (Lý Quang Diệu style)	RoL < 40%, kiểm soát báo chí, đàn áp đối lập, NHƯNG Tham nhũng < 15% và GDP_ppp tăng cực mạnh.	"Một nhà độc tài khai sáng: bị chỉ trích vì bàn tay sắt, nhưng không ai có thể phủ nhận sự thịnh vượng mà ông/bà mang lại."
+Kẻ Dân Túy Phá Sản	Tăng G_welfare, in tiền/vay nợ vô tội vạ để giữ Lòng dân > 80%, để lại Debt/GDP > 140%.	"Được tung hô như vị cứu tinh lúc tại vị, nhưng thực chất đã bán rẻ tương lai của thế hệ sau để mua phiếu bầu."
+Cha Đẻ Lập Quốc (Newborn State)	Đưa quốc gia từ Unrecognized lên De jure (vào LHQ) và giữ vững toàn vẹn lãnh thổ.	"Từ đống tro tàn và sự cô lập, ông/bà đã khai sinh ra một quốc gia có chủ quyền trên bản đồ thế giới."
+Kẻ Đào Mồ Thể Chế	Sửa Hiến pháp cầm quyền trọn đời, tham nhũng > 70%, để đất nước rơi vào nội chiến hoặc vỡ nợ.	"Tên tuổi của ông/bà trở thành bài học cảnh tỉnh về sự tha hóa của quyền lực tuyệt đối."
+
+
+3. Hiệu ứng "Viết lại Lịch sử" (Historiography Bias)
+
+Đây là chi tiết cực kỳ tinh tế: Ai là người viết sách sử? Giọng văn và sự phán xét ở màn hình kết thúc sẽ thay đổi tùy thuộc vào ai nắm quyền sau khi bạn rời đi:
+• Nếu Phe của bạn hoặc Người kế nhiệm ôn hòa thắng cử: Sách sử viết theo hướng ca ngợi công lao, giảm nhẹ các bê bối tham nhũng hay đàn áp của bạn thành "những biện pháp bất đắc dĩ vì đại cục".
+• Nếu Phe Đối lập thắng cử hoặc bạn bị Lật đổ (Đảo chính / Cách mạng): Chính quyền mới sẽ viết lại lịch sử theo hướng bôi đen—mọi thành tựu kinh tế của bạn bị coi là "tăng trưởng ảo đánh đổi bằng môi trường và nợ nần", còn các sắc lệnh mạnh tay bị gọi là "tội ác chống lại nhân dân".
+• Nếu bạn bị Cấm vận hoặc Thua trận trước Nước ngoài: Lịch sử của bạn được viết bởi bên thắng cuộc với cái nhìn khắt khe nhất.
+
+4. Chế độ Kế thừa Ván sau (New Game+ / Dynasty Mode)
+
+Biến mỗi ván chơi thành một chương trong dòng chảy lịch sử liên tục của cùng một quốc gia:
+• Chuyển giao Thế hệ: Khi kết thúc nhiệm kỳ (hoặc bị lật đổ), bạn có thể bấm "Chơi tiếp với tư cách Người Kế Nhiệm (20 năm sau)" hoặc "Chơi với tư cách Lãnh đạo Phe Đối lập mới".
+• Thừa hưởng Bản đồ & Chỉ số thật: Bạn sẽ phải trực tiếp gánh chịu (hoặc tận hưởng) toàn bộ những gì chính bạn ở ván trước đã tạo ra—ví dụ: phải đi giải quyết quả bom già hóa dân số, trả món nợ công khổng lồ, hoặc tận dụng Lá chắn Silicon mà người tiền nhiệm đã dày công xây dựng.
+
+5. Công thức Chấm điểm Di sản & Mô phỏng Hậu nhiệm kỳ (Plain Text dễ copy vào .txt)
+
+text
+========================================================================
+MỞ RỘNG: HỆ THỐNG DI SẢN HẬU NHIỆM KỲ & VIẾT LẠI LỊCH SỬ (LEGACY SYSTEM)
+========================================================================
+
+1. BIẾN GHI NHẬN LÚC RỜI GHẾ (END-OF-TERM SNAPSHOT)
+------------------------------------------------------------------------
+- End_GDP_ppp  : GDP PPP bình quân đầu người lúc rời ghế
+- End_RoL      : Chỉ số Pháp quyền lúc rời ghế (0.0 - 1.0)
+- End_Debt_Rat : Tỷ lệ Nợ công / GDP lúc rời ghế
+- End_Tech     : Chỉ số Công nghệ lõi lúc rời ghế (0 - 100)
+- End_Edu      : Chất lượng nhân lực lúc rời ghế (0.0 - 1.0)
+- End_Dep_Rat  : Tỷ lệ phụ thuộc dân số lúc rời ghế
+- End_Corrupt  : Chỉ số Tham nhũng lúc rời ghế (0.0 - 1.0)
+- Exit_Type    : Cách rời ghế ("TERM_END" = Hết nhiệm kỳ hòa bình, 
+                               "LOST_ELECTION" = Thua bầu cử, 
+                               "COUP_OR_REVOLT" = Bị lật đổ)
+
+========================================================================
+2. MÔ PHỎNG NHANH 30 NĂM SAU (30-YEAR FAST-FORWARD)
+========================================================================
+* Điểm Nền tảng Dài hạn (Foundation_Score - từ -100 đến +100):
+  (Đo lường sức khỏe thực chất bạn để lại cho thế hệ sau)
+  Foundation_Score = 30.0 * (End_RoL - 0.5)
+                   + 0.40 * End_Tech
+                   + 25.0 * (End_Edu - 0.5)
+                   - 40.0 * max(0, End_Debt_Rat - 0.80)  (Bom nợ công)
+                   - 30.0 * max(0, End_Dep_Rat - 0.65)   (Bom già hóa dân số)
+                   - 35.0 * End_Corrupt                  (Di sản tham nhũng)
+
+* Kết cục Quốc gia 30 năm sau (Future_Outcome):
+  - Nếu Foundation_Score >= 40:
+      Future_Outcome = "GOLDEN_AGE" (Quốc gia hóa rồng, thịnh vượng bền vững)
+  - Nếu Foundation_Score >= 0 và < 40:
+      Future_Outcome = "STAGNATION" (Ổn định nhưng rơi vào bẫy thu nhập trung bình)
+  - Nếu Foundation_Score < 0:
+      Future_Outcome = "COLLAPSE"   (Khủng hoảng nợ, già hóa và suy thoái kéo dài)
+
+========================================================================
+3. HỆ SỐ BÓP MÉO LỊCH SỬ (HISTORIOGRAPHY BIAS)
+========================================================================
+* Xác định người viết sử (Historian_Bias):
+  - Nếu Exit_Type == "TERM_END" và Future_Outcome == "GOLDEN_AGE":
+      Bias = +1.25  (Tôn vinh như Anh hùng dân tộc / Người đặt nền móng)
+  - Nếu Exit_Type == "TERM_END" và Future_Outcome == "COLLAPSE":
+      Bias = -0.80  (Bị lịch sử xét lại, vạch trần các sai lầm ngắn hạn)
+  - Nếu Exit_Type == "LOST_ELECTION":
+      Bias = -0.30  (Phe đối lập cầm quyền viết sử khắt khe hơn)
+  - Nếu Exit_Type == "COUP_OR_REVOLT":
+      Bias = -1.50  (Chế độ mới bôi đen toàn bộ nhiệm kỳ của bạn)
+
+========================================================================
+4. TÍNH ĐIỂM DI SẢN CUỐI CÙNG (FINAL LEGACY SCORE)
+========================================================================
+  Raw_Legacy = (End_GDP_ppp * 0.5) + Foundation_Score + (Years_In_Power * 2.0)
+  
+  Nếu Bias >= 0:
+      Final_Legacy_Score = Raw_Legacy * Bias
+  Nếu Bias < 0:
+      Final_Legacy_Score = Raw_Legacy + (Bias * 30.0)
+
+* Mở khóa New Game+ (Chế độ Kế thừa):
+  - Lưu lại toàn bộ các biến End_* làm điều kiện khởi đầu (Initial State) 
+    cho ván chơi tiếp theo với mốc thời gian +20 năm.
+========================================================================
+Hãy thận trọng khi sử dụng mã.
+Vậy là chúng ta đã hoàn thiện từ A đến Z một bộ khung thiết kế cực kỳ đồ sộ, logic và giàu tính học thuật: từ 8 Trụ cột Thể chế, Chế độ Newborn State, 5 Chỉ số Cốt lõi, Kinh tế Vĩ mô & Công nghệ lõi, Nhân khẩu học, Chế độ Lưu vong cho đến Hệ thống Di sản.

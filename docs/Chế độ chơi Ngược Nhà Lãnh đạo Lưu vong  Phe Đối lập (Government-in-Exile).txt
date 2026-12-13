@@ -1,0 +1,109 @@
+Chế độ "Nhà Lãnh đạo Lưu vong / Phe Đối lập" (Government-in-Exile) là một cơ chế "Hồi sinh chiến thuật" (Second Wind) cực kỳ độc đáo. Thay vì kết thúc trò chơi một cách hụt hẫng khi bị đảo chính, bị Quốc gia cũ tái chiếm hoặc thua bầu cử, người chơi chuyển sang lối chơi chiến tranh bất đối xứng (Asymmetric Gameplay): từ người quản lý tài nguyên vĩ mô trở thành kẻ thao túng ngầm từ bên ngoài.
+Dưới đây là thiết kế chi tiết hệ thống, chỉ số và vòng lặp cho chế độ này:
+
+1. Điều kiện Kích hoạt & Bối cảnh Khởi đầu
+
+Chế độ này kích hoạt ngay khi bạn gặp một trong 3 kết cục thất bại:
+1. Bị Đảo chính quân sự (Chính quyền mới lên nắm quyền bằng vũ lực).
+2. Bị Quốc gia cũ tái chiếm (trong chế độ Newborn State).
+3. Thua bầu cử / Mất liên minh (Chuyển thành Lãnh đạo Phe Đối lập trong Quốc hội hoặc bị trục xuất ra nước ngoài).
+• Quy tắc "Tài sản tẩu tán" (Exile Inheritance): Tùy vào mức độ chuẩn bị của bạn trước khi sụp đổ (như việc có Đại sứ quán ở nước ngoài, Dự trữ vàng, hoặc Quỹ đen cá nhân), bạn sẽ mang theo được một lượng tiền mặt ban đầu (Exile_Fund) và giữ lại được một phần Công nhận De jure từ các nước đồng minh.
+
+2. Bộ 4 Chỉ số Mới (Thay thế 5 Chỉ số Cầm quyền)
+
+Khi không còn kiểm soát lãnh thổ trực tiếp, bảng điều khiển của bạn đổi sang 4 chỉ số sinh tồn đặc thù:
+1. Quỹ Lưu vong (Exile Fund): Tiền mặt ở nước ngoài để trả lương cho bộ máy lưu vong, mua chuộc quan chức trong nước và tài trợ truyền thông. Nguồn thu đến từ: Kiều hối của cộng đồng hải ngoại, Tài sản nhà nước ở nước ngoài chưa bị đóng băng, và Viện trợ từ Siêu cường bảo trợ.
+2. Tính Chính danh Quốc tế (Legitimacy): Cuộc chiến pháp lý giành ghế Đại sứ tại Liên Hợp Quốc và các tổ chức quốc tế. Nếu chỉ số này tụt về 0 (tức là thế giới quay sang công nhận chính quyền mới là hợp pháp), bạn chính thức Game Over.
+3. Mạng lưới Ngầm & Sức ảnh hưởng Nội địa (Underground Network): Số lượng tai mắt, công đoàn ngầm, sinh viên và quan chức cũ còn trung thành với bạn ở quê nhà.
+4. Chỉ số Bất ổn của Chính quyền Địch (Regime Instability): Thanh đo sai lầm của kẻ đang cầm quyền thay bạn (lạm phát, tham nhũng, đàn áp). Khi thanh này chạm 100%, thời cơ lật đổ chín muồi.
+
+3. Vòng lặp Hành động theo Quý (Exile Actions)
+
+Mỗi Quý, bạn phân bổ Quỹ Lưu vong và Vốn Chính trị vào 4 mặt trận chính:
+• Mặt trận Ngoại giao & Pháp lý (Giữ ghế De jure):
+	• Vận động hành lang LHQ: Ngăn không cho chính quyền mới chiếm ghế đại diện tại Liên Hợp Quốc và đóng băng tài sản dự trữ quốc gia (giống trường hợp của Venezuela hay Myanmar trong thực tế).
+	• Kiện tụng Quốc tế: Khởi kiện các tập đoàn nước ngoài làm ăn với chính quyền mới để cắt đứt nguồn thu ngoại tệ của họ.
+• Mặt trận Truyền thông & Chiến tranh Thông tin:
+	• Phát sóng Hải ngoại & Vượt tường lửa: Tuồn thông tin về bê bối tham nhũng của chính quyền mới vào trong nước, phá vỡ Bẫy Mù thông tin của họ.
+	• Kêu gọi Cấm vận Mục tiêu: Thuyết phục các siêu cường đóng băng tài sản của các tướng lĩnh/tài phiệt đã phản bội bạn.
+• Mặt trận Phá hoại Kinh tế & Gây bất ổn:
+	• Kích động Tổng đình công: Bơm tiền cho công đoàn ngầm làm tê liệt cảng biển, nhà máy, khiến kinh tế của chính quyền mới rơi vào đình trệ.
+	• Chiến dịch Tẩy chay Thuế / Chạy trốn vốn: Kêu gọi giới trí thức và doanh nghiệp rút vốn khỏi đất nước.
+• Mặt trận Kháng chiến Vũ trang (Tùy chọn Cực đoan):
+	• Tài trợ Du kích / Ly khai: Cung cấp vũ khí cho các nhóm nổi dậy ở vùng biên giới để làm suy yếu Kiểm soát hiệu quả của chính quyền mới. Rủi ro: Hành động này làm giảm mạnh Tính Chính danh Quốc tế (dễ bị quốc tế gắn mác khủng bố nếu gây thương vong dân thường).
+
+4. Ba Con đường Chiến thắng (Quay lại Ngai vàng)
+
+Để giành lại quyền lực và quay về màn hình điều hành quốc gia chính thức, bạn phải đạt được 1 trong 3 kịch bản:
+1. Cách mạng Nhung / Bất tuân Dân sự (Velvet Revolution):
+	• Điều kiện: Mạng lưới Ngầm > 75% + Bất ổn của Địch > 85%.
+	• Diễn biến: Toàn dân xuống đường biểu tình bất bạo động; quân đội của địch từ chối nổ súng đàn áp; bạn trở về nước trong sự chào đón của công chúng với chỉ số Lòng dân và Pháp quyền cực cao.
+2. Đảo chính Ngược / Nội gián (Counter-Coup):
+	• Điều kiện: Bạn mua chuộc thành công phe quân đội hoặc tình báo của chính quyền mới khi họ đang bị cấm vận nặng nề.
+	• Diễn biến: Lật đổ nhanh gọn, nhưng bạn trở lại nắm quyền với một bộ máy đầy rẫy phe phái và Tham nhũng cao.
+3. Hòa giải Dân tộc & Bầu cử Giám sát Quốc tế:
+	• Điều kiện: Tính Chính danh Quốc tế > 80% + Cả hai bên đều kiệt quệ.
+	• Diễn biến: Liên Hợp Quốc ép chính quyền mới ngồi vào bàn đàm phán lập Chính phủ Liên minh lâm thời và tổ chức bầu cử lại.
+
+5. Công thức Toán học cho Chế độ Lưu vong (Plain Text dễ copy vào .txt)
+
+Ẩn mã
+Tải biểu đồ xuống dưới dạng SVG (Đồ hoạ vectơ có thể mở rộng)
+ASCII
+========================================================================
+MỞ RỘNG: CHẾ ĐỘ CHƠI NGƯỢC - CHÍNH PHỦ LƯU VONG (GOVERNMENT-IN-EXILE)
+========================================================================
+
+1. BIẾN TRẠNG THÁI & ĐẦU VÀO CHẾ ĐỘ LƯU VONG
+------------------------------------------------------------------------
+Biến trạng thái Lưu vong:
+- Exile_Fund    : Quỹ tiền mặt ở nước ngoài (Tỷ USD)
+- Legitimacy    : Tính chính danh quốc tế (0.0 đến 100.0) -> Về 0 là Game Over
+- Network       : Sức mạnh mạng lưới ngầm trong nước (0.0 đến 100.0)
+- Enemy_Instab  : Mức độ bất ổn của chính quyền địch (0.0 đến 100.0)
+
+Biến phân bổ ngân sách Lưu vong mỗi Quý (Tổng <= Exile_Fund):
+- Spend_Dip     : Chi cho vận động ngoại giao giữ ghế LHQ
+- Spend_Media   : Chi cho truyền thông hải ngoại & vượt tường lửa
+- Spend_Sabotage: Chi cho đình công ngầm & phá hoại kinh tế địch
+- Spend_Rebel   : Chi tài trợ kháng chiến vũ trang (Rủi ro cao)
+
+========================================================================
+2. CẬP NHẬT CHỈ SỐ MỖI QUÝ (EXILE TURN LOGIC)
+========================================================================
+* Thu nhập thụ động từ Kiều hối & Tài sản hải ngoại (Exile_Income):
+  Exile_Income = 0.05 * Network + 0.03 * Legitimacy
+  Exile_Fund   = Exile_Fund + Exile_Income - (Spend_Dip + Spend_Media + Spend_Sabotage + Spend_Rebel)
+
+* Cập nhật Tính Chính danh Quốc tế (Legitimacy):
+  (Tự động giảm -2.0 mỗi Quý vì thời gian ủng hộ kẻ đang nắm thực quyền)
+  Delta_Legit = -2.0 
+              + 4.0 * Spend_Dip 
+              + 1.5 * Spend_Media 
+              - 5.0 * Spend_Rebel   (Tài trợ vũ trang làm mất điểm ngoại giao)
+  Legitimacy  = clamp(Legitimacy + Delta_Legit, 0.0, 100.0)
+
+* Cập nhật Mạng lưới Ngầm trong nước (Network):
+  Delta_Net = 3.0 * Spend_Media 
+            + 2.0 * Spend_Sabotage 
+            - 0.05 * (100 - Enemy_Instab)  (Địch càng ổn định, mạng lưới càng dễ bị bắt)
+  Network   = clamp(Network + Delta_Net, 0.0, 100.0)
+
+* Cập nhật Độ Bất ổn của Chính quyền Địch (Enemy_Instab):
+  Delta_Instab = 0.04 * Network * (Spend_Sabotage + Spend_Rebel) 
+               + 0.03 * Legitimacy   (Áp lực cấm vận quốc tế làm kinh tế địch suy yếu)
+               - 1.5                 (Khả năng tự ổn định của bộ máy địch)
+  Enemy_Instab = clamp(Enemy_Instab + Delta_Instab, 0.0, 100.0)
+
+========================================================================
+3. ĐIỀU KIỆN PHỤC QUỐC (WIN) & THẤT BẠI (GAME OVER)
+========================================================================
+- THẤT BẠI (Game Over): 
+  Legitimacy <= 0 (Thế giới công nhận chính quyền mới, bạn bị lãng quên)
+  HOẶC (Exile_Fund <= 0 và Network < 10) (Phá sản hoàn toàn).
+
+- PHỤC QUỐC THÀNH CÔNG (Quay lại chế độ Quản trị Quốc gia):
+  1) Cách mạng Nhung : Network >= 75 VÀ Enemy_Instab >= 85
+  2) Đảo chính Ngược : Enemy_Instab >= 90 VÀ Exile_Fund >= 5.0 (Mua chuộc tướng lĩnh)
+  3) Hòa giải Quốc tế: Legitimacy >= 80 VÀ Enemy_Instab >= 70
+========================================================================

@@ -1,0 +1,90 @@
+Chế độ "Chơi nối tiếp" (Dynasty / Legacy Chain) và "Đa cực / Bất đối xứng" (Asymmetric & Multipolar Scenarios) là lớp cơ chế giúp game thoát khỏi khuôn mẫu "khởi đầu từ con số 0" thông thường. Thay vì chơi trong một thế giới tĩnh, người chơi phải thích nghi với dòng chảy lịch sử liên tục hoặc sự dịch chuyển của trật tự thế giới.
+Dưới đây là thiết kế chi tiết 3 chế độ chơi mở rộng này cùng bộ công thức logic (dạng Plain Text dễ copy vào .txt):
+
+1. Chế độ "Chơi Nối Tiếp / Dòng Chảy Lịch Sử" (Dynasty & Legacy Chain)
+
+Thay vì kết thúc ván chơi sau 1–2 nhiệm kỳ, bạn điều hành cùng một quốc gia xuyên suốt nhiều thế hệ lãnh đạo (30 – 60 năm) với 2 lựa chọn tiếp nối:
+• Lựa chọn A: Chuyển giao Hòa bình (Người Kế Nhiệm): Sau khi nhân vật của bạn hết nhiệm kỳ (hoặc qua đời), bạn vào vai Tổng thống/Thủ tướng tiếp theo của cùng đảng hoặc phe đối lập thắng cử. Toàn bộ cơ sở hạ tầng, Core_Tech, nợ công, các hiệp ước và cả "quả bom già hóa dân số" từ đời trước đều được giữ nguyên.
+• Lựa chọn B: Cú Sốc Thay Đổi Chế Độ (Regime Shift): Nếu bạn bị lật đổ bằng Cách mạng hoặc Đảo chính, ván chơi không dừng lại mà nhảy cóc 5 năm sau—bạn vào vai nhà lãnh đạo của chính phe vừa lật đổ bạn, đối mặt với đống đổ nát kinh tế, các lệnh cấm vận quốc tế và tàn dư của chế độ cũ.
+
+2. Chế độ "Thế Giới Đa Cực & Dịch Chuyển Trật Tự" (Multipolar World Order)
+
+Trong chế độ này, môi trường quốc tế bên ngoài liên tục biến động theo chu kỳ, làm thay đổi trực tiếp trọng số (giá trị) của 5 chỉ số cốt lõi:
+• Thời kỳ Trật tự Pháp quyền (Rules-Based Order): Các định chế như LHQ, WTO, UNCLOS hoạt động mạnh. Chỉ số Pháp quyền (RoL) và Vị thế Quốc tế (Diplomacy) có sức mạnh tối đa—giúp hút FDI dễ dàng và ngăn chặn chiến tranh.
+• Thời kỳ Chiến tranh Lạnh Mới (Bipolar Cold War): Thế giới chia làm 2 khối siêu cường đối đầu gay gắt. Chính sách Ngoại giao cân bằng (Hedging) trở nên cực kỳ khó khăn; cả hai bên liên tục ép bạn chọn phe, đổi lấy viện trợ quân sự/kinh tế khổng lồ hoặc bị cấm vận.
+• Thời kỳ Vô Chính Phủ / Cường Quyền Bạo Lực (Multipolar Anarchy): Các tổ chức quốc tế tê liệt, luật pháp quốc tế bị phớt lờ. Lúc này, điểm Pháp quyền (RoL) giảm một nửa tác dụng bảo vệ; Toàn vẹn Lãnh thổ (Territory), Quân đội và An ninh Năng lượng trở thành yếu tố sinh tồn duy nhất.
+
+3. Bốn Kịch bản Bất đối xứng (Asymmetric Scenarios – Thử thách chuyên biệt)
+
+Mỗi kịch bản đặt người chơi vào một xuất phát điểm méo mó, ép phải dùng một chiến thuật đặc thù để lật ngược thế cờ:
+1. "Con Bệnh Của Khu Vực" (Sovereign Debt Crisis):
+	• Xuất phát điểm: Debt/GDP = 165%, Lạm phát = 45%, Tham nhũng = 75%, quỹ dự trữ bằng 0.
+	• Mục tiêu: Cứu quốc gia khỏi vỡ nợ trong vòng 12 Quý (3 năm) mà không để nổ ra bạo loạn lật đổ.
+2. "Lời Nguyền Vàng Đen" (The Rentier State):
+	• Xuất phát điểm: Res_Stock = 100 (mỏ dầu khổng lồ), Ngân sách ngập tiền, nhưng Core_Tech = 5, RoL = 25% và xã hội chia rẽ sâu sắc.
+	• Mục tiêu: Chuyển đổi thành công sang nền kinh tế công nghệ cao (Core_Tech > 65) trước khi trữ lượng tài nguyên cạn kiệt về 0 (dự kiến sau 24 Quý).
+3. "Tiền Đồn Giữa Hai Làn Đạn" (Buffer State):
+	• Xuất phát điểm: Một quốc gia nhỏ nằm kẹt giữa 2 siêu cường đang thù địch nhau; FDI phụ thuộc siêu cường A nhưng Energy_Import lại phụ thuộc 80% vào siêu cường B.
+	• Mục tiêu: Sống sót qua 20 Quý khủng hoảng địa chính trị mà không bị xâm lược, không bị biến thành nước chư hầu và giữ GDP tăng trưởng dương.
+4. "Cuộc Di Tản Khí Hậu" (Sinking Archipelago):
+	• Xuất phát điểm: Một đảo quốc đang bị nước biển dâng đe dọa trực tiếp (Climate_Risk = 75%), diện tích đất canh tác mất dần mỗi năm.
+	• Mục tiêu: Tích lũy đủ Ngân sách và Core_Tech để xây dựng hệ thống đê biển/đô thị nổi, hoặc dùng ngoại giao mua lại lãnh thổ/đặc khu từ nước láng giềng để di dời dân cư.
+
+4. Công thức Logic cho Trật tự Thế giới & Chơi Nối Tiếp (Plain Text dễ copy vào .txt)
+
+text
+========================================================================
+MỞ RỘNG: THẾ GIỚI ĐA CỰC, CHƠI NỐI TIẾP & KỊCH BẢN BẤT ĐỐI XỨNG
+========================================================================
+
+1. BIẾN TRẠNG THÁI TRẬT TỰ THẾ GIỚI (GLOBAL ORDER STATE)
+------------------------------------------------------------------------
+- World_Order : Trạng thái trật tự toàn cầu hiện tại:
+                1 = "RULES_BASED" (Trật tự pháp quyền đa phương)
+                2 = "COLD_WAR"    (Chiến tranh lạnh lưỡng cực)
+                3 = "ANARCHY"     (Đa cực hỗn loạn / Mạnh được yếu thua)
+- Tension_Glob: Mức độ căng thẳng địa chính trị toàn cầu (0.0 đến 100.0)
+- Hegemon_A   : Mức độ thiện cảm với Siêu cường A (-100 đến +100)
+- Hegemon_B   : Mức độ thiện cảm với Siêu cường B (-100 đến +100)
+
+========================================================================
+2. HỆ SỐ ĐIỀU CHỈNH THEO TRẬT TỰ THẾ GIỚI (ORDER MODIFIERS)
+========================================================================
+Mỗi Quý, World_Order sẽ thay đổi trọng số của các chỉ số quốc gia:
+
+* Nếu World_Order == "RULES_BASED":
+  - Hiệu quả hút FDI từ Pháp quyền (RoL) : x1.5 lần
+  - Chi phí mua vũ khí & duy trì quân đội: x1.2 lần (Bị dư luận quốc tế phản đối)
+  - Thiệt hại nếu vi phạm UNCLOS / Nhân quyền: x1.5 lần
+
+* Nếu World_Order == "COLD_WAR":
+  - Phạt đi dây trung lập (Hedging Penalty):
+    Nếu abs(Hegemon_A - Hegemon_B) < 20 (Cố làm bạn với cả hai):
+        Hegemon_A = Hegemon_A - 2.0
+        Hegemon_B = Hegemon_B - 2.0
+  - Thưởng chọn phe (Alignment Bonus):
+    Nếu Hegemon_A > 70 -> Nhận viện trợ Quân sự & Kinh tế mỗi Quý (+3% GDP_nom),
+    NHƯNG bị Siêu cường B cấm vận thương mại.
+
+* Nếu World_Order == "ANARCHY":
+  - Hiệu quả bảo vệ của Pháp quyền (RoL)   : x0.4 lần (Luật quốc tế mất hiệu lực)
+  - Nguy cơ bị xâm lược / xâm phạm EEZ    : x2.0 lần
+  - Lợi ích từ Công nghệ lõi (Core_Tech)  : x1.5 lần (Tự chủ chuỗi cung ứng là vua)
+
+========================================================================
+3. LOGIC CHUYỂN GIAO THẾ HỆ (DYNASTY / LEGACY CHAIN)
+========================================================================
+Khi kết thúc 1 Nhiệm kỳ (hoặc bị lật đổ) và người chơi chọn "Chơi nối tiếp":
+
+* Bước 1: Tính điểm Di sản của Lãnh đạo cũ (Final_Legacy_Score).
+* Bước 2: Đóng băng và chuyển giao State sang Lãnh đạo mới (T_new = T_old + 1):
+  - Giữ nguyên: GDP_nom, GDP_ppp, Debt, Core_Tech, Res_Stock, Climate_Risk,
+                Pop_Young, Pop_Work, Pop_Old, World_Order.
+  - Đặt lại (Reset) cho nhân vật mới:
+    + Vốn chính trị (PC) = 50.0
+    + Lòng dân (Pop)     = 60.0 (Hiệu ứng "tuần trăng mật" của lãnh đạo mới)
+    + Nội các (Cabinet)  = Sinh ngẫu nhiên 5 Bộ trưởng mới theo phe thắng cử.
+  - Thừa hưởng "Di sản Nợ & Lời nguyền":
+    + Nếu Debt / GDP_nom > 1.0 -> Lãnh đạo mới khởi đầu với Debuff "Gánh nặng Nợ cũ".
+    + Nếu Core_Tech > 75       -> Lãnh đạo mới khởi đầu với Buff "Lá chắn Silicon".
+========================================================================

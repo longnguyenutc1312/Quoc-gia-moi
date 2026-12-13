@@ -1,6 +1,7 @@
 import { create } from 'zustand';
+import type { Effect } from '@/types';
 
-export type DeskTab = 'urgent' | 'memos' | 'bills';
+export type DeskTab = 'urgent' | 'economy' | 'policies';
 export type MobileTab = 'map' | 'desk' | 'institutions';
 export type StampVariant = 'red' | 'blue';
 
@@ -16,12 +17,17 @@ interface UiStoreState {
   activeStamp: ActiveStamp | null;
   soundEnabled: boolean;
   selectedRegionId: string;
+  hoveredOptionEffects: Effect[] | null;
+  annualReportTurn: number | null;
   setDeskTab: (tab: DeskTab) => void;
   setMobileTab: (tab: MobileTab) => void;
   triggerStamp: (text: string, variant?: StampVariant, durationMs?: number) => void;
   clearStamp: () => void;
   toggleSound: () => void;
   setSelectedRegionId: (id: string) => void;
+  setHoveredOptionEffects: (effects: Effect[] | null) => void;
+  openAnnualReport: (turn: number) => void;
+  closeAnnualReport: () => void;
 }
 
 let stampSeq = 0;
@@ -32,6 +38,8 @@ export const useUiStore = create<UiStoreState>((set) => ({
   activeStamp: null,
   soundEnabled: true,
   selectedRegionId: 'capitalRegion',
+  hoveredOptionEffects: null,
+  annualReportTurn: null,
 
   setDeskTab: (deskTab) => set({ deskTab }),
   setMobileTab: (mobileTab) => set({ mobileTab }),
@@ -50,4 +58,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   clearStamp: () => set({ activeStamp: null }),
   toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
   setSelectedRegionId: (selectedRegionId) => set({ selectedRegionId }),
+  setHoveredOptionEffects: (hoveredOptionEffects) => set({ hoveredOptionEffects }),
+  openAnnualReport: (annualReportTurn) => set({ annualReportTurn }),
+  closeAnnualReport: () => set({ annualReportTurn: null }),
 }));

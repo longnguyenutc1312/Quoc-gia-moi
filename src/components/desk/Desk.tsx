@@ -1,12 +1,45 @@
-import { AlertCircle, Briefcase, Scale } from 'lucide-react';
+import { AlertCircle, ArrowRightCircle, Coins, GitBranch } from 'lucide-react';
+import { toast } from 'sonner';
+import { useGameStore } from '@/store/useGameStore';
 import { useUiStore, type DeskTab } from '@/store/useUiStore';
+import { usePreviewImpact } from '@/hooks/usePreviewImpact';
+import { formatBillion } from '@/lib/format';
+import { playStampSound } from '@/lib/sound';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Card, CardContent } from '@/components/ui/card';
+import { AnnualReport } from './AnnualReport';
 import { BriefingReport } from './BriefingReport';
+import { BudgetPanel } from './BudgetPanel';
+import { ConflictMemo } from './ConflictMemo';
+import { PolicyTree } from './PolicyTree';
+import { TaxPanel } from './TaxPanel';
 
 export function Desk() {
+  const game = useGameStore((s) => s.game);
+  const endTurn = useGameStore((s) => s.endTurn);
   const deskTab = useUiStore((s) => s.deskTab);
   const setDeskTab = useUiStore((s) => s.setDeskTab);
+  const soundEnabled = useUiStore((s) => s.soundEnabled);
+  const triggerStamp = useUiStore((s) => s.triggerStamp);
+  const openAnnualReport = useUiStore((s) => s.openAnnualReport);
+  const { coreDeltas, macroDeltas, pendingChanges } = usePreviewImpact();
+
+  if (!game) return null;
+
+  const pendingMemosCount = game.events.hand.length;
+  const activePoliciesCount = Object.values(game.policies.enacted).filter((p) => p.active).length;
+
+  const handleEndTurn = () => {
+    const { completedYear } = endTurn();
+    if (soundEnabled) playStampSound();
+    triggerStamp('KẾT THÚC QUÝ', 'blue', 700);
+    if (completedYear !== null) {
+      openAnnualReport(completedYear);
+    } else {
+      toast.info('Đã hoàn tất quyết toán Quý.');
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -14,48 +47,79 @@ export function Desk() {
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="urgent" className="gap-1.5">
             <AlertCircle className="h-3.5 w-3.5" />
-            Hồ sơ Khẩn
+            <span className="truncate">Hồ sơ &amp; Tờ trình</span>
+            {pendingMemosCount > 0 && (
+              <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
+                {pendingMemosCount}
+              </Badge>
+            )}
           </TabsTrigger>
-          <TabsTrigger value="memos" className="gap-1.5">
-            <Briefcase className="h-3.5 w-3.5" />
-            Tờ trình Nội các
+          <TabsTrigger value="economy" className="gap-1.5">
+            <Coins className="h-3.5 w-3.5" />
+            <span className="truncate">Thuế &amp; Ngân sách</span>
+            {pendingChanges.length > 0 && (
+              <Badge variant="warning" className="ml-0.5 h-4 px-1 text-[10px]">
+                {pendingChanges.length}
+              </Badge>
+            )}
           </TabsTrigger>
-          <TabsTrigger value="bills" className="gap-1.5">
-            <Scale className="h-3.5 w-3.5" />
-            Dự luật
+          <TabsTrigger value="policies" className="gap-1.5">
+            <GitBranch className="h-3.5 w-3.5" />
+            <span className="truncate">Cây Chính sách</span>
+            <Badge variant="outline" className="ml-0.5 h-4 px-1 text-[10px]">
+              {activePoliciesCount}/30
+            </Badge>
           </TabsTrigger>
         </TabsList>
 
         <TabsContent value="urgent" className="space-y-4">
+          <ConflictMemo />
           <BriefingReport />
         </TabsContent>
 
-        <TabsContent value="memos">
-          <Card className="border-dossier-border bg-dossier">
-            <CardContent className="p-6 text-center space-y-2">
-              <div className="font-serif text-base font-bold">
-                Kệ Tờ trình Nội các &amp; Ngân sách
-              </div>
-              <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
-                Thanh trượt 4 loại thuế, phân bổ ngân sách 5 Bộ ngành, Cây Chính sách 30 ô và Tờ
-                trình Xung đột Song trùng / Ngành dọc sẽ được mở khóa ở Phase 2.
-              </p>
-            </CardContent>
-          </Card>
+        <TabsContent value="economy" className="space-y-4">
+          <TaxPanel />
+          <BudgetPanel />
         </TabsContent>
 
-        <TabsContent value="bills">
-          <Card className="border-dossier-border bg-dossier">
-            <CardContent className="p-6 text-center space-y-2">
-              <div className="font-serif text-base font-bold">Nghị trường &amp; Bảo hiến</div>
-              <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
-                Quy trình vận động dự luật qua Quốc hội, kiểm tra Vi hiến của Tòa án và Đóng khung
-                Truyền thông sẽ được kích hoạt ở Phase 3.
-              </p>
-            </CardContent>
-          </Card>
+        <TabsContent value="policies" className="space-y-4">
+          <PolicyTree />
         </TabsContent>
       </Tabs>
+
+      {/* Thanh tổng hợp thay đổi chờ áp dụng & Nút Kết thúc Quý */}
+      <div className="rounded-lg border bg-card p-3.5 shadow-sm space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="text-xs font-semibold">
+            Dự báo khi Kết thúc Quý:
+            <span className="ml-2 text-muted-foreground font-normal">
+              Quỹ {macroDeltas.treasury >= 0 ? '+' : ''}
+              {formatBillion(macroDeltas.treasury)} • Lòng dân {coreDeltas.population >= 0 ? '+' : ''}
+              {coreDeltas.population} • Pháp quyền {coreDeltas.ruleOfLaw >= 0 ? '+' : ''}
+              {coreDeltas.ruleOfLaw} • Lãnh thổ {coreDeltas.territory >= 0 ? '+' : ''}
+              {coreDeltas.territory} • Quốc tế {coreDeltas.diplomacy >= 0 ? '+' : ''}
+              {coreDeltas.diplomacy}
+            </span>
+          </div>
+          <Button onClick={handleEndTurn} size="default" className="gap-2 font-serif shrink-0">
+            Kết thúc Quý
+            <ArrowRightCircle className="h-4 w-4" />
+          </Button>
+        </div>
+
+        {pendingChanges.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t text-[11px]">
+            <span className="text-muted-foreground font-medium">Chờ áp dụng:</span>
+            {pendingChanges.map((item) => (
+              <Badge key={item.label} variant="secondary" className="text-[10px]">
+                {item.label}: {item.from} → {item.to}
+              </Badge>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <AnnualReport />
     </div>
   );
 }
