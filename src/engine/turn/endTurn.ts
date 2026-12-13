@@ -27,6 +27,7 @@ import { tickPolice } from '@/engine/security/police';
 import { tickWar } from '@/engine/security/war';
 import { refreshCoreStats } from '@/engine/stats/coreStats';
 import { applyMinistryAndMacroDrift } from '@/engine/stats/drift';
+import { tickMotherState } from '@/engine/newborn/motherState';
 import { checkOutcome } from '@/engine/victory';
 
 /**
@@ -99,7 +100,15 @@ export function endTurn(state: GameState): GameState {
 
   next = tickRelations(next);
   next = tickSanctions(next);
-  next.diplomacy.recognitionLevel = recomputeRecognitionLevel(next);
+
+  let reannexed = false;
+  if (next.newborn) {
+    const nbRes = tickMotherState(next);
+    next = nbRes.state;
+    reannexed = nbRes.reannexed;
+  } else {
+    next.diplomacy.recognitionLevel = recomputeRecognitionLevel(next);
+  }
 
   next.core = refreshCoreStats(next.core, next.population, next.territory);
 
@@ -144,6 +153,7 @@ export function endTurn(state: GameState): GameState {
     playerLostElection,
     coupTriggered: milRes.coupTriggered,
     deepStateCoup: intelRes.deepStateCoup,
+    reannexed,
   });
   if (outcome) {
     next.outcome = outcome;

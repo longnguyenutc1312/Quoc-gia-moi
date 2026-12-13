@@ -1,0 +1,358 @@
+[
+  {
+    "id": "nb_swift_isolation",
+    "deck": "newborn",
+    "title": "Cô lập SWIFT & Hộ chiếu không giá trị",
+    "dossierPrefix": "ĐL-KT",
+    "body": "Vì chưa đạt công nhận [[de_jure|De jure]] đầy đủ, các ngân hàng thương mại bị ngắt khỏi hệ thống thanh toán SWIFT và hộ chiếu quốc gia bị từ chối tại nhiều sân bay quốc tế. Bộ Tài chính đề xuất mở kênh Kinh tế xám để duy trì ngoại tệ.",
+    "conditions": [
+      { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
+    ],
+    "weight": 11,
+    "cooldown": 8,
+    "once": true,
+    "options": [
+      {
+        "id": "open_gray_channels",
+        "label": "Mở công ty bình phong & kênh Kinh tế xám",
+        "tag": "pragmatic",
+        "description": "Thu ngoại tệ qua trung gian nước thứ ba để nuôi bộ máy, nhưng làm tăng tham nhũng và xói mòn pháp quyền.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 10 },
+          { "kind": "flag", "flag": "grayEconomyActive", "value": true },
+          { "kind": "stat", "path": "macro.corruption", "delta": 6 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "strict_compliance",
+        "label": "Từ chối Kinh tế xám, giữ chuẩn minh bạch ngân hàng",
+        "tag": "lawful",
+        "description": "Chấp nhận thiếu hụt thanh khoản ngắn hạn để tích lũy uy tín pháp lý cho hồ sơ công nhận chính thức.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 5 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "nb_austrava_ultimatum",
+    "deck": "newborn",
+    "title": "Tối hậu thư Nợ công & Đại sứ quán từ Austrava",
+    "dossierPrefix": "ĐL-KT",
+    "body": "Cộng hòa Liên hiệp Austrava gửi công hàm yêu cầu quốc gia mới phải gánh một phần nợ công cũ theo nguyên tắc [[ke_thua_quoc_gia|Kế thừa quốc gia]], đổi lại họ mới bàn giao đại sứ quán ở nước ngoài và mở hành lang xuất khẩu.",
+    "conditions": [
+      { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
+    ],
+    "weight": 11,
+    "cooldown": 10,
+    "once": true,
+    "options": [
+      {
+        "id": "accept_fair_debt",
+        "label": "Chấp nhận chia sẻ 30% nợ công theo Công ước Viên",
+        "tag": "lawful",
+        "description": "Gánh thêm nợ nhưng giữ được đường xuất khẩu và thiện chí quốc tế.",
+        "effects": [
+          { "kind": "debt", "pctGdp": 6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 7 },
+          { "kind": "gdpGrowth", "delta": 0.4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "reject_odious_debt",
+        "label": "Tuyên bố 'Nợ xấu của chế độ cũ', từ chối trả",
+        "tag": "hardline",
+        "description": "Dân chúng hoan nghênh nhưng Austrava phong tỏa tài sản hải ngoại và gia tăng thù địch.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 6 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -6 },
+          { "kind": "gdpGrowth", "delta": -0.5 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "nb_hallstein_blockade",
+    "deck": "newborn",
+    "title": "Áp lực Học thuyết Hallstein từ Quốc gia cũ",
+    "dossierPrefix": "ĐL-NG",
+    "body": "Austrava kích hoạt [[hoc_thuyet_hallstein|Học thuyết Hallstein]], đe dọa cắt đứt quan hệ ngoại giao và trừng phạt thương mại với bất kỳ quốc gia nào thiết lập đại sứ quán với nước bạn.",
+    "conditions": [
+      { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
+    ],
+    "weight": 10,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "checkbook_counter",
+        "label": "Tung gói Ngoại giao Séc tới các nước vừa và nhỏ",
+        "tag": "pragmatic",
+        "description": "Dùng [[ngoai_giao_sec|Ngoại giao Séc]] và viện trợ kỹ thuật để phá thế bao vây đơn phương.",
+        "cost": { "politicalCapital": 4, "pctAnnualRevenue": 7 },
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 8 },
+          { "kind": "relation", "nation": "taldor", "delta": 14, "recognition": "deFacto" }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "hedging_quiet",
+        "label": "Chuyển sang kênh tiếp xúc không chính thức",
+        "tag": "concession",
+        "description": "Tránh đối đầu trực diện, duy trì thương mại thông qua văn phòng đại diện kinh tế.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -4 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "nb_founders_paradox",
+    "deck": "newborn",
+    "title": "Nghịch lý Người lập quốc: Dân quân cát cứ",
+    "dossierPrefix": "ĐL-AN",
+    "body": "Các nhóm dân quân từng góp công giành độc lập nay từ chối giải giáp và tự thu thuế tại địa phương, đe dọa tiêu chí Chính quyền kiểm soát hiệu quả trong [[montevideo_1933|Công ước Montevideo 1933]].",
+    "conditions": [
+      { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
+    ],
+    "weight": 11,
+    "cooldown": 7,
+    "once": false,
+    "options": [
+      {
+        "id": "iron_fist_disarm",
+        "label": "Ban bố lệnh tước vũ khí bằng bàn tay sắt",
+        "tag": "hardline",
+        "description": "Khôi phục kiểm soát lãnh thổ nhanh chóng nhưng bị quốc tế chỉ trích nặng về nhân quyền.",
+        "effects": [
+          { "kind": "stat", "path": "territory.land", "delta": 8 },
+          { "kind": "stat", "path": "macro.stability", "delta": 6 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "integrate_amnesty",
+        "label": "Đàm phán ân xá & sáp nhập vào Quân đội chính quy",
+        "tag": "lawful",
+        "description": "Giữ hình ảnh dân chủ và pháp quyền nhưng tốn ngân sách giải ngũ và dễ phát sinh tham nhũng.",
+        "cost": { "pctAnnualRevenue": 6 },
+        "effects": [
+          { "kind": "stat", "path": "territory.land", "delta": 4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 4 },
+          { "kind": "stat", "path": "macro.corruption", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "nb_citizenship_fifth_column",
+    "deck": "newborn",
+    "title": "Bài toán Quốc tịch & Nỗi lo 'Cột thứ năm'",
+    "dossierPrefix": "ĐL-HP",
+    "body": "Hàng trăm nghìn cư dân mang sắc tộc của Quốc gia cũ đang sinh sống tại vùng biên giới. Nếu gạt họ ra ngoài, số [[nguoi_khong_quoc_tich|Người không quốc tịch]] sẽ tăng vọt; nếu cấp quốc tịch toàn bộ, an ninh lo ngại lực lượng nội gián.",
+    "conditions": [
+      { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
+    ],
+    "weight": 10,
+    "cooldown": 10,
+    "once": true,
+    "options": [
+      {
+        "id": "adopt_zero_option",
+        "label": "Áp dụng 'Zero Option' — Cấp quốc tịch cho mọi cư dân",
+        "tag": "lawful",
+        "description": "Được các nước dân chủ đánh giá rất cao về nhân quyền, nhưng gia tăng áp suất an ninh ngầm.",
+        "effects": [
+          { "kind": "popGroup", "id": "citizens", "satisfaction": 6, "sizePct": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 7 },
+          { "kind": "stat", "path": "hidden.undergroundPressure", "delta": 6 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "adopt_screening",
+        "label": "Áp dụng Sàng lọc ngôn ngữ & trung thành",
+        "tag": "hardline",
+        "description": "Củng cố nội bộ thuần nhất nhưng bị chỉ trích quốc tế và tạo cớ cho Austrava can thiệp.",
+        "effects": [
+          { "kind": "popGroup", "id": "stateless", "satisfaction": -12, "sizePct": 12 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -6 }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "nb_soft_diplomacy_fifa",
+    "deck": "newborn",
+    "title": "Ngoại giao Đường vòng: Cánh cửa FIFA & Olympic",
+    "dossierPrefix": "ĐL-NG",
+    "body": "Khi cửa vào Liên Hợp Quốc bị kẹt bởi quyền phủ quyết, Bộ Ngoại giao đề xuất chiến thuật 'tằm ăn dâu': vận động gia nhập FIFA và Ủy ban Olympic để nâng vị thế [[ad_hoc|Ad hoc]] lên [[de_facto|De facto]].",
+    "conditions": [
+      { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
+    ],
+    "weight": 9,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "fund_sports_bid",
+        "label": "Cấp ngân sách cho chiến dịch vận động FIFA / IOC",
+        "tag": "pragmatic",
+        "description": "Đưa lá cờ quốc gia xuất hiện trên trường quốc tế, nâng mạnh tinh thần dân tộc và uy tín.",
+        "cost": { "politicalCapital": 4, "pctAnnualRevenue": 5 },
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 8 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 6 },
+          { "kind": "stat", "path": "macro.approval", "delta": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "save_for_economy",
+        "label": "Ưu tiên ngân sách cho hạ tầng thiết yếu trong nước",
+        "tag": "concession",
+        "description": "Giữ tiền mặt cho an sinh và kinh tế thay vì chi cho ngoại giao biểu tượng.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -2 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "nb_patron_base_demand",
+    "deck": "newborn",
+    "title": "Siêu cường Bảo trợ đòi Căn cứ Quân sự",
+    "dossierPrefix": "ĐL-AN",
+    "body": "Siêu cường sẵn sàng bảo vệ an ninh trước nguy cơ tái chiếm từ Austrava, nhưng yêu cầu đặc quyền đặt căn cứ quân sự và ưu đãi khai thác tài nguyên. Liệu bạn có chấp nhận rủi ro lệ thuộc như quốc gia chư hầu?",
+    "conditions": [
+      { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
+    ],
+    "weight": 9,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "grant_base_lease",
+        "label": "Ký thỏa thuận cho thuê căn cứ chiến lược",
+        "tag": "concession",
+        "description": "Đổi lấy lá chắn an ninh vững chắc và viện trợ, nhưng làm suy giảm tự chủ quốc gia.",
+        "effects": [
+          { "kind": "relation", "nation": "valeria", "delta": 16, "recognition": "deFacto" },
+          { "kind": "treasury", "pctAnnualRevenue": 8 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -7 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -3 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "preserve_sovereignty",
+        "label": "Từ chối căn cứ ngoại quốc, chỉ hợp tác thương mại",
+        "tag": "lawful",
+        "description": "Bảo toàn chủ quyền tuyệt đối theo [[quyen_tu_quyet|Quyền tự quyết]] nhưng tự gánh chi phí quốc phòng.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 7 },
+          { "kind": "relation", "nation": "valeria", "delta": -6 },
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "nb_currency_shock",
+    "deck": "newborn",
+    "title": "Cú sốc Tiền tệ & Thanh khoản Hậu Ly khai",
+    "dossierPrefix": "ĐL-KT",
+    "body": "Hệ thống ngân hàng đối mặt biến động tỷ giá dữ dội khi tách khỏi ngân hàng trung ương cũ. Nếu không ổn định kịp thời, nguy cơ [[sieu_lam_phat|Siêu lạm phát]] có thể làm sụp đổ niềm tin vào nhà nước non trẻ.",
+    "conditions": [
+      { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
+    ],
+    "weight": 9,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "peg_reserve_defend",
+        "label": "Chi dự trữ ngoại hối để neo giữ tỷ giá",
+        "tag": "pragmatic",
+        "description": "Ổn định giá cả và lạm phát ngay lập tức nhưng tiêu tốn một phần ngân khố.",
+        "cost": { "pctAnnualRevenue": 8 },
+        "effects": [
+          { "kind": "stat", "path": "macro.inflation", "delta": -2.5 },
+          { "kind": "stat", "path": "macro.stability", "delta": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "impose_capital_controls",
+        "label": "Áp đặt kiểm soát vốn & hạn mức rút ngoại tệ",
+        "tag": "hardline",
+        "description": "Giữ ngân khố nhưng làm nhà đầu tư lo ngại và tăng nguy cơ [[chay_mau_von|Chảy máu vốn]].",
+        "effects": [
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -8 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 },
+          { "kind": "stat", "path": "macro.inflation", "delta": -1.0 }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "nb_un_veto_lobby",
+    "deck": "newborn",
+    "title": "Vận động Hành lang tại Hội đồng Bảo an LHQ",
+    "dossierPrefix": "ĐL-NG",
+    "body": "Đơn xin gia nhập Liên Hợp Quốc để hoàn tất tư cách [[de_jure|De jure]] chuẩn bị được đưa ra biểu quyết. Cần giải tỏa sức ép phủ quyết bằng nhượng bộ ngoại giao hoặc cam kết nhân quyền.",
+    "conditions": [
+      { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
+    ],
+    "weight": 8,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "human_rights_charter",
+        "label": "Ký Công ước Nhân quyền & cam kết bảo vệ thiểu số",
+        "tag": "lawful",
+        "description": "Thuyết phục các thành viên dân chủ ủng hộ lá phiếu vào LHQ.",
+        "cost": { "politicalCapital": 6 },
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 5 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 7 },
+          { "kind": "relation", "nation": "allDemocracies", "delta": 10 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "trade_concession_veto",
+        "label": "Đề nghị gói ưu đãi thương mại cho nước nắm quyền Veto",
+        "tag": "pragmatic",
+        "description": "Dùng lợi ích kinh tế trực tiếp để đổi lấy phiếu trắng hoặc phiếu thuận.",
+        "cost": { "pctAnnualRevenue": 7 },
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 6 },
+          { "kind": "relation", "nation": "korsakov", "delta": 12 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  }
+]

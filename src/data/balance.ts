@@ -5,10 +5,10 @@ export const BALANCE = {
   QUARTERS_PER_YEAR: 4,
 
   // Chỉ số khởi tạo chuẩn
-  STARTING_TREASURY: 120, // tỷ
-  STARTING_ANNUAL_REVENUE: 160, // tỷ/năm
+  STARTING_TREASURY: 145, // tỷ
+  STARTING_ANNUAL_REVENUE: 165, // tỷ/năm
   STARTING_GDP: 1000, // tỷ/năm
-  STARTING_GDP_GROWTH: 3.2, // %/năm
+  STARTING_GDP_GROWTH: 2.2, // %/năm
   STARTING_INFLATION: 3.0, // %
   STARTING_PUBLIC_DEBT: 320, // tỷ
   STARTING_POLITICAL_CAPITAL: 25,
@@ -33,10 +33,10 @@ export const BALANCE = {
 
   // Kinh tế & Thuế khóa (Phase 2)
   TAX_BASE_SHARE: {
-    corporate: 0.26,
-    income: 0.24,
-    vat: 0.38,
-    property: 0.22,
+    corporate: 0.19,
+    income: 0.17,
+    vat: 0.28,
+    property: 0.15,
   },
   LAFFER_THRESHOLD: 0.25,
   LAFFER_COEFF: 7.02,

@@ -3,27 +3,48 @@ import { NATIONS } from '@/data/nations';
 import { ORGANIZATIONS } from '@/data/organizations';
 import { clamp, round1 } from '@/engine/core/math';
 
+import { NEWBORN_SCENARIO_MAP } from '@/data/scenarios';
+
 export function createInitialDiplomacyState(setup: NationSetup): DiplomacyState {
   const isNewborn = setup.gameMode === 'newborn';
-  const recognitionLevel: RecognitionLevel = !isNewborn
-    ? 'deJure'
-    : setup.scenario === 'namelessIsland'
-      ? 'adHoc'
-      : 'deFacto';
+  const scenarioCfg = isNewborn && setup.scenario ? NEWBORN_SCENARIO_MAP[setup.scenario] : null;
+  const recognitionLevel: RecognitionLevel = scenarioCfg
+    ? scenarioCfg.startingRecognition
+    : isNewborn
+      ? 'deFacto'
+      : 'deJure';
 
   const nations: DiplomacyState['nations'] = {};
   for (const n of NATIONS) {
+    let nationRecognition: RecognitionLevel = n.initialRecognition;
+    let embassy = n.initialEmbassy;
+    let tradeOpen = n.initialTradeOpen;
+
+    if (isNewborn) {
+      if (recognitionLevel === 'unrecognized') {
+        nationRecognition = 'unrecognized';
+        embassy = false;
+        tradeOpen = false;
+      } else if (recognitionLevel === 'adHoc') {
+        nationRecognition = n.id === 'taldor' || n.id === 'maravia' ? 'adHoc' : 'unrecognized';
+        embassy = false;
+        tradeOpen = n.id === 'taldor';
+      } else {
+        // deFacto (Cuộc Ly Hôn Nhung)
+        nationRecognition =
+          n.id === 'valeria' || n.id === 'ostria' || n.id === 'taldor' ? 'deFacto' : 'adHoc';
+        embassy = n.id === 'valeria' || n.id === 'ostria';
+        tradeOpen = n.id === 'valeria' || n.id === 'taldor';
+      }
+    }
+
     nations[n.id] = {
       id: n.id,
       relation: n.initialRelation,
       tension: n.initialTension,
-      recognition: isNewborn
-        ? n.id === 'taldor'
-          ? 'adHoc'
-          : 'unrecognized'
-        : n.initialRecognition,
-      tradeOpen: n.initialTradeOpen,
-      embassy: n.initialEmbassy,
+      recognition: nationRecognition,
+      tradeOpen,
+      embassy,
     };
   }
 

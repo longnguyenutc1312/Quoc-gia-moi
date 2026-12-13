@@ -18,6 +18,28 @@ import { requestRecognition } from '@/engine/diplomacy/recognition';
 import { improveNationRelation, toggleHedging } from '@/engine/diplomacy/relations';
 import { negotiateSanctionRelief } from '@/engine/diplomacy/sanctions';
 import { resolveEventCard } from '@/engine/events/deck';
+import { chooseCitizenshipPolicy } from '@/engine/newborn/citizenship';
+import {
+  selectCurrencyRegime,
+  toggleGrayEconomy,
+  type NewbornCurrencyRegime,
+} from '@/engine/newborn/currency';
+import {
+  joinSoftRecognitionOrg,
+  launchUnMembershipBid,
+  type SoftRecognitionOrg,
+} from '@/engine/newborn/montevideo';
+import {
+  counterHallsteinCampaign,
+  runCheckbookDiplomacy,
+  seekSuperpowerPatron,
+} from '@/engine/newborn/motherState';
+import {
+  negotiateSuccession,
+  renegotiateTreaty,
+  type SuccessionTreatyMeta,
+} from '@/engine/newborn/succession';
+import { migrateSaveData } from '@/engine/save/migrations';
 import { handleRegionSecession } from '@/engine/regions';
 import { adjustIntelPower, replaceIntelDirector } from '@/engine/security/intelligence';
 import { setMilitaryDoctrine } from '@/engine/security/military';
@@ -109,6 +131,17 @@ interface GameStoreState {
   requestImfBailout: () => ActionResult;
   toggleHedging: () => ActionResult;
   negotiateSanctionRelief: (sanctionId: string) => ActionResult;
+  joinSoftOrg: (orgId: SoftRecognitionOrg['id']) => ActionResult;
+  bidUnMembership: () => ActionResult & { admitted?: boolean };
+  negotiateAustravaSuccession: (debtSharePct: number, honorBorderTreaty: boolean) => ActionResult;
+  renegotiateSuccessionTreaty: (treatyId: SuccessionTreatyMeta['id']) => ActionResult;
+  changeCurrencyRegime: (regime: NewbornCurrencyRegime) => ActionResult;
+  toggleGrayEconomyMode: () => ActionResult;
+  setCitizenshipPolicy: (policy: 'zeroOption' | 'screening') => ActionResult;
+  doCheckbookDiplomacy: (targetNationId: string) => ActionResult;
+  requestPatron: (superpowerId: 'valeria' | 'korsakov') => ActionResult;
+  breakHallstein: () => ActionResult;
+  loadGameState: (state: GameState) => void;
   endTurn: () => { completedYear: number | null };
   enableEndlessMode: () => void;
   resetAutosave: () => void;
@@ -557,6 +590,131 @@ export const useGameStore = create<GameStoreState>()(
         return { ok: true };
       },
 
+      joinSoftOrg: (orgId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = joinSoftRecognitionOrg(current, orgId);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      bidUnMembership: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = launchUnMembershipBid(current);
+        if (!res.ok) return { ok: false, error: res.error };
+        const checkedOutcome = res.admitted ? checkOutcome(res.state) : null;
+        set((draft) => {
+          if (checkedOutcome) {
+            res.state.outcome = checkedOutcome;
+            res.state.status = checkedOutcome.kind;
+            draft.screen = checkedOutcome.kind;
+          }
+          draft.game = res.state;
+        });
+        return { ok: true, admitted: res.admitted };
+      },
+
+      negotiateAustravaSuccession: (debtSharePct, honorBorderTreaty) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = negotiateSuccession(current, debtSharePct, honorBorderTreaty);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      renegotiateSuccessionTreaty: (treatyId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = renegotiateTreaty(current, treatyId);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      changeCurrencyRegime: (regime) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = selectCurrencyRegime(current, regime);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      toggleGrayEconomyMode: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = toggleGrayEconomy(current);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      setCitizenshipPolicy: (policy) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = chooseCitizenshipPolicy(current, policy);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      doCheckbookDiplomacy: (targetNationId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = runCheckbookDiplomacy(current, targetNationId);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      requestPatron: (superpowerId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = seekSuperpowerPatron(current, superpowerId);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      breakHallstein: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = counterHallsteinCampaign(current);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      loadGameState: (state) => {
+        set((draft) => {
+          draft.game = state;
+          draft.turnStartEconomy = captureBaseline(state);
+          draft.lastElectionResult = null;
+          draft.screen = state.outcome ? state.outcome.kind : 'playing';
+        });
+      },
+
       endTurn: () => {
         const current = get().game;
         if (!current) return { completedYear: null };
@@ -597,7 +755,19 @@ export const useGameStore = create<GameStoreState>()(
     {
       name: 'quoc-gia-moi:autosave',
       version: 2,
-      migrate: (persistedState) => persistedState as GameStoreState,
+      migrate: (persistedState) => {
+        const raw = persistedState as { game?: unknown; turnStartEconomy?: EconomyBaseline | null };
+        if (raw?.game) {
+          const migrated = migrateSaveData(raw.game);
+          if (migrated.ok && migrated.state) {
+            return {
+              ...raw,
+              game: migrated.state,
+            } as unknown as GameStoreState;
+          }
+        }
+        return persistedState as GameStoreState;
+      },
       partialize: (state) => ({
         game: state.game,
         turnStartEconomy: state.turnStartEconomy,

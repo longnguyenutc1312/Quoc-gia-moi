@@ -58,7 +58,7 @@ export function createInitialState(setup: NationSetup): GameState {
       satisfaction: authoritarian ? 48 : 62,
     },
     stateless: {
-      size: 700,
+      size: newbornScenario ? newbornScenario.startingStatelessSize : 700,
       satisfaction: newbornScenario ? 42 : 52,
     },
   };
@@ -69,8 +69,9 @@ export function createInitialState(setup: NationSetup): GameState {
     airspace: newbornScenario ? Math.max(55, newbornScenario.effectiveControl - 5) : 90,
   };
 
-  const baseRuleOfLaw =
-    setup.constitutionalReview === 'independentCourt'
+  const baseRuleOfLaw = newbornScenario
+    ? newbornScenario.startingRuleOfLaw
+    : setup.constitutionalReview === 'independentCourt'
       ? 72
       : setup.constitutionalReview === 'constitutionalCouncil'
         ? 64
@@ -164,11 +165,13 @@ export function createInitialState(setup: NationSetup): GameState {
       gdpIndex: 55,
       inflation: BALANCE.STARTING_INFLATION,
       corruption,
-      publicDebt: BALANCE.STARTING_PUBLIC_DEBT,
+      publicDebt: newbornScenario
+        ? Math.round((BALANCE.STARTING_GDP * newbornScenario.startingDebtPctGdp) / 100)
+        : BALANCE.STARTING_PUBLIC_DEBT,
       creditRating: authoritarian ? 'BBB' : 'A',
       investmentSafety: clamp(Math.round(52 * derived.values.fdiMult), 10, 95),
       polarization: clamp(Math.round(28 + derived.values.polarizationDrift * 10), 5, 90),
-      nationalSpirit: newbornScenario ? 74 : 60,
+      nationalSpirit: newbornScenario ? newbornScenario.startingNationalSpirit : 60,
     },
     hidden: {
       undergroundPressure: authoritarian ? 16 : 4,
@@ -195,11 +198,9 @@ export function createInitialState(setup: NationSetup): GameState {
       },
       lastReport: null,
       annualRevenueBaseline: BALANCE.STARTING_ANNUAL_REVENUE,
-      centralBankIndependent: !authoritarian,
-      currency:
-        setup.gameMode === 'newborn' && setup.scenario !== 'namelessIsland'
-          ? 'motherCurrency'
-          : 'national',
+      centralBankIndependent:
+        newbornScenario?.startingCurrency === 'dollarized' ? true : !authoritarian,
+      currency: newbornScenario ? newbornScenario.startingCurrency : 'national',
       deficitStreak: 0,
       highInflationStreak: 0,
       imfProgram: null,
@@ -243,7 +244,11 @@ export function createInitialState(setup: NationSetup): GameState {
       emergencyTurns: 0,
     },
     bureaucracy: {
-      efficiency: authoritarian ? 62 : 74,
+      efficiency: newbornScenario
+        ? newbornScenario.startingBureaucracyEff
+        : authoritarian
+          ? 62
+          : 74,
       size: 55,
       recruitment: authoritarian ? 'patronage' : 'meritocracy',
       redTape: setup.legalSystem === 'civilLaw' ? 34 : 26,

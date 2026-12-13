@@ -1,0 +1,74 @@
+import type { GameState } from '@/types';
+import { BALANCE } from '@/data/balance';
+
+export const CURRENT_SAVE_VERSION = 2;
+
+export interface MigrationResult {
+  ok: boolean;
+  state?: GameState;
+  migratedFrom?: number;
+  error?: string;
+}
+
+/**
+ * Nâng cấp an toàn dữ liệu save từ các phiên bản cũ (v1 -> v2)
+ * hoặc bổ sung các trường tùy chọn để tương thích ngược.
+ */
+export function migrateSaveData(raw: unknown): MigrationResult {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { ok: false, error: 'Dữ liệu lưu game không phải đối tượng hợp lệ.' };
+  }
+
+  const clone = structuredClone(raw) as Record<string, unknown>;
+  const rawVersion = typeof clone.version === 'number' ? clone.version : 1;
+
+  if (rawVersion > CURRENT_SAVE_VERSION) {
+    return {
+      ok: false,
+      error: `Phiên bản file lưu (v${rawVersion}) mới hơn phiên bản trò chơi hiện tại (v${CURRENT_SAVE_VERSION}).`,
+    };
+  }
+
+  if (clone.calendar && typeof clone.calendar === 'object') {
+    const cal = clone.calendar as Record<string, unknown>;
+    if (typeof cal.endlessMode !== 'boolean') cal.endlessMode = false;
+    if (cal.termCompletedAtTurn === undefined) cal.termCompletedAtTurn = null;
+    if (typeof cal.maxTurns !== 'number') cal.maxTurns = BALANCE.MAX_TURNS;
+  }
+
+  if (clone.events && typeof clone.events === 'object') {
+    const ev = clone.events as Record<string, unknown>;
+    if (!Array.isArray(ev.activeCrises)) ev.activeCrises = [];
+    if (!Array.isArray(ev.timedEffects)) ev.timedEffects = [];
+    if (!ev.cooldowns || typeof ev.cooldowns !== 'object') ev.cooldowns = {};
+    if (!ev.flags || typeof ev.flags !== 'object') ev.flags = {};
+  }
+
+  if (clone.diplomacy && typeof clone.diplomacy === 'object') {
+    const dip = clone.diplomacy as Record<string, unknown>;
+    if (typeof dip.recognitionLevel !== 'string') dip.recognitionLevel = 'deJure';
+    if (!Array.isArray(dip.sanctions)) dip.sanctions = [];
+    if (typeof dip.hedging !== 'boolean') dip.hedging = false;
+  }
+
+  if (clone.newborn === undefined) {
+    clone.newborn = null;
+  }
+  if (clone.outcome === undefined) {
+    clone.outcome = null;
+  }
+  if (!Array.isArray(clone.history)) {
+    clone.history = [];
+  }
+  if (!Array.isArray(clone.log)) {
+    clone.log = [];
+  }
+
+  clone.version = CURRENT_SAVE_VERSION;
+
+  return {
+    ok: true,
+    state: clone as unknown as GameState,
+    migratedFrom: rawVersion,
+  };
+}

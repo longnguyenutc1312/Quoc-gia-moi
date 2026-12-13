@@ -9,9 +9,21 @@ export function checkOutcome(
     playerLostElection?: boolean;
     coupTriggered?: 'coup' | 'partyPurge' | null;
     deepStateCoup?: boolean;
+    reannexed?: boolean;
   },
 ): Outcome | null {
   if (state.outcome) return state.outcome;
+
+  // 0. Thua — Quốc gia cũ tái chiếm (Newborn State)
+  if (flags?.reannexed) {
+    return {
+      kind: 'gameOver',
+      reason: 'reannexation',
+      turn: state.calendar.turn,
+      summary:
+        'Kiểm soát thực tế sụp đổ và thiếu bảo trợ chiến lược khiến Cộng hòa Liên hiệp Austrava phát động chiến dịch tái chiếm lãnh thổ.',
+    };
+  }
 
   // 0. Thua — Đảo chính quân sự / Thanh trừng nội bộ / Đảo chính cung đình
   if (flags?.coupTriggered === 'coup') {
@@ -133,6 +145,21 @@ export function checkOutcome(
       turn: state.calendar.turn,
       summary:
         'Quốc hội thông qua bỏ phiếu Bất tín nhiệm trước làn sóng phản đối Chính phủ.',
+    };
+  }
+
+  // 5b. Thắng — Quốc gia mới nổi gia nhập Liên Hợp Quốc (Survival)
+  if (
+    !state.calendar.endlessMode &&
+    state.newborn !== null &&
+    state.diplomacy.organizations.un?.status === 'member'
+  ) {
+    return {
+      kind: 'victory',
+      reason: 'survival',
+      turn: state.calendar.turn,
+      summary:
+        'Vượt qua cô lập quốc tế và quyền phủ quyết, quốc gia mới chính thức trở thành thành viên Liên Hợp Quốc với tư cách De jure.',
     };
   }
 

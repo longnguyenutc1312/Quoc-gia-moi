@@ -1,10 +1,24 @@
-import { BookOpen, Coins, Home, PlusCircle, Volume2, VolumeX, Zap } from 'lucide-react';
+import {
+  BookOpen,
+  Coins,
+  FolderOpen,
+  HelpCircle,
+  Home,
+  PlusCircle,
+  Settings,
+  Volume2,
+  VolumeX,
+  Zap,
+} from 'lucide-react';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
 import { selectTheme } from '@/store/selectors';
 import { THEME_LABELS } from '@/theme/themes';
 import { formatBillion, formatQuarterYear } from '@/lib/format';
 import { CodexBrowser } from '@/components/codex/CodexBrowser';
+import { SaveLoadDialog } from '@/components/screens/SaveLoadDialog';
+import { SettingsDialog } from '@/components/screens/SettingsDialog';
+import { TutorialOverlay } from '@/components/screens/TutorialOverlay';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { FlagSvg } from '@/components/setup/FlagSvg';
@@ -16,6 +30,9 @@ export function TopBar() {
   const soundEnabled = useUiStore((s) => s.soundEnabled);
   const toggleSound = useUiStore((s) => s.toggleSound);
   const openCodex = useUiStore((s) => s.openCodex);
+  const setSaveLoadOpen = useUiStore((s) => s.setSaveLoadOpen);
+  const setSettingsOpen = useUiStore((s) => s.setSettingsOpen);
+  const openTutorial = useUiStore((s) => s.openTutorial);
 
   if (!game) return null;
 
@@ -42,15 +59,15 @@ export function TopBar() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className="flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1 text-xs">
-            <Zap className="h-3.5 w-3.5 text-amber-600" />
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 whitespace-nowrap rounded-md border bg-background px-2.5 py-1 text-xs">
+            <Zap className="h-3.5 w-3.5 text-amber-600 shrink-0" />
             <span className="hidden sm:inline text-muted-foreground">Vốn CT:</span>
             <span className="font-bold">{game.resources.politicalCapital}</span>
           </div>
 
-          <div className="flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1 text-xs">
-            <Coins className="h-3.5 w-3.5 text-emerald-600" />
+          <div className="flex items-center gap-1.5 whitespace-nowrap rounded-md border bg-background px-2.5 py-1 text-xs">
+            <Coins className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
             <span className="hidden sm:inline text-muted-foreground">Ngân sách:</span>
             <span className="font-bold">{formatBillion(game.resources.treasury)}</span>
           </div>
@@ -64,6 +81,37 @@ export function TopBar() {
           >
             <BookOpen className="h-3.5 w-3.5" />
             <span className="hidden md:inline">Bách khoa</span>
+          </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-8 gap-1 text-xs"
+            onClick={() => setSaveLoadOpen(true)}
+            title="Lưu & Tải hồ sơ quốc gia"
+          >
+            <FolderOpen className="h-3.5 w-3.5" />
+            <span className="hidden md:inline">Lưu/Tải</span>
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={() => setSettingsOpen(true)}
+            title="Cài đặt trải nghiệm"
+          >
+            <Settings className="h-4 w-4" />
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={openTutorial}
+            title="Hướng dẫn tân thủ"
+          >
+            <HelpCircle className="h-4 w-4" />
           </Button>
 
           <Button
@@ -93,6 +141,9 @@ export function TopBar() {
         </div>
       </div>
       <CodexBrowser />
+      <SaveLoadDialog />
+      <SettingsDialog />
+      <TutorialOverlay />
     </header>
   );
 }

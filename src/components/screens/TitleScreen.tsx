@@ -1,16 +1,30 @@
-import { Landmark, Play, RotateCcw, Scale, Shield, ScrollText } from 'lucide-react';
+import {
+  FolderOpen,
+  Landmark,
+  Play,
+  RotateCcw,
+  Scale,
+  ScrollText,
+  Settings,
+  Shield,
+} from 'lucide-react';
 import { useGameStore } from '@/store/useGameStore';
+import { useUiStore } from '@/store/useUiStore';
 import { formatQuarterYear } from '@/lib/format';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { FlagSvg } from '@/components/setup/FlagSvg';
+import { SaveLoadDialog } from './SaveLoadDialog';
+import { SettingsDialog } from './SettingsDialog';
 
 export function TitleScreen() {
   const game = useGameStore((s) => s.game);
   const openSetup = useGameStore((s) => s.openSetup);
   const resumeSavedGame = useGameStore((s) => s.resumeSavedGame);
   const resetAutosave = useGameStore((s) => s.resetAutosave);
+  const setSaveLoadOpen = useUiStore((s) => s.setSaveLoadOpen);
+  const setSettingsOpen = useUiStore((s) => s.setSettingsOpen);
 
   return (
     <div className="min-h-screen bg-background px-4 py-10 flex flex-col items-center justify-center">
@@ -117,9 +131,22 @@ export function TitleScreen() {
                 </p>
               </div>
             </div>
+
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setSaveLoadOpen(true)}>
+                <FolderOpen className="h-3.5 w-3.5" />
+                Quản lý Lưu / Tải
+              </Button>
+              <Button variant="ghost" size="sm" className="gap-1.5" onClick={() => setSettingsOpen(true)}>
+                <Settings className="h-3.5 w-3.5" />
+                Cài đặt
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>
+      <SaveLoadDialog />
+      <SettingsDialog />
     </div>
   );
 }

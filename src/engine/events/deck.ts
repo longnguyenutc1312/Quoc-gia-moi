@@ -5,6 +5,7 @@ import {
   DILEMMAS,
   DIPLOMACY_EVENTS,
   EVENT_MAP,
+  NEWBORN_EVENTS,
 } from '@/data';
 import { round1 } from '@/engine/core/math';
 import { nextFloat } from '@/engine/core/rng';
@@ -83,6 +84,7 @@ export function drawTurnEvents(
     ...DILEMMAS,
     ...DIPLOMACY_EVENTS,
     ...CONFLICT_MEMOS,
+    ...NEWBORN_EVENTS,
   ];
   return pickWeightedEvents(state, toDraw, combinedPool);
 }

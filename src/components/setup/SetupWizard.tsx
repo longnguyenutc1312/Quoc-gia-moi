@@ -361,10 +361,10 @@ export function SetupWizard({ onPreviewThemeChange }: SetupWizardProps) {
                       <OptionCard
                         key={sc.id}
                         title={sc.name}
-                        tagline={sc.tagline}
+                        tagline={`${sc.difficultyLabel} • ${sc.tagline}`}
                         description={sc.description}
-                        buffs={[`Kiểm soát thực tế: ${sc.effectiveControl}%`]}
-                        debuffs={[`Thù địch Quốc gia cũ: ${sc.motherHostility}%`]}
+                        buffs={sc.buffs}
+                        debuffs={sc.debuffs}
                         selected={setup.scenario === sc.id}
                         onSelect={() => updateSetup({ scenario: sc.id })}
                       />

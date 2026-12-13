@@ -1,10 +1,10 @@
-import { AlertCircle, ArrowRightCircle, Coins, GitBranch, Globe2, Scale, Shield } from 'lucide-react';
+import { AlertCircle, ArrowRightCircle, Coins, Flag, GitBranch, Globe2, Scale, Shield } from 'lucide-react';
 import { toast } from 'sonner';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore, type DeskTab } from '@/store/useUiStore';
 import { usePreviewImpact } from '@/hooks/usePreviewImpact';
+import { useStampSound } from '@/hooks/useStampSound';
 import { formatBillion } from '@/lib/format';
-import { playStampSound } from '@/lib/sound';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -17,6 +17,7 @@ import { CrisisCard } from './CrisisCard';
 import { DiplomacyPanel } from './DiplomacyPanel';
 import { EventCard } from './EventCard';
 import { MediaSpinPanel } from './MediaSpinPanel';
+import { NewbornPanel } from './NewbornPanel';
 import { PolicyTree } from './PolicyTree';
 import { SecurityPanel } from './SecurityPanel';
 import { TaxPanel } from './TaxPanel';
@@ -26,13 +27,14 @@ export function Desk() {
   const endTurn = useGameStore((s) => s.endTurn);
   const deskTab = useUiStore((s) => s.deskTab);
   const setDeskTab = useUiStore((s) => s.setDeskTab);
-  const soundEnabled = useUiStore((s) => s.soundEnabled);
-  const triggerStamp = useUiStore((s) => s.triggerStamp);
   const openAnnualReport = useUiStore((s) => s.openAnnualReport);
+  const { stamp } = useStampSound();
   const { coreDeltas, macroDeltas, pendingChanges } = usePreviewImpact();
 
   if (!game) return null;
 
+  const isNewborn = game.newborn !== null;
+  const effectiveTab: DeskTab = !isNewborn && deskTab === 'newborn' ? 'urgent' : deskTab;
   const pendingMemosCount = game.events.hand.length;
   const activePoliciesCount = Object.values(game.policies.enacted).filter((p) => p.active).length;
   const pendingBillsCount = game.legislature.bills.filter(
@@ -41,8 +43,7 @@ export function Desk() {
 
   const handleEndTurn = () => {
     const { completedYear } = endTurn();
-    if (soundEnabled) playStampSound();
-    triggerStamp('KẾT THÚC QUÝ', 'blue', 700);
+    stamp('KẾT THÚC QUÝ', 'blue', 700);
     if (completedYear !== null) {
       openAnnualReport(completedYear);
     } else {
@@ -52,8 +53,12 @@ export function Desk() {
 
   return (
     <div className="space-y-4">
-      <Tabs value={deskTab} onValueChange={(v) => setDeskTab(v as DeskTab)}>
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 h-auto">
+      <Tabs value={effectiveTab} onValueChange={(v) => setDeskTab(v as DeskTab)}>
+        <TabsList
+          className={`grid w-full grid-cols-2 sm:grid-cols-3 ${
+            isNewborn ? 'lg:grid-cols-7' : 'lg:grid-cols-6'
+          } h-auto`}
+        >
           <TabsTrigger value="urgent" className="gap-1.5 py-1.5">
             <AlertCircle className="h-3.5 w-3.5" />
             <span className="truncate">Hồ sơ</span>
@@ -106,6 +111,12 @@ export function Desk() {
               </Badge>
             )}
           </TabsTrigger>
+          {isNewborn && (
+            <TabsTrigger value="newborn" className="gap-1.5 py-1.5">
+              <Flag className="h-3.5 w-3.5" />
+              <span className="truncate">Độc lập</span>
+            </TabsTrigger>
+          )}
         </TabsList>
 
         <TabsContent value="urgent" className="space-y-4">
@@ -136,6 +147,12 @@ export function Desk() {
         <TabsContent value="diplomacy" className="space-y-4">
           <DiplomacyPanel />
         </TabsContent>
+
+        {isNewborn && (
+          <TabsContent value="newborn" className="space-y-4">
+            <NewbornPanel />
+          </TabsContent>
+        )}
       </Tabs>
 
       {/* Thanh tổng hợp thay đổi chờ áp dụng & Nút Kết thúc Quý */}

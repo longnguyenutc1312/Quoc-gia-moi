@@ -4,6 +4,7 @@ import conflictMemosRaw from './events/conflictMemos.json';
 import dilemmasRaw from './events/dilemmas.json';
 import crisesRaw from './events/crises.json';
 import diplomacyEventsRaw from './events/diplomacy.json';
+import newbornEventsRaw from './events/newborn.json';
 import headlinesRaw from './headlines.json';
 import {
   CodexListSchema,
@@ -12,6 +13,7 @@ import {
   DilemmaListSchema,
   DiplomacyEventListSchema,
   HeadlinesDataSchema,
+  NewbornEventListSchema,
   PolicyListSchema,
   type HeadlinesData,
 } from './schemas';
@@ -58,11 +60,16 @@ export const DIPLOMACY_EVENTS: EventCard[] = DiplomacyEventListSchema.parse(
   diplomacyEventsRaw,
 ) as EventCard[];
 
+export const NEWBORN_EVENTS: EventCard[] = NewbornEventListSchema.parse(
+  newbornEventsRaw,
+) as EventCard[];
+
 export const ALL_EVENTS: EventCard[] = [
   ...CONFLICT_MEMOS,
   ...DILEMMAS,
   ...CRISES,
   ...DIPLOMACY_EVENTS,
+  ...NEWBORN_EVENTS,
 ];
 
 export const EVENT_MAP: Record<string, EventCard> = Object.fromEntries(

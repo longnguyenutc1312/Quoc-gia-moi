@@ -7,7 +7,8 @@ export type DeskTab =
   | 'policies'
   | 'legislature'
   | 'security'
-  | 'diplomacy';
+  | 'diplomacy'
+  | 'newborn';
 export type MobileTab = 'map' | 'desk' | 'institutions';
 export type StampVariant = 'red' | 'blue';
 
@@ -17,21 +18,45 @@ export interface ActiveStamp {
   variant: StampVariant;
 }
 
+const TUTORIAL_DISMISSED_KEY = 'quoc-gia-moi:tutorial-dismissed';
+const SOUND_ENABLED_KEY = 'quoc-gia-moi:sound-enabled';
+const REDUCED_MOTION_KEY = 'quoc-gia-moi:reduced-motion';
+
+function readBoolPref(key: string, fallback: boolean): boolean {
+  if (typeof window === 'undefined' || !window.localStorage) return fallback;
+  const val = window.localStorage.getItem(key);
+  if (val === 'true') return true;
+  if (val === 'false') return false;
+  return fallback;
+}
+
+function writeBoolPref(key: string, val: boolean): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  window.localStorage.setItem(key, val ? 'true' : 'false');
+}
+
 interface UiStoreState {
   deskTab: DeskTab;
   mobileTab: MobileTab;
   activeStamp: ActiveStamp | null;
   soundEnabled: boolean;
+  reducedMotion: boolean;
   selectedRegionId: string;
   hoveredOptionEffects: Effect[] | null;
   annualReportTurn: number | null;
   codexOpen: boolean;
   codexSearch: string;
+  saveLoadOpen: boolean;
+  settingsOpen: boolean;
+  tutorialOpen: boolean;
+  tutorialDismissed: boolean;
   setDeskTab: (tab: DeskTab) => void;
   setMobileTab: (tab: MobileTab) => void;
   triggerStamp: (text: string, variant?: StampVariant, durationMs?: number) => void;
   clearStamp: () => void;
   toggleSound: () => void;
+  setSoundEnabled: (enabled: boolean) => void;
+  setReducedMotion: (reduced: boolean) => void;
   setSelectedRegionId: (id: string) => void;
   setHoveredOptionEffects: (effects: Effect[] | null) => void;
   openAnnualReport: (turn: number) => void;
@@ -39,6 +64,11 @@ interface UiStoreState {
   openCodex: (search?: string) => void;
   closeCodex: () => void;
   setCodexSearch: (search: string) => void;
+  setSaveLoadOpen: (open: boolean) => void;
+  setSettingsOpen: (open: boolean) => void;
+  openTutorial: () => void;
+  closeTutorial: (dontShowAgain?: boolean) => void;
+  resetTutorialPref: () => void;
 }
 
 let stampSeq = 0;
@@ -47,29 +77,46 @@ export const useUiStore = create<UiStoreState>((set) => ({
   deskTab: 'urgent',
   mobileTab: 'desk',
   activeStamp: null,
-  soundEnabled: true,
+  soundEnabled: readBoolPref(SOUND_ENABLED_KEY, true),
+  reducedMotion: readBoolPref(REDUCED_MOTION_KEY, false),
   selectedRegionId: 'capitalRegion',
   hoveredOptionEffects: null,
   annualReportTurn: null,
   codexOpen: false,
   codexSearch: '',
+  saveLoadOpen: false,
+  settingsOpen: false,
+  tutorialOpen: !readBoolPref(TUTORIAL_DISMISSED_KEY, false),
+  tutorialDismissed: readBoolPref(TUTORIAL_DISMISSED_KEY, false),
 
   setDeskTab: (deskTab) => set({ deskTab }),
   setMobileTab: (mobileTab) => set({ mobileTab }),
 
-  triggerStamp: (text, variant = 'red', durationMs = 950) => {
-    stampSeq += 1;
-    const currentId = stampSeq;
-    set({ activeStamp: { id: currentId, text, variant } });
+  triggerStamp: (text, variant = 'red', durationMs = 700) => {
+    const id = ++stampSeq;
+    set({ activeStamp: { id, text, variant } });
     if (typeof window !== 'undefined') {
       window.setTimeout(() => {
-        set((s) => (s.activeStamp?.id === currentId ? { activeStamp: null } : s));
+        set((state) => (state.activeStamp?.id === id ? { activeStamp: null } : state));
       }, durationMs);
     }
   },
 
   clearStamp: () => set({ activeStamp: null }),
-  toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),
+  toggleSound: () =>
+    set((s) => {
+      const next = !s.soundEnabled;
+      writeBoolPref(SOUND_ENABLED_KEY, next);
+      return { soundEnabled: next };
+    }),
+  setSoundEnabled: (enabled) => {
+    writeBoolPref(SOUND_ENABLED_KEY, enabled);
+    set({ soundEnabled: enabled });
+  },
+  setReducedMotion: (reduced) => {
+    writeBoolPref(REDUCED_MOTION_KEY, reduced);
+    set({ reducedMotion: reduced });
+  },
   setSelectedRegionId: (selectedRegionId) => set({ selectedRegionId }),
   setHoveredOptionEffects: (hoveredOptionEffects) => set({ hoveredOptionEffects }),
   openAnnualReport: (annualReportTurn) => set({ annualReportTurn }),
@@ -77,4 +124,20 @@ export const useUiStore = create<UiStoreState>((set) => ({
   openCodex: (search = '') => set({ codexOpen: true, codexSearch: search }),
   closeCodex: () => set({ codexOpen: false }),
   setCodexSearch: (codexSearch) => set({ codexSearch }),
+  setSaveLoadOpen: (saveLoadOpen) => set({ saveLoadOpen }),
+  setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
+  openTutorial: () => set({ tutorialOpen: true }),
+  closeTutorial: (dontShowAgain = false) => {
+    if (dontShowAgain) {
+      writeBoolPref(TUTORIAL_DISMISSED_KEY, true);
+    }
+    set((s) => ({
+      tutorialOpen: false,
+      tutorialDismissed: dontShowAgain ? true : s.tutorialDismissed,
+    }));
+  },
+  resetTutorialPref: () => {
+    writeBoolPref(TUTORIAL_DISMISSED_KEY, false);
+    set({ tutorialDismissed: false, tutorialOpen: true });
+  },
 }));

@@ -14,6 +14,7 @@ import {
   LEGAL_SYSTEMS,
   NATIONS,
   NATION_PRESETS,
+  NEWBORN_EVENTS,
   ORGANIZATIONS,
   POLICIES,
   REGIMES,
@@ -26,6 +27,7 @@ import {
   DilemmaListSchema,
   DiplomacyEventListSchema,
   HeadlinesDataSchema,
+  NewbornEventListSchema,
   PolicyListSchema,
 } from '@/data/schemas';
 import { validateSetup } from '@/engine/setup/validateSetup';
@@ -85,6 +87,9 @@ describe('data integrity', () => {
 
     expect(DiplomacyEventListSchema.safeParse(DIPLOMACY_EVENTS).success).toBe(true);
     expect(DIPLOMACY_EVENTS.length).toBeGreaterThanOrEqual(6);
+
+    expect(NewbornEventListSchema.safeParse(NEWBORN_EVENTS).success).toBe(true);
+    expect(NEWBORN_EVENTS.length).toBeGreaterThanOrEqual(8);
 
     expect(NATIONS.length).toBe(6);
     expect(ORGANIZATIONS.length).toBeGreaterThanOrEqual(6);

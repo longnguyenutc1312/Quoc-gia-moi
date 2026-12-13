@@ -11,12 +11,13 @@ describe('diplomatic recognition', () => {
       scenario: 'namelessIsland',
       seed: 33,
     });
-    expect(state.diplomacy.recognitionLevel).toBe('adHoc');
+    expect(state.diplomacy.recognitionLevel).toBe('unrecognized');
 
     state.diplomacy.nations.ostria.relation = 40;
     const res = requestRecognition(state, 'ostria');
     expect(res.ok).toBe(true);
     expect(res.state.diplomacy.nations.ostria.recognition).toBe('adHoc');
+    expect(recomputeRecognitionLevel(res.state)).toBe('adHoc');
 
     res.state.diplomacy.organizations.un.status = 'member';
     expect(recomputeRecognitionLevel(res.state)).toBe('deJure');
