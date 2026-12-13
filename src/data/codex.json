@@ -1,0 +1,198 @@
+[
+  {
+    "id": "montevideo_1933",
+    "term": "Công ước Montevideo 1933",
+    "short": "Xác định 4 yếu tố cấu thành quốc gia: dân cư thường trú, lãnh thổ xác định, chính phủ hiệu quả và năng lực quan hệ quốc tế.",
+    "source": "Công ước Montevideo về Quyền và Nghĩa vụ của Quốc gia (1933)",
+    "category": "quocTe"
+  },
+  {
+    "id": "unclos_1982",
+    "term": "UNCLOS 1982",
+    "short": "Công ước Liên Hợp Quốc về Luật Biển quy định lãnh hải 12 hải lý, vùng đặc quyền kinh tế (EEZ) 200 hải lý và thềm lục địa.",
+    "source": "Công ước Luật Biển 1982",
+    "category": "quocTe"
+  },
+  {
+    "id": "de_jure",
+    "term": "Công nhận De jure",
+    "short": "Công nhận chính thức, toàn diện và không thể thu hồi về tư cách chủ thể luật quốc tế của một quốc gia hoặc chính phủ.",
+    "source": "Luật Quốc tế công",
+    "category": "quocTe"
+  },
+  {
+    "id": "de_facto",
+    "term": "Công nhận De facto",
+    "short": "Công nhận thực tế có điều kiện và có thể thu hồi, cho phép giao dịch hạn chế khi còn vướng tranh chấp chủ quyền.",
+    "source": "Luật Quốc tế công",
+    "category": "quocTe"
+  },
+  {
+    "id": "ad_hoc",
+    "term": "Công nhận Ad hoc",
+    "short": "Tiếp xúc vụ việc tạm thời để giải quyết vấn đề cụ thể (như trao đổi tù binh, cứu trợ) mà không hàm ý công nhận ngoại giao.",
+    "source": "Thực tiễn Ngoại giao",
+    "category": "quocTe"
+  },
+  {
+    "id": "hoc_thuyet_estrada",
+    "term": "Học thuyết Estrada",
+    "short": "Nguyên tắc không ra tuyên bố công nhận chính phủ mới sau đảo chính/cách mạng, chỉ duy trì hoặc rút đại sứ để tránh can thiệp nội bộ.",
+    "source": "Genaro Estrada (Mexico, 1930)",
+    "category": "quocTe"
+  },
+  {
+    "id": "hoc_thuyet_hallstein",
+    "term": "Học thuyết Hallstein",
+    "short": "Chính sách cắt đứt quan hệ ngoại giao với bất kỳ nước thứ ba nào thiết lập quan hệ chính thức với vùng lãnh thổ ly khai.",
+    "source": "Walter Hallstein (CHLB Đức, 1955)",
+    "category": "quocTe"
+  },
+  {
+    "id": "ke_thua_quoc_gia",
+    "term": "Kế thừa quốc gia",
+    "short": "Chuyển giao quyền và nghĩa vụ từ quốc gia cũ sang quốc gia mới: hiệp ước biên giới bắt buộc kế thừa; nợ công và tài sản phải đàm phán.",
+    "source": "Công ước Viên 1978 & 1983",
+    "category": "quocTe"
+  },
+  {
+    "id": "quyen_tu_quyet",
+    "term": "Quyền dân tộc tự quyết",
+    "short": "Quyền tự do xác định quy chế chính trị và phát triển kinh tế; tách rời hoàn toàn khỏi quốc gia cũ chỉ áp dụng trong trường hợp đặc biệt.",
+    "source": "Hiến chương LHQ & Nghị quyết 2625 (1970)",
+    "category": "quocTe"
+  },
+  {
+    "id": "tam_quyen_phan_lap",
+    "term": "Tam quyền phân lập",
+    "short": "Phân chia quyền lực nhà nước thành Lập pháp, Hành pháp và Tư pháp độc lập nhằm ngăn chặn sự tập trung quyền lực độc đoán.",
+    "source": "Montesquieu — Tinh thần Pháp luật",
+    "category": "hienPhap"
+  },
+  {
+    "id": "kiem_che_doi_trong",
+    "term": "Kiềm chế và Đối trọng",
+    "short": "Cơ chế cho phép mỗi nhánh quyền lực giám sát và giới hạn hai nhánh còn lại (như quyền phủ quyết, luận tội, tuyên hủy luật vi hiến).",
+    "source": "Hiến pháp học hiện đại",
+    "category": "hienPhap"
+  },
+  {
+    "id": "toa_an_hien_phap",
+    "term": "Tòa án Hiến pháp",
+    "short": "Cơ quan tài phán tối cao chuyên xem xét tính hợp hiến của đạo luật và giải quyết xung đột thẩm quyền giữa các nhánh quyền lực.",
+    "source": "Hans Kelsen — Mô hình Bảo hiến tập trung",
+    "category": "hienPhap"
+  },
+  {
+    "id": "nha_nuoc_phap_quyen",
+    "term": "Nhà nước pháp quyền",
+    "short": "Mô hình quản trị trong đó Hiến pháp và pháp luật giữ vị trí tối thượng, mọi cơ quan nhà nước đều chịu sự ràng buộc của luật pháp.",
+    "source": "Học thuyết Pháp quyền",
+    "category": "hienPhap"
+  },
+  {
+    "id": "thong_luat",
+    "term": "Thông luật (Common Law)",
+    "short": "Hệ thống pháp luật coi trọng án lệ do tòa án tạo ra, cho phép pháp luật thích nghi linh hoạt với các tranh chấp kinh tế mới.",
+    "source": "Luật so sánh",
+    "category": "hienPhap"
+  },
+  {
+    "id": "dan_luat",
+    "term": "Dân luật (Civil Law)",
+    "short": "Hệ thống pháp luật dựa trên các bộ luật thành văn được pháp điển hóa chặt chẽ; thẩm phán áp dụng trực tiếp quy phạm luật định.",
+    "source": "Luật so sánh",
+    "category": "hienPhap"
+  },
+  {
+    "id": "khe_uoc_xa_hoi",
+    "term": "Khế ước xã hội",
+    "short": "Nền tảng chính danh của nhà nước: công dân trao một phần tự do để đổi lấy an ninh, trật tự và phúc lợi công cộng.",
+    "source": "Hobbes, Locke & Rousseau",
+    "category": "chinhTri"
+  },
+  {
+    "id": "nha_nuoc_don_nhat",
+    "term": "Nhà nước đơn nhất",
+    "short": "Quốc gia có chủ quyền thống nhất toàn vẹn, một bản Hiến pháp và một hệ thống cơ quan quyền lực trung ương duy nhất.",
+    "source": "Lý luận Nhà nước & Pháp luật",
+    "category": "hienPhap"
+  },
+  {
+    "id": "nha_nuoc_lien_bang",
+    "term": "Nhà nước liên bang",
+    "short": "Quốc gia cấu thành từ nhiều bang có hiến pháp và thẩm quyền lập pháp riêng, phân chia chủ quyền hiến định với chính quyền liên bang.",
+    "source": "Lý luận Nhà nước & Pháp luật",
+    "category": "hienPhap"
+  },
+  {
+    "id": "lien_minh_quoc_gia",
+    "term": "Liên minh quốc gia",
+    "short": "Sự liên kết lỏng lẻo giữa các quốc gia độc lập bằng điều ước quốc tế; mỗi thành viên vẫn giữ chủ quyền và quyền rút lui.",
+    "source": "Luật Hiến pháp so sánh",
+    "category": "hienPhap"
+  },
+  {
+    "id": "cong_hoa_dai_nghi",
+    "term": "Cộng hòa đại nghị",
+    "short": "Chính thể mà Chính phủ hình thành từ đa số Nghị viện và có thể bị lật đổ qua bỏ phiếu bất tín nhiệm.",
+    "source": "Khoa học Chính trị",
+    "category": "chinhTri"
+  },
+  {
+    "id": "cong_hoa_ban_tong_thong",
+    "term": "Cộng hòa bán tổng thống",
+    "short": "Chính thể lưỡng đầu giữa Tổng thống dân bầu và Thủ tướng chịu trách nhiệm trước Quốc hội; có thể xảy ra tình trạng Đồng cư.",
+    "source": "Maurice Duverger",
+    "category": "chinhTri"
+  },
+  {
+    "id": "bau_cu_fptp",
+    "term": "Bầu cử Đa số (FPTP)",
+    "short": "Ứng viên có số phiếu cao nhất tại mỗi đơn vị bầu cử giành trọn ghế, tạo xu hướng hệ thống hai đảng theo định luật Duverger.",
+    "source": "Luật Bầu cử so sánh",
+    "category": "chinhTri"
+  },
+  {
+    "id": "dai_dien_ty_le",
+    "term": "Đại diện tỷ lệ (PR)",
+    "short": "Số ghế Quốc hội được phân bổ tương ứng tỷ lệ phiếu bầu toàn quốc (thường dùng công thức D’Hondt kèm ngưỡng tối thiểu 5%).",
+    "source": "Luật Bầu cử so sánh",
+    "category": "chinhTri"
+  },
+  {
+    "id": "cu_tri_doan",
+    "term": "Đại cử tri đoàn",
+    "short": "Cơ chế bầu cử gián tiếp trong đó cử tri từng bang chọn ra các đại cử tri đại diện bang để bầu Nguyên thủ quốc gia.",
+    "source": "Luật Hiến pháp Hoa Kỳ",
+    "category": "chinhTri"
+  },
+  {
+    "id": "song_trung_truc_thuoc",
+    "term": "Song trùng trực thuộc",
+    "short": "Cơ quan chuyên môn địa phương (Sở, Phòng) vừa chịu sự lãnh đạo hành chính của UBND cùng cấp, vừa chịu chỉ đạo chuyên môn từ Bộ.",
+    "source": "Luật Hành chính",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "nganh_doc",
+    "term": "Quản lý theo Ngành dọc",
+    "short": "Các lực lượng như Thuế, Hải quan, Công an, Kho bạc trực thuộc thẳng trung ương nhằm bảo đảm thống nhất và tránh cục bộ địa phương.",
+    "source": "Luật Hành chính",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "duong_cong_laffer",
+    "term": "Đường cong Laffer",
+    "short": "Quy luật kinh tế chỉ ra rằng tăng thuế suất vượt ngưỡng tối ưu sẽ làm giảm tổng thu ngân sách do trốn thuế và chảy máu vốn.",
+    "source": "Arthur Laffer — Kinh tế học vĩ mô",
+    "category": "kinhTe"
+  },
+  {
+    "id": "coup_proofing",
+    "term": "Nghịch lý Chống đảo chính",
+    "short": "Lập lực lượng cận vệ đối trọng và chia rẽ tướng lĩnh giúp giảm nguy cơ đảo chính nhưng làm giảm mạnh sức chiến đấu khi có chiến tranh thật.",
+    "source": "Nghiên cứu Quan hệ Dân sự - Quân sự",
+    "category": "chinhTri"
+  }
+]

@@ -1,0 +1,84 @@
+import { Coins, Home, PlusCircle, Volume2, VolumeX, Zap } from 'lucide-react';
+import { useGameStore } from '@/store/useGameStore';
+import { useUiStore } from '@/store/useUiStore';
+import { selectTheme } from '@/store/selectors';
+import { THEME_LABELS } from '@/theme/themes';
+import { formatBillion, formatQuarterYear } from '@/lib/format';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { FlagSvg } from '@/components/setup/FlagSvg';
+
+export function TopBar() {
+  const game = useGameStore((s) => s.game);
+  const returnToTitle = useGameStore((s) => s.returnToTitle);
+  const openSetup = useGameStore((s) => s.openSetup);
+  const soundEnabled = useUiStore((s) => s.soundEnabled);
+  const toggleSound = useUiStore((s) => s.toggleSound);
+
+  if (!game) return null;
+
+  const theme = selectTheme(game);
+
+  return (
+    <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur px-3 sm:px-5 py-2.5">
+      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <FlagSvg flag={game.setup.flag} className="w-11 h-7" />
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="font-serif text-sm sm:text-base font-bold">{game.setup.name}</span>
+              <Badge variant="outline" className="hidden sm:inline-flex text-[10px]">
+                {THEME_LABELS[theme]}
+              </Badge>
+            </div>
+            <div className="text-[11px] text-muted-foreground">
+              {formatQuarterYear(game.calendar)} • Lượt {game.calendar.turn}/{game.calendar.maxTurns}
+              {game.calendar.turnsUntilElection !== null
+                ? ` • Bầu cử sau ${game.calendar.turnsUntilElection} Quý`
+                : ' • Không bầu cử định kỳ'}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1 text-xs">
+            <Zap className="h-3.5 w-3.5 text-amber-600" />
+            <span className="hidden sm:inline text-muted-foreground">Vốn CT:</span>
+            <span className="font-bold">{game.resources.politicalCapital}</span>
+          </div>
+
+          <div className="flex items-center gap-1.5 rounded-md border bg-background px-2.5 py-1 text-xs">
+            <Coins className="h-3.5 w-3.5 text-emerald-600" />
+            <span className="hidden sm:inline text-muted-foreground">Ngân sách:</span>
+            <span className="font-bold">{formatBillion(game.resources.treasury)}</span>
+          </div>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={toggleSound}
+            title={soundEnabled ? 'Tắt âm thanh đóng dấu' : 'Bật âm thanh đóng dấu'}
+          >
+            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+          </Button>
+
+          <Button variant="outline" size="sm" className="h-8 gap-1 text-xs" onClick={openSetup}>
+            <PlusCircle className="h-3.5 w-3.5" />
+            <span className="hidden md:inline">Nước mới</span>
+          </Button>
+
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8"
+            onClick={returnToTitle}
+            title="Về màn hình chính"
+          >
+            <Home className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}

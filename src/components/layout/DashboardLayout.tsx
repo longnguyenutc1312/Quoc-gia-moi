@@ -1,0 +1,40 @@
+import { useUiStore } from '@/store/useUiStore';
+import { cn } from '@/lib/utils';
+import { TopBar } from './TopBar';
+import { MobileTabBar } from './MobileTabBar';
+import { NationMap } from '@/components/left/NationMap';
+import { CoreStatsPanel } from '@/components/left/CoreStatsPanel';
+import { MacroPanel } from '@/components/left/MacroPanel';
+import { Desk } from '@/components/desk/Desk';
+import { InstitutionSummary } from '@/components/right/InstitutionSummary';
+
+export function DashboardLayout() {
+  const mobileTab = useUiStore((s) => s.mobileTab);
+
+  return (
+    <div className="min-h-screen bg-background pb-16 lg:pb-6">
+      <TopBar />
+      <main className="mx-auto max-w-[1600px] px-3 sm:px-5 py-4">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(260px,25%)_1fr_minmax(260px,25%)] gap-4 items-start">
+          {/* Cột trái: Bản đồ & Chỉ số */}
+          <section className={cn('space-y-4', mobileTab !== 'map' && 'hidden lg:block')}>
+            <NationMap />
+            <CoreStatsPanel />
+            <MacroPanel />
+          </section>
+
+          {/* Cột giữa: Bàn làm việc Nguyên thủ */}
+          <section className={cn('min-w-0', mobileTab !== 'desk' && 'hidden lg:block')}>
+            <Desk />
+          </section>
+
+          {/* Cột phải: Thể chế & Dư luận */}
+          <section className={cn('space-y-4', mobileTab !== 'institutions' && 'hidden lg:block')}>
+            <InstitutionSummary />
+          </section>
+        </div>
+      </main>
+      <MobileTabBar />
+    </div>
+  );
+}

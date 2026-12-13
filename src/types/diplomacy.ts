@@ -1,0 +1,32 @@
+export type RecognitionLevel = 'unrecognized' | 'adHoc' | 'deFacto' | 'deJure';
+
+export interface NationRelation {
+  id: string;
+  relation: number;
+  tension: number;
+  recognition: RecognitionLevel;
+  tradeOpen: boolean;
+  embassy: boolean;
+}
+
+export interface OrgMembership {
+  id: string;
+  status: 'none' | 'applied' | 'member' | 'suspended' | 'vetoed';
+}
+
+export interface Sanction {
+  id: string;
+  from: string;
+  type: 'targeted' | 'economic' | 'technology' | 'swiftCutoff';
+  turnsLeft: number | null;
+}
+
+export interface DiplomacyState {
+  nations: Record<string, NationRelation>;
+  organizations: Record<string, OrgMembership>;
+  sanctions: Sanction[];
+  alliance: string | null;
+  patron: string | null;
+  hedging: boolean;
+  recognitionLevel: RecognitionLevel;
+}

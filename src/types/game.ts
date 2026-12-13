@@ -1,0 +1,96 @@
+import type { DiplomacyState } from './diplomacy';
+import type { Economy, Policies } from './economy';
+import type { EventsState } from './events';
+import type { NewbornState } from './newborn';
+import type { Bureaucracy, FactionId, FactionState, Judiciary, Legislature, MediaState } from './politics';
+import type { SecurityState } from './security';
+import type { NationSetup, VictoryGoalId } from './setup';
+import type { CoreStats, Hidden, Macro, PopGroup, PopGroupId, RegionState, Territory } from './stats';
+
+export type Quarter = 1 | 2 | 3 | 4;
+export type TurnPhase = 'briefing' | 'cabinet' | 'legislature' | 'world' | 'resolution';
+export type GameStatus = 'title' | 'setup' | 'playing' | 'gameOver' | 'victory';
+
+export type GameOverReason =
+  | 'electionLost'
+  | 'noConfidence'
+  | 'coalitionCollapse'
+  | 'impeachment'
+  | 'coup'
+  | 'palaceCoup'
+  | 'partyPurge'
+  | 'revolution'
+  | 'default'
+  | 'reannexation'
+  | 'secessionCollapse';
+
+export interface Calendar {
+  turn: number;
+  year: number;
+  quarter: Quarter;
+  phase: TurnPhase;
+  termNumber: number;
+  turnsUntilElection: number | null;
+  maxTurns: number;
+  endlessMode: boolean;
+  termCompletedAtTurn: number | null;
+}
+
+export interface Resources {
+  politicalCapital: number;
+  treasury: number;
+  intelAccuracy: number;
+}
+
+export interface TurnSnapshot {
+  turn: number;
+  core: CoreStats;
+  stability: number;
+  approval: number;
+  gdpGrowth: number;
+  inflation: number;
+  treasury: number;
+  corruption: number;
+}
+
+export interface LogEntry {
+  turn: number;
+  category: 'policy' | 'event' | 'election' | 'court' | 'economy' | 'security' | 'diplomacy' | 'media';
+  text: string;
+}
+
+export interface Outcome {
+  kind: 'gameOver' | 'victory';
+  reason: GameOverReason | VictoryGoalId;
+  turn: number;
+  summary: string;
+}
+
+export interface GameState {
+  version: number;
+  status: GameStatus;
+  setup: NationSetup;
+  calendar: Calendar;
+  rngState: number;
+  resources: Resources;
+  core: CoreStats;
+  macro: Macro;
+  hidden: Hidden;
+  population: Record<PopGroupId, PopGroup>;
+  territory: Territory;
+  regions: Record<string, RegionState>;
+  economy: Economy;
+  policies: Policies;
+  legislature: Legislature;
+  judiciary: Judiciary;
+  bureaucracy: Bureaucracy;
+  factions: Record<FactionId, FactionState>;
+  media: MediaState;
+  security: SecurityState;
+  diplomacy: DiplomacyState;
+  newborn: NewbornState | null;
+  events: EventsState;
+  history: TurnSnapshot[];
+  log: LogEntry[];
+  outcome: Outcome | null;
+}

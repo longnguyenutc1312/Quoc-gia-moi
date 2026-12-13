@@ -1,0 +1,33 @@
+Trong khoa học chính trị (và thiết kế game chiến thuật), hệ thống bầu cử chính là "luật tính điểm" của trò chơi. Nó không chỉ quyết định ai thắng, mà còn trực tiếp định hình chiến thuật tranh cử, cách các đảng phái liên minh và cả những "lỗ hổng" mà người chơi có thể lợi dụng để gian lận hợp pháp.
+
+1. Mở rộng về Bầu cử theo đa số (First-Past-the-Post - VD: Anh, Mỹ)
+
+Hệ thống này tuân theo Định luật Duverger: người thắng tại mỗi khu vực ăn trọn (Winner-takes-all), dần dần loại bỏ các đảng nhỏ và ép xã hội vào thế lưỡng cực.
+• Vũ khí lách luật – Gerrymandering (Vẽ lại bản đồ bầu cử): Nếu nắm quyền kiểm soát việc chia khu vực bầu cử, bạn có thể cố tình gom toàn bộ cử tri phe đối lập vào 1-2 quận (để họ thắng áp đảo ở đó nhưng thua sạch ở các quận khác), hoặc chia nhỏ họ ra nhiều quận để họ không đủ phiếu thắng ở bất kỳ đâu.
+• Tâm lý "Bỏ phiếu chiến lược" (Strategic Voting): Cử tri sợ lãng phí phiếu cho đảng nhỏ (đảng họ thực sự thích) nên buộc phải bỏ phiếu cho đảng lớn "ít tệ hơn" nhằm ngăn đối thủ thắng.
+• Rủi ro mất tính chính danh: Bạn hoàn toàn có thể thắng đa số ghế trong Quốc hội dù tổng số phiếu phổ thông trên toàn quốc lại thấp hơn phe đối lập, dễ gây ra biểu tình và bất mãn xã hội.
+
+2. Mở rộng về Bầu cử theo tỷ lệ (Proportional Representation - VD: Hà Lan, Israel)
+
+Số ghế của mỗi đảng phản ánh chính xác tỷ lệ phần trăm phiếu bầu họ nhận được trên toàn quốc.
+• Hiệu ứng "Kẻ định đoạt ngai vàng" (Kingmaker): Một đảng nhỏ chỉ chiếm 7–10% số phiếu lại có thể nắm quyền sinh sát. Vì không đảng lớn nào đủ 50% ghế, đảng nhỏ này có thể mặc cả để đòi những chiếc ghế Bộ trưởng béo bở nhất (như Bộ Tài chính, Ngoại giao) đổi lấy việc gia nhập liên minh.
+• Cơ chế "Ngưỡng tối thiểu" (Electoral Threshold): Để tránh tình trạng Quốc hội bị chia năm xẻ bảy bởi hàng chục đảng siêu nhỏ, nhiều nước đặt ra ngưỡng (thường là 3% hoặc 5%). Đảng nào dưới mức này sẽ bị loại hoàn toàn khỏi Nghị viện.
+• Rủi ro "Treo chính phủ": Sau bầu cử, các đảng có thể mất hàng tháng trời đàm phán chia ghế mà không lập được chính phủ, khiến đất nước rơi vào trạng thái tê liệt tạm thời.
+
+3. Các hệ thống bầu cử khác (Mở rộng thêm luật chơi)
+
+Để tạo thêm chiều sâu chiến thuật, nhiều quốc gia sử dụng các hệ thống lai hoặc cải tiến:
+• Bầu cử hai vòng (Two-Round System - VD: Pháp): Nếu vòng 1 không ai đạt trên 50% phiếu, 2 ứng viên cao nhất sẽ vào vòng 2. Chiến thuật kinh điển ở đây là: Vòng 1 cử tri bầu cho người họ thích nhất; Vòng 2 họ bầu để loại người họ ghét nhất. Giữa hai vòng là giai đoạn đi đêm, thương lượng để các ứng viên bị loại kêu gọi cử tri của mình dồn phiếu cho bạn.
+• Bầu cử xếp hạng (Ranked-Choice Voting - VD: Úc): Cử tri không chỉ chọn 1 người mà xếp hạng ứng viên theo thứ tự 1, 2, 3. Nếu người xếp hạng 1 bị loại, phiếu sẽ tự động chuyển sang người xếp hạng 2. Hệ thống này triệt tiêu hiệu ứng lãng phí phiếu và thường giúp các ứng viên ôn hòa (dễ được nhiều người chọn làm phương án 2) giành chiến thắng.
+• Bầu cử hỗn hợp (Mixed-Member Proportional - VD: Đức, New Zealand): Mỗi cử tri có 2 lá phiếu: 1 phiếu bầu đại diện địa phương (theo đa số) và 1 phiếu bầu cho đảng phái (theo tỷ lệ). Mô hình này cân bằng giữa việc cử tri có đại diện trực tiếp tại địa phương và việc Quốc hội vẫn phản ánh đúng tỷ lệ đa đảng.
+• Cử tri đoàn (Electoral College - VD: Mỹ): Bầu cử gián tiếp qua các bang. Về mặt chiến thuật, hệ thống này ép người chơi phải dồn 90% ngân sách và thời gian vận động vào vài "Bang chiến địa" (Swing States) có tỷ lệ ủng hộ sít sao, và gần như bỏ qua các bang đã chắc chắn thắng hoặc thua.
+
+So sánh nhanh theo góc nhìn Gameplay
+
+
+Hệ thống bầu cử	Cục diện đảng phái	Chiến thuật tranh cử tối ưu	Lỗ hổng / Rủi ro đặc trưng
+Theo đa số (FPTP)	2 đảng lớn đối đầu	Đánh vào nỗi sợ của cử tri về đối thủ	Gerrymandering; Thắng ghế nhưng thua tổng phiếu
+Theo tỷ lệ (PR)	Đa đảng	Nhắm vào một nhóm cử tri ngách trung thành	Đảng nhỏ làm giá (Kingmaker); Treo chính phủ
+Hai vòng	Đa đảng -> 2 cực ở vòng 2	Lập liên minh dồn phiếu giữa 2 vòng	Bị các đối thủ hợp sức vây đánh ở vòng 2
+Xếp hạng (RCV)	Đa đảng ôn hòa	Tránh gây thù chuốc oán để lấy phiếu hạng 2	Khó tạo ra đột phá bằng các chính sách cực đoan
+Cử tri đoàn	2 đảng lớn	Dồn toàn lực vào các Bang chiến địa	Bỏ bê lợi ích của các bang không phải chiến địa

@@ -1,0 +1,40 @@
+import { useEffect, useState } from 'react';
+import type { NationSetup } from '@/types';
+import { useGameStore } from '@/store/useGameStore';
+import { applyTheme, resolveTheme, resolveThemeFromSetup, type ThemeId } from '@/theme/themes';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { Toaster } from '@/components/ui/sonner';
+import { StampOverlay } from '@/components/desk/StampOverlay';
+import { TitleScreen } from '@/components/screens/TitleScreen';
+import { SetupWizard } from '@/components/setup/SetupWizard';
+import { DashboardLayout } from '@/components/layout/DashboardLayout';
+
+export default function App() {
+  const screen = useGameStore((s) => s.screen);
+  const game = useGameStore((s) => s.game);
+  const [setupPreviewTheme, setSetupPreviewTheme] = useState<ThemeId>('ruleOfLaw');
+
+  useEffect(() => {
+    if (screen === 'playing' && game) {
+      applyTheme(resolveTheme(game));
+    } else if (screen === 'setup') {
+      applyTheme(setupPreviewTheme);
+    } else {
+      applyTheme('ruleOfLaw');
+    }
+  }, [screen, game, setupPreviewTheme]);
+
+  const handlePreviewThemeChange = (setup: NationSetup) => {
+    setSetupPreviewTheme(resolveThemeFromSetup(setup));
+  };
+
+  return (
+    <TooltipProvider>
+      {screen === 'title' && <TitleScreen />}
+      {screen === 'setup' && <SetupWizard onPreviewThemeChange={handlePreviewThemeChange} />}
+      {screen === 'playing' && game && <DashboardLayout />}
+      <StampOverlay />
+      <Toaster />
+    </TooltipProvider>
+  );
+}
