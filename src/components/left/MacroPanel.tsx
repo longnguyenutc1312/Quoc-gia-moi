@@ -1,4 +1,5 @@
 import { useGameStore } from '@/store/useGameStore';
+import { perceive } from '@/engine/perception';
 import { formatBillion, formatPercent } from '@/lib/format';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -6,14 +7,16 @@ export function MacroPanel() {
   const game = useGameStore((s) => s.game);
   if (!game) return null;
 
-  const { macro } = game;
+  const perceived = perceive(game);
+  const { macro, isNoisy } = perceived;
+  const prefix = isNoisy ? '~' : '';
   const items = [
-    { label: 'Ổn định xã hội', value: `${macro.stability}%` },
-    { label: 'Tín nhiệm Chính phủ', value: `${macro.approval}%` },
+    { label: 'Ổn định xã hội', value: `${prefix}${macro.stability}%` },
+    { label: 'Tín nhiệm Chính phủ', value: `${prefix}${macro.approval}%` },
     { label: 'GDP danh nghĩa', value: formatBillion(macro.gdp) },
     { label: 'Tăng trưởng GDP', value: formatPercent(macro.gdpGrowth, 1, true) },
-    { label: 'Lạm phát', value: formatPercent(macro.inflation, 1) },
-    { label: 'Tham nhũng', value: `${macro.corruption}%` },
+    { label: 'Lạm phát', value: `${prefix}${formatPercent(macro.inflation, 1)}` },
+    { label: 'Tham nhũng', value: `${prefix}${macro.corruption}%` },
     { label: 'Nợ công', value: formatBillion(macro.publicDebt) },
     { label: 'Hạng tín nhiệm', value: macro.creditRating },
   ];

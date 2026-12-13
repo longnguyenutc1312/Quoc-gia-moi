@@ -65,28 +65,47 @@ export function computeImplementationLag(baseLag: number, efficiency: number): n
   return baseLag;
 }
 
+export interface EnactPolicyOptions {
+  strength?: number;
+  extraLag?: number;
+  skipCost?: boolean;
+}
+
 export function enactPolicy(
   state: GameState,
   policyId: string,
+  options?: EnactPolicyOptions,
 ): { state: GameState; error?: string } {
-  const check = canEnactPolicy(state, policyId);
-  if (!check.ok) {
-    return { state, error: check.reasons[0] };
+  if (!options?.skipCost) {
+    const check = canEnactPolicy(state, policyId);
+    if (!check.ok) {
+      return { state, error: check.reasons[0] };
+    }
   }
 
   const node = POLICY_MAP[policyId];
+  if (!node) {
+    return { state, error: 'Chính sách không tồn tại.' };
+  }
+
   const next = structuredClone(state);
 
-  next.resources.politicalCapital = round1(
-    Math.max(0, next.resources.politicalCapital - node.pcCost),
-  );
-  next.resources.treasury = round1(next.resources.treasury - node.budgetCost);
+  if (!options?.skipCost) {
+    next.resources.politicalCapital = round1(
+      Math.max(0, next.resources.politicalCapital - node.pcCost),
+    );
+    next.resources.treasury = round1(next.resources.treasury - node.budgetCost);
+  }
 
-  const lagRemaining = computeImplementationLag(node.baseLag, next.bureaucracy.efficiency);
+  const lagRemaining =
+    computeImplementationLag(node.baseLag, next.bureaucracy.efficiency) +
+    Math.max(0, options?.extraLag ?? 0);
+  const strength = clamp(options?.strength ?? 1, 0.25, 1);
+
   next.policies.enacted[policyId] = {
     id: policyId,
     enactedTurn: next.calendar.turn,
-    strength: 1,
+    strength,
     lagRemaining,
     active: false,
   };

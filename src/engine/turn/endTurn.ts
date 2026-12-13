@@ -1,5 +1,6 @@
 import type { GameState, TurnSnapshot } from '@/types';
 import { BALANCE } from '@/data/balance';
+import { applyBureaucracyTick } from '@/engine/bureaucracy';
 import { advanceCalendar, getQuarterLabel } from '@/engine/core/calendar';
 import { clamp, round1 } from '@/engine/core/math';
 import { calculateBudgetSummary } from '@/engine/economy/budget';
@@ -7,6 +8,12 @@ import { applyFiscalResolution } from '@/engine/economy/debt';
 import { computeNextGdp } from '@/engine/economy/gdp';
 import { computeNextInflation } from '@/engine/economy/inflation';
 import { drawConflictMemos } from '@/engine/events/deck';
+import {
+  checkCoalitionStability,
+  evaluateBudgetPromises,
+} from '@/engine/legislature/coalition';
+import { runElection } from '@/engine/legislature/elections';
+import { applyMediaTick } from '@/engine/media';
 import { computeDerivedModifiers } from '@/engine/modifiers';
 import { tickPolicies, tickTimedEffects } from '@/engine/policies/implementation';
 import { updateRegions } from '@/engine/regions';
@@ -15,15 +22,16 @@ import { applyMinistryAndMacroDrift } from '@/engine/stats/drift';
 import { checkOutcome } from '@/engine/victory';
 
 /**
- * Pipeline endTurn hoàn chỉnh cho Phase 2:
+ * Pipeline endTurn hoàn chỉnh cho Phase 3:
  * 1. Thu thuế Laffer & chi ngân sách 5 Bộ -> FiscalReport & nợ công
  * 2. Lạm phát & Tăng trưởng GDP
- * 3. Thực thi độ trễ Cây Chính sách & Hiệu ứng theo thời gian
- * 4. Drift 3 ngưỡng ngân sách 5 Bộ, bộ máy hành chính & 6 Nhóm lợi ích
- * 5. Cập nhật vùng miền & 5 Chỉ số cốt lõi
- * 6. Thu nhập Vốn chính trị (PC)
- * 7. Quyết toán Q4 & Rút Tờ trình Xung đột mới
- * 8. Kiểm tra Thắng / Thua, ghi TurnSnapshot và sang Quý mới
+ * 3. Bộ máy hành chính (E-Gov, Cù nhầy, Sợ sai), Cây Chính sách & Timed Effects
+ * 4. Đánh giá lời hứa ngân sách, độ bền liên minh & Tình trạng khẩn cấp
+ * 5. Drift 5 Bộ, 6 Nhóm lợi ích & Truyền thông (Streisand, Headlines)
+ * 6. Vùng miền & 5 Chỉ số cốt lõi
+ * 7. Vốn chính trị (PC)
+ * 8. Quyết toán Q4 & Bầu cử định kỳ (nếu đến hạn)
+ * 9. Kiểm tra Thắng / Thua, ghi TurnSnapshot và sang Quý mới
  */
 export function endTurn(state: GameState): GameState {
   if (state.outcome) return state;
@@ -48,18 +56,35 @@ export function endTurn(state: GameState): GameState {
   next.macro.gdpGrowth = gdpRes.gdpGrowth;
   next.macro.gdpIndex = gdpRes.gdpIndex;
 
-  // 3. Cây Chính sách & Timed Effects
+  // 3. Hành chính, Cây Chính sách & Timed Effects
+  next = applyBureaucracyTick(next, derived);
   next = tickPolicies(next);
   next = tickTimedEffects(next);
 
-  // 4. Drift 5 Bộ, Bộ máy & 6 Nhóm lợi ích
-  next = applyMinistryAndMacroDrift(next, derived);
+  // 4. Lời hứa ngân sách, liên minh & Tình trạng khẩn cấp
+  next = evaluateBudgetPromises(next);
+  const coalitionCheck = checkCoalitionStability(next);
+  next = coalitionCheck.state;
 
-  // 5. Vùng miền & Chỉ số cốt lõi
+  if (next.judiciary.emergencyActive) {
+    next.judiciary.emergencyTurns += 1;
+    if (next.judiciary.emergencyTurns > 2) {
+      next.core.ruleOfLaw = round1(clamp(next.core.ruleOfLaw - 3.5, 0, 100));
+      next.hidden.undergroundPressure = round1(
+        clamp(next.hidden.undergroundPressure + 2, 0, 100),
+      );
+    }
+  }
+
+  // 5. Drift 5 Bộ, 6 Nhóm lợi ích & Truyền thông
+  next = applyMinistryAndMacroDrift(next, derived);
+  next = applyMediaTick(next);
+
+  // 6. Vùng miền & Chỉ số cốt lõi
   next = updateRegions(next, derived);
   next.core = refreshCoreStats(next.core, next.population, next.territory);
 
-  // 6. Vốn chính trị (PC)
+  // 7. Vốn chính trị (PC)
   const pcGain = round1(
     (BALANCE.PC_BASE_INCOME + next.macro.approval / BALANCE.PC_APPROVAL_DIVISOR) *
       derived.values.pcIncomeMult,
@@ -67,8 +92,9 @@ export function endTurn(state: GameState): GameState {
   next.resources.politicalCapital = round1(
     clamp(next.resources.politicalCapital + pcGain, 0, BALANCE.MAX_POLITICAL_CAPITAL),
   );
+  next.legislature.billsThisTurn = 0;
 
-  // 7. Ghi nhận quyết toán Q4
+  // 8. Quyết toán Q4 & Bầu cử định kỳ
   const isQ4 = next.calendar.quarter === 4;
   if (isQ4) {
     next.log = [
@@ -81,20 +107,44 @@ export function endTurn(state: GameState): GameState {
     ].slice(0, 50);
   }
 
-  // 8. Kiểm tra Thắng / Thua trước khi sang lượt mới
-  const outcome = checkOutcome(next);
+  let playerLostElection = false;
+  if (next.calendar.turnsUntilElection !== null) {
+    const remaining = next.calendar.turnsUntilElection - 1;
+    if (remaining <= 0) {
+      const electionOutcome = runElection(next);
+      next = electionOutcome.state;
+      playerLostElection = electionOutcome.playerLostElection;
+    } else {
+      next.calendar.turnsUntilElection = remaining;
+    }
+  }
+
+  // 9. Kiểm tra Thắng / Thua trước khi sang lượt mới
+  const outcome = checkOutcome(next, {
+    coalitionCollapsed: coalitionCheck.collapsed,
+    playerLostElection,
+  });
   if (outcome) {
     next.outcome = outcome;
     next.status = outcome.kind;
   }
 
-  // 9. Chuyển lịch & Rút Tờ trình Xung đột cho Quý mới (nếu còn chỗ)
+  // 10. Chuyển lịch & Rút Tờ trình Xung đột cho Quý mới (nếu còn chỗ)
   const nextCalendar = advanceCalendar(next.calendar);
   next.calendar = nextCalendar;
+  // Giữ nguyên turnsUntilElection vừa được cập nhật ở bước 8 nếu vừa chạy bầu cử
+  if (next.calendar.turnsUntilElection !== null && remainingWasReset(next, state)) {
+    next.calendar.turnsUntilElection = 16;
+  }
 
   if (!outcome) {
     const slotsAvailable = Math.max(0, 2 - next.events.hand.length);
-    const drawCount = slotsAvailable > 0 ? (nextCalendar.quarter === 2 || nextCalendar.quarter === 3 ? Math.min(2, slotsAvailable) : 1) : 0;
+    const drawCount =
+      slotsAvailable > 0
+        ? nextCalendar.quarter === 2 || nextCalendar.quarter === 3
+          ? Math.min(2, slotsAvailable)
+          : 1
+        : 0;
     if (drawCount > 0) {
       const { drawn, nextRngState } = drawConflictMemos(next, drawCount);
       next.events.hand = [...next.events.hand, ...drawn];
@@ -102,7 +152,7 @@ export function endTurn(state: GameState): GameState {
     }
   }
 
-  // 10. Ghi Snapshot
+  // 11. Ghi Snapshot
   const snapshot: TurnSnapshot = {
     turn: nextCalendar.turn,
     core: next.core,
@@ -124,4 +174,12 @@ export function endTurn(state: GameState): GameState {
   next.log = [turnLog, ...next.log].slice(0, 50);
 
   return next;
+}
+
+function remainingWasReset(next: GameState, prev: GameState): boolean {
+  return (
+    prev.calendar.turnsUntilElection !== null &&
+    prev.calendar.turnsUntilElection <= 1 &&
+    next.legislature.parliament.lastElectionTurn === prev.calendar.turn
+  );
 }

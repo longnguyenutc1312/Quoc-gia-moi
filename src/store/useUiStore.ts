@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Effect } from '@/types';
 
-export type DeskTab = 'urgent' | 'economy' | 'policies';
+export type DeskTab = 'urgent' | 'economy' | 'policies' | 'legislature';
 export type MobileTab = 'map' | 'desk' | 'institutions';
 export type StampVariant = 'red' | 'blue';
 

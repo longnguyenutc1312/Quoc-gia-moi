@@ -1,0 +1,118 @@
+{
+  "outlets": {
+    "free": ["Thời báo Công luận", "Nhật báo Kinh tế Độc lập", "Diễn đàn Pháp quyền"],
+    "stateCensorship": ["Nhật báo Quốc gia", "Đài Tiếng nói Trung ương", "Thông tấn Xã Chính thống"],
+    "oligarchic": ["Tập đoàn Tin tức Thị trường", "Kênh Tài chính 24h", "Báo Doanh nhân Mới"],
+    "socialMediaWar": ["Mạng Tin Nhanh", "Xu hướng Cộng đồng", "Kênh Bình luận Trực tuyến"]
+  },
+  "templates": [
+    {
+      "id": "hl_policy_praise",
+      "category": "policyEnacted",
+      "tone": "praise",
+      "text": "Nghị viện thông qua cải cách mới: kỳ vọng tạo động lực tăng trưởng dài hạn."
+    },
+    {
+      "id": "hl_policy_critical",
+      "category": "policyEnacted",
+      "tone": "critical",
+      "text": "Phe đối lập chỉ trích dự luật mới đi quá nhanh và gây áp lực lên ngân sách."
+    },
+    {
+      "id": "hl_court_strike",
+      "category": "billStruckDown",
+      "tone": "critical",
+      "text": "Tòa án Hiến pháp đóng dấu VI HIẾN: giới quan sát cảnh báo ranh giới quyền lực hành pháp."
+    },
+    {
+      "id": "hl_court_pressure",
+      "category": "courtPressure",
+      "tone": "critical",
+      "text": "Chính phủ gây sức ép lên cơ quan bảo hiến, làm dấy lên lo ngại về tính độc lập tư pháp."
+    },
+    {
+      "id": "hl_election_win",
+      "category": "electionWin",
+      "tone": "praise",
+      "text": "Khối cầm quyền giữ vững thế đa số sau kỳ tổng tuyển cử, cam kết ổn định thể chế."
+    },
+    {
+      "id": "hl_election_close",
+      "category": "electionClose",
+      "tone": "critical",
+      "text": "Thắng ghế nhưng thua tổng phiếu phổ thông: làn sóng tranh cãi về tính chính danh bùng phát."
+    },
+    {
+      "id": "hl_faction_punish",
+      "category": "factionPunish",
+      "tone": "critical",
+      "text": "Nhóm lợi ích chủ chốt phản ứng gay gắt, đe dọa đình trệ đầu tư và sản xuất."
+    },
+    {
+      "id": "hl_emergency",
+      "category": "emergency",
+      "tone": "critical",
+      "text": "Tình trạng khẩn cấp tiếp tục được duy trì, quyền giám sát của Tòa án bị tạm đình chỉ."
+    },
+    {
+      "id": "hl_censorship_praise_1",
+      "category": "censorship",
+      "tone": "praise",
+      "text": "Toàn quốc đồng lòng tin tưởng đường lối điều hành sáng suốt của Chính phủ."
+    },
+    {
+      "id": "hl_censorship_praise_2",
+      "category": "censorship",
+      "tone": "praise",
+      "text": "Các chỉ tiêu kinh tế – xã hội đạt kết quả vượt bậc, đời sống nhân dân ổn định vững chắc."
+    },
+    {
+      "id": "hl_censorship_praise_3",
+      "category": "censorship",
+      "tone": "praise",
+      "text": "Dư luận quốc tế đánh giá cao trật tự kỷ cương và sự thống nhất nội bộ của quốc gia."
+    },
+    {
+      "id": "hl_streisand",
+      "category": "streisand",
+      "tone": "critical",
+      "text": "Tin đồn lan nhanh chóng mặt bất chấp lệnh phong tỏa thông tin: hiệu ứng Streisand bùng phát."
+    },
+    {
+      "id": "hl_econ_boom",
+      "category": "economyBoom",
+      "tone": "praise",
+      "text": "Tăng trưởng GDP duy trì đà tích cực, dòng vốn đầu tư tiếp tục mở rộng."
+    },
+    {
+      "id": "hl_econ_slump",
+      "category": "economySlump",
+      "tone": "critical",
+      "text": "Sức ép lạm phát và thâm hụt ngân sách đè nặng lên tầng lớp trung lưu và doanh nghiệp nhỏ."
+    },
+    {
+      "id": "hl_anticorrupt",
+      "category": "antiCorruption",
+      "tone": "neutral",
+      "text": "Chiến dịch thanh tra kỷ luật hành chính mở rộng tại các bộ ngành và địa phương."
+    },
+    {
+      "id": "hl_chilling",
+      "category": "chillingEffect",
+      "tone": "critical",
+      "text": "Tâm lý sợ sai lan rộng trong bộ máy công chức khiến nhiều hồ sơ dự án bị ngâm kéo dài."
+    },
+    {
+      "id": "hl_general_neutral",
+      "category": "general",
+      "tone": "neutral",
+      "text": "Quốc hội bước vào tuần làm việc mới với nhiều tờ trình cải cách hành chính."
+    },
+    {
+      "id": "hl_general_praise",
+      "category": "general",
+      "tone": "praise",
+      "text": "Hoạt động đối ngoại và thương mại giữ nhịp ổn định trong quý vừa qua."
+    }
+  ]
+}

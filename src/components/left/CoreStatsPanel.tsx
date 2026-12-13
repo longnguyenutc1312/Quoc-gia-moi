@@ -1,6 +1,6 @@
-import { BALANCE } from '@/data/balance';
 import { useGameStore } from '@/store/useGameStore';
 import { selectFiscalHealth } from '@/store/selectors';
+import { perceive } from '@/engine/perception';
 import { usePreviewImpact } from '@/hooks/usePreviewImpact';
 import { formatBillion } from '@/lib/format';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -14,7 +14,8 @@ export function CoreStatsPanel() {
 
   const prev = game.history.length > 1 ? game.history[game.history.length - 2] : null;
   const fiscalHealth = selectFiscalHealth(game);
-  const lowIntel = game.resources.intelAccuracy < BALANCE.INTEL_ACCURACY_THRESHOLD;
+  const perceived = perceive(game);
+  const lowIntel = perceived.isNoisy;
 
   return (
     <Card>
@@ -31,30 +32,33 @@ export function CoreStatsPanel() {
       <CardContent className="space-y-3">
         <StatBar
           label="Lòng dân & Khế ước"
-          value={game.core.population}
-          delta={prev ? game.core.population - prev.core.population : 0}
+          value={perceived.core.population}
+          delta={prev ? perceived.core.population - prev.core.population : 0}
           previewDelta={coreDeltas.population}
           approx={lowIntel}
           subtitle={`Công dân: ${game.population.citizens.satisfaction}% hài lòng`}
         />
         <StatBar
           label="Toàn vẹn Lãnh thổ"
-          value={game.core.territory}
-          delta={prev ? game.core.territory - prev.core.territory : 0}
+          value={perceived.core.territory}
+          delta={prev ? perceived.core.territory - prev.core.territory : 0}
           previewDelta={coreDeltas.territory}
+          approx={lowIntel}
           subtitle={`Đất ${game.territory.land}% • Biển ${game.territory.waters}% • Trời ${game.territory.airspace}%`}
         />
         <StatBar
           label="Tính hợp pháp & Pháp quyền"
-          value={game.core.ruleOfLaw}
-          delta={prev ? game.core.ruleOfLaw - prev.core.ruleOfLaw : 0}
+          value={perceived.core.ruleOfLaw}
+          delta={prev ? perceived.core.ruleOfLaw - prev.core.ruleOfLaw : 0}
           previewDelta={coreDeltas.ruleOfLaw}
+          approx={lowIntel}
         />
         <StatBar
           label="Vị thế Quốc tế"
-          value={game.core.diplomacy}
-          delta={prev ? game.core.diplomacy - prev.core.diplomacy : 0}
+          value={perceived.core.diplomacy}
+          delta={prev ? perceived.core.diplomacy - prev.core.diplomacy : 0}
           previewDelta={coreDeltas.diplomacy}
+          approx={lowIntel}
           subtitle={`Công nhận: ${game.diplomacy.recognitionLevel}`}
         />
         <StatBar

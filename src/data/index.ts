@@ -1,7 +1,14 @@
 import codexRaw from './codex.json';
 import policiesRaw from './policies.json';
 import conflictMemosRaw from './events/conflictMemos.json';
-import { CodexListSchema, ConflictMemoListSchema, PolicyListSchema } from './schemas';
+import headlinesRaw from './headlines.json';
+import {
+  CodexListSchema,
+  ConflictMemoListSchema,
+  HeadlinesDataSchema,
+  PolicyListSchema,
+  type HeadlinesData,
+} from './schemas';
 import type { CodexEntry, EventCard, PolicyNode } from '@/types';
 
 export * from './balance';
@@ -16,6 +23,7 @@ export * from './scenarios';
 export * from './regions';
 export * from './factions';
 export * from './ministries';
+export * from './parties';
 export * from './schemas';
 
 export const CODEX_LIST: CodexEntry[] = CodexListSchema.parse(codexRaw);
@@ -37,3 +45,5 @@ export const CONFLICT_MEMOS: EventCard[] = ConflictMemoListSchema.parse(
 export const CONFLICT_MEMO_MAP: Record<string, EventCard> = Object.fromEntries(
   CONFLICT_MEMOS.map((m) => [m.id, m]),
 );
+
+export const HEADLINES_DATA: HeadlinesData = HeadlinesDataSchema.parse(headlinesRaw);

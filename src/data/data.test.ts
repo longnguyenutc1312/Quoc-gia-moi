@@ -6,13 +6,19 @@ import {
   CONSTITUTIONAL_REVIEWS,
   ELECTORAL_SYSTEMS,
   GAME_MODES,
+  HEADLINES_DATA,
   LEGAL_SYSTEMS,
   NATION_PRESETS,
   POLICIES,
   REGIMES,
   STATE_STRUCTURES,
 } from '@/data';
-import { CodexListSchema, ConflictMemoListSchema, PolicyListSchema } from '@/data/schemas';
+import {
+  CodexListSchema,
+  ConflictMemoListSchema,
+  HeadlinesDataSchema,
+  PolicyListSchema,
+} from '@/data/schemas';
 import { validateSetup } from '@/engine/setup/validateSetup';
 
 function extractCodexIds(text: string): string[] {
@@ -59,6 +65,10 @@ describe('data integrity', () => {
     const memoParsed = ConflictMemoListSchema.safeParse(CONFLICT_MEMOS);
     expect(memoParsed.success).toBe(true);
     expect(CONFLICT_MEMOS.length).toBeGreaterThanOrEqual(6);
+
+    const headlinesParsed = HeadlinesDataSchema.safeParse(HEADLINES_DATA);
+    expect(headlinesParsed.success).toBe(true);
+    expect(HEADLINES_DATA.templates.length).toBeGreaterThanOrEqual(12);
   });
 
   it('tất cả NationPresets đều hợp lệ qua validateSetup', () => {

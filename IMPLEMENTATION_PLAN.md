@@ -1,4 +1,4 @@
-# Kế hoạch Triển khai — *Quốc gia mới* (5 Giai đoạn)
+# Kế hoạch Triển khai — *Quốc gia mới* (8 Giai đoạn)
 
 ## Nguyên tắc thực hiện
 
@@ -16,7 +16,7 @@
 
 ---
 
-## Phase 1: Khởi tạo dự án, Design System, Màn hình Khởi tạo Quốc gia & `GameState` lõi
+## Phase 1: Khởi tạo dự án, Design System, Màn hình Khởi tạo Quốc gia & `GameState` lõi `[ĐÃ HOÀN THÀNH]`
 
 - **Mục tiêu:** Dựng bộ khung Vite + React + TypeScript + Tailwind + shadcn/ui + Zustand, hoàn thiện toàn bộ schema `GameState`, hệ thống `Modifiers` và Wizard 7 bước tự thiết kế "bản Hiến pháp" quốc gia, bước vào Dashboard 3 cột chơi thử vòng lặp tối giản.
 - **Phạm vi:** Cấu hình dự án, bộ type đầy đủ, dữ liệu 5 trụ cột thể chế, 25+ mục Codex nền tảng, engine khởi tạo + validate tương thích + RNG + tính modifier, giao diện Title Screen, Setup Wizard 7 bước, Dashboard 3 cột + Mobile Tab Bar, 3 Theme tự động, Con dấu phê duyệt + âm thanh Web Audio.
@@ -68,7 +68,7 @@
 
 ---
 
-## Phase 2: Vòng lặp Gameplay theo lượt, Dashboard chỉ số, Ngân sách, Bộ/Ngành & Cây Chính sách
+## Phase 2: Vòng lặp Gameplay theo lượt, Dashboard chỉ số, Ngân sách, Bộ/Ngành & Cây Chính sách `[ĐÃ HOÀN THÀNH]`
 
 - **Mục tiêu:** Biến Dashboard thành cỗ máy điều hành kinh tế – hành chính thực thụ: thu thuế (Đường cong Laffer), chia ngân sách 5 Bộ theo 3 ngưỡng, triển khai Cây Chính sách 30 ô, phân xử Tờ trình Xung đột và hoàn chỉnh vòng lặp 5 pha + quyết toán Quý 4.
 - **Phạm vi:** Kinh tế vĩ mô, Ngân sách Bộ, Cây Chính sách 30 ô, Tờ trình Xung đột (Song trùng vs Ngành dọc), Preview Impact khi hover, Biểu đồ lịch sử, Điều kiện Thắng/Thua cơ bản (Vỡ nợ, Cách mạng do Ổn định 0, Hoàn thành 32 lượt).
@@ -217,33 +217,150 @@
 
 ---
 
-## Bảng tóm tắt 5 Giai đoạn
+## Phase 6: Kinh tế Vĩ mô Chuyên sâu, Chiến lược Công nghiệp, Nhân khẩu học & Tài nguyên – Năng lượng – Khí hậu
+
+- **Mục tiêu:** Nâng cấp lớp kinh tế từ cân đối ngân sách cơ bản thành mô hình vĩ mô đa chiều: cặp GDP Danh nghĩa vs. GDP PPP, Đường cong Phillips & Định luật Okun (Lạm phát – Thất nghiệp), Hệ số Gini, Chiến lược Công nghiệp (FDI – Startup/Kỳ lân – Công nghệ lõi & Lá chắn Silicon), Tháp Dân số 3 nhóm tuổi và An ninh Năng lượng – Bệnh Hà Lan – Biến đổi Khí hậu (CBAM).
+- **Phạm vi:** Tích hợp 4 tài liệu mở rộng (`Chỉ số kinh tế.txt`, `Chiến lược công nghiệp.txt`, `Nhân khẩu học.txt`, `Tài nguyên Chiến lược, Biến đổi Khí hậu & An ninh Năng lượng.txt`), gom toàn bộ điều khiển/biểu đồ vào một Hub chuyên biệt (`MacroHub`) để màn hình chính không bị ngộp số liệu, kèm Báo cáo Kiểm toán Cuối nhiệm kỳ.
+
+### Danh sách file
+- **`[NEW]` Dữ liệu:** `src/data/events/industrialDemographicsResources.json` (6 thẻ Lưỡng nan: 2 Công nghệ *Chuyển trụ sở Kỳ lân* / *Tối hậu thư Chip*, 2 Dân số *Thế hệ Bạc* / *Chảy máu chất xám*, 2 Tài nguyên & Khí hậu *Mỏ Đất hiếm* / *Đóng cửa Điện than*).
+- **`[NEW]` Engine:**
+  - `src/engine/economy/macroExtended.ts` + `macroExtended.test.ts` (GDP PPP, Lãi suất `R`, Tỷ giá `E`, Đường cong Phillips, Okun, Gini, Kiểm toán cuối nhiệm kỳ).
+  - `src/engine/economy/industrial.ts` + `industrial.test.ts` (dòng vốn FDI, Startup $\rightarrow$ Kỳ lân, Công nghệ lõi `Core_Tech`, Lá chắn Silicon $\ge 75$).
+  - `src/engine/economy/demographics.ts` + `demographics.test.ts` (TFR, 3 nhóm tuổi `young`/`working`/`elderly`, 4 giai đoạn Dân số, di cư ròng đồng bộ sang `state.population`).
+  - `src/engine/economy/resourcesClimate.ts` + `resourcesClimate.test.ts` (Trữ lượng tài nguyên, Bệnh Hà Lan, Cung–Cầu năng lượng 3 nguồn, CBAM, xác suất thiên tai).
+- **`[NEW]` UI:**
+  - `src/components/desk/MacroHub.tsx` (Tab "Báo cáo Vĩ mô – Bộ Tài chính" gồm 4 sub-tab biểu đồ Recharts: *Vĩ mô & Tiền tệ*, *Công nghiệp & Công nghệ*, *Tháp Dân số*, *Tài nguyên & Khí hậu*).
+  - `src/components/screens/AuditScorecard.tsx` (Bảng đối chiếu chỉ số bề nổi vs. thực chất cuối nhiệm kỳ).
+- **`[MODIFY]`:** `src/types/{stats,economy,game}.ts` (thêm optional slices Phase 6 & nâng `version`), `src/data/{balance,codex.json,schemas,data.test}.ts` (bổ sung thuật ngữ Codex mới), `src/engine/economy/{gdp,inflation,debt}.ts` & `src/engine/turn/endTurn.ts` (tích hợp pipeline vĩ mô – công nghiệp – dân số – khí hậu mà vẫn giữ 4 loại thuế + Laffer Phase 2), `src/store/useGameStore.ts` (actions chỉnh `interestRate`, `exchangeRate`, `programSpending`, `energyMix`, `retireAge`, `immigrationPolicy`, `resExploit`, `techTransfer`, `antitrust`).
+
+### Logic chính
+1. **Đồng bộ thang đo & ngân sách:** Chuẩn hóa mọi tỷ lệ về cùng hệ quy chiếu (`ruleOfLaw`, `corruption`, `redTape`, `eduQuality`, `greenRatio` thang `0–100`; `gdpGrowth`, `inflation` thang `%/năm`). Các khoản chi chuyên sâu (`G_rd`, `G_green`, `Natal_Bonus`, `G_edu`, `G_health`) được tách minh bạch hoặc ánh xạ tỷ lệ từ 5 Bộ để không tính trùng chi tiêu.
+2. **Đánh đổi Vĩ mô & Bẫy Kinh tế:** Phá giá tiền tệ (`E < 1`) kích thích `GDP_nom` nhưng bào mòn `GDP_ppp`; thuế DN thấp hút FDI nhưng đẩy `Gini > 50` gây đình công; Đình lạm xảy ra khi vừa in tiền vừa bị đứt chuỗi cung ứng/cấm vận.
+3. **Lá chắn Silicon & Tháp Dân số:** Khi `Core_Tech >= 75`, giảm 60% thiệt hại cấm vận và tăng mạnh vị thế. Dân số chuyển dịch qua 4 giai đoạn (*Bùng nổ Trẻ* $\rightarrow$ *Dân số Vàng* $\rightarrow$ *Chưa giàu đã già* $\rightarrow$ *Siêu già hóa*), tạo độ trễ 20–60 Quý cho quyết sách khuyến sinh.
+4. **Bệnh Hà Lan & Khí hậu:** Xuất khẩu tài nguyên vượt 15% GDP làm tăng giá nội tệ `E`, kìm hãm `Core_Tech` và tăng tham nhũng; `Climate_Risk > 40` kích hoạt thiên tai mất đất & ngân sách, `Green_Ratio < 30` bị đánh thuế CBAM khi có FTA.
+
+### Unit Test
+- `macroExtended.test.ts`: kiểm tra đánh đổi `GDP_nom` vs `GDP_ppp`, Phillips/Okun, Gini vượt 50 và phát hiện Đình lạm.
+- `industrial.test.ts`: kiểm tra thu hút/rút chạy FDI, tiến hóa Kỳ lân, và kích hoạt Lá chắn Silicon tại `Core_Tech >= 75`.
+- `demographics.test.ts`: kiểm tra TFR, chuyển dịch 3 nhóm tuổi, ngưỡng Dân số Vàng (`Dep_Ratio < 0.55`) và đồng bộ di cư.
+- `resourcesClimate.test.ts`: kiểm tra Bệnh Hà Lan khi `Res_Rev / GDP > 0.15`, thiếu điện gây tụt GDP và thuế CBAM.
+
+### Tiêu chí nghiệm thu
+- [ ] Giao diện `MacroHub` hiển thị đầy đủ 4 sub-tab biểu đồ Recharts mượt mà, màn hình chính Dashboard vẫn giữ gọn gàng.
+- [ ] Đạt `Core_Tech >= 75` kích hoạt huy hiệu *Lá chắn Silicon* và giảm 60% tác động cấm vận thực tế.
+- [ ] Bảng `AuditScorecard` cuối nhiệm kỳ đối chiếu chính xác chỉ số bề nổi và chỉ số thực chất.
+
+> **Trải nghiệm chơi thử sau Phase 6:** Điều hành một nền kinh tế vĩ mô thực thụ với đầy đủ cạm bẫy tỷ giá, bất bình đẳng, già hóa dân số, bệnh Hà Lan và cuộc đua công nghệ bán dẫn/năng lượng sạch.
+
+---
+
+## Phase 7: Nội các Có Cái tôi (Cabinet AI) & Hệ thống Di sản Hậu nhiệm kỳ (Legacy & Historiography)
+
+- **Mục tiêu:** Thổi hồn nhân sự vào 5 Bộ ngành qua 5 Bộ trưởng có Năng lực, Trung thành, Tham vọng, Tham nhũng riêng và Hệ tư tưởng đối lập; đồng thời xây dựng màn hình kết thúc giàu chiều sâu lịch sử với mô phỏng 30 năm hậu nhiệm kỳ và hiệu ứng "Viết lại Lịch sử".
+- **Phạm vi:** Tích hợp `Hệ thống Cố vấn & Nhân vật Nội các có Cái tôi (Cabinet AI).txt` và `Hệ thống Di sản Hậu nhiệm kỳ.txt`.
+
+### Danh sách file
+- **`[NEW]` Dữ liệu:**
+  - `src/data/ministers.ts` (pool 15–20 nhân vật Bộ trưởng cho 5 Bộ với đủ 5 hệ tư tưởng `MARKET`, `WELFARE`, `HAWK`, `REFORM`, `CRONY`).
+  - `src/data/legacyArchetypes.ts` (12–16 danh hiệu sử học tiêu biểu như *Người Kiến Tạo Pháp Quyền*, *Kiến Trúc Sư Thần Kỳ Kinh Tế*, *Bạo Chúa Thực Dụng*, *Kẻ Dân Túy Phá Sản*, *Cha Đẻ Lập Quốc*, *Kẻ Đào Mồ Thể Chế* kèm mẫu trích dẫn Sách Giáo khoa).
+  - `src/data/events/cabinetEvents.json` (tối hậu thư ngân sách Bộ, rò rỉ hồ sơ mật, từ chức công khai, bê bối Bộ trưởng).
+- **`[NEW]` Engine:**
+  - `src/engine/cabinet/{cabinetAi,efficiency,appoint}.ts` + `cabinetAi.test.ts` (tính `Eff_M`, biến động `Loyalty_i`, 4 trigger phản bội/từ chức/đảo chính, bổ nhiệm & sa thải "Vật tế thần", ràng buộc ghế liên minh ở Đại nghị).
+  - `src/engine/legacy/{fastForward,historiography,archetypes}.ts` + `legacy.test.ts` (tính `Foundation_Score`, kết cục 30 năm `GOLDEN_AGE | STAGNATION | COLLAPSE`, `Historian_Bias`, `Final_Legacy_Score`, mở khóa danh hiệu).
+- **`[NEW]` UI:**
+  - `src/components/desk/CabinetPanel.tsx` (xem hồ sơ 5 Bộ trưởng, thanh Trung thành/Tham vọng, nút Bổ nhiệm thay thế hoặc Sa thải Vật tế thần).
+  - `src/components/screens/{LegacyScreen,HallOfFameDialog}.tsx` (màn hình Sách Giáo khoa Lịch sử 30 năm sau & phòng trưng bày danh hiệu sưu tầm).
+- **`[MODIFY]`:** `src/engine/economy/budget.ts`, `src/engine/policies/implementation.ts`, `src/engine/security/military.ts`, `src/engine/turn/endTurn.ts` (nhân `Eff_M` vào hiệu suất Bộ và chạy `cabinetAi` mỗi Quý), `src/engine/victory.ts` (kích hoạt tính Di sản & lưu Hall of Fame vào `localStorage` `quoc-gia-moi:legacy`).
+
+### Logic chính
+1. **Nghịch lý Nhân sự & Hiệu suất `Eff_M`:** `Eff_M = 0.5 + Comp/10 - 0.3*(Corrupt/100)` nhân trực tiếp vào thu thuế (Tài chính), sức chiến đấu (Quốc phòng), pháp quyền (Tư pháp). Ở chính thể Đại nghị, sa thải Bộ trưởng thuộc đảng liên minh nhỏ sẽ làm tan vỡ liên minh ngay lập tức.
+2. **Hành vi Cabinet AI:** Bộ trưởng có `Loyalty < 35` & `Ambition >= 6` có xác suất rò rỉ hồ sơ mật; `Loyalty < 20` tự ý họp báo từ chức (`Approval -15`, `PC -10`); `Loyalty < 15` & `Ambition >= 7–8` kích hoạt Đảo chính hoặc Bất tín nhiệm. Dùng chiêu *Vật tế thần* dập 50% thiệt hại bê bối nhưng trừ `-12` Loyalty của 4 Bộ trưởng còn lại.
+3. **Bức Màn Thời Gian 30 năm & Viết lại Lịch sử:** Tính `Foundation_Score` từ Pháp quyền, Công nghệ lõi, Nhân lực, Nợ công, Già hóa và Tham nhũng để xác định quốc gia hóa rồng hay sụp đổ sau 30 năm; sau đó nhân `Historian_Bias` (`+1.25` đến `-1.50`) theo cách rời ghế (`TERM_END`, `LOST_ELECTION`, `COUP_OR_REVOLT`) để sinh đoạn nhận định Sách Giáo khoa.
+
+### Unit Test
+- `cabinetAi.test.ts`: kiểm tra công thức `Eff_M`, giảm `Loyalty` theo thời gian khi `Ambition` cao, trigger rò rỉ/từ chức/đảo chính, và phạt `-12` Loyalty toàn nội các khi sa thải Vật tế thần.
+- `legacy.test.ts`: kiểm tra `Foundation_Score`, phân loại `GOLDEN_AGE | STAGNATION | COLLAPSE`, `Historian_Bias` theo 3 `Exit_Type` và khớp điều kiện 12–16 danh hiệu sử học.
+
+### Tiêu chí nghiệm thu
+- [ ] Quản lý, bổ nhiệm và sa thải được 5 Bộ trưởng trên `CabinetPanel`; thông số `Eff_M` tác động rõ lên ngân sách và chính sách.
+- [ ] Kết thúc ván chơi hiển thị `LegacyScreen` dạng trang Sách Giáo khoa Lịch sử kèm danh hiệu sưu tầm được lưu bền vững.
+
+> **Trải nghiệm chơi thử sau Phase 7:** Đấu trí nhân sự với những Bộ trưởng tài năng nhưng tham vọng ngay trong Nội các, và đón nhận phán quyết của lịch sử 30 năm sau khi rời nhiệm sở.
+
+---
+
+## Phase 8: Thế giới Đa cực, Chơi Nối tiếp (Dynasty), 4 Kịch bản Bất đối xứng & Chế độ Lưu vong (Government-in-Exile)
+
+- **Mục tiêu:** Hoàn thiện lớp giá trị chơi lại tối đa với trật tự thế giới biến động theo chu kỳ, chế độ chơi nối tiếp nhiều thế hệ (Dynasty), 4 kịch bản thử thách bất đối xứng và chế độ chơi ngược *Chính phủ Lưu vong* khi bị lật đổ hoặc thua bầu cử.
+- **Phạm vi:** Tích hợp `Chế độ Chơi nối tiếp hoặc Đa cực (Asymmetric Scenarios).txt` và `Chế độ chơi Ngược Nhà Lãnh đạo Lưu vong  Phe Đối lập (Government-in-Exile).txt`.
+
+### Danh sách file
+- **`[NEW]` Dữ liệu:**
+  - `src/data/asymmetricScenarios.ts` (4 kịch bản: *Con Bệnh Của Khu Vực*, *Lời Nguyền Vàng Đen*, *Tiền Đồn Giữa Hai Làn Đạn*, *Cuộc Di Tản Khí Hậu*).
+  - `src/data/events/exileEvents.json` ($\ge 8$ sự kiện đặc thù lưu vong: kiện tụng tài sản đóng băng, kiều hối hải ngoại, thương lượng nội gián quân đội, đàm phán LHQ).
+  - `src/data/events/multipolarEvents.json` (sự kiện dịch chuyển trật tự thế giới giữa *Rules-Based*, *Cold War* và *Anarchy*).
+- **`[NEW]` Engine:**
+  - `src/engine/world/globalOrder.ts` + `globalOrder.test.ts` (hệ số `RULES_BASED`, phạt đi dây `COLD_WAR`, giảm 60% sức mạnh Pháp quyền ở `ANARCHY`).
+  - `src/engine/legacy/dynasty.ts` + `dynasty.test.ts` (đóng băng state +20 năm cho *Chuyển giao Hòa bình* hoặc +5 năm cho *Cú sốc Đổi chế độ*, thừa hưởng nợ/công nghệ/dân số, reset PC & Nội các).
+  - `src/engine/exile/{exileTurn,exileInit,restoration}.ts` + `exile.test.ts` (tính `Exile_Fund`, suy giảm `Legitimacy`, tăng giảm `Network` & `Enemy_Instab`, kiểm tra 3 con đường Phục quốc).
+- **`[NEW]` UI:**
+  - `src/components/exile/{ExileDashboard,ExileAllocationPanel,RestorationDialog}.tsx` (giao diện 4 chỉ số Lưu vong & 4 thanh phân bổ mặt trận Ngoại giao / Truyền thông / Phá hoại / Vũ trang).
+  - `src/components/right/WorldOrderBadge.tsx` (hiển thị Trật tự Thế giới hiện hành & mức căng thẳng toàn cầu).
+- **`[MODIFY]`:** `src/components/setup/SetupWizard.tsx` (bổ sung chọn 4 Kịch bản Bất đối xứng & tùy chọn bật Thế giới Đa cực), `src/components/screens/LegacyScreen.tsx` (nút "Chơi nối tiếp — Thế hệ mới"), `src/components/screens/GameOverScreen.tsx` (nút "Tiếp tục với tư cách Chính phủ Lưu vong" khi bị đảo chính/tái chiếm/thua cử), `src/engine/turn/endTurn.ts` (rẽ nhánh `endExileTurn` khi `status === 'exile'`), `src/engine/save/migrations.ts` & `scripts/simulate.ts` (hỗ trợ save v8 và mô phỏng mở rộng).
+
+### Logic chính
+1. **Thế giới Đa cực (`World_Order`):** Tự động dịch chuyển theo chu kỳ hoặc sự kiện lớn: *Rules-Based* nhân `1.5x` hiệu quả hút FDI từ Pháp quyền; *Cold War* phạt đi dây trung lập (`|Hegemon_A - Hegemon_B| < 20`) và thưởng viện trợ `+3% GDP` kèm cấm vận từ phe kia nếu chọn phe; *Anarchy* giảm hiệu lực Pháp quyền còn `0.4x`, nhân đôi nguy cơ xâm phạm EEZ và nhân `1.5x` giá trị `Core_Tech`.
+2. **Chơi Nối tiếp (`Dynasty`):** Giữ nguyên toàn bộ nền tảng vật chất (`GDP`, `Debt`, `Core_Tech`, `Res_Stock`, `Climate_Risk`, 3 nhóm tuổi dân số), chuyển giao sang lãnh đạo mới với `PC = 50`, `Pop = 60` ("tuần trăng mật"), Nội các mới và buff/debuff di sản (*Gánh nặng Nợ cũ*, *Lá chắn Silicon*).
+3. **Chế độ Lưu vong (`status === 'exile'`):** Đổi bảng điều khiển sang 4 chỉ số (*Quỹ Lưu vong*, *Tính Chính danh*, *Mạng lưới Ngầm*, *Bất ổn Địch*). Mỗi Quý phân bổ quỹ vào 4 mặt trận; chạm `Legitimacy <= 0` hoặc phá sản là Game Over vĩnh viễn; đạt ngưỡng của 1 trong 3 con đường (*Cách mạng Nhung*, *Đảo chính Ngược*, *Hòa giải Quốc tế*) sẽ Phục quốc trở lại Dashboard cầm quyền.
+
+### Unit Test
+- `globalOrder.test.ts`: kiểm tra trọng số của 3 trạng thái `World_Order` và phạt đi dây trong `COLD_WAR`.
+- `dynasty.test.ts`: kiểm tra bảo toàn chỉ số vật chất + reset đúng PC/Nội các khi sang thế hệ mới.
+- `exile.test.ts`: kiểm tra công thức `Exile_Fund`, suy giảm `Legitimacy`, điều kiện thua và cả 3 điều kiện Phục quốc.
+
+### Tiêu chí nghiệm thu
+- [ ] Chơi và hoàn thành mục tiêu đặc thù của cả 4 Kịch bản Bất đối xứng.
+- [ ] Sau khi thua cử/đảo chính có thể chuyển sang *Chính phủ Lưu vong*, điều hành 4 mặt trận và phục quốc thành công quay lại Dashboard chính.
+- [ ] Chuyển giao sang thế hệ mới ở `Dynasty Mode` giữ nguyên di sản nợ/dân số/công nghệ từ ván trước; `npm run build` và `npm run test` pass 100%.
+
+> **Trải nghiệm chơi thử sau Phase 8:** Phiên bản tối hậu của *Quốc gia mới* — từ kiến tạo Hiến pháp, xoay xở kinh tế vĩ mô – nhân khẩu học – khí hậu, đấu trí với Nội các, đến nối tiếp nhiều thế hệ hoặc phục quốc từ lưu vong trong một thế giới đa cực luôn biến động.
+
+---
+
+## Bảng tóm tắt 8 Giai đoạn
 
 | Phase | Tính năng chính | Số file mới (ước tính) | Test chính | Có thể chơi gì sau Phase |
 | :--- | :--- | :---: | :--- | :--- |
-| **Phase 1** | Khởi tạo dự án, Design System, Wizard Hiến pháp 7 bước, `GameState` lõi | ~58 | `rng`, `validateSetup`, `modifiers`, `createInitialState`, `data` | Thiết kế Hiến pháp, xem Dashboard 3 cột, qua các Quý |
-| **Phase 2** | Kinh tế, Thuế (Laffer), Ngân sách 5 Bộ, Cây Chính sách 30 ô, Tờ trình Xung đột | ~26 | `taxes`, `budget`, `debt`, `policyTree`, `conditions`, `effects`, `endTurn` | Điều hành kinh tế, mở chính sách, phân xử xung đột, báo cáo Q4 |
+| **Phase 1** | `[ĐÃ XONG]` Khởi tạo dự án, Design System, Wizard Hiến pháp 7 bước, `GameState` lõi | ~58 | `rng`, `validateSetup`, `modifiers`, `createInitialState`, `data` | Thiết kế Hiến pháp, xem Dashboard 3 cột, qua các Quý |
+| **Phase 2** | `[ĐÃ XONG]` Kinh tế, Thuế (Laffer), Ngân sách 5 Bộ, Cây Chính sách 30 ô, Tờ trình Xung đột | ~26 | `taxes`, `budget`, `debt`, `policyTree`, `conditions`, `effects`, `endTurn` | Điều hành kinh tế, mở chính sách, phân xử xung đột, báo cáo Q4 |
 | **Phase 3** | Tam quyền (Quốc hội 6 hệ thống bầu cử, Bảo hiến), Hành chính, 6 Phe, Truyền thông | ~32 | 6 hệ thống bầu cử, `parliament`, `court`, `constitution`, `factions`, `media`, `perception` | Vận động dự luật, đối đầu Tòa án, bầu cử, kiểm duyệt/bẫy mù |
 | **Phase 4** | 20+ Thẻ Lưỡng nan, 5 Khủng hoảng, Quân đội/Cảnh sát/Tình báo, Ngoại giao & Cấm vận | ~24 | `crises`, `military`, `war`, `police`, `recognition`, `sanctions`, `deck` | Chơi trọn vẹn ván chuẩn 32 lượt với đầy đủ khủng hoảng & đối ngoại |
-| **Phase 5** | Chế độ Quốc gia mới nổi (3 kịch bản), Save/Load, Mô phỏng cân bằng, Hoàn thiện UX | ~17 | `montevideo`, `succession`, `currency`, `serialize`, `migrations` | Sinh tồn từ vùng ly khai lên LHQ, lưu/tải đa slot, bản hoàn chỉnh |
+| **Phase 5** | Chế độ Quốc gia mới nổi (3 kịch bản), Save/Load, Mô phỏng cân bằng, Hoàn thiện UX | ~17 | `montevideo`, `succession`, `currency`, `serialize`, `migrations` | Sinh tồn từ vùng ly khai lên LHQ, lưu/tải đa slot, bản chuẩn hoàn chỉnh |
+| **Phase 6** | Vĩ mô chuyên sâu (PPP, Phillips, Gini), Công nghiệp & Lá chắn Silicon, Nhân khẩu học, Tài nguyên/Năng lượng/Khí hậu | ~14 | `macroExtended`, `industrial`, `demographics`, `resourcesClimate` | Cân bằng tỷ giá/lạm phát, đua công nghệ lõi, tránh bẫy già hóa & CBAM |
+| **Phase 7** | Nội các Có Cái tôi (5 Bộ trưởng AI), Di sản Hậu nhiệm kỳ (Fast-Forward 30 năm & Viết lại Lịch sử) | ~13 | `cabinetAi`, `legacy` | Đấu trí nhân sự Bộ trưởng, xem Sách Giáo khoa Lịch sử & sưu tầm Danh hiệu |
+| **Phase 8** | Thế giới Đa cực, Chơi Nối tiếp (Dynasty), 4 Kịch bản Bất đối xứng & Chế độ Chính phủ Lưu vong | ~14 | `globalOrder`, `dynasty`, `exile` | Chơi nối tiếp nhiều thế hệ, thử thách 4 kịch bản khó, phục quốc từ lưu vong |
 
 ---
 
 ## Rủi ro & Biện pháp giảm thiểu
 
-1. **Khối lượng nội dung tiếng Việt lớn (20+ thẻ, 30 ô chính sách, 45+ Codex):** Tách hoàn toàn sang JSON + kiểm tra schema tự động bằng Zod (`data.test.ts`) để tránh lỗi chính tả khóa/chỉ số khi nhập liệu.
-2. **Cân bằng số liệu giữa nhiều hệ thống chéo:** Gom toàn bộ hệ số vào `src/data/balance.ts` và dùng `scripts/simulate.ts` chạy 200+ ván tự động ở Phase 5 để tinh chỉnh thay vì đoán bằng tay.
-3. **Đứt gãy cấu trúc Save qua các Phase:** Định nghĩa đầy đủ các slice của `GameState` ngay từ Phase 1 với giá trị mặc định, kết hợp `version` + `migrations.ts`.
-4. **Hiệu năng tính *Preview Impact* khi rê chuột:** Chạy engine trên bản sao nông các slice cần thiết (bỏ qua RNG nặng) và memoize theo `(turn, optionId)`.
+1. **Khối lượng nội dung tiếng Việt lớn (30+ thẻ, 30 ô chính sách, 60+ Codex, 15+ Bộ trưởng):** Tách hoàn toàn sang JSON/TS có kiểu chặt + kiểm tra schema tự động bằng Zod (`data.test.ts`) để tránh lỗi chính tả khóa/chỉ số khi nhập liệu.
+2. **Cân bằng số liệu giữa nhiều hệ thống chéo:** Gom toàn bộ hệ số vào `src/data/balance.ts` và dùng `scripts/simulate.ts` chạy 200+ ván tự động ở Phase 5 (và cập nhật lại ở Phase 8) để tinh chỉnh thay vì đoán bằng tay.
+3. **Đứt gãy cấu trúc Save qua các Phase:** Giữ các slice Phase 6–8 ở dạng optional trên `GameState` kết hợp nâng `version` + `migrations.ts` để save từ Phase 1–5 vẫn nạp sạch ở Phase 6–8.
+4. **Ngộp giao diện (UI Bloat) khi thêm Vĩ mô, Dân số, Khí hậu:** Gom toàn bộ 4 hệ thống Phase 6 vào `MacroHub` (tab chuyên biệt trong Desk) và giữ cột trái Dashboard tối giản với 5 chỉ số cốt lõi.
+5. **Xung đột công thức kinh tế giữa Phase 2 và Phase 6:** Giữ 4 loại thuế + Laffer Phase 2 làm trục thu ngân sách; chuẩn hóa toàn bộ thang đo (`0–100` vs `0–1`, `%/năm` vs `%/quý`) tại lớp adapter trong engine Phase 6 và tách riêng chi chương trình (`G_rd`, `G_green`, `Natal_Bonus`) để không tính trùng chi 5 Bộ.
+6. **Hiệu năng tính *Preview Impact* khi rê chuột:** Chạy engine trên bản sao nông các slice cần thiết (bỏ qua RNG nặng) và memoize theo `(turn, optionId)`.
 
 ---
 
-## Quyết định cần người dùng duyệt trước khi bắt đầu Phase 1
+## Các điểm cần thống nhất trước khi bắt đầu Phase 3
 
-1. **Tailwind CSS v3.4 + shadcn/ui:** Dùng Tailwind v3.4 (ổn định nhất với shadcn/ui) thay vì v4.
-2. **Định dạng dữ liệu:** Nội dung sự kiện, cây chính sách, codex, tít báo lưu dạng `.json` (validate bằng Zod); cấu hình thể chế/vùng/quốc gia lưu dạng `.ts` có kiểu chặt.
-3. **Phạm vi lựa chọn Khởi tạo Quốc gia:** 5 cấu trúc nhà nước, 9 hình thức chính thể, 6 hệ thống bầu cử (+ `none`), 4 mô hình bảo hiến, 2 hệ thống pháp luật (đầy đủ như các tài liệu mở rộng trong `/docs`).
-4. **Đơn vị Ngân sách:** Dùng đơn vị **"tỷ"** (tiền tệ giả tưởng); các hiệu ứng ghi `"Ngân sách -X%"` trong tài liệu được quy đổi thành `-X%` doanh thu năm cơ sở (`annualRevenueBaseline`).
-5. **Độ dài ván chơi chuẩn:** Tối đa 32 lượt (8 năm), mỗi nhiệm kỳ bầu cử dài 4 năm (16 lượt).
-6. **Hệ thống tên giả tưởng:** Sử dụng 6 vùng lãnh thổ và 6 quốc gia giả tưởng đã đề xuất ở Mục 13 của `ARCHITECTURE.md` (hoặc anh/chị có thể yêu cầu đổi tên).
-7. **File quy tắc `AGENTS.md.txt`:** Hiện file đang có đuôi `.txt`; anh/chị có đồng ý đổi tên thành `AGENTS.md` ở Phase 1 để công cụ tự động nhận diện quy tắc không (tạm thời trong bước này vẫn giữ nguyên).
+1. **Giữ gọn Phase 3–5:** Toàn bộ 8 tài liệu mới được dồn sang Phase 6–8 (không chèn vào Phase 3–5) để giữ đúng nhịp độ và độ ổn định của lõi Tam quyền, Khủng hoảng và Quốc gia mới nổi.
+2. **Quy ước chuẩn hóa công thức Kinh tế (Phase 2 vs. Phase 6):**
+   - Giữ nguyên 4 loại thuế (DN, Thu nhập, VAT, Tài sản) và đường cong Laffer đạt đỉnh tại ~40% đã làm ở Phase 2.
+   - Quy chuẩn toàn bộ chỉ số về hệ quy chiếu chung của codebase (`ruleOfLaw`, `corruption`, `redTape` thang `0–100`, engine tự chia `/100` khi tính; `gdpGrowth` và `inflation` hiển thị theo `%/năm` và chia `/4` khi tính theo Quý).
+   - Các khoản chi chuyên sâu mới (`G_rd`, `G_green`, `Natal_Bonus`) sẽ được cấu hình tách bạch hoặc ánh xạ phần trăm từ ngân sách Bộ tương ứng để không bị trừ tiền 2 lần.
+3. **Song hành 2 lớp Dân số:** Giữ `state.population` (3 nhóm pháp lý: `citizens`, `foreigners`, `stateless`) để tính Khế ước xã hội & Quốc tịch (Newborn), và bổ sung `state.demographics` (3 nhóm tuổi: `young`, `working`, `elderly`) ở Phase 6; dòng di cư ròng `netMigration` đồng bộ sang cả hai.
+4. **Tính tương thích Save:** Các slice của Phase 6–8 đều là optional trên `GameState` và được cấp giá trị mặc định qua `migrateSave` khi nâng phiên bản.
+5. **Mốc tiếp theo:** Sau khi anh/chị duyệt bản kế hoạch 8 Phase này, bước kế tiếp sẽ bắt tay ngay vào triển khai **Phase 3 (Tam quyền phân lập, 6 hệ thống bầu cử, Hành chính, 6 Nhóm lợi ích & Truyền thông)**.

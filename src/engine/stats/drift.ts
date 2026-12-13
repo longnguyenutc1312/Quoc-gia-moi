@@ -1,7 +1,7 @@
 import type { DerivedModifiers, FactionId, GameState } from '@/types';
-import { BALANCE } from '@/data/balance';
 import { clamp, round1 } from '@/engine/core/math';
 import { computePayrollShare, getFundingTier } from '@/engine/economy/budget';
+import { updateFactions } from '@/engine/factions';
 
 export function applyMinistryAndMacroDrift(
   state: GameState,
@@ -126,64 +126,23 @@ export function applyMinistryAndMacroDrift(
       (next.core.ruleOfLaw > 65 ? 0.8 : next.core.ruleOfLaw < 35 ? -2.5 : 0),
   };
 
-  for (const id of Object.keys(next.factions) as FactionId[]) {
-    const f = next.factions[id];
-    f.approval = round1(clamp(f.approval + factionDeltas[id], 0, 100));
-    if (f.punishmentCooldown > 0) {
-      f.punishmentCooldown -= 1;
-    }
-
-    // Đòn trừng phạt nếu approval < 25 và power > 60
-    if (
-      f.approval < BALANCE.FACTION_PUNISH_APPROVAL &&
-      f.power > BALANCE.FACTION_PUNISH_POWER &&
-      f.punishmentCooldown === 0
-    ) {
-      f.punishmentCooldown = BALANCE.FACTION_PUNISH_COOLDOWN;
-      next.macro.stability = round1(clamp(next.macro.stability - 4, 0, 100));
-      if (id === 'oligarchs') {
-        next.macro.investmentSafety = round1(clamp(next.macro.investmentSafety - 6, 0, 100));
-        next.macro.gdpGrowth = round1(clamp(next.macro.gdpGrowth - 0.8, -12, 14));
-      } else if (id === 'labor') {
-        next.population.citizens.satisfaction = round1(
-          clamp(next.population.citizens.satisfaction - 5, 0, 100),
-        );
-      } else if (id === 'middleClass') {
-        next.macro.approval = round1(clamp(next.macro.approval - 6, 0, 100));
-      } else if (id === 'international') {
-        next.core.diplomacy = round1(clamp(next.core.diplomacy - 5, 0, 100));
-      } else if (id === 'military') {
-        next.security.military.coupRisk = round1(clamp(next.security.military.coupRisk + 6, 0, 100));
-      } else if (id === 'bureaucracy') {
-        next.bureaucracy.efficiency = round1(clamp(next.bureaucracy.efficiency - 5, 10, 100));
-      }
-
-      next.log = [
-        {
-          turn: next.calendar.turn,
-          category: 'economy' as const,
-          text: `Cảnh báo: Phe ${id === 'oligarchs' ? 'Tài phiệt' : id === 'labor' ? 'Công đoàn' : id === 'middleClass' ? 'Trung lưu' : id === 'international' ? 'Quốc tế' : id === 'military' ? 'Quân đội' : 'Quan chức'} tung đòn trừng phạt do bất mãn sâu sắc.`,
-        },
-        ...next.log,
-      ].slice(0, 50);
-    }
-  }
+  let result = updateFactions(next, factionDeltas);
 
   // 7. Tổng hợp Tỷ lệ ủng hộ (approval)
   const targetApproval =
-    next.population.citizens.satisfaction * 0.45 +
-    next.factions.middleClass.approval * 0.3 +
-    next.factions.labor.approval * 0.15 +
-    clamp(50 + next.macro.gdpGrowth * 4 - next.macro.inflation * 1.2, 0, 100) * 0.1;
+    result.population.citizens.satisfaction * 0.45 +
+    result.factions.middleClass.approval * 0.3 +
+    result.factions.labor.approval * 0.15 +
+    clamp(50 + result.macro.gdpGrowth * 4 - result.macro.inflation * 1.2, 0, 100) * 0.1;
 
-  next.macro.approval = round1(
-    clamp(next.macro.approval * 0.55 + targetApproval * 0.45, 0, 100),
+  result.macro.approval = round1(
+    clamp(result.macro.approval * 0.55 + targetApproval * 0.45, 0, 100),
   );
 
   // Bẫy Ảo giác Ổn định
-  if (next.media.model === 'stateCensorship' && next.security.police.model === 'secretPolice') {
-    next.hidden.undergroundPressure = round1(clamp(next.hidden.undergroundPressure + 2.5, 0, 100));
+  if (result.media.model === 'stateCensorship' && result.security.police.model === 'secretPolice') {
+    result.hidden.undergroundPressure = round1(clamp(result.hidden.undergroundPressure + 2.5, 0, 100));
   }
 
-  return next;
+  return result;
 }

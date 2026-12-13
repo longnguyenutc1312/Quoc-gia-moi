@@ -9,6 +9,7 @@ import { TitleScreen } from '@/components/screens/TitleScreen';
 import { SetupWizard } from '@/components/setup/SetupWizard';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { GameOverScreen } from '@/components/screens/GameOverScreen';
+import { VictoryScreen } from '@/components/screens/VictoryScreen';
 
 export default function App() {
   const screen = useGameStore((s) => s.screen);
@@ -34,7 +35,8 @@ export default function App() {
       {screen === 'title' && <TitleScreen />}
       {screen === 'setup' && <SetupWizard onPreviewThemeChange={handlePreviewThemeChange} />}
       {screen === 'playing' && game && <DashboardLayout />}
-      {(screen === 'gameOver' || screen === 'victory') && game && <GameOverScreen />}
+      {screen === 'gameOver' && game && <GameOverScreen />}
+      {screen === 'victory' && game && <VictoryScreen />}
       <StampOverlay />
       <Toaster />
     </TooltipProvider>

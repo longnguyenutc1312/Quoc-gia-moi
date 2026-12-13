@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRightCircle, Coins, GitBranch } from 'lucide-react';
+import { AlertCircle, ArrowRightCircle, Coins, GitBranch, Scale } from 'lucide-react';
 import { toast } from 'sonner';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore, type DeskTab } from '@/store/useUiStore';
@@ -9,9 +9,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AnnualReport } from './AnnualReport';
+import { BillCard } from './BillCard';
 import { BriefingReport } from './BriefingReport';
 import { BudgetPanel } from './BudgetPanel';
 import { ConflictMemo } from './ConflictMemo';
+import { MediaSpinPanel } from './MediaSpinPanel';
 import { PolicyTree } from './PolicyTree';
 import { TaxPanel } from './TaxPanel';
 
@@ -29,6 +31,9 @@ export function Desk() {
 
   const pendingMemosCount = game.events.hand.length;
   const activePoliciesCount = Object.values(game.policies.enacted).filter((p) => p.active).length;
+  const pendingBillsCount = game.legislature.bills.filter(
+    (b) => b.stage === 'preReview' || b.stage === 'parliament' || b.stage === 'court',
+  ).length;
 
   const handleEndTurn = () => {
     const { completedYear } = endTurn();
@@ -44,8 +49,8 @@ export function Desk() {
   return (
     <div className="space-y-4">
       <Tabs value={deskTab} onValueChange={(v) => setDeskTab(v as DeskTab)}>
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="urgent" className="gap-1.5">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto">
+          <TabsTrigger value="urgent" className="gap-1.5 py-1.5">
             <AlertCircle className="h-3.5 w-3.5" />
             <span className="truncate">Hồ sơ &amp; Tờ trình</span>
             {pendingMemosCount > 0 && (
@@ -54,7 +59,7 @@ export function Desk() {
               </Badge>
             )}
           </TabsTrigger>
-          <TabsTrigger value="economy" className="gap-1.5">
+          <TabsTrigger value="economy" className="gap-1.5 py-1.5">
             <Coins className="h-3.5 w-3.5" />
             <span className="truncate">Thuế &amp; Ngân sách</span>
             {pendingChanges.length > 0 && (
@@ -63,12 +68,21 @@ export function Desk() {
               </Badge>
             )}
           </TabsTrigger>
-          <TabsTrigger value="policies" className="gap-1.5">
+          <TabsTrigger value="policies" className="gap-1.5 py-1.5">
             <GitBranch className="h-3.5 w-3.5" />
             <span className="truncate">Cây Chính sách</span>
             <Badge variant="outline" className="ml-0.5 h-4 px-1 text-[10px]">
               {activePoliciesCount}/30
             </Badge>
+          </TabsTrigger>
+          <TabsTrigger value="legislature" className="gap-1.5 py-1.5">
+            <Scale className="h-3.5 w-3.5" />
+            <span className="truncate">Tam quyền &amp; Báo chí</span>
+            {pendingBillsCount > 0 && (
+              <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
+                {pendingBillsCount}
+              </Badge>
+            )}
           </TabsTrigger>
         </TabsList>
 
@@ -84,6 +98,11 @@ export function Desk() {
 
         <TabsContent value="policies" className="space-y-4">
           <PolicyTree />
+        </TabsContent>
+
+        <TabsContent value="legislature" className="space-y-4">
+          <BillCard />
+          <MediaSpinPanel />
         </TabsContent>
       </Tabs>
 

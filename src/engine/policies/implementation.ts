@@ -1,5 +1,6 @@
 import type { GameState } from '@/types';
 import { POLICY_MAP } from '@/data';
+import { isBureaucracySlowdown } from '@/engine/bureaucracy';
 import { clamp, round2 } from '@/engine/core/math';
 import { applyEffects } from '@/engine/events/effects';
 
@@ -70,6 +71,7 @@ export function computeEffectivePolicyStrength(
 export function tickPolicies(state: GameState): GameState {
   let next = structuredClone(state);
   const chilling = next.hidden.chillingEffectTurns > 0;
+  const slowdown = isBureaucracySlowdown(next);
 
   if (chilling) {
     next.hidden.chillingEffectTurns = Math.max(0, next.hidden.chillingEffectTurns - 1);
@@ -82,8 +84,8 @@ export function tickPolicies(state: GameState): GameState {
     if (!node || !enacted) continue;
 
     if (!enacted.active) {
-      // Nếu đang chịu tâm lý sợ sai, tiến độ dự án bị chững lại
-      if (!chilling) {
+      // Nếu đang chịu tâm lý sợ sai hoặc bộ máy "cù nhầy", tiến độ dự án bị chững lại
+      if (!chilling && (!slowdown || next.calendar.turn % 2 === 0)) {
         enacted.lagRemaining = Math.max(0, enacted.lagRemaining - 1);
       }
 

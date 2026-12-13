@@ -119,24 +119,70 @@ export function PolicyTree() {
                 • {eligibility.reasons[0]}
               </div>
             )}
-            <Button
-              size="sm"
-              className="w-full h-7 text-xs gap-1.5"
-              disabled={!eligibility.ok}
-              onClick={() => {
-                const res = enactPolicy(node.id);
-                if (!res.ok) {
-                  toast.error(res.error ?? 'Không thể ban hành chính sách.');
-                  return;
-                }
-                if (soundEnabled) playStampSound();
-                triggerStamp('BAN HÀNH', 'blue');
-                toast.success(`Đã triển khai chính sách: ${node.name}`);
-              }}
-            >
-              <Sparkles className="h-3 w-3" />
-              Ban hành chính sách
-            </Button>
+            {(() => {
+              const pendingBill = game.legislature.bills.find(
+                (b) =>
+                  b.policyId === node.id &&
+                  (b.stage === 'preReview' || b.stage === 'parliament' || b.stage === 'court'),
+              );
+              const canEO = game.setup.regime === 'presidential' || game.setup.regime === 'semiPresidential';
+
+              if (pendingBill) {
+                return (
+                  <Badge variant="warning" className="w-full justify-center py-1 text-[11px]">
+                    {pendingBill.stage === 'court'
+                      ? 'Chờ xử lý phán quyết VI HIẾN'
+                      : pendingBill.stage === 'preReview'
+                        ? 'Đang tiền kiểm tại Hội đồng Bảo hiến'
+                        : 'Đang chờ bỏ phiếu tại Quốc hội'}
+                  </Badge>
+                );
+              }
+
+              return (
+                <div className="flex gap-1.5">
+                  <Button
+                    size="sm"
+                    className="flex-1 h-7 text-xs gap-1.5"
+                    disabled={!eligibility.ok}
+                    onClick={() => {
+                      const res = enactPolicy(node.id, false);
+                      if (!res.ok) {
+                        toast.error(res.error ?? 'Không thể trình dự luật.');
+                        return;
+                      }
+                      if (soundEnabled) playStampSound();
+                      triggerStamp('TRÌNH DỰ LUẬT', 'blue');
+                      toast.success(`Đã trình dự luật "${node.name}" — mở tab Tam quyền & Báo chí để theo dõi.`);
+                    }}
+                  >
+                    <Sparkles className="h-3 w-3" />
+                    Trình dự luật
+                  </Button>
+                  {canEO && game.setup.electoralSystem !== 'none' && (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      className="h-7 text-[11px] px-2 shrink-0"
+                      disabled={!eligibility.ok}
+                      title="Ra Sắc lệnh hành pháp bỏ qua Quốc hội (+6 PC, Pháp quyền -4)"
+                      onClick={() => {
+                        const res = enactPolicy(node.id, true);
+                        if (!res.ok) {
+                          toast.error(res.error ?? 'Không thể ra sắc lệnh.');
+                          return;
+                        }
+                        if (soundEnabled) playStampSound();
+                        triggerStamp('SẮC LỆNH', 'red');
+                        toast.info(`Đã ban hành Sắc lệnh cho "${node.name}".`);
+                      }}
+                    >
+                      Sắc lệnh
+                    </Button>
+                  )}
+                </div>
+              );
+            })()}
           </div>
         )}
       </div>

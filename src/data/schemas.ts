@@ -235,3 +235,22 @@ export const EventCardSchema = z.object({
 });
 
 export const ConflictMemoListSchema = z.array(EventCardSchema).min(6);
+
+export const HeadlineTemplateSchema = z.object({
+  id: z.string().min(1),
+  category: z.string().min(1),
+  tone: z.enum(['praise', 'neutral', 'critical']),
+  text: z.string().min(1),
+});
+
+export const HeadlinesDataSchema = z.object({
+  outlets: z.object({
+    free: z.array(z.string().min(1)).min(1),
+    stateCensorship: z.array(z.string().min(1)).min(1),
+    oligarchic: z.array(z.string().min(1)).min(1),
+    socialMediaWar: z.array(z.string().min(1)).min(1),
+  }),
+  templates: z.array(HeadlineTemplateSchema).min(12),
+});
+
+export type HeadlinesData = z.infer<typeof HeadlinesDataSchema>;

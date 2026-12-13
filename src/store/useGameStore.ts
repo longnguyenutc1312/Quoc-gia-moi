@@ -1,16 +1,40 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
-import type { GameState, GameStatus, MinistryId, NationSetup, TaxRates } from '@/types';
+import type {
+  FactionId,
+  GameState,
+  GameStatus,
+  MediaModelId,
+  MinistryId,
+  NationSetup,
+  SpinId,
+  TaxRates,
+} from '@/types';
 import { CONFLICT_MEMO_MAP } from '@/data';
+import { launchAntiCorruptionCampaign, setRecruitmentModel } from '@/engine/bureaucracy';
 import { clamp, round1, round2 } from '@/engine/core/math';
 import { executePrintMoney } from '@/engine/economy/debt';
 import { evaluateConditions } from '@/engine/events/conditions';
 import { applyEffects } from '@/engine/events/effects';
+import { appeaseFaction } from '@/engine/factions';
+import {
+  introduceBill,
+  lobbyBill,
+  passPreReview,
+  voteOnBill,
+  withdrawBill,
+} from '@/engine/legislature/bills';
+import { negotiateCoalition } from '@/engine/legislature/coalition';
+import { amendConstitution, toggleStateOfEmergency, type AmendmentKind } from '@/engine/legislature/constitution';
+import { packCourt, respondToCourtRuling, useLawfare } from '@/engine/legislature/court';
+import type { ElectionResult } from '@/engine/legislature/elections';
+import { applyGerrymandering, triggerSnapElection } from '@/engine/legislature/parliament';
+import { chooseMediaSpin, setMediaModel } from '@/engine/media';
 import { computeDerivedModifiers } from '@/engine/modifiers';
-import { enactPolicy as runEnactPolicy } from '@/engine/policies/policyTree';
 import { createInitialState } from '@/engine/setup/createInitialState';
 import { endTurn as runEndTurn } from '@/engine/turn/endTurn';
+import { checkOutcome } from '@/engine/victory';
 
 export interface EconomyBaseline {
   taxes: TaxRates;
@@ -20,12 +44,15 @@ export interface EconomyBaseline {
 interface ActionResult {
   ok: boolean;
   error?: string;
+  passed?: boolean;
+  verdict?: 'constitutional' | 'unconstitutional';
 }
 
 interface GameStoreState {
   screen: GameStatus;
   game: GameState | null;
   turnStartEconomy: EconomyBaseline | null;
+  lastElectionResult: ElectionResult | null;
   startNewGame: (setup: NationSetup) => void;
   openSetup: () => void;
   returnToTitle: () => void;
@@ -33,7 +60,29 @@ interface GameStoreState {
   setTaxRate: (key: keyof TaxRates, value: number) => void;
   setMinistryBudget: (ministry: MinistryId, pct: number) => void;
   printMoney: () => ActionResult;
-  enactPolicy: (policyId: string) => ActionResult;
+  enactPolicy: (policyId: string, viaExecutiveOrder?: boolean) => ActionResult;
+  passBillPreReview: (billId: string) => ActionResult;
+  lobbyBill: (
+    billId: string,
+    method: 'pc' | 'concession' | 'promise',
+    promiseTarget?: MinistryId,
+  ) => ActionResult;
+  voteBill: (billId: string) => ActionResult;
+  withdrawBill: (billId: string) => ActionResult;
+  respondToRuling: (billId: string, response: 'accept' | 'amend' | 'pressure') => ActionResult;
+  packCourt: () => ActionResult;
+  useLawfare: (partyId: string) => ActionResult;
+  toggleEmergency: (active: boolean) => ActionResult;
+  amendConstitution: (kind: AmendmentKind) => ActionResult;
+  callSnapElection: () => ActionResult;
+  toggleGerrymandering: () => ActionResult;
+  negotiateCoalition: (partyId: string, promiseMinistry?: MinistryId) => ActionResult;
+  setRecruitment: (model: 'meritocracy' | 'patronage') => ActionResult;
+  launchAntiCorruption: (intensity: 'moderate' | 'extreme') => ActionResult;
+  setMediaModel: (model: MediaModelId) => ActionResult;
+  chooseSpin: (spin: SpinId) => ActionResult;
+  appeaseFaction: (factionId: FactionId) => ActionResult;
+  clearLastElectionResult: () => void;
   resolveConflictMemo: (eventId: string, optionId: string) => ActionResult;
   endTurn: () => { completedYear: number | null };
   enableEndlessMode: () => void;
@@ -53,12 +102,14 @@ export const useGameStore = create<GameStoreState>()(
       screen: 'title',
       game: null,
       turnStartEconomy: null,
+      lastElectionResult: null,
 
       startNewGame: (setup) => {
         const initial = createInitialState(setup);
         set((draft) => {
           draft.game = initial;
           draft.turnStartEconomy = captureBaseline(initial);
+          draft.lastElectionResult = null;
           draft.screen = 'playing';
         });
       },
@@ -114,16 +165,223 @@ export const useGameStore = create<GameStoreState>()(
         return { ok: true };
       },
 
-      enactPolicy: (policyId) => {
+      enactPolicy: (policyId, viaExecutiveOrder = false) => {
         const current = get().game;
         if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
-        const res = runEnactPolicy(current, policyId);
+        const res = introduceBill(current, policyId, { viaExecutiveOrder });
         if (res.error) return { ok: false, error: res.error };
 
         set((draft) => {
           draft.game = res.state;
         });
         return { ok: true };
+      },
+
+      passBillPreReview: (billId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = passPreReview(current, billId);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      lobbyBill: (billId, method, promiseTarget) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = lobbyBill(current, billId, method, promiseTarget);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      voteBill: (billId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = voteOnBill(current, billId);
+        if (res.error) return { ok: false, error: res.error };
+        const updatedBill = res.state.legislature.bills.find((b) => b.id === billId);
+        const verdict = updatedBill?.stage === 'court' ? 'unconstitutional' : 'constitutional';
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true, passed: res.passed, verdict };
+      },
+
+      withdrawBill: (billId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = withdrawBill(current, billId);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      respondToRuling: (billId, response) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = respondToCourtRuling(current, billId, response);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      packCourt: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = packCourt(current);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      useLawfare: (partyId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = useLawfare(current, partyId);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      toggleEmergency: (active) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = toggleStateOfEmergency(current, active);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      amendConstitution: (kind) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = amendConstitution(current, kind);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      callSnapElection: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = triggerSnapElection(current);
+        if (res.error) return { ok: false, error: res.error };
+        let nextState = res.state;
+        if (res.outcome?.playerLostElection) {
+          const outcome = checkOutcome(nextState, { playerLostElection: true });
+          if (outcome) {
+            nextState.outcome = outcome;
+            nextState.status = outcome.kind;
+          }
+        }
+        set((draft) => {
+          draft.game = nextState;
+          draft.lastElectionResult = res.outcome?.result ?? null;
+          if (nextState.outcome) {
+            draft.screen = nextState.outcome.kind;
+          }
+        });
+        return { ok: true };
+      },
+
+      toggleGerrymandering: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = applyGerrymandering(current);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      negotiateCoalition: (partyId, promiseMinistry) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = negotiateCoalition(current, partyId, promiseMinistry);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      setRecruitment: (model) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = setRecruitmentModel(current, model);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      launchAntiCorruption: (intensity) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = launchAntiCorruptionCampaign(current, intensity);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      setMediaModel: (model) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = setMediaModel(current, model);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      chooseSpin: (spin) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = chooseMediaSpin(current, spin);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      appeaseFaction: (factionId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = appeaseFaction(current, factionId);
+        if (res.error) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      clearLastElectionResult: () => {
+        set((draft) => {
+          draft.lastElectionResult = null;
+        });
       },
 
       resolveConflictMemo: (eventId, optionId) => {

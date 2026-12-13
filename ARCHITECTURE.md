@@ -6,13 +6,14 @@
 
 - **Nhịp thời gian:** 1 lượt chơi = **1 Quý** (3 tháng), chu kỳ 4 Quý/năm, nhiệm kỳ chuẩn 4 năm (16 lượt), ván chơi chuẩn tối đa 8 năm (32 lượt).
 - **Thiết kế độ khó theo đánh đổi (Trade-off):** Thay vì chọn Dễ/Trung bình/Khó, người chơi tự thiết lập **"bản Hiến pháp"** lúc khởi tạo quốc gia; mỗi lựa chọn cấu trúc nhà nước, chính thể, bầu cử, bảo hiến và hệ thống pháp luật mang lại lợi thế (Buff) và ràng buộc (Debuff) xuyên suốt ván chơi.
-- **Tài liệu nguồn (20 file trong `/docs`):**
+- **Tài liệu nguồn (28 file trong `/docs`):**
   1. *Tổng quan & Kỹ thuật:* `Game Design Doc.txt`, `kHUNG CƠ BẢN.txt`, `Đề xuất Công nghệ.txt`, `Phong cách Thể hiện (UXUI).txt`.
   2. *Lõi Gameplay:* `Vòng lặp Gameplay.txt`, `Các Chỉ số Cốt lõi (Core Stats).txt`, `Hệ thống phân bổ Ngân sách & Cây Chính sách.txt`, `Giải quyết Thẻ Sự kiện.txt`, `Sự kiện Khủng hoảng.txt`.
   3. *Hệ thống Thể chế & Chuyên sâu:* `Cấu trúc nhà nước.txt`, `Hình thức chính thể.txt`, `Hệ thống bầu cử.txt`, `Cơ chế Bảo hiến.txt`, `Bộ máy hành chính & Quan liêu.txt`, `Quân đội, Cảnh sát & Tình báo.txt`, `Kinh tế, Thuế khóa & Nhóm lợi ích.txt`, `Truyền thông, Dư luận & Tuyên truyền.txt`, `Ngoại giao & Tổ chức quốc tế.txt`, `Chế độ mới nổi.txt`.
   4. *Tài liệu tham chiếu gốc về thuật ngữ & cơ chế pháp lý:* `1 quốc gia.txt` — đây là nguồn chuẩn cho **Bách khoa Pháp lý (In-game Codex)**, bao gồm: Công ước Montevideo 1933 (4 yếu tố cấu thành quốc gia), 3 nhóm dân cư (công dân, người nước ngoài, người không quốc tịch), 4 bộ phận lãnh thổ (vùng đất, vùng nước, vùng lòng đất, vùng trời), Thuyết cấu thành vs. Thuyết tuyên bố, công nhận *de jure* / *de facto* / *ad hoc*, công nhận quốc gia vs. công nhận chính phủ, Học thuyết Estrada, Kế thừa quốc gia (Công ước Viên 1978 về điều ước, Công ước Viên 1983 về tài sản và nợ công; hiệp ước biên giới bắt buộc kế thừa; nguyên tắc "tờ giấy trắng"; tư cách thành viên tổ chức quốc tế không tự động kế thừa; ví dụ Liên Xô 1991 và Tiệp Khắc 1993 tỷ lệ 2:1), quyền tự quyết bên trong/bên ngoài, học thuyết ly khai khắc phục, Nghị quyết 2625 (1970), phân biệt Quốc gia / Dân tộc / Đất nước, Tam quyền phân lập & Kiềm chế – Đối trọng, Tòa án Hiến pháp, Thông luật (Common Law) vs. Dân luật (Civil Law), Khế ước xã hội (Hobbes / Locke / Rousseau), 5 đặc trưng của Nhà nước pháp quyền, phân biệt Bộ / Cơ quan ngang bộ / Cơ quan thuộc Chính phủ, chính quyền địa phương 2 cấp (tỉnh – xã), quan hệ Bộ – Sở – Phòng, hệ thống cơ quan ngành dọc (Công an, Quân đội, Thuế, Hải quan, Kho bạc, BHXH), và 4 nhóm nhiệm vụ của Nguyên thủ quốc gia.
+  5. *Mở rộng Vĩ mô, Nội các, Di sản & Chế độ chơi nâng cao (8 file cho Phase 6–8):* `Chỉ số kinh tế.txt`, `Chiến lược công nghiệp.txt`, `Nhân khẩu học.txt`, `Tài nguyên Chiến lược, Biến đổi Khí hậu & An ninh Năng lượng.txt`, `Hệ thống Cố vấn & Nhân vật Nội các có Cái tôi (Cabinet AI).txt`, `Hệ thống Di sản Hậu nhiệm kỳ.txt`, `Chế độ Chơi nối tiếp hoặc Đa cực (Asymmetric Scenarios).txt`, `Chế độ chơi Ngược Nhà Lãnh đạo Lưu vong  Phe Đối lập (Government-in-Exile).txt`.
 
-> **Lưu ý về quy tắc dự án:** File quy tắc dự án hiện có tên `AGENTS.md.txt` (đuôi `.txt`). Mọi nguyên tắc trong file này đều được tuân thủ nghiêm ngặt: toàn bộ UI và dữ liệu bằng **tiếng Việt** chuẩn thuật ngữ luật học/chính trị học, không dùng dữ liệu giả sơ sài, tách biệt hoàn toàn Game Engine thuần TypeScript khỏi UI, tách nội dung tĩnh vào `src/data`, và đáp ứng Definition of Done ở mỗi giai đoạn (build 0 lỗi + unit test công thức cốt lõi + kiểm tra trực quan trên trình duyệt).
+> **Lưu ý về quy tắc dự án:** File quy tắc dự án là `AGENTS.md`. Mọi nguyên tắc trong file này đều được tuân thủ nghiêm ngặt: toàn bộ UI và dữ liệu bằng **tiếng Việt** chuẩn thuật ngữ luật học/chính trị học, không dùng dữ liệu giả sơ sài, tách biệt hoàn toàn Game Engine thuần TypeScript khỏi UI, tách nội dung tĩnh vào `src/data`, và đáp ứng Definition of Done ở mỗi giai đoạn (build 0 lỗi + unit test công thức cốt lõi + kiểm tra trực quan trên trình duyệt).
 
 ---
 
@@ -411,6 +412,122 @@ export interface PolicyNode { id: string; ministry: MinistryId; branch: 1 | 2; t
 export interface CodexEntry { id: string; term: string; short: string /* ≤ 2 dòng */; source: string; category: 'quocTe' | 'hienPhap' | 'chinhTri' | 'kinhTe' | 'hanhChinh'; }
 ```
 
+### 5.2. Schema dự kiến & Điểm mở rộng tương lai (Phase 6 – Phase 8)
+
+Để giữ nguyên tính tương thích ngược (backward compatibility) của Phase 1–5, toàn bộ 8 hệ thống mở rộng được thiết kế dưới dạng các slice **optional** gắn thêm vào `GameState` (kèm `version` tăng dần trong `src/engine/save/migrations.ts`) và quy chuẩn hóa thang đo nội bộ với engine hiện tại (`ruleOfLaw`, `corruption`, `redTape` thang `0–100`; `gdpGrowth`, `inflation` thang `%`; 4 loại thuế + Đường cong Laffer Phase 2 giữ nguyên làm trục thu ngân sách chính):
+
+```ts
+// ===== Phase 6: Kinh tế Vĩ mô, Công nghiệp, Nhân khẩu học & Tài nguyên/Khí hậu =====
+export interface MacroPolicyLevers {
+  interestRate: number;      // R: lãi suất cơ bản NHTW (0.01–0.25)
+  exchangeRate: number;      // E: tỷ giá hối đoái so với USD (1.0 chuẩn; <1.0 phá giá)
+  programSpending: {         // % GDP hoặc ánh xạ từ 5 Bộ (tách rõ để tránh tính trùng chi tiêu)
+    rd: number;              // G_rd: R&D & đổi mới sáng tạo
+    green: number;           // G_green: chuyển dịch năng lượng xanh
+    natalBonus: number;      // Natal_Bonus: trợ cấp khuyến sinh
+    eduShare: number;        // phần chi giáo dục trong Bộ Nội vụ & An sinh
+    healthShare: number;     // phần chi y tế trong Bộ Nội vụ & An sinh
+  };
+}
+
+// Mở rộng Macro (Phase 6): gdpPpp, unemployment (0.02–0.40), gini (20–80)
+export interface IndustrialState {
+  fdiStock: number;          // tỷ
+  unicorns: number;          // số lượng kỳ lân (>= 0)
+  coreTech: number;          // 0–100 (>= 75 kích hoạt Lá chắn Silicon)
+  siliconShieldActive: boolean;
+  techTransfer: 0 | 1;       // ép FDI chuyển giao công nghệ
+  antitrust: number;         // 0–1 siết chống độc quyền
+}
+
+export type DemographicStage = 'youthBulge' | 'demographicDividend' | 'middleIncomeAging' | 'superAged';
+export interface DemographicsState {
+  young: number;             // triệu người (0–17)
+  working: number;           // triệu người (18–64)
+  elderly: number;           // triệu người (65+)
+  tfr: number;               // tỷ suất sinh (0.8–5.0)
+  eduQuality: number;        // 0–100 (quy chuẩn từ 0.1–1.0)
+  retireAge: number;         // 60–68
+  immigrationPolicy: number; // -1.0..+1.0 (đồng bộ netMigration sang state.population)
+  stage: DemographicStage;
+}
+
+export type EnergyMixId = 'fossil' | 'renewable' | 'nuclear';
+export interface ResourcesClimateState {
+  resStock: number;          // 0–100 trữ lượng tài nguyên chiến lược
+  resExploit: number;        // 0–1 tốc độ khai thác xuất khẩu
+  energyMix: EnergyMixId;
+  energyDemand: number;
+  energySupply: number;
+  energyImport: number;      // 0–1 tỷ lệ nhập khẩu
+  greenRatio: number;        // 0–100 (% năng lượng sạch)
+  climateRisk: number;       // 0–100 (CBAM nếu greenRatio < 30; thiên tai khi > 40)
+  nuclearBuildTurnsLeft: number;
+}
+
+// ===== Phase 7: Nội các Có Cái tôi (Cabinet AI) & Di sản Hậu nhiệm kỳ =====
+export type MinisterIdeology = 'MARKET' | 'WELFARE' | 'HAWK' | 'REFORM' | 'CRONY';
+export interface Minister {
+  id: string; ministry: MinistryId; name: string; title: string;
+  competence: number;        // 1–10 -> Eff_M = 0.5 + comp/10 - 0.3*(corrupt/100)
+  loyalty: number;           // 0–100
+  ambition: number;          // 1–10
+  corrupt: number;           // 0–100
+  ideology: MinisterIdeology;
+  partyId?: string;          // gắn đảng nhỏ trong liên minh Đại nghị
+  tenureTurns: number; ultimatumCooldown: number;
+}
+export interface CabinetState {
+  ministers: Record<MinistryId, Minister>;
+  recentScapegoatPenaltyTurns: number;
+}
+
+export type ExitType = 'TERM_END' | 'LOST_ELECTION' | 'COUP_OR_REVOLT';
+export type FutureOutcome = 'GOLDEN_AGE' | 'STAGNATION' | 'COLLAPSE';
+export interface LegacyRecord {
+  leaderName: string; yearsInPower: number; exitType: ExitType;
+  foundationScore: number; futureOutcome: FutureOutcome;
+  historianBias: number; finalLegacyScore: number;
+  archetypeId: string; textbookExcerpt: string;
+  endSnapshot: {
+    gdpPppPerCapita: number; ruleOfLaw: number; debtToGdp: number;
+    coreTech: number; eduQuality: number; dependencyRatio: number; corruption: number;
+  };
+}
+
+// ===== Phase 8: Thế giới Đa cực, Chơi nối tiếp (Dynasty) & Chế độ Lưu vong =====
+export type WorldOrderId = 'rulesBased' | 'coldWar' | 'anarchy';
+export type AsymmetricScenarioId = 'debtCrisis' | 'rentierState' | 'bufferState' | 'sinkingArchipelago';
+export interface GlobalOrderState {
+  enabled: boolean; worldOrder: WorldOrderId; globalTension: number; // 0–100
+  nextShiftInTurns: number;
+}
+export interface DynastyState {
+  generation: number; totalYearsElapsed: number;
+  previousLeaders: LegacyRecord[];
+  inheritedBuffs: string[];  // vd: 'siliconShield', 'debtBurden', 'agingBomb'
+}
+
+// Mở rộng GameStatus thêm 'exile'
+export type ExileRestorationPath = 'velvetRevolution' | 'counterCoup' | 'internationalMediation';
+export interface ExileState {
+  active: boolean; triggerReason: GameOverReason;
+  exileFund: number;         // tỷ
+  legitimacy: number;        // 0–100 (<= 0 -> Game Over)
+  network: number;           // 0–100
+  enemyInstability: number;  // 0–100
+  allocations: { diplomacy: number; media: number; sabotage: number; rebel: number };
+  turnsInExile: number;
+}
+
+// Điểm mở rộng trên GameState (optional để giữ tương thích Phase 1–5):
+// macroLevers?: MacroPolicyLevers; industrial?: IndustrialState;
+// demographics?: DemographicsState; resourcesClimate?: ResourcesClimateState;
+// cabinet?: CabinetState; globalOrder?: GlobalOrderState;
+// dynasty?: DynastyState; exile?: ExileState | null;
+// asymmetricScenario?: AsymmetricScenarioId | null;
+```
+
 ---
 
 ## 6. Định nghĩa chỉ số & công thức lõi
@@ -543,6 +660,11 @@ Hàm `endTurn(state)` thực thi cố định theo đúng thứ tự sau để t
 13. **Kích hoạt Khủng hoảng:** Kiểm tra điều kiện kích hoạt 5 Khủng hoảng lớn và xếp thẻ vào `events.hand` cho `briefing` lượt sau.
 14. **Kiểm tra Thắng / Thua:** Gọi `checkOutcome(state)` để chuyển sang `victory` hoặc `gameOver` nếu đạt ngưỡng.
 15. **Snapshot & Lịch:** Ghi `TurnSnapshot` vào `history`, tăng `turn`, cập nhật `year`/`quarter`, đặt `phase = 'briefing'`.
+
+> **Mở rộng Pipeline `endTurn` cho Phase 6–8:**
+> - *Phase 6:* Chèn **Vĩ mô mở rộng (PPP, Phillips/Okun, Gini)**, **Công nghiệp (FDI, Kỳ lân, Công nghệ lõi)**, **Nhân khẩu học (TFR, chuyển dịch 3 nhóm tuổi, di cư ròng)** và **Tài nguyên – Năng lượng – Khí hậu (Bệnh Hà Lan, thiếu điện, CBAM, thiên tai)** vào các bước 3–6, sau khi `Cabinet` (nếu bật ở Phase 7) cung cấp hệ số hiệu suất `Eff_M`.
+> - *Phase 7:* Chèn bước **Cabinet AI** (tính `Eff_M`, cập nhật `Loyalty_i`, kiểm tra rò rỉ/từ chức/đảo chính nội các) trước bước Economy; kích hoạt **Legacy Fast-Forward 30 năm** khi `checkOutcome` kết thúc nhiệm kỳ hoặc bị lật đổ.
+> - *Phase 8:* Áp dụng hệ số **Global Order (`World_Order`)** vào Ngoại giao/FDI/Quân sự; khi `state.status === 'exile'`, `endTurn` rẽ nhánh sang `endExileTurn(state)` để cập nhật `Exile_Fund`, `Legitimacy`, `Network`, `Enemy_Instab` và kiểm tra 3 điều kiện Phục quốc.
 
 ---
 

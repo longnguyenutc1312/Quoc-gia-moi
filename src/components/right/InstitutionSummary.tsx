@@ -1,7 +1,6 @@
 import {
   CONSTITUTIONAL_REVIEW_MAP,
   ELECTORAL_SYSTEM_MAP,
-  FACTIONS,
   LEGAL_SYSTEM_MAP,
   REGIME_MAP,
   STATE_STRUCTURE_MAP,
@@ -11,8 +10,11 @@ import { useGameStore } from '@/store/useGameStore';
 import { selectDerivedModifiers } from '@/store/selectors';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { ModifierList } from '@/components/setup/ModifierList';
+import { ParliamentChart } from './ParliamentChart';
+import { CourtPanel } from './CourtPanel';
+import { FactionsPanel } from './FactionsPanel';
+import { NewsTicker } from './NewsTicker';
 
 export function InstitutionSummary() {
   const game = useGameStore((s) => s.game);
@@ -23,6 +25,11 @@ export function InstitutionSummary() {
 
   return (
     <div className="space-y-4">
+      <ParliamentChart />
+      <CourtPanel />
+      <FactionsPanel />
+      <NewsTicker />
+
       <Card>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between gap-2">
@@ -78,46 +85,6 @@ export function InstitutionSummary() {
           )}
 
           <ModifierList derived={derived} compact />
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-serif">6 Nhóm Lợi ích</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-2.5">
-          {FACTIONS.map((meta) => {
-            const st = game.factions[meta.id];
-            const danger = st.approval < 25 && st.power > 60;
-            return (
-              <div key={meta.id} className="space-y-1">
-                <div className="flex items-center justify-between text-xs gap-1">
-                  <span className="font-medium truncate">{meta.name}</span>
-                  <div className="flex items-center gap-1 shrink-0">
-                    {danger && (
-                      <Badge variant="destructive" className="text-[9px] px-1 py-0">
-                        Bất mãn
-                      </Badge>
-                    )}
-                    <span className="text-[11px] text-muted-foreground">
-                      {Math.round(st.approval)}% • Lực {Math.round(st.power)}
-                    </span>
-                  </div>
-                </div>
-                <Progress
-                  value={st.approval}
-                  className="h-1.5"
-                  indicatorClassName={
-                    st.approval >= 60
-                      ? 'bg-emerald-600'
-                      : st.approval >= 35
-                        ? 'bg-amber-500'
-                        : 'bg-rose-600'
-                  }
-                />
-              </div>
-            );
-          })}
         </CardContent>
       </Card>
     </div>

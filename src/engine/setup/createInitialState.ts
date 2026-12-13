@@ -1,6 +1,7 @@
-import type { GameState, NationSetup, NewbornState, Party, TurnSnapshot } from '@/types';
+import type { GameState, NationSetup, NewbornState, TurnSnapshot } from '@/types';
 import { BALANCE } from '@/data/balance';
 import { createInitialFactions } from '@/data/factions';
+import { createPartiesForSystem } from '@/data/parties';
 import { createInitialRegions } from '@/data/regions';
 import { NEWBORN_SCENARIO_MAP } from '@/data/scenarios';
 import { clamp, round1 } from '@/engine/core/math';
@@ -8,60 +9,6 @@ import { computeDerivedModifiers } from '@/engine/modifiers';
 import { computePopulationStat, computeTerritoryStat } from '@/engine/stats/coreStats';
 import { isAuthoritarianRegime } from '@/engine/setup/validateSetup';
 import { drawConflictMemos } from '@/engine/events/deck';
-
-function createInitialParties(setup: NationSetup): Party[] {
-  if (setup.electoralSystem === 'none') {
-    return [
-      {
-        id: 'ruling',
-        name: 'Khối Cầm quyền Thống nhất',
-        color: '#991b1b',
-        ideology: 'nationalist',
-        seats: 100,
-        voteShare: 100,
-        inGovernment: true,
-        isPlayer: true,
-        loyalty: 85,
-      },
-    ];
-  }
-
-  return [
-    {
-      id: 'playerParty',
-      name: 'Liên minh Cải cách Quốc gia',
-      color: '#1e40af',
-      ideology: 'center',
-      seats: 54,
-      voteShare: 51,
-      inGovernment: true,
-      isPlayer: true,
-      loyalty: 80,
-    },
-    {
-      id: 'oppositionMain',
-      name: 'Đảng Bảo thủ Truyền thống',
-      color: '#b91c1c',
-      ideology: 'centerRight',
-      seats: 32,
-      voteShare: 33,
-      inGovernment: false,
-      isPlayer: false,
-      loyalty: 40,
-    },
-    {
-      id: 'oppositionSocial',
-      name: 'Mặt trận Lao động & Xã hội',
-      color: '#0f766e',
-      ideology: 'centerLeft',
-      seats: 14,
-      voteShare: 16,
-      inGovernment: false,
-      isPlayer: false,
-      loyalty: 55,
-    },
-  ];
-}
 
 function createInitialNewbornState(setup: NationSetup): NewbornState | null {
   if (setup.gameMode !== 'newborn' || !setup.scenario) return null;
@@ -172,7 +119,7 @@ export function createInitialState(setup: NationSetup): GameState {
     diplomacy: round1(diplomacy),
   };
 
-  const parties = createInitialParties(setup);
+  const parties = createPartiesForSystem(setup);
   const recognitionLevel = newbornScenario ? newbornScenario.startingRecognition : 'deJure';
   const hasElection = setup.electoralSystem !== 'none';
 
