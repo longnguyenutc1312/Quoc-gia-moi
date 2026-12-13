@@ -1,0 +1,492 @@
+[
+  {
+    "id": "dilemma_unicorn_hq",
+    "deck": "dilemma",
+    "title": "Chuyển trụ sở Kỳ lân",
+    "dossierPrefix": "LN-CN",
+    "body": "Tập đoàn công nghệ kỳ lân lớn nhất quốc gia thông báo sẽ dời trụ sở sang nước ngoài để dễ gọi vốn và né quy định chống độc quyền. Đây là bài toán nan giải giữa giữ chân [[core_tech|Công nghệ lõi]] và kiềm chế [[gini_coefficient|Hệ số Gini]].",
+    "conditions": [
+      {
+        "kind": "stat",
+        "path": "industrial.unicorns",
+        "op": ">=",
+        "value": 1
+      }
+    ],
+    "weight": 11,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "unicorn_keep_privilege",
+        "label": "Giữ chân bằng đặc quyền & miễn thuế",
+        "tag": "pragmatic",
+        "description": "Miễn giảm thuế 5 năm và nới lỏng chống độc quyền: giữ lại Kỳ lân và thúc đẩy GDP, nhưng làm tăng bất bình đẳng và tham nhũng.",
+        "cost": {
+          "politicalCapital": 4
+        },
+        "effects": [
+          {
+            "kind": "gdpGrowth",
+            "delta": 0.9
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.coreTech",
+            "delta": 3
+          },
+          {
+            "kind": "stat",
+            "path": "macro.gini",
+            "delta": 3.5
+          },
+          {
+            "kind": "stat",
+            "path": "macro.corruption",
+            "delta": 2.5
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": 8
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": -6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "unicorn_exit_tax",
+        "label": "Siết pháp quyền & Đánh thuế ra đi",
+        "tag": "lawful",
+        "description": "Giữ vững luật chống độc quyền và thu khoản thuế chuyển nhượng vốn lớn, chấp nhận mất 1 Kỳ lân.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "industrial.unicorns",
+            "delta": -1
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.fdiStock",
+            "delta": -8
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 0.12
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 3
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": 4
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dilemma_chip_ultimatum",
+    "deck": "dilemma",
+    "title": "Tối hậu thư Chip",
+    "dossierPrefix": "LN-CN",
+    "body": "Siêu cường Valeria gửi tối hậu thư yêu cầu các doanh nghiệp nắm giữ [[core_tech|Công nghệ lõi]] của bạn ngừng cung cấp chip và thiết bị bán dẫn cho Korsakov. Nếu đạt [[silicon_shield|Lá chắn Silicon]], bạn có nhiều đòn bẩy hơn.",
+    "conditions": [
+      {
+        "kind": "stat",
+        "path": "industrial.coreTech",
+        "op": ">=",
+        "value": 50
+      }
+    ],
+    "weight": 12,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "chip_align_valeria",
+        "label": "Chấp thuận yêu cầu của Valeria",
+        "tag": "concession",
+        "description": "Nhận gói tài trợ R&D và bảo trợ an ninh, nhưng mất doanh thu xuất khẩu công nghệ và bị Korsakov trả đũa.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "industrial.coreTech",
+            "delta": 4
+          },
+          {
+            "kind": "gdpGrowth",
+            "delta": -0.8
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -0.06
+          },
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": 12
+          },
+          {
+            "kind": "relation",
+            "nation": "korsakov",
+            "delta": -15
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "chip_neutral_autonomy",
+        "label": "Tự chủ trung lập, bán cho cả hai bên",
+        "tag": "pragmatic",
+        "description": "Doanh thu công nghệ tăng vọt, nhưng đối mặt nguy cơ Valeria rút vốn FDI và gây sức ép công nghệ.",
+        "cost": {
+          "politicalCapital": 6
+        },
+        "effects": [
+          {
+            "kind": "gdpGrowth",
+            "delta": 1.1
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 0.1
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.fdiStock",
+            "delta": -15
+          },
+          {
+            "kind": "relation",
+            "nation": "valeria",
+            "delta": -10
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dilemma_silver_tsunami",
+    "deck": "dilemma",
+    "title": "Cuộc đình công của Thế hệ Bạc",
+    "dossierPrefix": "LN-DS",
+    "body": "Tỷ lệ người cao tuổi tăng nhanh khiến quỹ hưu trí đứng trước nguy cơ thâm hụt, kéo đất nước vào nguy cơ [[middle_income_aging|Bẫy Chưa giàu đã già]]. Hàng chục nghìn người về hưu và công đoàn tụ tập phản đối tăng tuổi nghỉ hưu.",
+    "conditions": [
+      {
+        "kind": "stat",
+        "path": "demographics.elderlyShare",
+        "op": ">=",
+        "value": 15
+      }
+    ],
+    "weight": 11,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "silver_raise_retire",
+        "label": "Tăng tuổi nghỉ hưu & Cắt trợ cấp",
+        "tag": "hardline",
+        "description": "Cứu nguy tức thì cho ngân sách và giữ chân lực lượng lao động, nhưng làm sụt giảm mạnh lòng dân và sự ủng hộ của Công đoàn.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "demographics.retireAge",
+            "delta": 2
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 0.08
+          },
+          {
+            "kind": "popGroup",
+            "id": "citizens",
+            "satisfaction": -10
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": -12
+          }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "silver_keep_tax_fdi",
+        "label": "Giữ nguyên tuổi hưu & Trợ cấp từ kho bạc",
+        "tag": "concession",
+        "description": "Xoa dịu tầng lớp cao tuổi và giữ ổn định xã hội, nhưng ngân sách thâm hụt và dòng vốn FDI e ngại gánh nặng thuế tương lai.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -0.1
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.fdiStock",
+            "delta": -10
+          },
+          {
+            "kind": "gdpGrowth",
+            "delta": -0.5
+          },
+          {
+            "kind": "popGroup",
+            "id": "citizens",
+            "satisfaction": 5
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": 6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dilemma_brain_drain",
+    "deck": "dilemma",
+    "title": "Làn sóng Chảy máu Chất xám",
+    "dossierPrefix": "LN-DS",
+    "body": "Các tập đoàn công nghệ nước ngoài tung gói học bổng và thị thực vàng, kéo theo làn sóng [[brain_drain|Chảy máu chất xám]] cuốn đi 15% kỹ sư và nhà nghiên cứu giỏi nhất.",
+    "conditions": [
+      {
+        "kind": "minYear",
+        "value": 2
+      }
+    ],
+    "weight": 10,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "brain_drain_incentives",
+        "label": "Tăng mạnh đãi ngộ & Miễn thuế chuyên gia",
+        "tag": "pragmatic",
+        "description": "Giữ chân nhân lực chất lượng cao và bảo vệ Công nghệ lõi, nhưng tốn ngân sách và nới rộng chênh lệch thu nhập (Gini).",
+        "cost": {
+          "pctAnnualRevenue": 8
+        },
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "demographics.eduQuality",
+            "delta": 4
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.coreTech",
+            "delta": 2
+          },
+          {
+            "kind": "stat",
+            "path": "macro.gini",
+            "delta": 2.5
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "brain_drain_restrict",
+        "label": "Siết xuất cảnh đối với nhân lực ngành lõi",
+        "tag": "hardline",
+        "description": "Ngăn chặn dòng chảy kỹ sư ngay lập tức, nhưng Pháp quyền và Vị thế Quốc tế sụt giảm mạnh vì hạn chế tự do đi lại.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -6
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -5
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": -8
+          },
+          {
+            "kind": "faction",
+            "id": "international",
+            "approval": -7
+          }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "dilemma_rare_earth",
+    "deck": "dilemma",
+    "title": "Mỏ Đất hiếm Trăm tỷ đô",
+    "dossierPrefix": "LN-TN",
+    "body": "Các nhà địa chất vừa phát hiện trữ lượng đất hiếm khổng lồ tại vùng rừng nguyên sinh nhạy cảm. Nếu khai thác ồ ạt, quốc gia đối mặt nguy cơ [[dutch_disease|Bệnh Hà Lan]] và ô nhiễm nghiêm trọng.",
+    "conditions": [
+      {
+        "kind": "minYear",
+        "value": 1
+      }
+    ],
+    "weight": 10,
+    "cooldown": 12,
+    "once": false,
+    "options": [
+      {
+        "id": "rare_earth_fast_extract",
+        "label": "Khai thác thần tốc thu ngoại tệ ngay",
+        "tag": "pragmatic",
+        "description": "Nhận khoản tiền mặt lớn và tăng trữ lượng xuất khẩu, nhưng kích hoạt rủi ro khí hậu tăng vọt và biểu tình môi trường.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "resourcesClimate.resStock",
+            "delta": 30
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 0.18
+          },
+          {
+            "kind": "stat",
+            "path": "resourcesClimate.climateRisk",
+            "delta": 14
+          },
+          {
+            "kind": "stat",
+            "path": "macro.corruption",
+            "delta": 3
+          },
+          {
+            "kind": "popGroup",
+            "id": "citizens",
+            "satisfaction": -5
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "rare_earth_deep_process",
+        "label": "Khai thác hạn chế & Ép chuyển giao chế biến sâu",
+        "tag": "lawful",
+        "description": "Thu tiền chậm hơn nhưng tránh được Lời nguyền Tài nguyên và nâng mạnh năng lực Công nghệ lõi.",
+        "cost": {
+          "politicalCapital": 5
+        },
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "resourcesClimate.resStock",
+            "delta": 12
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.coreTech",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 2
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dilemma_coal_phaseout",
+    "deck": "dilemma",
+    "title": "Tối hậu thư Đóng cửa Điện than",
+    "dossierPrefix": "LN-KH",
+    "body": "Liên minh các nền kinh tế phát triển cảnh báo sẽ áp [[cbam|Thuế Biên giới Carbon (CBAM)]] lên hàng xuất khẩu nếu bạn không cam kết đóng cửa một phần nhiệt điện than để nâng tỷ trọng năng lượng sạch.",
+    "conditions": [
+      {
+        "kind": "stat",
+        "path": "resourcesClimate.greenRatio",
+        "op": "<",
+        "value": 45
+      }
+    ],
+    "weight": 11,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "coal_commit_green",
+        "label": "Ký cam kết Chuyển dịch Xanh",
+        "tag": "lawful",
+        "description": "Tránh hàng rào thuế Carbon và giữ vững FDI/Vị thế Quốc tế, nhưng nguồn cung điện giảm tạm thời và Công đoàn ngành than bất mãn.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "resourcesClimate.greenRatio",
+            "delta": 14
+          },
+          {
+            "kind": "stat",
+            "path": "resourcesClimate.climateRisk",
+            "delta": -8
+          },
+          {
+            "kind": "stat",
+            "path": "resourcesClimate.energySupply",
+            "delta": -15
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 4
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": -6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "coal_reject_protect",
+        "label": "Từ chối cam kết để bảo vệ điện giá rẻ",
+        "tag": "hardline",
+        "description": "Giữ nguồn điện dồi dào cho công nghiệp và lòng tin của Công đoàn, nhưng chịu sức ép thuế Carbon và rủi ro khí hậu leo thang.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "resourcesClimate.climateRisk",
+            "delta": 8
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": -5
+          },
+          {
+            "kind": "gdpGrowth",
+            "delta": -0.4
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": 5
+          }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  }
+]

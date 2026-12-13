@@ -1,7 +1,8 @@
 import type { GameState } from '@/types';
 import { BALANCE } from '@/data/balance';
+import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
 
-export const CURRENT_SAVE_VERSION = 2;
+export const CURRENT_SAVE_VERSION = 3;
 
 export interface MigrationResult {
   ok: boolean;
@@ -64,11 +65,24 @@ export function migrateSaveData(raw: unknown): MigrationResult {
     clone.log = [];
   }
 
-  clone.version = CURRENT_SAVE_VERSION;
+  if (
+    !clone.macro ||
+    typeof clone.macro !== 'object' ||
+    !clone.core ||
+    typeof clone.core !== 'object'
+  ) {
+    return {
+      ok: false,
+      error: 'Dữ liệu lưu game thiếu trường thông tin quốc gia bắt buộc.',
+    };
+  }
+
+  const hydrated = ensurePhase6State(clone as unknown as GameState);
+  hydrated.version = CURRENT_SAVE_VERSION;
 
   return {
     ok: true,
-    state: clone as unknown as GameState,
+    state: hydrated,
     migratedFrom: rawVersion,
   };
 }

@@ -4,6 +4,7 @@ import { useGameStore } from '@/store/useGameStore';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { AuditScorecard } from './AuditScorecard';
 
 export function GameOverScreen() {
   const game = useGameStore((s) => s.game);
@@ -17,7 +18,7 @@ export function GameOverScreen() {
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <Card className="max-w-xl w-full border-2">
+      <Card className="max-w-2xl w-full border-2">
         <CardHeader className="text-center space-y-2">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
             {isVictory ? (
@@ -57,6 +58,8 @@ export function GameOverScreen() {
               <div className="font-bold mt-0.5">{game.macro.creditRating}</div>
             </div>
           </div>
+
+          <AuditScorecard game={game} />
 
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             {isVictory && (

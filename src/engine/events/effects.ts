@@ -1,6 +1,7 @@
 import type { Effect, GameState, StatPath } from '@/types';
 import { BALANCE } from '@/data/balance';
 import { clamp, round1, round2 } from '@/engine/core/math';
+import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
 import { refreshCoreStats } from '@/engine/stats/coreStats';
 
 export interface EffectContext {
@@ -95,6 +96,101 @@ export function applyStatDelta(state: GameState, path: StatPath, delta: number):
         clamp(next.security.military.combatPower + delta, 0, 120),
       );
       break;
+    case 'macro.gini': {
+      const p6 = ensurePhase6State(next);
+      next.macro.gini = round1(clamp((p6.macro.gini ?? 35) + delta, 20, 80));
+      break;
+    }
+    case 'macro.unemployment': {
+      const p6 = ensurePhase6State(next);
+      next.macro.unemployment = round2(clamp((p6.macro.unemployment ?? 0.055) + delta, 0.02, 0.4));
+      break;
+    }
+    case 'industrial.fdiStock': {
+      const p6 = ensurePhase6State(next);
+      next.industrial = {
+        ...p6.industrial!,
+        fdiStock: round1(Math.max(0, p6.industrial!.fdiStock + delta)),
+      };
+      break;
+    }
+    case 'industrial.unicorns': {
+      const p6 = ensurePhase6State(next);
+      next.industrial = {
+        ...p6.industrial!,
+        unicorns: Math.max(0, Math.round(p6.industrial!.unicorns + delta)),
+      };
+      break;
+    }
+    case 'industrial.coreTech': {
+      const p6 = ensurePhase6State(next);
+      const coreTech = round1(clamp(p6.industrial!.coreTech + delta, 0, 100));
+      next.industrial = {
+        ...p6.industrial!,
+        coreTech,
+        siliconShieldActive: coreTech >= 75,
+      };
+      break;
+    }
+    case 'demographics.retireAge': {
+      const p6 = ensurePhase6State(next);
+      next.demographics = {
+        ...p6.demographics!,
+        retireAge: Math.round(clamp(p6.demographics!.retireAge + delta, 60, 68)),
+      };
+      break;
+    }
+    case 'demographics.tfr': {
+      const p6 = ensurePhase6State(next);
+      next.demographics = {
+        ...p6.demographics!,
+        tfr: round2(clamp(p6.demographics!.tfr + delta, 0.8, 5.0)),
+      };
+      break;
+    }
+    case 'demographics.eduQuality': {
+      const p6 = ensurePhase6State(next);
+      next.demographics = {
+        ...p6.demographics!,
+        eduQuality: round1(clamp(p6.demographics!.eduQuality + delta, 10, 100)),
+      };
+      break;
+    }
+    case 'demographics.elderlyShare':
+      // Tỷ lệ người cao tuổi được tính dẫn xuất từ 3 nhóm tuổi; không chỉnh trực tiếp
+      break;
+    case 'resourcesClimate.resStock': {
+      const p6 = ensurePhase6State(next);
+      next.resourcesClimate = {
+        ...p6.resourcesClimate!,
+        resStock: round1(clamp(p6.resourcesClimate!.resStock + delta, 0, 100)),
+      };
+      break;
+    }
+    case 'resourcesClimate.greenRatio': {
+      const p6 = ensurePhase6State(next);
+      next.resourcesClimate = {
+        ...p6.resourcesClimate!,
+        greenRatio: round1(clamp(p6.resourcesClimate!.greenRatio + delta, 0, 100)),
+      };
+      break;
+    }
+    case 'resourcesClimate.climateRisk': {
+      const p6 = ensurePhase6State(next);
+      next.resourcesClimate = {
+        ...p6.resourcesClimate!,
+        climateRisk: round1(clamp(p6.resourcesClimate!.climateRisk + delta, 0, 100)),
+      };
+      break;
+    }
+    case 'resourcesClimate.energySupply': {
+      const p6 = ensurePhase6State(next);
+      next.resourcesClimate = {
+        ...p6.resourcesClimate!,
+        energySupply: round1(Math.max(10, p6.resourcesClimate!.energySupply + delta)),
+      };
+      break;
+    }
   }
   next.core = refreshCoreStats(next.core, next.population, next.territory);
   return next;

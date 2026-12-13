@@ -22,6 +22,11 @@ export interface Macro {
   investmentSafety: number;
   polarization: number;
   nationalSpirit: number;
+  // Phase 6: Vĩ mô mở rộng (optional để tương thích ngược save Phase 1–5)
+  gdpPpp?: number;
+  unemployment?: number;
+  gini?: number;
+  stagflation?: boolean;
 }
 
 export interface Hidden {

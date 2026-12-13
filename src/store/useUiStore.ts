@@ -4,6 +4,7 @@ import type { Effect } from '@/types';
 export type DeskTab =
   | 'urgent'
   | 'economy'
+  | 'macroHub'
   | 'policies'
   | 'legislature'
   | 'security'

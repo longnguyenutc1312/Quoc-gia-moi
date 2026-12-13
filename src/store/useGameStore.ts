@@ -2,9 +2,11 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 import type {
+  EnergyMixId,
   FactionId,
   GameState,
   GameStatus,
+  MacroPolicyLevers,
   MediaModelId,
   MilitaryState,
   MinistryId,
@@ -13,6 +15,7 @@ import type {
   SpinId,
   TaxRates,
 } from '@/types';
+import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
 import { applyToOrganization, requestImfBailout } from '@/engine/diplomacy/organizations';
 import { requestRecognition } from '@/engine/diplomacy/recognition';
 import { improveNationRelation, toggleHedging } from '@/engine/diplomacy/relations';
@@ -141,6 +144,20 @@ interface GameStoreState {
   doCheckbookDiplomacy: (targetNationId: string) => ActionResult;
   requestPatron: (superpowerId: 'valeria' | 'korsakov') => ActionResult;
   breakHallstein: () => ActionResult;
+  // Phase 6: Đòn bẩy Vĩ mô, Công nghiệp, Dân số & Tài nguyên/Năng lượng
+  setInterestRate: (rate: number) => void;
+  setExchangeRate: (rate: number) => void;
+  setProgramSpending: (
+    key: keyof MacroPolicyLevers['programSpending'],
+    value: number,
+  ) => void;
+  setTechTransfer: (val: 0 | 1) => void;
+  setAntitrust: (val: number) => void;
+  setRetireAge: (age: number) => void;
+  setImmigrationPolicy: (val: number) => void;
+  setResExploit: (val: number) => void;
+  setEnergyMix: (mix: EnergyMixId) => void;
+  setEnergyImport: (val: number) => void;
   loadGameState: (state: GameState) => void;
   endTurn: () => { completedYear: number | null };
   enableEndlessMode: () => void;
@@ -706,6 +723,118 @@ export const useGameStore = create<GameStoreState>()(
         return { ok: true };
       },
 
+      setInterestRate: (rate) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.macroLevers!.interestRate = round2(clamp(rate, 0.01, 0.25));
+        set((draft) => {
+          draft.game = hydrated;
+        });
+      },
+
+      setExchangeRate: (rate) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.macroLevers!.exchangeRate = round2(clamp(rate, 0.7, 1.3));
+        set((draft) => {
+          draft.game = hydrated;
+        });
+      },
+
+      setProgramSpending: (key, value) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        const bounds: Record<keyof MacroPolicyLevers['programSpending'], [number, number]> = {
+          rd: [0, 0.08],
+          green: [0, 0.08],
+          natalBonus: [0, 0.05],
+          eduShare: [0.1, 0.45],
+          healthShare: [0.1, 0.45],
+        };
+        const [min, max] = bounds[key];
+        hydrated.macroLevers!.programSpending[key] = round2(clamp(value, min, max));
+        set((draft) => {
+          draft.game = hydrated;
+        });
+      },
+
+      setTechTransfer: (val) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.industrial!.techTransfer = val;
+        set((draft) => {
+          draft.game = hydrated;
+        });
+      },
+
+      setAntitrust: (val) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.industrial!.antitrust = round2(clamp(val, 0, 1));
+        set((draft) => {
+          draft.game = hydrated;
+        });
+      },
+
+      setRetireAge: (age) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.demographics!.retireAge = Math.round(clamp(age, 60, 68));
+        set((draft) => {
+          draft.game = hydrated;
+        });
+      },
+
+      setImmigrationPolicy: (val) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.demographics!.immigrationPolicy = round2(clamp(val, -1, 1));
+        set((draft) => {
+          draft.game = hydrated;
+        });
+      },
+
+      setResExploit: (val) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.resourcesClimate!.resExploit = round2(clamp(val, 0, 1));
+        set((draft) => {
+          draft.game = hydrated;
+        });
+      },
+
+      setEnergyMix: (mix) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        const prevMix = hydrated.resourcesClimate!.energyMix;
+        hydrated.resourcesClimate!.energyMix = mix;
+        if (mix === 'nuclear' && prevMix !== 'nuclear' && hydrated.resourcesClimate!.nuclearBuildTurnsLeft === 0) {
+          hydrated.resourcesClimate!.nuclearBuildTurnsLeft = 8;
+        }
+        set((draft) => {
+          draft.game = hydrated;
+        });
+      },
+
+      setEnergyImport: (val) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.resourcesClimate!.energyImport = round2(clamp(val, 0, 1));
+        set((draft) => {
+          draft.game = hydrated;
+        });
+      },
+
       loadGameState: (state) => {
         set((draft) => {
           draft.game = state;
@@ -754,7 +883,7 @@ export const useGameStore = create<GameStoreState>()(
     })),
     {
       name: 'quoc-gia-moi:autosave',
-      version: 2,
+      version: 3,
       migrate: (persistedState) => {
         const raw = persistedState as { game?: unknown; turnStartEconomy?: EconomyBaseline | null };
         if (raw?.game) {

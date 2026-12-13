@@ -362,5 +362,89 @@
     "short": "Gói điều kiện kinh tế do chủ nợ (như IMF) áp đặt khi cho vay cứu trợ: buộc chính phủ cắt giảm chi tiêu công, giảm phúc lợi và tăng thuế để thu hẹp thâm hụt.",
     "source": "Kinh tế Vĩ mô & IMF",
     "category": "kinhTe"
+  },
+  {
+    "id": "gdp_ppp",
+    "term": "GDP Sức mua tương đương (GDP PPP)",
+    "short": "Thước đo sản lượng kinh tế điều chỉnh theo chi phí sinh hoạt nội địa, phản ánh mức sống thực tế của người dân tốt hơn GDP danh nghĩa.",
+    "source": "Kinh tế Vĩ mô",
+    "category": "kinhTe"
+  },
+  {
+    "id": "phillips_curve",
+    "term": "Đường cong Phillips",
+    "short": "Mối quan hệ nghịch biến ngắn hạn giữa lạm phát và thất nghiệp: kích cầu giảm thất nghiệp thường đẩy lạm phát tăng cao.",
+    "source": "Kinh tế Vĩ mô",
+    "category": "kinhTe"
+  },
+  {
+    "id": "okun_law",
+    "term": "Định luật Okun",
+    "short": "Quy luật thực nghiệm cho thấy khi tăng trưởng GDP thực giảm dưới mức tiềm năng, tỷ lệ thất nghiệp sẽ tăng tương ứng.",
+    "source": "Kinh tế Vĩ mô",
+    "category": "kinhTe"
+  },
+  {
+    "id": "gini_coefficient",
+    "term": "Hệ số bất bình đẳng Gini",
+    "short": "Chỉ số từ 0 đến 100 đo mức độ chênh lệch thu nhập. Vượt ngưỡng 50 báo hiệu phân hóa giàu–nghèo nghiêm trọng, dễ bùng phát đình công.",
+    "source": "Kinh tế Phát triển",
+    "category": "kinhTe"
+  },
+  {
+    "id": "stagflation",
+    "term": "Đình lạm (Stagflation)",
+    "short": "Trạng thái vĩ mô tồi tệ khi tăng trưởng kinh tế âm đi kèm lạm phát phi mã và tỷ lệ thất nghiệp cao cùng lúc.",
+    "source": "Kinh tế Vĩ mô",
+    "category": "kinhTe"
+  },
+  {
+    "id": "silicon_shield",
+    "term": "Lá chắn Silicon",
+    "short": "Lợi thế răn đe chiến lược khi quốc gia nắm giữ công nghệ lõi bán dẫn/AI không thể thay thế (Core Tech >= 75), giúp giảm mạnh thiệt hại cấm vận.",
+    "source": "Chiến lược Công nghiệp",
+    "category": "kinhTe"
+  },
+  {
+    "id": "core_tech",
+    "term": "Công nghệ lõi (Core Tech)",
+    "short": "Năng lực tự chủ R&D, thiết kế chip, vật liệu và thuật toán nền tảng giúp nền kinh tế thoát khỏi bẫy gia công giá rẻ.",
+    "source": "Chiến lược Công nghiệp",
+    "category": "kinhTe"
+  },
+  {
+    "id": "demographic_dividend",
+    "term": "Thời kỳ Dân số Vàng",
+    "short": "Giai đoạn tỷ lệ phụ thuộc dưới 0.55 khi lực lượng lao động (18–64) áp đảo, tạo động lực tăng trưởng GDP vượt bậc.",
+    "source": "Nhân khẩu học",
+    "category": "kinhTe"
+  },
+  {
+    "id": "middle_income_aging",
+    "term": "Bẫy Chưa giàu đã già",
+    "short": "Tình trạng dân số già hóa nhanh trước khi kịp tích lũy đủ công nghệ lõi và thu nhập cao, làm quỹ hưu trí thâm hụt và FDI gia công rút chạy.",
+    "source": "Nhân khẩu học",
+    "category": "kinhTe"
+  },
+  {
+    "id": "brain_drain",
+    "term": "Chảy máu chất xám (Brain Drain)",
+    "short": "Làn sóng kỹ sư, nhà khoa học và nhân lực chất lượng cao di cư ra nước ngoài do lạm phát cao, pháp quyền yếu hoặc thiếu đãi ngộ.",
+    "source": "Nhân khẩu học",
+    "category": "chinhTri"
+  },
+  {
+    "id": "dutch_disease",
+    "term": "Bệnh Hà Lan (Dutch Disease)",
+    "short": "Nghịch lý khi xuất khẩu tài nguyên thô vượt 15% GDP làm nội tệ tăng giá, bóp chết công nghiệp chế tạo, tăng tham nhũng và kìm hãm công nghệ lõi.",
+    "source": "Kinh tế Tài nguyên",
+    "category": "kinhTe"
+  },
+  {
+    "id": "cbam",
+    "term": "Thuế Biên giới Carbon (CBAM)",
+    "short": "Hàng rào thuế quan xanh do các khối kinh tế phát triển áp lên hàng xuất khẩu có hàm lượng phát thải carbon cao.",
+    "source": "Khí hậu & Thương mại",
+    "category": "quocTe"
   }
 ]

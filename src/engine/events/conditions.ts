@@ -58,6 +58,36 @@ export function getStatByPath(state: GameState, path: StatPath): number {
       return state.security.military.loyalty;
     case 'security.military.combatPower':
       return state.security.military.combatPower;
+    case 'macro.gini':
+      return state.macro.gini ?? 35;
+    case 'macro.unemployment':
+      return state.macro.unemployment ?? 0.055;
+    case 'industrial.fdiStock':
+      return state.industrial?.fdiStock ?? 120;
+    case 'industrial.unicorns':
+      return state.industrial?.unicorns ?? 1;
+    case 'industrial.coreTech':
+      return state.industrial?.coreTech ?? 32;
+    case 'demographics.retireAge':
+      return state.demographics?.retireAge ?? 60;
+    case 'demographics.tfr':
+      return state.demographics?.tfr ?? 2.05;
+    case 'demographics.eduQuality':
+      return state.demographics?.eduQuality ?? 58;
+    case 'demographics.elderlyShare': {
+      const demo = state.demographics;
+      if (!demo) return 13.75;
+      const total = Math.max(0.1, demo.young + demo.working + demo.elderly);
+      return (demo.elderly / total) * 100;
+    }
+    case 'resourcesClimate.resStock':
+      return state.resourcesClimate?.resStock ?? 55;
+    case 'resourcesClimate.greenRatio':
+      return state.resourcesClimate?.greenRatio ?? 26;
+    case 'resourcesClimate.climateRisk':
+      return state.resourcesClimate?.climateRisk ?? 18;
+    case 'resourcesClimate.energySupply':
+      return state.resourcesClimate?.energySupply ?? 108;
   }
 }
 

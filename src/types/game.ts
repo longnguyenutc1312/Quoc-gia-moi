@@ -1,5 +1,12 @@
 import type { DiplomacyState } from './diplomacy';
-import type { Economy, Policies } from './economy';
+import type {
+  DemographicsState,
+  Economy,
+  IndustrialState,
+  MacroPolicyLevers,
+  Policies,
+  ResourcesClimateState,
+} from './economy';
 import type { EventsState } from './events';
 import type { NewbornState } from './newborn';
 import type { Bureaucracy, FactionId, FactionState, Judiciary, Legislature, MediaState } from './politics';
@@ -51,6 +58,22 @@ export interface TurnSnapshot {
   inflation: number;
   treasury: number;
   corruption: number;
+  // Phase 6 snapshots (optional)
+  gdp?: number;
+  gdpPpp?: number;
+  unemployment?: number;
+  gini?: number;
+  fdiStock?: number;
+  coreTech?: number;
+  unicorns?: number;
+  young?: number;
+  working?: number;
+  elderly?: number;
+  greenRatio?: number;
+  climateRisk?: number;
+  energySupply?: number;
+  energyDemand?: number;
+  resStock?: number;
 }
 
 export interface LogEntry {
@@ -80,6 +103,10 @@ export interface GameState {
   territory: Territory;
   regions: Record<string, RegionState>;
   economy: Economy;
+  macroLevers?: MacroPolicyLevers;
+  industrial?: IndustrialState;
+  demographics?: DemographicsState;
+  resourcesClimate?: ResourcesClimateState;
   policies: Policies;
   legislature: Legislature;
   judiciary: Judiciary;

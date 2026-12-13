@@ -16,7 +16,12 @@ export type StatPath =
       | 'corruption'
       | 'investmentSafety'
       | 'polarization'
-      | 'nationalSpirit'}`
+      | 'nationalSpirit'
+      | 'gini'
+      | 'unemployment'}`
+  | `industrial.${'fdiStock' | 'unicorns' | 'coreTech'}`
+  | `demographics.${'retireAge' | 'tfr' | 'eduQuality' | 'elderlyShare'}`
+  | `resourcesClimate.${'resStock' | 'greenRatio' | 'climateRisk' | 'energySupply'}`
   | 'resources.politicalCapital'
   | 'resources.intelAccuracy'
   | `hidden.${'undergroundPressure' | 'scandalHeat'}`

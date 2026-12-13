@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRightCircle, Coins, Flag, GitBranch, Globe2, Scale, Shield } from 'lucide-react';
+import { AlertCircle, ArrowRightCircle, BarChart3, Coins, Flag, GitBranch, Globe2, Scale, Shield } from 'lucide-react';
 import { toast } from 'sonner';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore, type DeskTab } from '@/store/useUiStore';
@@ -16,6 +16,7 @@ import { ConflictMemo } from './ConflictMemo';
 import { CrisisCard } from './CrisisCard';
 import { DiplomacyPanel } from './DiplomacyPanel';
 import { EventCard } from './EventCard';
+import { MacroHub } from './MacroHub';
 import { MediaSpinPanel } from './MediaSpinPanel';
 import { NewbornPanel } from './NewbornPanel';
 import { PolicyTree } from './PolicyTree';
@@ -55,8 +56,8 @@ export function Desk() {
     <div className="space-y-4">
       <Tabs value={effectiveTab} onValueChange={(v) => setDeskTab(v as DeskTab)}>
         <TabsList
-          className={`grid w-full grid-cols-2 sm:grid-cols-3 ${
-            isNewborn ? 'lg:grid-cols-7' : 'lg:grid-cols-6'
+          className={`grid w-full grid-cols-2 sm:grid-cols-4 ${
+            isNewborn ? 'lg:grid-cols-8' : 'lg:grid-cols-7'
           } h-auto`}
         >
           <TabsTrigger value="urgent" className="gap-1.5 py-1.5">
@@ -76,6 +77,19 @@ export function Desk() {
                 {pendingChanges.length}
               </Badge>
             )}
+          </TabsTrigger>
+          <TabsTrigger value="macroHub" className="gap-1.5 py-1.5">
+            <BarChart3 className="h-3.5 w-3.5" />
+            <span className="truncate">Vĩ mô</span>
+            {game.macro.stagflation ? (
+              <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
+                !
+              </Badge>
+            ) : game.industrial?.siliconShieldActive ? (
+              <Badge variant="success" className="ml-0.5 h-4 px-1 text-[10px]">
+                Si
+              </Badge>
+            ) : null}
           </TabsTrigger>
           <TabsTrigger value="policies" className="gap-1.5 py-1.5">
             <GitBranch className="h-3.5 w-3.5" />
@@ -129,6 +143,10 @@ export function Desk() {
         <TabsContent value="economy" className="space-y-4">
           <TaxPanel />
           <BudgetPanel />
+        </TabsContent>
+
+        <TabsContent value="macroHub" className="space-y-4">
+          <MacroHub />
         </TabsContent>
 
         <TabsContent value="policies" className="space-y-4">

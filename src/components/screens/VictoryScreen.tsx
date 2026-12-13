@@ -4,6 +4,7 @@ import { formatBillion } from '@/lib/format';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { AuditScorecard } from './AuditScorecard';
 
 export function VictoryScreen() {
   const game = useGameStore((s) => s.game);
@@ -20,7 +21,7 @@ export function VictoryScreen() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-6">
-      <Card className="max-w-xl w-full border-2 border-emerald-600/40 shadow-xl">
+      <Card className="max-w-2xl w-full border-2 border-emerald-600/40 shadow-xl">
         <CardHeader className="text-center space-y-2 pb-3">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600/15 text-emerald-700 dark:text-emerald-400">
             <Award className="h-6 w-6" />
@@ -54,6 +55,8 @@ export function VictoryScreen() {
               <div className="font-bold text-sm">{game.macro.creditRating}</div>
             </div>
           </div>
+
+          <AuditScorecard game={game} />
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button onClick={enableEndlessMode} className="gap-1.5">

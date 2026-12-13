@@ -5,8 +5,12 @@ import { advanceCalendar, getQuarterLabel } from '@/engine/core/calendar';
 import { clamp, round1 } from '@/engine/core/math';
 import { calculateBudgetSummary } from '@/engine/economy/budget';
 import { applyFiscalResolution } from '@/engine/economy/debt';
+import { tickDemographics } from '@/engine/economy/demographics';
 import { computeNextGdp } from '@/engine/economy/gdp';
+import { tickIndustrial } from '@/engine/economy/industrial';
 import { computeNextInflation } from '@/engine/economy/inflation';
+import { tickMacroExtended } from '@/engine/economy/macroExtended';
+import { tickResourcesClimate } from '@/engine/economy/resourcesClimate';
 import { recomputeRecognitionLevel } from '@/engine/diplomacy/recognition';
 import { tickRelations } from '@/engine/diplomacy/relations';
 import { tickSanctions } from '@/engine/diplomacy/sanctions';
@@ -47,7 +51,10 @@ export function endTurn(state: GameState): GameState {
 
   const derived = computeDerivedModifiers(state.setup);
 
-  // 1. Tài khóa: Thuế (Laffer) & Chi 5 Bộ
+  const prevGdp = state.macro.gdp;
+  const prevGdpPpp = state.macro.gdpPpp ?? round1(prevGdp * 1.15);
+
+  // 1. Tài khóa: Thuế (Laffer) & Chi 5 Bộ + Chương trình Phase 6 (không tính trùng)
   const budgetSummary = calculateBudgetSummary(state, derived);
   let next = applyFiscalResolution(
     state,
@@ -55,15 +62,48 @@ export function endTurn(state: GameState): GameState {
     budgetSummary.totalRevenue,
   );
 
-  // 2. Lạm phát & GDP
+  // 1b. Tài nguyên & Khí hậu, Nhân khẩu học, Chiến lược Công nghiệp
+  const rcRes = tickResourcesClimate(next);
+  next = rcRes.state;
+  if (rcRes.resRevenue > 0 || rcRes.cbamPenalty > 0) {
+    const netResCash = round1(rcRes.resRevenue - rcRes.cbamPenalty);
+    if (netResCash >= 0 && next.resources.treasury <= 0 && next.macro.publicDebt > 0) {
+      // Nếu vừa phải vay nợ bù thâm hụt, nguồn thu tài nguyên ưu tiên giảm nợ thay vì tạo tiền mặt ảo
+      const debtOffset = Math.min(next.macro.publicDebt, netResCash);
+      next.macro.publicDebt = round1(next.macro.publicDebt - debtOffset);
+      const leftover = round1(netResCash - debtOffset);
+      if (leftover > 0) {
+        next.resources.treasury = round1(next.resources.treasury + leftover);
+      }
+    } else {
+      next.resources.treasury = round1(Math.max(0, next.resources.treasury + netResCash));
+    }
+    if (next.economy.lastReport) {
+      next.economy.lastReport.resourceRevenue = rcRes.resRevenue;
+      next.economy.lastReport.cbamPenalty = rcRes.cbamPenalty;
+    }
+  }
+
+  const demoRes = tickDemographics(next);
+  next = demoRes.state;
+
+  const indRes = tickIndustrial(next, rcRes.dutchDiseaseTechPenalty);
+  next = indRes.state;
+
+  // 2. Lạm phát, GDP & Vĩ mô mở rộng (PPP, Phillips/Okun, Gini, Đình lạm)
   const infRes = computeNextInflation(next);
   next.macro.inflation = infRes.inflation;
   next.economy.highInflationStreak = infRes.highInflationStreak;
 
-  const gdpRes = computeNextGdp(next, budgetSummary.taxResult, derived);
+  const extraGrowthPct =
+    indRes.gdpGrowthBonus + demoRes.gdpGrowthDelta + rcRes.energyGdpPenalty;
+  const gdpRes = computeNextGdp(next, budgetSummary.taxResult, derived, extraGrowthPct);
   next.macro.gdp = gdpRes.gdp;
   next.macro.gdpGrowth = gdpRes.gdpGrowth;
   next.macro.gdpIndex = gdpRes.gdpIndex;
+
+  const macroExtRes = tickMacroExtended(next, prevGdp, prevGdpPpp);
+  next = macroExtRes.state;
 
   // 3. Hành chính, Cây Chính sách & Timed Effects
   next = applyBureaucracyTick(next, derived);
@@ -186,6 +226,21 @@ export function endTurn(state: GameState): GameState {
     inflation: next.macro.inflation,
     treasury: next.resources.treasury,
     corruption: next.macro.corruption,
+    gdp: next.macro.gdp,
+    gdpPpp: next.macro.gdpPpp,
+    unemployment: next.macro.unemployment,
+    gini: next.macro.gini,
+    fdiStock: next.industrial?.fdiStock,
+    coreTech: next.industrial?.coreTech,
+    unicorns: next.industrial?.unicorns,
+    young: next.demographics?.young,
+    working: next.demographics?.working,
+    elderly: next.demographics?.elderly,
+    greenRatio: next.resourcesClimate?.greenRatio,
+    climateRisk: next.resourcesClimate?.climateRisk,
+    energySupply: next.resourcesClimate?.energySupply,
+    energyDemand: next.resourcesClimate?.energyDemand,
+    resStock: next.resourcesClimate?.resStock,
   };
 
   const turnLog = {

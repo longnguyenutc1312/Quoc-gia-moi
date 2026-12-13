@@ -15,10 +15,67 @@ export interface FiscalReport {
   revenue: Record<keyof TaxRates, number>;
   lafferLoss: number;
   corruptionLeak: number;
-  spending: Record<MinistryId | 'payroll' | 'interest', number>;
+  spending: Record<MinistryId | 'payroll' | 'interest', number> & {
+    programs?: number;
+  };
+  resourceRevenue?: number;
+  cbamPenalty?: number;
   balance: number;
   borrowed: number;
   printed: number;
+}
+
+// ===== Phase 6: Kinh tế Vĩ mô, Công nghiệp, Nhân khẩu học & Tài nguyên/Khí hậu =====
+export interface MacroPolicyLevers {
+  interestRate: number; // R: lãi suất cơ bản NHTW (0.01–0.25)
+  exchangeRate: number; // E: tỷ giá hối đoái so với USD (1.0 chuẩn; <1.0 phá giá)
+  programSpending: {
+    rd: number; // % GDP/năm: R&D & đổi mới sáng tạo
+    green: number; // % GDP/năm: chuyển dịch năng lượng xanh
+    natalBonus: number; // % GDP/năm: trợ cấp khuyến sinh
+    eduShare: number; // tỷ trọng trong Bộ Nội vụ & An sinh (0.10–0.50)
+    healthShare: number; // tỷ trọng trong Bộ Nội vụ & An sinh (0.10–0.50)
+  };
+}
+
+export interface IndustrialState {
+  fdiStock: number; // tỷ
+  unicorns: number; // số lượng kỳ lân (>= 0)
+  coreTech: number; // 0–100 (>= 75 kích hoạt Lá chắn Silicon)
+  siliconShieldActive: boolean;
+  techTransfer: 0 | 1; // ép FDI chuyển giao công nghệ
+  antitrust: number; // 0–1 siết chống độc quyền
+}
+
+export type DemographicStage =
+  | 'youthBulge'
+  | 'demographicDividend'
+  | 'middleIncomeAging'
+  | 'superAged';
+
+export interface DemographicsState {
+  young: number; // triệu người (0–17)
+  working: number; // triệu người (18–64)
+  elderly: number; // triệu người (65+)
+  tfr: number; // tỷ suất sinh (0.8–5.0)
+  eduQuality: number; // 0–100
+  retireAge: number; // 60–68
+  immigrationPolicy: number; // -1.0..+1.0 (đồng bộ netMigration sang state.population)
+  stage: DemographicStage;
+}
+
+export type EnergyMixId = 'fossil' | 'renewable' | 'nuclear';
+
+export interface ResourcesClimateState {
+  resStock: number; // 0–100 trữ lượng tài nguyên chiến lược
+  resExploit: number; // 0–1 tốc độ khai thác xuất khẩu
+  energyMix: EnergyMixId;
+  energyDemand: number;
+  energySupply: number;
+  energyImport: number; // 0–1 tỷ lệ nhập khẩu
+  greenRatio: number; // 0–100 (% năng lượng sạch)
+  climateRisk: number; // 0–100 (CBAM nếu greenRatio < 30; thiên tai khi > 40)
+  nuclearBuildTurnsLeft: number;
 }
 
 export interface Economy {

@@ -13,6 +13,7 @@ export function computeNextGdp(
   state: GameState,
   taxResult: TaxRevenueResult,
   derived: DerivedModifiers,
+  extraGrowthPct = 0,
 ): GdpResult {
   const { taxes, budget } = state.economy;
 
@@ -32,6 +33,12 @@ export function computeNextGdp(
   const corruptionDrag = Math.max(0, state.macro.corruption - 20) * -0.02;
   const foreignSatisfaction = (state.population.foreigners.satisfaction - 50) * 0.015;
 
+  // Phase 6: Lãi suất NHTW & Tỷ giá hối đoái
+  const interestRate = state.macroLevers?.interestRate ?? 0.05;
+  const exchangeRate = state.macroLevers?.exchangeRate ?? 1.0;
+  const interestDrag = (0.05 - interestRate) * 18;
+  const exchangeExportBoost = (1.0 - exchangeRate) * 4.5;
+
   const targetGrowth =
     2.6 +
     corpTaxEffect +
@@ -41,7 +48,10 @@ export function computeNextGdp(
     inflationDrag +
     redTapeDrag +
     corruptionDrag +
-    foreignSatisfaction;
+    foreignSatisfaction +
+    interestDrag +
+    exchangeExportBoost +
+    extraGrowthPct;
 
   // Làm mượt đà thay đổi tăng trưởng qua các quý
   const smoothed = state.macro.gdpGrowth * 0.45 + targetGrowth * 0.55;

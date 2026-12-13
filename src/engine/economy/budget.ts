@@ -77,7 +77,14 @@ export function calculateBudgetSummary(
     (state.macro.publicDebt * annualRate) / BALANCE.QUARTERS_PER_YEAR,
   );
 
-  const rawSpending = ministryTotal + payrollCost + quarterlyInterest;
+  // Chi chương trình chuyên sâu Phase 6 (R&D, Xanh hóa, Khuyến sinh) hạch toán 1 lần tại đây
+  const prog = state.macroLevers?.programSpending;
+  const programRate = prog ? clamp(prog.rd + prog.green + prog.natalBonus, 0, 0.35) : 0;
+  const programsCost = round2(
+    (state.macro.gdp * programRate) / BALANCE.QUARTERS_PER_YEAR,
+  );
+
+  const rawSpending = ministryTotal + payrollCost + quarterlyInterest + programsCost;
   const corruptionLeak = round2(
     rawSpending * (state.macro.corruption * BALANCE.CORRUPTION_LEAK_PER_POINT),
   );
@@ -96,6 +103,7 @@ export function calculateBudgetSummary(
       ...ministrySpending,
       payroll: payrollCost,
       interest: quarterlyInterest,
+      ...(prog ? { programs: programsCost } : {}),
     },
     balance,
     borrowed,

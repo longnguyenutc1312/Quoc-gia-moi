@@ -239,6 +239,7 @@ export const DilemmaListSchema = z.array(EventCardSchema).min(20);
 export const CrisisListSchema = z.array(EventCardSchema).length(5);
 export const DiplomacyEventListSchema = z.array(EventCardSchema).min(6);
 export const NewbornEventListSchema = z.array(EventCardSchema).min(8);
+export const Phase6EventListSchema = z.array(EventCardSchema).length(6);
 
 export const HeadlineTemplateSchema = z.object({
   id: z.string().min(1),

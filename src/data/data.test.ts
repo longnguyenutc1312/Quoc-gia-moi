@@ -16,6 +16,7 @@ import {
   NATION_PRESETS,
   NEWBORN_EVENTS,
   ORGANIZATIONS,
+  PHASE6_EVENTS,
   POLICIES,
   REGIMES,
   STATE_STRUCTURES,
@@ -28,6 +29,7 @@ import {
   DiplomacyEventListSchema,
   HeadlinesDataSchema,
   NewbornEventListSchema,
+  Phase6EventListSchema,
   PolicyListSchema,
 } from '@/data/schemas';
 import { validateSetup } from '@/engine/setup/validateSetup';
@@ -90,6 +92,9 @@ describe('data integrity', () => {
 
     expect(NewbornEventListSchema.safeParse(NEWBORN_EVENTS).success).toBe(true);
     expect(NEWBORN_EVENTS.length).toBeGreaterThanOrEqual(8);
+
+    expect(Phase6EventListSchema.safeParse(PHASE6_EVENTS).success).toBe(true);
+    expect(PHASE6_EVENTS.length).toBe(6);
 
     expect(NATIONS.length).toBe(6);
     expect(ORGANIZATIONS.length).toBeGreaterThanOrEqual(6);

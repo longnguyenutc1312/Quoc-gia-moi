@@ -12,9 +12,20 @@ export function computeNextInflation(state: GameState): {
   const overheat = Math.max(0, state.macro.gdpGrowth - 4.5) * 0.35;
   // VAT cao đẩy giá tiêu dùng tăng
   const vatPush = Math.max(0, state.economy.taxes.vat - 0.12) * 8;
+  // Phase 6: Đường cong Phillips (thất nghiệp thấp đẩy lạm phát) & lãi suất NHTW R
+  const u = state.macro.unemployment ?? 0.055;
+  const phillipsPush = (0.05 - u) * 15;
+  const interestRate = state.macroLevers?.interestRate ?? 0.05;
+  const interestCool = (interestRate - 0.05) * 28;
   // Ngân hàng trung ương độc lập kéo lạm phát về neo nhanh hơn
   const revertSpeed = state.economy.centralBankIndependent ? 0.35 : 0.15;
-  const next = current + (targetAnchor - current) * revertSpeed + overheat + vatPush;
+  const next =
+    current +
+    (targetAnchor - current) * revertSpeed +
+    overheat +
+    vatPush +
+    phillipsPush -
+    interestCool;
 
   const inflation = round2(clamp(next, -2, 150));
   const highInflationStreak =

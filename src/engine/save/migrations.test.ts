@@ -21,6 +21,30 @@ describe('save/migrations', () => {
     expect(res.state?.events.activeCrises).toEqual([]);
   });
 
+  it('nâng cấp save Phase 5 (v2) lên Phase 6 (v3) và tự điền đủ 4 slice mới', () => {
+    const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 456 });
+    const v2 = structuredClone(state) as unknown as Record<string, unknown>;
+    v2.version = 2;
+    delete v2.macroLevers;
+    delete v2.industrial;
+    delete v2.demographics;
+    delete v2.resourcesClimate;
+    const macro = v2.macro as Record<string, unknown>;
+    delete macro.gdpPpp;
+    delete macro.unemployment;
+    delete macro.gini;
+
+    const res = migrateSaveData(v2);
+    expect(res.ok).toBe(true);
+    expect(res.migratedFrom).toBe(2);
+    expect(res.state?.version).toBe(CURRENT_SAVE_VERSION);
+    expect(res.state?.macro.gdpPpp).toBeGreaterThan(0);
+    expect(res.state?.macroLevers?.interestRate).toBe(0.05);
+    expect(res.state?.industrial?.coreTech).toBeGreaterThan(0);
+    expect(res.state?.demographics?.working).toBeGreaterThan(0);
+    expect(res.state?.resourcesClimate?.resStock).toBeGreaterThan(0);
+  });
+
   it('từ chối dữ liệu save từ phiên bản tương lai', () => {
     const res = migrateSaveData({ version: CURRENT_SAVE_VERSION + 5 });
     expect(res.ok).toBe(false);

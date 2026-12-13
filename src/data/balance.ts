@@ -1,5 +1,5 @@
 export const BALANCE = {
-  GAME_VERSION: 1,
+  GAME_VERSION: 3,
   MAX_TURNS: 32,
   TERM_TURNS: 16,
   QUARTERS_PER_YEAR: 4,

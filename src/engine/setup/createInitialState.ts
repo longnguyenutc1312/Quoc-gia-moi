@@ -5,6 +5,7 @@ import { createPartiesForSystem } from '@/data/parties';
 import { createInitialRegions } from '@/data/regions';
 import { NEWBORN_SCENARIO_MAP } from '@/data/scenarios';
 import { clamp, round1 } from '@/engine/core/math';
+import { createDefaultPhase6State } from '@/engine/economy/phase6Defaults';
 import { computeDerivedModifiers } from '@/engine/modifiers';
 import { computePopulationStat, computeTerritoryStat } from '@/engine/stats/coreStats';
 import { isAuthoritarianRegime } from '@/engine/setup/validateSetup';
@@ -123,6 +124,7 @@ export function createInitialState(setup: NationSetup): GameState {
 
   const parties = createPartiesForSystem(setup);
   const hasElection = setup.electoralSystem !== 'none';
+  const phase6 = createDefaultPhase6State(BALANCE.STARTING_GDP, ruleOfLaw, corruption);
 
   const snapshot: TurnSnapshot = {
     turn: 1,
@@ -133,6 +135,21 @@ export function createInitialState(setup: NationSetup): GameState {
     inflation: BALANCE.STARTING_INFLATION,
     treasury,
     corruption,
+    gdp: BALANCE.STARTING_GDP,
+    gdpPpp: phase6.macroExtensions.gdpPpp,
+    unemployment: phase6.macroExtensions.unemployment,
+    gini: phase6.macroExtensions.gini,
+    fdiStock: phase6.industrial.fdiStock,
+    coreTech: phase6.industrial.coreTech,
+    unicorns: phase6.industrial.unicorns,
+    young: phase6.demographics.young,
+    working: phase6.demographics.working,
+    elderly: phase6.demographics.elderly,
+    greenRatio: phase6.resourcesClimate.greenRatio,
+    climateRisk: phase6.resourcesClimate.climateRisk,
+    energySupply: phase6.resourcesClimate.energySupply,
+    energyDemand: phase6.resourcesClimate.energyDemand,
+    resStock: phase6.resourcesClimate.resStock,
   };
 
   const initialState: GameState = {
@@ -172,6 +189,7 @@ export function createInitialState(setup: NationSetup): GameState {
       investmentSafety: clamp(Math.round(52 * derived.values.fdiMult), 10, 95),
       polarization: clamp(Math.round(28 + derived.values.polarizationDrift * 10), 5, 90),
       nationalSpirit: newbornScenario ? newbornScenario.startingNationalSpirit : 60,
+      ...phase6.macroExtensions,
     },
     hidden: {
       undergroundPressure: authoritarian ? 16 : 4,
@@ -205,6 +223,10 @@ export function createInitialState(setup: NationSetup): GameState {
       highInflationStreak: 0,
       imfProgram: null,
     },
+    macroLevers: phase6.macroLevers,
+    industrial: phase6.industrial,
+    demographics: phase6.demographics,
+    resourcesClimate: phase6.resourcesClimate,
     policies: {
       enacted: {},
       locked: [],

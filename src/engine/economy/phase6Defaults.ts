@@ -1,0 +1,154 @@
+import type {
+  DemographicStage,
+  DemographicsState,
+  GameState,
+  IndustrialState,
+  MacroPolicyLevers,
+  ResourcesClimateState,
+} from '@/types';
+import { BALANCE } from '@/data/balance';
+import { clamp, round1, round2 } from '@/engine/core/math';
+
+export function classifyDemographicStage(
+  demographics: Pick<DemographicsState, 'young' | 'working' | 'elderly' | 'tfr'>,
+  coreTech = 32,
+): DemographicStage {
+  const total = Math.max(0.1, demographics.young + demographics.working + demographics.elderly);
+  const youngShare = demographics.young / total;
+  const elderlyShare = demographics.elderly / total;
+  const depRatio = (demographics.young + demographics.elderly) / Math.max(0.1, demographics.working);
+
+  if (elderlyShare > 0.25 && demographics.tfr < 1.3) {
+    return 'superAged';
+  }
+  if (youngShare > 0.35) {
+    return 'youthBulge';
+  }
+  if (depRatio < 0.55) {
+    return 'demographicDividend';
+  }
+  if (elderlyShare >= 0.15 && coreTech < 60) {
+    return 'middleIncomeAging';
+  }
+  return 'demographicDividend';
+}
+
+export interface Phase6DefaultsBundle {
+  macroExtensions: {
+    gdpPpp: number;
+    unemployment: number;
+    gini: number;
+    stagflation: boolean;
+  };
+  macroLevers: MacroPolicyLevers;
+  industrial: IndustrialState;
+  demographics: DemographicsState;
+  resourcesClimate: ResourcesClimateState;
+}
+
+export function createDefaultPhase6State(
+  gdp: number = BALANCE.STARTING_GDP,
+  ruleOfLaw = 55,
+  corruption = 25,
+): Phase6DefaultsBundle {
+  const safeGdp = Math.max(100, gdp);
+  const coreTech = round1(clamp(28 + (ruleOfLaw - 50) * 0.12 - corruption * 0.08, 12, 65));
+
+  const demographicsBase: Omit<DemographicsState, 'stage'> = {
+    young: 9.5,
+    working: 25.0,
+    elderly: 5.5,
+    tfr: 2.05,
+    eduQuality: round1(clamp(55 + (ruleOfLaw - 50) * 0.15, 25, 85)),
+    retireAge: 60,
+    immigrationPolicy: 0.1,
+  };
+
+  return {
+    macroExtensions: {
+      gdpPpp: round1(safeGdp * 1.15),
+      unemployment: 0.055,
+      gini: round1(clamp(35 + corruption * 0.08, 25, 65)),
+      stagflation: false,
+    },
+    macroLevers: {
+      interestRate: 0.05,
+      exchangeRate: 1.0,
+      programSpending: {
+        rd: 0.015,
+        green: 0.01,
+        natalBonus: 0.005,
+        eduShare: 0.35,
+        healthShare: 0.35,
+      },
+    },
+    industrial: {
+      fdiStock: round1(safeGdp * 0.12),
+      unicorns: 1,
+      coreTech,
+      siliconShieldActive: coreTech >= 75,
+      techTransfer: 0,
+      antitrust: 0.35,
+    },
+    demographics: {
+      ...demographicsBase,
+      stage: classifyDemographicStage(demographicsBase, coreTech),
+    },
+    resourcesClimate: {
+      resStock: 55,
+      resExploit: 0.25,
+      energyMix: 'fossil',
+      energyDemand: round1(safeGdp * 0.1),
+      energySupply: round1(safeGdp * 0.108),
+      energyImport: 0.25,
+      greenRatio: 26,
+      climateRisk: 18,
+      nuclearBuildTurnsLeft: 0,
+    },
+  };
+}
+
+export function ensurePhase6State(state: GameState): GameState {
+  const defaults = createDefaultPhase6State(
+    state.macro.gdp,
+    state.core.ruleOfLaw,
+    state.macro.corruption,
+  );
+
+  const next = structuredClone(state);
+  if (typeof next.macro.gdpPpp !== 'number') {
+    next.macro.gdpPpp = defaults.macroExtensions.gdpPpp;
+  }
+  if (typeof next.macro.unemployment !== 'number') {
+    next.macro.unemployment = defaults.macroExtensions.unemployment;
+  }
+  if (typeof next.macro.gini !== 'number') {
+    next.macro.gini = defaults.macroExtensions.gini;
+  }
+  if (typeof next.macro.stagflation !== 'boolean') {
+    next.macro.stagflation = false;
+  }
+
+  if (!next.macroLevers) {
+    next.macroLevers = defaults.macroLevers;
+  } else {
+    next.macroLevers.interestRate = round2(clamp(next.macroLevers.interestRate ?? 0.05, 0.01, 0.25));
+    next.macroLevers.exchangeRate = round2(clamp(next.macroLevers.exchangeRate ?? 1.0, 0.6, 1.5));
+    next.macroLevers.programSpending = {
+      ...defaults.macroLevers.programSpending,
+      ...(next.macroLevers.programSpending ?? {}),
+    };
+  }
+
+  if (!next.industrial) {
+    next.industrial = defaults.industrial;
+  }
+  if (!next.demographics) {
+    next.demographics = defaults.demographics;
+  }
+  if (!next.resourcesClimate) {
+    next.resourcesClimate = defaults.resourcesClimate;
+  }
+
+  return next;
+}
