@@ -1,4 +1,5 @@
 import type { DerivedModifiers, GameState, MilitaryState } from '@/types';
+import { getMinistryEfficiency } from '@/engine/cabinet/efficiency';
 import { clamp, round1 } from '@/engine/core/math';
 import { nextFloat } from '@/engine/core/rng';
 
@@ -61,9 +62,12 @@ export function isCoupProofingDoctrine(doctrine: MilitaryDoctrine): boolean {
   return doctrine === 'counterweightGuard' || doctrine === 'divideRule';
 }
 
-export function getEffectiveCombatPower(military: MilitaryState): number {
+export function getEffectiveCombatPower(
+  military: MilitaryState,
+  defenseEfficiency = 1,
+): number {
   const mult = MILITARY_DOCTRINES[military.doctrine].combatMultiplier;
-  return round1(clamp(military.combatPower * mult, 0, 100));
+  return round1(clamp(military.combatPower * mult * defenseEfficiency, 0, 120));
 }
 
 export function setMilitaryDoctrine(
@@ -112,9 +116,11 @@ export function tickMilitary(
   const mil = next.security.military;
   const defenseBudget = next.economy.budget.defense;
 
-  // Cập nhật sức chiến đấu cơ bản theo ngân sách quốc phòng
+  const defEff = getMinistryEfficiency(next, 'defense');
+
+  // Cập nhật sức chiến đấu cơ bản theo ngân sách quốc phòng và hiệu suất Bộ trưởng Quốc phòng
   if (defenseBudget > 110) {
-    mil.combatPower = round1(clamp(mil.combatPower + 1.5, 0, 100));
+    mil.combatPower = round1(clamp(mil.combatPower + 1.5 * defEff, 0, 100));
   } else if (defenseBudget < 80) {
     mil.combatPower = round1(clamp(mil.combatPower - 2.0, 0, 100));
     mil.loyalty = round1(clamp(mil.loyalty - 3.0, 0, 100));

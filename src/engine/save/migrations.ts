@@ -1,8 +1,9 @@
 import type { GameState } from '@/types';
 import { BALANCE } from '@/data/balance';
+import { ensureCabinetState } from '@/engine/cabinet/appoint';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
 
-export const CURRENT_SAVE_VERSION = 3;
+export const CURRENT_SAVE_VERSION = 4;
 
 export interface MigrationResult {
   ok: boolean;
@@ -78,6 +79,7 @@ export function migrateSaveData(raw: unknown): MigrationResult {
   }
 
   const hydrated = ensurePhase6State(clone as unknown as GameState);
+  hydrated.cabinet = ensureCabinetState(hydrated);
   hydrated.version = CURRENT_SAVE_VERSION;
 
   return {

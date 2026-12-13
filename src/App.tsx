@@ -9,6 +9,7 @@ import { TitleScreen } from '@/components/screens/TitleScreen';
 import { SetupWizard } from '@/components/setup/SetupWizard';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { GameOverScreen } from '@/components/screens/GameOverScreen';
+import { HallOfFameDialog } from '@/components/screens/HallOfFameDialog';
 import { VictoryScreen } from '@/components/screens/VictoryScreen';
 
 export default function App() {
@@ -37,6 +38,7 @@ export default function App() {
       {screen === 'playing' && game && <DashboardLayout />}
       {screen === 'gameOver' && game && <GameOverScreen />}
       {screen === 'victory' && game && <VictoryScreen />}
+      <HallOfFameDialog />
       <StampOverlay />
       <Toaster />
     </TooltipProvider>

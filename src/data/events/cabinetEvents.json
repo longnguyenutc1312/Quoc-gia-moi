@@ -1,0 +1,240 @@
+[
+  {
+    "id": "cab_budget_ultimatum",
+    "deck": "dilemma",
+    "title": "Tối hậu thư Ngân sách từ Nội các",
+    "dossierPrefix": "NC-TH",
+    "body": "Một Bộ trưởng chủ chốt vừa đặt tờ trình tối hậu thư lên bàn làm việc, cảnh báo bộ ngành của họ đang tê liệt vì bị cắt giảm ngân sách liên tiếp. Nếu không đáp ứng, vị này đe dọa công khai chỉ trích chính phủ trước báo chí.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "cab_ultimatum_yield",
+        "label": "Nhượng bộ và cấp ngân sách bổ sung",
+        "tag": "concession",
+        "description": "Trích ngân khố xoa dịu Bộ trưởng và giữ ổn định nội các, nhưng giảm uy tín lãnh đạo.",
+        "cost": {
+          "pctAnnualRevenue": 0.08
+        },
+        "effects": [
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -4 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "cab_ultimatum_stand_firm",
+        "label": "Giữ kỷ luật tài khóa, bác bỏ tối hậu thư",
+        "tag": "hardline",
+        "description": "Khẳng định quyền điều hành tối cao và tiết kiệm ngân sách, chấp nhận căng thẳng nội bộ.",
+        "effects": [
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": 3 },
+          { "kind": "stat", "path": "macro.approval", "delta": -3 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "cab_classified_leak",
+    "deck": "dilemma",
+    "title": "Rò rỉ Hồ sơ Mật trên Mặt báo",
+    "dossierPrefix": "NC-RM",
+    "body": "Tài liệu nội bộ về chi tiêu mờ ám và tranh cãi gay gắt trong phòng họp Nội các bất ngờ xuất hiện trên trang nhất báo chí. Phe đối lập lập tức chất vấn về trách nhiệm giải trình và hiệu ứng [[hieu_ung_streisand|Hiệu ứng Streisand]] nếu chính phủ tìm cách bịt miệng truyền thông.",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "cab_leak_transparent",
+        "label": "Công khai minh bạch & Mở thanh tra",
+        "tag": "lawful",
+        "description": "Chấp nhận mất điểm ngắn hạn để củng cố [[nha_nuoc_phap_quyen|Nhà nước pháp quyền]] và giảm tham nhũng.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -3 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "cab_leak_suppress",
+        "label": "Mật lệnh thu hồi & Truy tìm nguồn rò rỉ",
+        "tag": "hardline",
+        "description": "Ngăn tin lan rộng bằng bàn tay sắt nhưng làm tổn hại tự do báo chí và tăng áp lực ngầm.",
+        "cost": {
+          "politicalCapital": 5
+        },
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 },
+          { "kind": "stat", "path": "hidden.undergroundPressure", "delta": 5 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 6 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "cab_crony_procurement",
+    "deck": "dilemma",
+    "title": "Bê bối Đấu thầu Sân sau của Bộ trưởng",
+    "dossierPrefix": "NC-DT",
+    "body": "Thanh tra phát hiện một gói thầu hạ tầng lớn được Bộ trưởng thân hữu chỉ định thẳng cho doanh nghiệp có quan hệ gia đình, mang đậm dấu ấn [[che_do_than_huu|Chế độ Thân hữu]].",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "cab_crony_cancel",
+        "label": "Hủy gói thầu & Chuyển hồ sơ sang Tư pháp",
+        "tag": "lawful",
+        "description": "Bảo vệ ngân sách và pháp quyền, dù chọc giận nhóm tài phiệt thân hữu.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3.5 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -8 },
+          { "kind": "faction", "id": "middleClass", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "cab_crony_cover",
+        "label": "Cho qua để giữ ổn định phe cánh",
+        "tag": "pragmatic",
+        "description": "Giữ lòng trung thành của nhóm lợi ích nhưng để thất thoát ngân sách và tăng tai tiếng.",
+        "effects": [
+          { "kind": "stat", "path": "macro.corruption", "delta": 4 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 10 },
+          { "kind": "faction", "id": "oligarchs", "approval": 6 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "cab_finance_welfare_clash",
+    "deck": "dilemma",
+    "title": "Xung đột Tài chính - Phúc lợi trong Phòng họp",
+    "dossierPrefix": "NC-XD",
+    "body": "Bộ trưởng Tài chính cảnh báo bội chi sẽ đẩy nền kinh tế trượt khỏi điểm tối ưu của [[duong_cong_laffer|Đường cong Laffer]], trong khi Bộ trưởng Nội vụ đòi mở rộng ngay gói trợ cấp sinh hoạt cho người lao động.",
+    "conditions": [],
+    "weight": 11,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "cab_side_market",
+        "label": "Ủng hộ kỷ luật tài khóa & Giảm thuế doanh nghiệp",
+        "tag": "pragmatic",
+        "description": "Thúc đẩy tăng trưởng và niềm tin nhà đầu tư, nhưng công đoàn bất mãn.",
+        "effects": [
+          { "kind": "gdpGrowth", "delta": 0.6 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": 4 },
+          { "kind": "faction", "id": "labor", "approval": -6 },
+          { "kind": "faction", "id": "oligarchs", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "cab_side_welfare",
+        "label": "Phê duyệt gói trợ cấp an sinh khẩn cấp",
+        "tag": "concession",
+        "description": "Tăng mạnh lòng dân và sự ủng hộ của người lao động, nhưng tiêu tốn ngân sách.",
+        "cost": {
+          "pctAnnualRevenue": 0.1
+        },
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 5 },
+          { "kind": "faction", "id": "labor", "approval": 8 },
+          { "kind": "stat", "path": "macro.inflation", "delta": 0.8 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "cab_hawk_defense_demand",
+    "deck": "dilemma",
+    "title": "Yêu sách Đặc quyền của Tướng lĩnh Quốc phòng",
+    "dossierPrefix": "NC-QP",
+    "body": "Bộ trưởng Quốc phòng đề nghị nới lỏng giám sát dân sự đối với ngân sách quốc phòng mật, viện dẫn nguy cơ an ninh biên giới và bài toán [[coup_proofing|Chống đảo chính]].",
+    "conditions": [],
+    "weight": 8,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "cab_hawk_reject",
+        "label": "Giữ cơ chế kiểm toán dân sự của Quốc hội",
+        "tag": "lawful",
+        "description": "Bảo toàn [[tam_quyen_phan_lap|Tam quyền phân lập]] và kiểm soát chi tiêu quân sự.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "security.military.loyalty", "delta": -4 },
+          { "kind": "faction", "id": "military", "approval": -5 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "cab_hawk_grant",
+        "label": "Cấp quỹ mật quân sự để đổi lấy trung thành",
+        "tag": "pragmatic",
+        "description": "Xoa dịu giới tướng lĩnh nhưng làm suy yếu kiểm soát dân sự và tăng tham nhũng.",
+        "cost": {
+          "pctAnnualRevenue": 0.07
+        },
+        "effects": [
+          { "kind": "stat", "path": "security.military.loyalty", "delta": 6 },
+          { "kind": "stat", "path": "macro.corruption", "delta": 3 },
+          { "kind": "faction", "id": "military", "approval": 7 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "cab_public_resignation_storm",
+    "deck": "dilemma",
+    "title": "Khủng hoảng Họp báo Từ chức trong Nội các",
+    "dossierPrefix": "NC-TC",
+    "body": "Một nhân vật cấp cao trong Nội các tổ chức họp báo bất ngờ, tuyên bố bất đồng sâu sắc với đường lối điều hành và tố cáo sự thao túng của [[nha_nuoc_ngam|Nhà nước ngầm]].",
+    "conditions": [
+      { "kind": "stat", "path": "macro.approval", "op": "<", "value": 65 }
+    ],
+    "weight": 8,
+    "cooldown": 12,
+    "once": false,
+    "options": [
+      {
+        "id": "cab_resign_dialogue",
+        "label": "Gặp gỡ công khai & Cam kết cải tổ",
+        "tag": "concession",
+        "description": "Hạ nhiệt dư luận bằng đối thoại thể chế, tiêu tốn Vốn chính trị.",
+        "cost": {
+          "politicalCapital": 6
+        },
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "stat", "path": "macro.stability", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "cab_resign_rebut",
+        "label": "Phản bác gay gắt & Củng cố đa số Quốc hội",
+        "tag": "hardline",
+        "description": "Giữ thể diện phe cầm quyền nhưng làm gia tăng phân cực chính trị.",
+        "effects": [
+          { "kind": "stat", "path": "macro.polarization", "delta": 6 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 },
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": 2 }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  }
+]

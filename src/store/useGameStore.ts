@@ -16,6 +16,8 @@ import type {
   TaxRates,
 } from '@/types';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
+import { appointMinister, dismissMinister } from '@/engine/cabinet/appoint';
+import { buildLegacyRecord, saveLegacyRecord } from '@/engine/legacy/archetypes';
 import { applyToOrganization, requestImfBailout } from '@/engine/diplomacy/organizations';
 import { requestRecognition } from '@/engine/diplomacy/recognition';
 import { improveNationRelation, toggleHedging } from '@/engine/diplomacy/relations';
@@ -158,6 +160,13 @@ interface GameStoreState {
   setResExploit: (val: number) => void;
   setEnergyMix: (mix: EnergyMixId) => void;
   setEnergyImport: (val: number) => void;
+  // Phase 7: Nội các Có Cái tôi (Cabinet AI)
+  appointCabinetMinister: (ministry: MinistryId, candidateId: string) => ActionResult;
+  dismissCabinetMinister: (
+    ministry: MinistryId,
+    mode: 'normal' | 'scapegoat',
+    replacementId?: string,
+  ) => ActionResult;
   loadGameState: (state: GameState) => void;
   endTurn: () => { completedYear: number | null };
   enableEndlessMode: () => void;
@@ -464,6 +473,10 @@ export const useGameStore = create<GameStoreState>()(
         if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
         const res = resolveEventCard(current, eventId, optionId);
         if (!res.ok) return { ok: false, error: res.error };
+        if (res.state.outcome && !res.state.legacy) {
+          res.state.legacy = buildLegacyRecord(res.state);
+          saveLegacyRecord(res.state.legacy);
+        }
         set((draft) => {
           draft.game = res.state;
           if (res.state.outcome) draft.screen = res.state.outcome.kind;
@@ -624,10 +637,14 @@ export const useGameStore = create<GameStoreState>()(
         const res = launchUnMembershipBid(current);
         if (!res.ok) return { ok: false, error: res.error };
         const checkedOutcome = res.admitted ? checkOutcome(res.state) : null;
+        if (checkedOutcome) {
+          res.state.outcome = checkedOutcome;
+          res.state.status = checkedOutcome.kind;
+          res.state.legacy = buildLegacyRecord(res.state);
+          saveLegacyRecord(res.state.legacy);
+        }
         set((draft) => {
           if (checkedOutcome) {
-            res.state.outcome = checkedOutcome;
-            res.state.status = checkedOutcome.kind;
             draft.screen = checkedOutcome.kind;
           }
           draft.game = res.state;
@@ -844,6 +861,52 @@ export const useGameStore = create<GameStoreState>()(
         });
       },
 
+      appointCabinetMinister: (ministry, candidateId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = appointMinister(current, ministry, candidateId);
+        if (!res.ok) return { ok: false, error: res.error };
+        if (res.coalitionCollapsed) {
+          const collapsedOutcome = checkOutcome(res.state, { coalitionCollapsed: true });
+          if (collapsedOutcome) {
+            res.state.outcome = collapsedOutcome;
+            res.state.status = collapsedOutcome.kind;
+            res.state.legacy = buildLegacyRecord(res.state);
+            saveLegacyRecord(res.state.legacy);
+          }
+        }
+        set((draft) => {
+          draft.game = res.state;
+          if (res.state.outcome) {
+            draft.screen = res.state.outcome.kind;
+          }
+        });
+        return { ok: true };
+      },
+
+      dismissCabinetMinister: (ministry, mode, replacementId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = dismissMinister(current, ministry, mode, replacementId);
+        if (!res.ok) return { ok: false, error: res.error };
+        if (res.coalitionCollapsed) {
+          const collapsedOutcome = checkOutcome(res.state, { coalitionCollapsed: true });
+          if (collapsedOutcome) {
+            res.state.outcome = collapsedOutcome;
+            res.state.status = collapsedOutcome.kind;
+            res.state.legacy = buildLegacyRecord(res.state);
+            saveLegacyRecord(res.state.legacy);
+          }
+        }
+        set((draft) => {
+          draft.game = res.state;
+          if (res.state.outcome) {
+            draft.screen = res.state.outcome.kind;
+          }
+        });
+        return { ok: true };
+      },
+
       endTurn: () => {
         const current = get().game;
         if (!current) return { completedYear: null };
@@ -851,6 +914,12 @@ export const useGameStore = create<GameStoreState>()(
         const wasQ4 = current.calendar.quarter === 4;
         const completedYear = wasQ4 ? current.calendar.year : null;
         const nextGame = runEndTurn(current);
+        if (nextGame.outcome) {
+          if (!nextGame.legacy) {
+            nextGame.legacy = buildLegacyRecord(nextGame);
+          }
+          saveLegacyRecord(nextGame.legacy);
+        }
 
         set((draft) => {
           draft.game = nextGame;

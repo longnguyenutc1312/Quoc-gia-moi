@@ -10,6 +10,7 @@ export function checkOutcome(
     coupTriggered?: 'coup' | 'partyPurge' | null;
     deepStateCoup?: boolean;
     reannexed?: boolean;
+    cabinetNoConfidence?: boolean;
   },
 ): Outcome | null {
   if (state.outcome) return state.outcome;
@@ -102,6 +103,16 @@ export function checkOutcome(
       turn: state.calendar.turn,
       summary:
         'Đảng đối tác rút khỏi liên minh khiến Chính phủ mất thế đa số tại Quốc hội và sụp đổ.',
+    };
+  }
+
+  if (flags?.cabinetNoConfidence) {
+    return {
+      kind: 'gameOver',
+      reason: 'noConfidence',
+      turn: state.calendar.turn,
+      summary:
+        'Bộ trưởng chủ chốt trong Nội các tách phe kích động bỏ phiếu bất tín nhiệm khiến Chính phủ sụp đổ.',
     };
   }
 

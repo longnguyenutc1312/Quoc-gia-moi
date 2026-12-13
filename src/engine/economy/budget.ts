@@ -8,6 +8,7 @@ import type {
 import { BALANCE } from '@/data/balance';
 import { MINISTRIES, POLICY_MAP } from '@/data';
 import { clamp, round1, round2 } from '@/engine/core/math';
+import { getMinistryEfficiency } from '@/engine/cabinet/efficiency';
 import { getAnnualInterestRate } from './debt';
 import { calculateTaxRevenue, type TaxRevenueResult } from './taxes';
 
@@ -90,7 +91,9 @@ export function calculateBudgetSummary(
   );
   const totalSpending = round1(rawSpending + corruptionLeak);
 
-  const balance = round1(taxResult.totalRevenue - totalSpending);
+  const financeEff = getMinistryEfficiency(state, 'finance');
+  const effectiveRevenue = round1(taxResult.totalRevenue * financeEff);
+  const balance = round1(effectiveRevenue - totalSpending);
   const cashAfterBalance = state.resources.treasury + balance + printedThisTurn;
   const borrowed = cashAfterBalance < 0 ? round1(Math.abs(cashAfterBalance)) : 0;
 
@@ -113,7 +116,7 @@ export function calculateBudgetSummary(
   return {
     taxResult,
     report,
-    totalRevenue: taxResult.totalRevenue,
+    totalRevenue: effectiveRevenue,
     totalSpending,
     payrollShare,
   };

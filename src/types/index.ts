@@ -7,4 +7,6 @@ export * from './security';
 export * from './diplomacy';
 export * from './newborn';
 export * from './events';
+export * from './cabinet';
+export * from './legacy';
 export * from './game';

@@ -1,5 +1,6 @@
 import type { GameState, NationSetup, NewbornState, TurnSnapshot } from '@/types';
 import { BALANCE } from '@/data/balance';
+import { createDefaultCabinetState } from '@/engine/cabinet/appoint';
 import { createInitialFactions } from '@/data/factions';
 import { createPartiesForSystem } from '@/data/parties';
 import { createInitialRegions } from '@/data/regions';
@@ -322,6 +323,7 @@ export function createInitialState(setup: NationSetup): GameState {
       timedEffects: [],
       activeCrises: [],
     },
+    cabinet: createDefaultCabinetState(setup, parties),
     history: [snapshot],
     log: [
       {

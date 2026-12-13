@@ -1,6 +1,7 @@
 import type { GameState } from '@/types';
 import { POLICY_MAP } from '@/data';
 import { isBureaucracySlowdown } from '@/engine/bureaucracy';
+import { getMinistryEfficiency } from '@/engine/cabinet/efficiency';
 import { clamp, round2 } from '@/engine/core/math';
 import { applyEffects } from '@/engine/events/effects';
 
@@ -62,10 +63,11 @@ export function computeEffectivePolicyStrength(
   baseStrength: number,
   efficiency: number,
   corruption: number,
+  ministryEfficiency = 1,
 ): number {
   const eff = clamp(efficiency, 10, 100) / 100;
   const corr = 1 - clamp(corruption, 0, 100) / 100;
-  return round2(clamp(baseStrength * eff * corr, 0.1, 1.2));
+  return round2(clamp(baseStrength * eff * corr * ministryEfficiency, 0.1, 1.5));
 }
 
 export function tickPolicies(state: GameState): GameState {
@@ -95,6 +97,7 @@ export function tickPolicies(state: GameState): GameState {
           enacted.strength,
           next.bureaucracy.efficiency,
           next.macro.corruption,
+          getMinistryEfficiency(next, node.ministry),
         );
         next = applyEffects(next, node.effects, {
           source: node.name,

@@ -1,3 +1,4 @@
+import type { CabinetState } from './cabinet';
 import type { DiplomacyState } from './diplomacy';
 import type {
   DemographicsState,
@@ -8,6 +9,7 @@ import type {
   ResourcesClimateState,
 } from './economy';
 import type { EventsState } from './events';
+import type { LegacyRecord } from './legacy';
 import type { NewbornState } from './newborn';
 import type { Bureaucracy, FactionId, FactionState, Judiciary, Legislature, MediaState } from './politics';
 import type { SecurityState } from './security';
@@ -78,7 +80,16 @@ export interface TurnSnapshot {
 
 export interface LogEntry {
   turn: number;
-  category: 'policy' | 'event' | 'election' | 'court' | 'economy' | 'security' | 'diplomacy' | 'media';
+  category:
+    | 'policy'
+    | 'event'
+    | 'election'
+    | 'court'
+    | 'economy'
+    | 'security'
+    | 'diplomacy'
+    | 'media'
+    | 'cabinet';
   text: string;
 }
 
@@ -117,6 +128,8 @@ export interface GameState {
   diplomacy: DiplomacyState;
   newborn: NewbornState | null;
   events: EventsState;
+  cabinet?: CabinetState;
+  legacy?: LegacyRecord;
   history: TurnSnapshot[];
   log: LogEntry[];
   outcome: Outcome | null;

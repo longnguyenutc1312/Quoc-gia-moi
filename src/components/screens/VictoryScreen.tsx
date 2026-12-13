@@ -4,7 +4,9 @@ import { formatBillion } from '@/lib/format';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AuditScorecard } from './AuditScorecard';
+import { LegacyScreen } from './LegacyScreen';
 
 export function VictoryScreen() {
   const game = useGameStore((s) => s.game);
@@ -56,7 +58,18 @@ export function VictoryScreen() {
             </div>
           </div>
 
-          <AuditScorecard game={game} />
+          <Tabs defaultValue="legacy" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="legacy">Sách Sử 30 Năm Sau</TabsTrigger>
+              <TabsTrigger value="audit">Kiểm toán Nhiệm kỳ</TabsTrigger>
+            </TabsList>
+            <TabsContent value="legacy" className="mt-3">
+              <LegacyScreen game={game} />
+            </TabsContent>
+            <TabsContent value="audit" className="mt-3">
+              <AuditScorecard game={game} />
+            </TabsContent>
+          </Tabs>
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button onClick={enableEndlessMode} className="gap-1.5">

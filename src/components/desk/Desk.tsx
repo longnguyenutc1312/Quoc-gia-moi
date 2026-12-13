@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRightCircle, BarChart3, Coins, Flag, GitBranch, Globe2, Scale, Shield } from 'lucide-react';
+import { AlertCircle, ArrowRightCircle, BarChart3, Coins, Flag, GitBranch, Globe2, Scale, Shield, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore, type DeskTab } from '@/store/useUiStore';
@@ -12,6 +12,7 @@ import { AnnualReport } from './AnnualReport';
 import { BillCard } from './BillCard';
 import { BriefingReport } from './BriefingReport';
 import { BudgetPanel } from './BudgetPanel';
+import { CabinetPanel } from './CabinetPanel';
 import { ConflictMemo } from './ConflictMemo';
 import { CrisisCard } from './CrisisCard';
 import { DiplomacyPanel } from './DiplomacyPanel';
@@ -57,7 +58,7 @@ export function Desk() {
       <Tabs value={effectiveTab} onValueChange={(v) => setDeskTab(v as DeskTab)}>
         <TabsList
           className={`grid w-full grid-cols-2 sm:grid-cols-4 ${
-            isNewborn ? 'lg:grid-cols-8' : 'lg:grid-cols-7'
+            isNewborn ? 'lg:grid-cols-9' : 'lg:grid-cols-8'
           } h-auto`}
         >
           <TabsTrigger value="urgent" className="gap-1.5 py-1.5">
@@ -90,6 +91,16 @@ export function Desk() {
                 Si
               </Badge>
             ) : null}
+          </TabsTrigger>
+          <TabsTrigger value="cabinet" className="gap-1.5 py-1.5">
+            <Users className="h-3.5 w-3.5" />
+            <span className="truncate">Nội các</span>
+            {game.cabinet &&
+              Object.values(game.cabinet.ministers).some((m) => m.loyalty < 30) && (
+                <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
+                  !
+                </Badge>
+              )}
           </TabsTrigger>
           <TabsTrigger value="policies" className="gap-1.5 py-1.5">
             <GitBranch className="h-3.5 w-3.5" />
@@ -147,6 +158,10 @@ export function Desk() {
 
         <TabsContent value="macroHub" className="space-y-4">
           <MacroHub />
+        </TabsContent>
+
+        <TabsContent value="cabinet" className="space-y-4">
+          <CabinetPanel />
         </TabsContent>
 
         <TabsContent value="policies" className="space-y-4">

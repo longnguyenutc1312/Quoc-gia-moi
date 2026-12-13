@@ -6,8 +6,10 @@ import crisesRaw from './events/crises.json';
 import diplomacyEventsRaw from './events/diplomacy.json';
 import newbornEventsRaw from './events/newborn.json';
 import phase6EventsRaw from './events/industrialDemographicsResources.json';
+import cabinetEventsRaw from './events/cabinetEvents.json';
 import headlinesRaw from './headlines.json';
 import {
+  CabinetEventListSchema,
   CodexListSchema,
   ConflictMemoListSchema,
   CrisisListSchema,
@@ -33,6 +35,8 @@ export * from './scenarios';
 export * from './regions';
 export * from './factions';
 export * from './ministries';
+export * from './ministers';
+export * from './legacyArchetypes';
 export * from './parties';
 export * from './nations';
 export * from './organizations';
@@ -70,6 +74,10 @@ export const PHASE6_EVENTS: EventCard[] = Phase6EventListSchema.parse(
   phase6EventsRaw,
 ) as EventCard[];
 
+export const CABINET_EVENTS: EventCard[] = CabinetEventListSchema.parse(
+  cabinetEventsRaw,
+) as EventCard[];
+
 export const ALL_EVENTS: EventCard[] = [
   ...CONFLICT_MEMOS,
   ...DILEMMAS,
@@ -77,6 +85,7 @@ export const ALL_EVENTS: EventCard[] = [
   ...DIPLOMACY_EVENTS,
   ...NEWBORN_EVENTS,
   ...PHASE6_EVENTS,
+  ...CABINET_EVENTS,
 ];
 
 export const EVENT_MAP: Record<string, EventCard> = Object.fromEntries(

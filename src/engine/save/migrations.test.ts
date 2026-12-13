@@ -45,6 +45,23 @@ describe('save/migrations', () => {
     expect(res.state?.resourcesClimate?.resStock).toBeGreaterThan(0);
   });
 
+  it('nâng cấp save Phase 6 (v3) lên Phase 7 (v4) và tự bổ sung Nội các 5 Bộ trưởng hợp lệ', () => {
+    const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 789 });
+    const v3 = structuredClone(state) as unknown as Record<string, unknown>;
+    v3.version = 3;
+    delete v3.cabinet;
+
+    const res = migrateSaveData(v3);
+    expect(res.ok).toBe(true);
+    expect(res.migratedFrom).toBe(3);
+    expect(res.state?.version).toBe(CURRENT_SAVE_VERSION);
+    expect(res.state?.cabinet?.ministers.finance).toBeDefined();
+    expect(res.state?.cabinet?.ministers.interior).toBeDefined();
+    expect(res.state?.cabinet?.ministers.defense).toBeDefined();
+    expect(res.state?.cabinet?.ministers.justice).toBeDefined();
+    expect(res.state?.cabinet?.ministers.foreign).toBeDefined();
+  });
+
   it('từ chối dữ liệu save từ phiên bản tương lai', () => {
     const res = migrateSaveData({ version: CURRENT_SAVE_VERSION + 5 });
     expect(res.ok).toBe(false);

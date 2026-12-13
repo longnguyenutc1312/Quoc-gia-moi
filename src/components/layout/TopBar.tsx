@@ -6,6 +6,7 @@ import {
   Home,
   PlusCircle,
   Settings,
+  Trophy,
   Volume2,
   VolumeX,
   Zap,
@@ -32,6 +33,7 @@ export function TopBar() {
   const openCodex = useUiStore((s) => s.openCodex);
   const setSaveLoadOpen = useUiStore((s) => s.setSaveLoadOpen);
   const setSettingsOpen = useUiStore((s) => s.setSettingsOpen);
+  const setHallOfFameOpen = useUiStore((s) => s.setHallOfFameOpen);
   const openTutorial = useUiStore((s) => s.openTutorial);
 
   if (!game) return null;
@@ -92,6 +94,17 @@ export function TopBar() {
           >
             <FolderOpen className="h-3.5 w-3.5" />
             <span className="hidden md:inline">Lưu/Tải</span>
+          </Button>
+
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-8 gap-1 text-xs"
+            onClick={() => setHallOfFameOpen(true)}
+            title="Phòng Trưng bày Danh hiệu Sử học"
+          >
+            <Trophy className="h-3.5 w-3.5 text-amber-600" />
+            <span className="hidden md:inline">Di sản</span>
           </Button>
 
           <Button

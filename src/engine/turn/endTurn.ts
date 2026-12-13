@@ -30,6 +30,8 @@ import { tickMilitary } from '@/engine/security/military';
 import { tickPolice } from '@/engine/security/police';
 import { tickWar } from '@/engine/security/war';
 import { refreshCoreStats } from '@/engine/stats/coreStats';
+import { tickCabinet } from '@/engine/cabinet/cabinetAi';
+import { buildLegacyRecord } from '@/engine/legacy/archetypes';
 import { applyMinistryAndMacroDrift } from '@/engine/stats/drift';
 import { tickMotherState } from '@/engine/newborn/motherState';
 import { checkOutcome } from '@/engine/victory';
@@ -125,8 +127,10 @@ export function endTurn(state: GameState): GameState {
     }
   }
 
-  // 5. Drift 5 Bộ, 6 Nhóm lợi ích & Truyền thông
+  // 5. Drift 5 Bộ, Nội các AI, 6 Nhóm lợi ích & Truyền thông
   next = applyMinistryAndMacroDrift(next, derived);
+  const cabinetRes = tickCabinet(next);
+  next = cabinetRes.state;
   next = applyMediaTick(next);
 
   // 6. Vùng miền, An ninh/Quốc phòng, Đối ngoại & Chỉ số cốt lõi
@@ -191,13 +195,15 @@ export function endTurn(state: GameState): GameState {
   const outcome = checkOutcome(next, {
     coalitionCollapsed: coalitionCheck.collapsed,
     playerLostElection,
-    coupTriggered: milRes.coupTriggered,
+    coupTriggered: milRes.coupTriggered ?? cabinetRes.coupTriggered,
     deepStateCoup: intelRes.deepStateCoup,
     reannexed,
+    cabinetNoConfidence: cabinetRes.noConfidenceTriggered,
   });
   if (outcome) {
     next.outcome = outcome;
     next.status = outcome.kind;
+    next.legacy = buildLegacyRecord(next);
   }
 
   // 10. Chuyển lịch, Khủng hoảng & Rút Thẻ Sự kiện cho Quý mới

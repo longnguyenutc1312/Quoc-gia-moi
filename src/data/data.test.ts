@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ALL_EVENTS,
+  CABINET_EVENTS,
   CODEX_LIST,
   CODEX_MAP,
   CONFLICT_MEMOS,
@@ -11,7 +12,9 @@ import {
   ELECTORAL_SYSTEMS,
   GAME_MODES,
   HEADLINES_DATA,
+  LEGACY_ARCHETYPES,
   LEGAL_SYSTEMS,
+  MINISTER_POOL,
   NATIONS,
   NATION_PRESETS,
   NEWBORN_EVENTS,
@@ -22,6 +25,7 @@ import {
   STATE_STRUCTURES,
 } from '@/data';
 import {
+  CabinetEventListSchema,
   CodexListSchema,
   ConflictMemoListSchema,
   CrisisListSchema,
@@ -95,6 +99,14 @@ describe('data integrity', () => {
 
     expect(Phase6EventListSchema.safeParse(PHASE6_EVENTS).success).toBe(true);
     expect(PHASE6_EVENTS.length).toBe(6);
+
+    expect(CabinetEventListSchema.safeParse(CABINET_EVENTS).success).toBe(true);
+    expect(CABINET_EVENTS.length).toBeGreaterThanOrEqual(6);
+
+    expect(MINISTER_POOL.length).toBeGreaterThanOrEqual(15);
+    expect(MINISTER_POOL.length).toBeLessThanOrEqual(20);
+    expect(LEGACY_ARCHETYPES.length).toBeGreaterThanOrEqual(12);
+    expect(LEGACY_ARCHETYPES.length).toBeLessThanOrEqual(16);
 
     expect(NATIONS.length).toBe(6);
     expect(ORGANIZATIONS.length).toBeGreaterThanOrEqual(6);

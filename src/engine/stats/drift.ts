@@ -1,4 +1,5 @@
 import type { DerivedModifiers, FactionId, GameState } from '@/types';
+import { getMinistryEfficiency } from '@/engine/cabinet/efficiency';
 import { clamp, round1 } from '@/engine/core/math';
 import { computePayrollShare, getFundingTier } from '@/engine/economy/budget';
 import { updateFactions } from '@/engine/factions';
@@ -52,14 +53,15 @@ export function applyMinistryAndMacroDrift(
   }
 
   const jusTier = getFundingTier(budget.justice);
+  const jusEff = getMinistryEfficiency(next, 'justice');
   if (jusTier === 'cut') {
     next.core.ruleOfLaw = round1(clamp(next.core.ruleOfLaw - 2.0, 0, 100));
     next.macro.corruption = round1(clamp(next.macro.corruption + 1.2, 0, 100));
     next.bureaucracy.efficiency = round1(clamp(next.bureaucracy.efficiency - 1.0, 10, 100));
   } else if (jusTier === 'invest') {
-    next.core.ruleOfLaw = round1(clamp(next.core.ruleOfLaw + 1.2, 0, 100));
-    next.macro.corruption = round1(clamp(next.macro.corruption - 0.6, 0, 100));
-    next.bureaucracy.efficiency = round1(clamp(next.bureaucracy.efficiency + 0.8, 10, 100));
+    next.core.ruleOfLaw = round1(clamp(next.core.ruleOfLaw + 1.2 * jusEff, 0, 100));
+    next.macro.corruption = round1(clamp(next.macro.corruption - 0.6 * jusEff, 0, 100));
+    next.bureaucracy.efficiency = round1(clamp(next.bureaucracy.efficiency + 0.8 * jusEff, 10, 100));
   }
 
   const forTier = getFundingTier(budget.foreign);

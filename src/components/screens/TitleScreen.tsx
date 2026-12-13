@@ -7,6 +7,7 @@ import {
   ScrollText,
   Settings,
   Shield,
+  Trophy,
 } from 'lucide-react';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
@@ -25,6 +26,7 @@ export function TitleScreen() {
   const resetAutosave = useGameStore((s) => s.resetAutosave);
   const setSaveLoadOpen = useUiStore((s) => s.setSaveLoadOpen);
   const setSettingsOpen = useUiStore((s) => s.setSettingsOpen);
+  const setHallOfFameOpen = useUiStore((s) => s.setHallOfFameOpen);
 
   return (
     <div className="min-h-screen bg-background px-4 py-10 flex flex-col items-center justify-center">
@@ -136,6 +138,10 @@ export function TitleScreen() {
               <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setSaveLoadOpen(true)}>
                 <FolderOpen className="h-3.5 w-3.5" />
                 Quản lý Lưu / Tải
+              </Button>
+              <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setHallOfFameOpen(true)}>
+                <Trophy className="h-3.5 w-3.5 text-amber-600" />
+                Phòng Danh hiệu
               </Button>
               <Button variant="ghost" size="sm" className="gap-1.5" onClick={() => setSettingsOpen(true)}>
                 <Settings className="h-3.5 w-3.5" />

@@ -5,6 +5,7 @@ export type DeskTab =
   | 'urgent'
   | 'economy'
   | 'macroHub'
+  | 'cabinet'
   | 'policies'
   | 'legislature'
   | 'security'
@@ -49,6 +50,7 @@ interface UiStoreState {
   codexSearch: string;
   saveLoadOpen: boolean;
   settingsOpen: boolean;
+  hallOfFameOpen: boolean;
   tutorialOpen: boolean;
   tutorialDismissed: boolean;
   setDeskTab: (tab: DeskTab) => void;
@@ -67,6 +69,7 @@ interface UiStoreState {
   setCodexSearch: (search: string) => void;
   setSaveLoadOpen: (open: boolean) => void;
   setSettingsOpen: (open: boolean) => void;
+  setHallOfFameOpen: (open: boolean) => void;
   openTutorial: () => void;
   closeTutorial: (dontShowAgain?: boolean) => void;
   resetTutorialPref: () => void;
@@ -87,6 +90,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   codexSearch: '',
   saveLoadOpen: false,
   settingsOpen: false,
+  hallOfFameOpen: false,
   tutorialOpen: !readBoolPref(TUTORIAL_DISMISSED_KEY, false),
   tutorialDismissed: readBoolPref(TUTORIAL_DISMISSED_KEY, false),
 
@@ -127,6 +131,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   setCodexSearch: (codexSearch) => set({ codexSearch }),
   setSaveLoadOpen: (saveLoadOpen) => set({ saveLoadOpen }),
   setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
+  setHallOfFameOpen: (hallOfFameOpen) => set({ hallOfFameOpen }),
   openTutorial: () => set({ tutorialOpen: true }),
   closeTutorial: (dontShowAgain = false) => {
     if (dontShowAgain) {
