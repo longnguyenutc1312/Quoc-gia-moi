@@ -1,4 +1,5 @@
 import type { CabinetState } from './cabinet';
+import type { RegimeTransitionState } from './regimeTransition';
 import type { DiplomacyState } from './diplomacy';
 import type {
   DemographicsState,
@@ -146,6 +147,7 @@ export interface GameState {
   dynasty?: DynastyState;
   exile?: ExileState | null;
   asymmetricScenario?: AsymmetricScenarioId | null;
+  regimeTransition?: RegimeTransitionState;
   history: TurnSnapshot[];
   log: LogEntry[];
   outcome: Outcome | null;

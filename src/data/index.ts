@@ -10,6 +10,7 @@ import cabinetEventsRaw from './events/cabinetEvents.json';
 import exileEventsRaw from './events/exileEvents.json';
 import multipolarEventsRaw from './events/multipolarEvents.json';
 import economicMiraclesTrapsRaw from './events/economicMiraclesTraps.json';
+import constitutionalCrisesRaw from './events/constitutionalCrises.json';
 import headlinesRaw from './headlines.json';
 import {
   CabinetEventListSchema,
@@ -20,6 +21,7 @@ import {
   DiplomacyEventListSchema,
   ExileEventListSchema,
   EconomicMiraclesTrapsEventListSchema,
+  ConstitutionalCrisisPackSchema,
   HeadlinesDataSchema,
   MultipolarEventListSchema,
   NewbornEventListSchema,
@@ -97,6 +99,10 @@ export const ECONOMIC_MIRACLES_TRAPS_EVENTS: EventCard[] = EconomicMiraclesTraps
   economicMiraclesTrapsRaw,
 ) as EventCard[];
 
+export const CONSTITUTIONAL_CRISIS_EVENTS: EventCard[] = ConstitutionalCrisisPackSchema.parse(
+  constitutionalCrisesRaw,
+) as EventCard[];
+
 export const ALL_EVENTS: EventCard[] = [
   ...CONFLICT_MEMOS,
   ...DILEMMAS,
@@ -108,6 +114,7 @@ export const ALL_EVENTS: EventCard[] = [
   ...EXILE_EVENTS,
   ...MULTIPOLAR_EVENTS,
   ...ECONOMIC_MIRACLES_TRAPS_EVENTS,
+  ...CONSTITUTIONAL_CRISIS_EVENTS,
 ];
 
 export const EVENT_MAP: Record<string, EventCard> = Object.fromEntries(

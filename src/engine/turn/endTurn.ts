@@ -37,6 +37,7 @@ import { applyMinistryAndMacroDrift } from '@/engine/stats/drift';
 import { tickMotherState } from '@/engine/newborn/motherState';
 import { tickGlobalOrder } from '@/engine/world/globalOrder';
 import { checkOutcome } from '@/engine/victory';
+import { tickRegimeTransition } from '@/engine/legislature/regimeTransition';
 
 /**
  * Pipeline endTurn hoàn chỉnh cho Phase 3:
@@ -137,6 +138,7 @@ export function endTurn(state: GameState): GameState {
   const cabinetRes = tickCabinet(next);
   next = cabinetRes.state;
   next = applyMediaTick(next);
+  next = tickRegimeTransition(next);
 
   // 6. Vùng miền, An ninh/Quốc phòng, Đối ngoại & Chỉ số cốt lõi
   next = updateRegions(next, derived);

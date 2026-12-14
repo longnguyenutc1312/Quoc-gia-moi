@@ -2,6 +2,7 @@ import type { EventCard, GameState, PendingEvent } from '@/types';
 import {
   ALL_EVENTS,
   CONFLICT_MEMOS,
+  CONSTITUTIONAL_CRISIS_EVENTS,
   DILEMMAS,
   ECONOMIC_MIRACLES_TRAPS_EVENTS,
   DIPLOMACY_EVENTS,
@@ -32,6 +33,7 @@ function pickWeightedEvents(
   const eligible = cards.filter((card) => {
     // The six second-stage cards are exclusively delivered by their scheduled chain.
     if (/^eco_(black_gold|industrial_model|middle_income|currency_crisis|inflation|soe_reform)_2$/.test(card.id)) return false;
+    if (card.deck === 'constitutional' && card.conditions.some((condition) => condition.kind === 'setup' && condition.field === 'regime' && !condition.in.includes(state.setup.regime))) return false;
     if (existingIds.has(card.id)) return false;
     if (resolvedOnceIds.has(card.id)) return false;
     if ((state.events.cooldowns[card.id] ?? 0) > 0) return false;
@@ -89,6 +91,7 @@ export function drawTurnEvents(
   const combinedPool: EventCard[] = [
     ...DILEMMAS,
     ...ECONOMIC_MIRACLES_TRAPS_EVENTS,
+    ...CONSTITUTIONAL_CRISIS_EVENTS,
     ...DIPLOMACY_EVENTS,
     ...CONFLICT_MEMOS,
     ...NEWBORN_EVENTS,

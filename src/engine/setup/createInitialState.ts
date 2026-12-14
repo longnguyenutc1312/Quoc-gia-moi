@@ -373,6 +373,16 @@ export function createInitialState(setup: NationSetup): GameState {
     },
     exile: null,
     asymmetricScenario: setup.asymmetricScenario ?? null,
+    regimeTransition: {
+      active: false,
+      direction: null,
+      step: 1,
+      risk: 0,
+      vetoStrategy: null,
+      stepsCompleted: [],
+      history: [],
+      reactionTurns: 0,
+    },
     history: [snapshot],
     log: [
       {

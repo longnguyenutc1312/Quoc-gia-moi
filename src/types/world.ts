@@ -1,5 +1,6 @@
 import type { GameOverReason } from './game';
 import type { LegacyRecord } from './legacy';
+import type { RegimeTransitionRecord } from './regimeTransition';
 
 export type WorldOrderId = 'rulesBased' | 'coldWar' | 'anarchy';
 
@@ -23,6 +24,7 @@ export interface DynastyState {
   totalYearsElapsed: number;
   previousLeaders: LegacyRecord[];
   inheritedBuffs: string[]; // vd: 'siliconShield', 'debtBurden', 'agingBomb', 'regimeShock'
+  regimeTransitions?: RegimeTransitionRecord[];
 }
 
 export type ExileRestorationPath =

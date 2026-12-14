@@ -12,6 +12,7 @@ import {
   CRISES,
   DILEMMAS,
   ECONOMIC_MIRACLES_TRAPS_EVENTS,
+  CONSTITUTIONAL_CRISIS_EVENTS,
   DIPLOMACY_EVENTS,
   ELECTORAL_SYSTEMS,
   EXILE_EVENTS,
@@ -38,6 +39,7 @@ import {
   DilemmaListSchema,
   DiplomacyEventListSchema,
   EconomicMiraclesTrapsEventListSchema,
+  ConstitutionalCrisisPackSchema,
   ExileEventListSchema,
   HeadlinesDataSchema,
   MultipolarEventListSchema,
@@ -126,6 +128,15 @@ describe('data integrity', () => {
     ]);
     expect(linkedIds.length).toBeGreaterThan(0);
     for (const id of linkedIds) expect(CODEX_MAP[id], `Thiếu Codex ${id}`).toBeDefined();
+  });
+
+  it('8 thẻ Khủng hoảng Hiến pháp hợp lệ và mọi liên kết Codex đều tồn tại', () => {
+    expect(ConstitutionalCrisisPackSchema.safeParse(CONSTITUTIONAL_CRISIS_EVENTS).success).toBe(true);
+    expect(CONSTITUTIONAL_CRISIS_EVENTS).toHaveLength(8);
+    const linked = CONSTITUTIONAL_CRISIS_EVENTS.flatMap((card) => [card.body, ...card.options.map((option) => option.description)]);
+    for (const text of linked) {
+      for (const { id } of extractCodexLinks(text)) expect(CODEX_MAP[id], `Thiếu Codex ${id}`).toBeDefined();
+    }
   });
 
   it('dữ liệu Phase 1-4 (policies, conflictMemos, dilemmas, crises, diplomacy, nations, orgs) đạt chuẩn', () => {

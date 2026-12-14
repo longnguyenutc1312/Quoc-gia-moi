@@ -52,6 +52,28 @@ export function migrateSaveData(raw: unknown): MigrationResult {
     if (typeof rc.swfBalance !== 'number') rc.swfBalance = 0;
     if (typeof rc.swfRuleBroken !== 'boolean') rc.swfRuleBroken = false;
   }
+  if (!clone.regimeTransition || typeof clone.regimeTransition !== 'object') {
+    clone.regimeTransition = {
+      active: false,
+      direction: null,
+      step: 1,
+      risk: 0,
+      vetoStrategy: null,
+      stepsCompleted: [],
+      history: [],
+      reactionTurns: 0,
+    };
+  } else {
+    const rt = clone.regimeTransition as Record<string, unknown>;
+    if (!Array.isArray(rt.stepsCompleted)) rt.stepsCompleted = [];
+    if (!Array.isArray(rt.history)) rt.history = [];
+    if (typeof rt.active !== 'boolean') rt.active = false;
+    if (typeof rt.step !== 'number') rt.step = 1;
+    if (typeof rt.risk !== 'number') rt.risk = 0;
+    if (typeof rt.reactionTurns !== 'number') rt.reactionTurns = 0;
+    if (rt.vetoStrategy === undefined) rt.vetoStrategy = null;
+    if (rt.direction === undefined) rt.direction = null;
+  }
 
   if (clone.diplomacy && typeof clone.diplomacy === 'object') {
     const dip = clone.diplomacy as Record<string, unknown>;
@@ -104,6 +126,7 @@ export function migrateSaveData(raw: unknown): MigrationResult {
       inheritedBuffs: [],
     };
   }
+  hydrated.dynasty.regimeTransitions ??= [];
   if (hydrated.exile === undefined) {
     hydrated.exile = null;
   }

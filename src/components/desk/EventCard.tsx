@@ -46,7 +46,7 @@ export function EventCard() {
   return (
     <div className="space-y-4">
       {eventCards.map((card) => {
-        const activeNotes = (card.systemNotes ?? []).filter((n) =>
+      const activeNotes = (card.systemNotes ?? []).filter((n) =>
           evaluateConditions(game, n.when),
         );
 

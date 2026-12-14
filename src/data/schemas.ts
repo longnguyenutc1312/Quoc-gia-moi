@@ -154,6 +154,7 @@ export const EffectSchema: z.ZodTypeAny = z.lazy(() =>
       eventId: z.string().min(1),
       delay: z.number(),
     }),
+    z.object({ kind: z.literal('startRegimeTransition'), direction: z.enum(['backsliding', 'democratization']) }),
     z.object({
       kind: z.literal('gameOver'),
       reason: z.string().min(1),
@@ -163,6 +164,7 @@ export const EffectSchema: z.ZodTypeAny = z.lazy(() =>
       worldOrder: z.enum(['rulesBased', 'coldWar', 'anarchy']),
       tensionDelta: z.number().optional(),
     }),
+    z.object({ kind: z.literal('transitionRisk'), delta: z.number() }),
   ]),
 );
 
@@ -225,7 +227,7 @@ export const EventOptionSchema = z.object({
 
 export const EventCardSchema = z.object({
   id: z.string().min(1),
-  deck: z.enum(['conflictMemo', 'dilemma', 'crisis', 'diplomacy', 'newborn', 'exile', 'multipolar']),
+  deck: z.enum(['conflictMemo', 'dilemma', 'crisis', 'diplomacy', 'newborn', 'exile', 'multipolar', 'constitutional']),
   title: z.string().min(1),
   dossierPrefix: z.string().min(1),
   body: z.string().min(1),
@@ -254,6 +256,7 @@ export const CabinetEventListSchema = z.array(EventCardSchema).min(6);
 export const ExileEventListSchema = z.array(EventCardSchema).min(8);
 export const MultipolarEventListSchema = z.array(EventCardSchema).min(4);
 export const EconomicMiraclesTrapsEventListSchema = z.array(EventCardSchema).length(12);
+export const ConstitutionalCrisisPackSchema = z.array(EventCardSchema).length(8);
 
 export const HeadlineTemplateSchema = z.object({
   id: z.string().min(1),

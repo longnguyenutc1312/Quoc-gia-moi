@@ -43,6 +43,7 @@ import { TopBar } from '@/components/layout/TopBar';
 import { DiplomacyPanel } from '@/components/desk/DiplomacyPanel';
 import { TaxPanel } from '@/components/desk/TaxPanel';
 import { BudgetPanel } from '@/components/desk/BudgetPanel';
+import { RegimeTransitionPanel } from '@/components/desk/RegimeTransitionPanel';
 import { useGameStore } from '@/store/useGameStore';
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -93,6 +94,21 @@ describe('render màn hình khởi tạo quốc gia trên server', () => {
       await act(async () => root.unmount());
       host.remove();
     }
+  });
+
+  it('render RegimeTransitionPanel không lỗi runtime và hiển thị điều kiện chuyển hóa', async () => {
+    useGameStore.getState().startNewGame({ ...NATION_PRESETS[0].setup, seed: 331, randomizeWorld: false });
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    await act(async () => root.render(<RegimeTransitionPanel />));
+    const html = host.innerHTML;
+    expect(html).toContain('Chuyển hóa Thể chế giữa nhiệm kỳ');
+    expect(html).toContain('Xói mòn Dân chủ');
+    expect(html).toContain('Chuyển giao Dân chủ hóa');
+    expect(html).toContain('đa số ghế');
+    await act(async () => root.unmount());
+    host.remove();
   });
 
   it('render SetupWizard và các dữ liệu preset đầy đủ không phát sinh lỗi', () => {

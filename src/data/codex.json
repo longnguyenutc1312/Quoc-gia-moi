@@ -596,6 +596,86 @@
     "category": "chinhTri"
   },
   {
+    "id": "chu_nghia_hop_phap_doc_tai",
+    "term": "Chủ nghĩa Hợp pháp Độc tài",
+    "short": "Lãnh đạo được bầu hợp lệ nhưng dùng luật, nghị viện và sửa đổi hiến pháp để làm suy yếu tòa án, truyền thông và cơ chế kiểm soát quyền lực.",
+    "inGame": "Trong game: Dùng đa số để tập trung quyền bổ nhiệm và kiểm soát truyền thông có thể đem lại ổn định ngắn hạn nhưng làm giảm Pháp quyền, uy tín và đầu tư quốc tế.",
+    "source": "Nghiên cứu xói mòn dân chủ ở Hungary, Thổ Nhĩ Kỳ, Venezuela và Ba Lan",
+    "category": "hienPhap"
+  },
+  {
+    "id": "dao_luat_can_ban",
+    "term": "Đạo luật Căn bản 2/3",
+    "short": "Luật về các thiết chế trọng yếu chỉ được sửa khi đạt đa số hai phần ba, qua đó bảo vệ tính liên tục nhưng cũng có thể khóa ưu thế của phe cầm quyền.",
+    "inGame": "Trong game: Khóa quy tắc bằng đa số lớn làm tăng khả năng duy trì chính sách, song khiến chính phủ tương lai khó khôi phục cạnh tranh và độc lập giám sát.",
+    "source": "Luật Cơ bản Hungary 2011 và các đạo luật căn bản",
+    "category": "hienPhap"
+  },
+  {
+    "id": "linh_vuc_bao_luu",
+    "term": "Sống chung Chính trị & Lĩnh vực Bảo lưu",
+    "short": "Trong chế độ bán tổng thống, tổng thống và đa số nghị viện khác phe chia sẻ quyền lực; hành pháp thường do thủ tướng điều hành còn quốc phòng, đối ngoại có thể thuộc phạm vi tổng thống.",
+    "inGame": "Trong game: Khi hai nhánh khác phe, chính phủ cần thương lượng dự luật và phân định quyền hạn để tránh đình trệ hoặc lạm quyền.",
+    "source": "Các giai đoạn sống chung chính trị tại Pháp, 1986–2002",
+    "category": "hienPhap"
+  },
+  {
+    "id": "quyen_luc_bao_luu",
+    "term": "Quyền lực Bảo lưu",
+    "short": "Thẩm quyền hiếm khi sử dụng của nguyên thủ hoặc đại diện nguyên thủ để xử lý khủng hoảng hiến pháp nghiêm trọng, dù giới hạn bởi quy ước và tính chính danh.",
+    "inGame": "Trong game: Can thiệp để tháo bế tắc ngân sách có thể mở đường bầu cử, nhưng hành động đơn phương gây tổn hại pháp quyền và ổn định.",
+    "source": "Khủng hoảng Hiến pháp Úc năm 1975; Điều 64 Hiến pháp Úc",
+    "category": "hienPhap"
+  },
+  {
+    "id": "dieu_49_3",
+    "term": "Điều 49.3 & Kiến nghị Bất tín nhiệm",
+    "short": "Cơ chế cho phép chính phủ Pháp gắn trách nhiệm của mình vào dự luật; dự luật được thông qua nếu nghị viện không lật đổ nội các bằng kiến nghị bất tín nhiệm.",
+    "inGame": "Trong game: Có thể thông qua ngân sách khi thiếu đa số, nhưng nếu đối lập phối hợp đủ phiếu, chính phủ sụp đổ; lạm dụng làm giảm tính chính danh.",
+    "source": "Hiến pháp Pháp, Điều 49.2 và 49.3; khủng hoảng ngân sách 2022–2026",
+    "category": "hienPhap"
+  },
+  {
+    "id": "luat_chong_tham_hut",
+    "term": "Luật Chống Thâm hụt & Biện pháp Đặc biệt",
+    "short": "Luật Hoa Kỳ cấm cơ quan liên bang chi vượt hoặc trước khi có chuẩn chi; biện pháp đặc biệt của Kho bạc chỉ trì hoãn chạm trần nợ, không cấp quyền chi mới.",
+    "inGame": "Trong game: Ngân sách hết hạn buộc đóng cửa một phần dịch vụ công; trần nợ đe dọa khả năng trả nghĩa vụ đã phê chuẩn và có thể làm hạ tín nhiệm.",
+    "source": "U.S. Antideficiency Act; luật trần nợ liên bang",
+    "category": "hienPhap"
+  },
+  {
+    "id": "da_so_kep_jus_cogens",
+    "term": "Đa số Kép & Quy phạm Jus Cogens",
+    "short": "Một số quyết định hiến pháp Thụy Sĩ cần đa số cử tri và đa số bang; quyền dân chủ trực tiếp vẫn bị giới hạn bởi các quy phạm quốc tế bắt buộc tuyệt đối.",
+    "inGame": "Trong game: Sáng kiến dân nguyện có thể tăng tính chính danh nhưng xung đột điều ước quốc tế gây rủi ro đối ngoại; Jus Cogens không thể bị đa số thông thường vô hiệu hóa.",
+    "source": "Hiến pháp Liên bang Thụy Sĩ, Điều 139; luật quốc tế về Jus Cogens",
+    "category": "hienPhap"
+  },
+  {
+    "id": "dan_chu_giam_ho",
+    "term": "Chuyển giao Thỏa hiệp & Dân chủ Giám hộ",
+    "short": "Thỏa thuận chuyển giao quyền lực hòa bình giữa phe cải cách và lực lượng cũ, thường kèm bảo đảm hoặc quyền giám hộ tạm thời cho quân đội.",
+    "inGame": "Trong game: Nhượng bộ có thể giảm nguy cơ đảo chính khi dân chủ hóa, nhưng quyền miễn trừ và ảnh hưởng quân đội kéo dài làm hạn chế pháp quyền.",
+    "source": "Tây Ban Nha hậu Franco, Hàn Quốc 1987, Đài Loan 1987–1996 và Chile hậu Pinochet",
+    "category": "hienPhap"
+  },
+  {
+    "id": "chinh_phu_cham_lo_cong_vu",
+    "term": "Chính phủ Chăm lo Công vụ & Ngân sách 1/12",
+    "short": "Nội các tạm quyền duy trì công việc thường nhật khi chưa có liên minh mới; ngân sách tạm thời giới hạn chi mỗi tháng ở mức một phần mười hai ngân sách năm trước.",
+    "inGame": "Trong game: Cơ chế này giữ dịch vụ thiết yếu hoạt động và tránh đóng cửa, nhưng hạn chế chính sách mới và không giải quyết được bế tắc liên minh.",
+    "source": "Thực tiễn chính phủ tạm quyền tại Bỉ; ngân sách provisional twelfths",
+    "category": "hienPhap"
+  },
+  {
+    "id": "hoc_thuyet_hop_ly",
+    "term": "Học thuyết Hợp lý & Tu chính Hiến pháp Vi hiến",
+    "short": "Tòa án có thể xem xét giới hạn quyền sửa hiến pháp khi cơ quan lập hiến lạm dụng thẩm quyền hoặc phá hủy các nguyên tắc nền tảng của trật tự hiến định.",
+    "inGame": "Trong game: Tòa án có thể bác bỏ tu chính dù được đa số nghị viện thông qua; đối đầu kéo dài làm tăng bất ổn và nguy cơ khủng hoảng chính danh.",
+    "source": "Phán quyết HCJ 5658/23 của Tòa án Tối cao Israel, 2024",
+    "category": "hienPhap"
+  },
+  {
     "id": "do_tre_trien_khai",
     "term": "Độ trễ triển khai",
     "short": "Khoảng thời gian từ lúc một đạo luật hay chính sách được thông qua cho đến khi bộ máy hành chính triển khai xong và tạo ra tác động thực tế.",

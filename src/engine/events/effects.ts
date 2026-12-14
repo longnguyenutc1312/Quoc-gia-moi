@@ -429,6 +429,30 @@ export function applyEffect(
       }
       return next;
     }
+
+    case 'transitionRisk': {
+      const next = structuredClone(state);
+      if (next.regimeTransition?.active) {
+        next.regimeTransition.risk = round1(clamp(next.regimeTransition.risk + effect.delta * scale, 0, 100));
+      }
+      return next;
+    }
+
+    case 'startRegimeTransition': {
+      const next = structuredClone(state);
+      if (next.regimeTransition && !next.regimeTransition.active) {
+        if (next.resources.politicalCapital < 8) return next;
+        next.resources.politicalCapital = round1(next.resources.politicalCapital - 8);
+        next.regimeTransition.active = true;
+        next.regimeTransition.direction = effect.direction;
+        next.regimeTransition.step = 2;
+        next.regimeTransition.stepsCompleted = [1];
+        next.regimeTransition.risk = round1(clamp(next.regimeTransition.risk + (effect.direction === 'backsliding' ? 22 : 30 + next.factions.military.power * 0.2), 0, 100));
+        next.regimeTransition.vetoStrategy = null;
+        next.regimeTransition.reactionTurns = 0;
+      }
+      return next;
+    }
   }
 }
 

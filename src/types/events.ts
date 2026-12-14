@@ -78,8 +78,10 @@ export type Effect =
   | { kind: 'sanction'; from: string; type: Sanction['type']; turns: number | null }
   | { kind: 'startCrisis'; crisisId: string }
   | { kind: 'queueEvent'; eventId: string; delay: number }
+  | { kind: 'startRegimeTransition'; direction: 'backsliding' | 'democratization' }
   | { kind: 'gameOver'; reason: GameOverReason }
-  | { kind: 'setWorldOrder'; worldOrder: WorldOrderId; tensionDelta?: number };
+  | { kind: 'setWorldOrder'; worldOrder: WorldOrderId; tensionDelta?: number }
+  | { kind: 'transitionRisk'; delta: number };
 
 export interface TimedEffect {
   id: string;
@@ -103,7 +105,7 @@ export interface EventOption {
 
 export interface EventCard {
   id: string;
-  deck: 'conflictMemo' | 'dilemma' | 'crisis' | 'diplomacy' | 'newborn' | 'exile' | 'multipolar';
+  deck: 'conflictMemo' | 'dilemma' | 'crisis' | 'diplomacy' | 'newborn' | 'exile' | 'multipolar' | 'constitutional';
   title: string;
   dossierPrefix: string;
   body: string;

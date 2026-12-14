@@ -22,6 +22,7 @@ import { MacroHub } from './MacroHub';
 import { MediaSpinPanel } from './MediaSpinPanel';
 import { NewbornPanel } from './NewbornPanel';
 import { PolicyTree } from './PolicyTree';
+import { RegimeTransitionPanel } from './RegimeTransitionPanel';
 import { SecurityPanel } from './SecurityPanel';
 import { TaxPanel } from './TaxPanel';
 
@@ -238,6 +239,7 @@ export function Desk() {
         </TabsContent>
 
         <TabsContent value="legislature" className="space-y-4">
+          <RegimeTransitionPanel />
           <BillCard />
           <MediaSpinPanel />
         </TabsContent>

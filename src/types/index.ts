@@ -10,4 +10,5 @@ export * from './events';
 export * from './cabinet';
 export * from './legacy';
 export * from './world';
+export * from './regimeTransition';
 export * from './game';

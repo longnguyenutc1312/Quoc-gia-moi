@@ -75,6 +75,7 @@ import { amendConstitution, toggleStateOfEmergency, type AmendmentKind } from '@
 import { packCourt, respondToCourtRuling, useLawfare } from '@/engine/legislature/court';
 import type { ElectionResult } from '@/engine/legislature/elections';
 import { applyGerrymandering, triggerSnapElection } from '@/engine/legislature/parliament';
+import { applyRegimeTransitionStep, beginRegimeTransition } from '@/engine/legislature/regimeTransition';
 import { chooseMediaSpin, setMediaModel } from '@/engine/media';
 import { computeDerivedModifiers } from '@/engine/modifiers';
 import { createInitialState } from '@/engine/setup/createInitialState';
@@ -155,6 +156,8 @@ interface GameStoreState {
   doCheckbookDiplomacy: (targetNationId: string) => ActionResult;
   requestPatron: (superpowerId: 'valeria' | 'korsakov') => ActionResult;
   breakHallstein: () => ActionResult;
+  beginRegimeTransition: (direction: 'backsliding' | 'democratization') => ActionResult;
+  advanceRegimeTransition: (step: 2 | 3 | 4, strategy?: 'personnel' | 'bypass' | 'compromise') => ActionResult;
   // Phase 6: Đòn bẩy Vĩ mô, Công nghiệp, Dân số & Tài nguyên/Năng lượng
   setInterestRate: (rate: number) => void;
   setExchangeRate: (rate: number) => void;
@@ -756,6 +759,27 @@ export const useGameStore = create<GameStoreState>()(
         if (!res.ok) return { ok: false, error: res.error };
         set((draft) => {
           draft.game = res.state;
+        });
+        return { ok: true };
+      },
+
+      beginRegimeTransition: (direction) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có phiên chơi.' };
+        const result = beginRegimeTransition(current, direction);
+        if (!result.ok) return { ok: false, error: result.error };
+        set((draft) => { draft.game = result.state; });
+        return { ok: true };
+      },
+
+      advanceRegimeTransition: (step, strategy) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có phiên chơi.' };
+        const result = applyRegimeTransitionStep(current, step, strategy);
+        if (!result.ok) return { ok: false, error: result.error };
+        set((draft) => {
+          draft.game = result.state;
+          if (result.state.outcome) draft.screen = result.state.outcome.kind;
         });
         return { ok: true };
       },
