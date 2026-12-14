@@ -19,6 +19,7 @@ import type {
   SpinId,
   TaxRates,
   WelfareModelId,
+  Bureaucracy,
 } from '@/types';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
 import { appointMinister, dismissMinister } from '@/engine/cabinet/appoint';
@@ -128,6 +129,11 @@ interface GameStoreState {
   toggleGerrymandering: () => ActionResult;
   negotiateCoalition: (partyId: string, promiseMinistry?: MinistryId) => ActionResult;
   setRecruitment: (model: 'meritocracy' | 'patronage') => ActionResult;
+  setStateCapture: (value: number) => void;
+  setAntiCorruptionModel: (model: NonNullable<Bureaucracy['antiCorruptionModel']>) => void;
+  toggleCompetitiveCivilPay: () => void;
+  setGlobalMinTax: (choice: NonNullable<GameState['economy']['globalMinTax']>) => void;
+  setShadowEconomy: (value: number) => void;
   launchAntiCorruption: (intensity: 'moderate' | 'extreme') => ActionResult;
   setMediaModel: (model: MediaModelId) => ActionResult;
   chooseSpin: (spin: SpinId) => ActionResult;
@@ -448,6 +454,46 @@ export const useGameStore = create<GameStoreState>()(
           draft.game = res.state;
         });
         return { ok: true };
+      },
+
+      setStateCapture: (value) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.bureaucracy.stateCapture = round2(clamp(value, 0, 100));
+        set((draft) => { draft.game = hydrated; });
+      },
+
+      setAntiCorruptionModel: (model) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.bureaucracy.antiCorruptionModel = model;
+        set((draft) => { draft.game = hydrated; });
+      },
+
+      toggleCompetitiveCivilPay: () => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.bureaucracy.competitiveCivilPay = !hydrated.bureaucracy.competitiveCivilPay;
+        set((draft) => { draft.game = hydrated; });
+      },
+
+      setGlobalMinTax: (choice) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.economy.globalMinTax = choice;
+        set((draft) => { draft.game = hydrated; });
+      },
+
+      setShadowEconomy: (value) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.economy.shadowEconomy = round2(clamp(value, 0, 100));
+        set((draft) => { draft.game = hydrated; });
       },
 
       launchAntiCorruption: (intensity) => {

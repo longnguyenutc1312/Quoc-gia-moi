@@ -826,5 +826,56 @@
     "short": "Quá trình phối hợp thông tin, hành động và chính sách của nhà nước để giải thích mục tiêu, củng cố lòng tin và hạn chế tác động của tuyên truyền đối địch.",
     "source": "Nghiên cứu truyền thông công và an ninh quốc gia",
     "category": "chinhTri"
+  },
+  {
+    "id": "thau_tom_nha_nuoc",
+    "term": "Thâu tóm Nhà nước (State Capture)",
+    "short": "Hình thái tham nhũng hệ thống cấp cao, trong đó nhóm lợi ích dùng chi trả hoặc đặc quyền bất chính để định hình luật, nghị định và phán quyết tư pháp theo lợi ích riêng; khác với hối lộ để bẻ cong cách thực thi luật hiện hành.",
+    "inGame": "Tạo lợi thế cho doanh nghiệp thâu tóm nhưng làm suy yếu cạnh tranh, quyền tài sản chung và tăng trưởng của các doanh nghiệp khác.",
+    "source": "Kinh Tế Ngầm, Tham Nhũng – mục 5.3",
+    "category": "kinhTe"
+  },
+  {
+    "id": "chinh_thuc_hoa_qua_som",
+    "term": "Chính thức hóa Quá sớm (Premature Formalization)",
+    "short": "Việc ép doanh nghiệp siêu nhỏ phi chính thức vào hệ thống thuế số hóa phức tạp trước khi có hỗ trợ tuân thủ và dịch vụ công tương xứng, khiến cơ sở nhỏ rút lui còn tập đoàn thân hữu củng cố thị phần.",
+    "source": "Kinh Tế Ngầm, Tham Nhũng – mục 5.3",
+    "category": "kinhTe"
+  },
+  {
+    "id": "aca_chot_chan_hien_dinh",
+    "term": "Chốt chặn Hiến định cho Cơ quan Chống Tham nhũng Độc lập (ACA)",
+    "short": "Thiết kế bảo đảm cơ quan chống tham nhũng không bị hành pháp hoặc cảnh sát vô hiệu hóa, chẳng hạn quyền xin Tổng thống cho tiếp tục điều tra khi người đứng đầu chính phủ từ chối phê chuẩn.",
+    "inGame": "Bảo vệ tính độc lập điều tra; hành chính hóa cơ quan có thể làm tăng xung đột lợi ích và suy giảm thực thi.",
+    "source": "Kinh Tế Ngầm, Tham Nhũng – mục 5.3",
+    "category": "hienPhap"
+  },
+  {
+    "id": "qdmtt",
+    "term": "QDMTT (Thuế Tối thiểu Nội địa Đạt chuẩn)",
+    "short": "Cơ chế OECD Pillar Two cho phép quốc gia nơi phát sinh lợi nhuận thu trước phần thuế bổ sung để đưa thuế suất hiệu dụng của tập đoàn đa quốc gia đủ ngưỡng lên tối thiểu 15%.",
+    "source": "Kinh Tế Ngầm, Tham Nhũng – mục 5.3",
+    "category": "kinhTe"
+  },
+  {
+    "id": "goi_thoa_thuan_song_hanh_2026",
+    "term": "Gói Thỏa thuận Song hành 2026 (OECD Side-by-Side Package)",
+    "short": "Thỏa hiệp OECD năm 2026 cho phép tập đoàn đủ điều kiện được miễn IIR và UTPR theo cơ chế song hành; công ty con ở nước ngoài vẫn chịu QDMTT tại nước sở tại.",
+    "source": "Kinh Tế Ngầm, Tham Nhũng – mục 5.3",
+    "category": "quocTe"
+  },
+  {
+    "id": "uu_dai_thue_dua_tren_thuc_chat",
+    "term": "Ưu đãi Thuế Dựa trên Thực chất (QRTC và QTI)",
+    "short": "Ưu đãi gắn với chi tiêu thực tế như R&D hoặc hoạt động sản xuất hữu hình tại chỗ, gồm tín dụng thuế hoàn lại đạt chuẩn và ưu đãi đủ điều kiện trong SBTI Safe Harbour; là phương án thay thế ưu đãi giảm thuế suất danh nghĩa.",
+    "source": "Kinh Tế Ngầm, Tham Nhũng – mục 5.3",
+    "category": "kinhTe"
+  },
+  {
+    "id": "chu_so_huu_huong_loi",
+    "term": "Chủ sở hữu Hưởng lợi và Công ty Vỏ bọc",
+    "short": "Cá nhân thực sự kiểm soát hoặc hưởng lợi cuối cùng từ pháp nhân qua các lớp sở hữu, có thể bị che khuất bởi công ty vỏ bọc; minh bạch cần cân bằng với quyền riêng tư bằng cơ chế truy cập theo lợi ích hợp pháp.",
+    "source": "Kinh Tế Ngầm, Tham Nhũng – mục 5.3",
+    "category": "kinhTe"
   }
 ]

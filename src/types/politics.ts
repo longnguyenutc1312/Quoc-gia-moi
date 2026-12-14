@@ -111,6 +111,10 @@ export interface Bureaucracy {
   redTape: number;
   payrollShare: number;
   eGov: boolean;
+  /** Share of public administration captured by private/political interests (0–100). */
+  stateCapture?: number;
+  antiCorruptionModel?: 'none' | 'topDown' | 'independentAca' | 'capturedAca';
+  competitiveCivilPay?: boolean;
 }
 
 export type MediaModelId = 'free' | 'stateCensorship' | 'oligarchic' | 'socialMediaWar';

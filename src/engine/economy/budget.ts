@@ -44,7 +44,14 @@ export function calculateBudgetSummary(
   printedThisTurn = 0,
 ): BudgetSummary {
   const taxResult = calculateTaxRevenue(state, derived);
-  const adminMult = clamp(derived.values.adminCostMult, 0.5, 2.0);
+  // State capture inflates procurement/public-project costs; competitive pay
+  // increases routine payroll while reducing illicit leakage over time.
+  const capture = state.bureaucracy.stateCapture ?? 20;
+  const adminMult = clamp(
+    derived.values.adminCostMult * (1 + Math.max(0, capture - 40) * 0.002),
+    0.5,
+    2.0,
+  );
   const coupProofDefenseMult =
     state.security.military.doctrine === 'counterweightGuard' ||
     state.security.military.doctrine === 'divideRule'
@@ -70,11 +77,24 @@ export function calculateBudgetSummary(
     const node = POLICY_MAP[enacted.id];
     if (node) policyUpkeep += node.upkeep;
   }
+  const acaUpkeepRate = state.bureaucracy.antiCorruptionModel === 'independentAca'
+    ? 0.025
+    : state.bureaucracy.antiCorruptionModel === 'capturedAca'
+      ? 0.01
+      : state.bureaucracy.antiCorruptionModel === 'topDown'
+        ? 0.005
+        : 0;
+  const antiCorruptionUpkeep = round2(ministryTotal * acaUpkeepRate);
 
-  const payrollShare = computePayrollShare(state.bureaucracy, state.macro.corruption);
+  const payrollShare = round1(clamp(
+    computePayrollShare(state.bureaucracy, state.macro.corruption) +
+      (state.bureaucracy.competitiveCivilPay ? 8 : 0) +
+      (state.bureaucracy.stateCapture ?? 20) * 0.08,
+    15, BALANCE.MAX_PAYROLL_SHARE,
+  ));
   // Chi thường xuyên (lương bộ máy + duy trì chính sách) tỷ lệ theo payrollShare
   const payrollCost = round2(
-    (ministryTotal * (payrollShare / 100) * 0.55) + policyUpkeep,
+    (ministryTotal * (payrollShare / 100) * 0.55) + policyUpkeep + antiCorruptionUpkeep,
   );
 
   const annualRate = getAnnualInterestRate(state.macro.creditRating, state.core.ruleOfLaw);
@@ -96,7 +116,8 @@ export function calculateBudgetSummary(
 
   const rawSpending = ministryTotal + payrollCost + quarterlyInterest + programsCost + pensionTaxSubsidy;
   const corruptionLeak = round2(
-    rawSpending * (state.macro.corruption * BALANCE.CORRUPTION_LEAK_PER_POINT),
+    rawSpending * (state.macro.corruption * BALANCE.CORRUPTION_LEAK_PER_POINT) *
+      (1 + (state.bureaucracy.stateCapture ?? 20) / 100),
   );
   const totalSpending = round1(rawSpending + corruptionLeak);
 

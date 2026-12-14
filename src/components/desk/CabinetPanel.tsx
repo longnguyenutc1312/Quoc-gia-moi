@@ -27,6 +27,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
+import { Slider } from '@/components/ui/slider';
 import {
   Tooltip,
   TooltipContent,
@@ -63,6 +64,9 @@ export function CabinetPanel() {
   const game = useGameStore((s) => s.game);
   const appointCabinetMinister = useGameStore((s) => s.appointCabinetMinister);
   const dismissCabinetMinister = useGameStore((s) => s.dismissCabinetMinister);
+  const setStateCapture = useGameStore((s) => s.setStateCapture);
+  const setAntiCorruptionModel = useGameStore((s) => s.setAntiCorruptionModel);
+  const toggleCompetitiveCivilPay = useGameStore((s) => s.toggleCompetitiveCivilPay);
   const [selectedMinistry, setSelectedMinistry] = useState<MinistryId | null>(null);
 
   if (!game) return null;
@@ -105,6 +109,14 @@ export function CabinetPanel() {
   const modalCandidates = selectedMinistry ? getAvailableCandidates(game, selectedMinistry) : [];
   const modalCurrent = selectedMinistry ? cabinet.ministers[selectedMinistry] : null;
   const hasScandal = game.hidden.scandalHeat > 0;
+  const stateCapture = Math.max(0, Math.min(100, game.bureaucracy.stateCapture ?? 20));
+  const antiCorruptionModel = game.bureaucracy.antiCorruptionModel ?? 'none';
+  const antiCorruptionOptions = [
+    { id: 'none', label: 'Không có', description: 'Không thiết lập mô hình kiểm soát tham nhũng độc lập.' },
+    { id: 'topDown', label: 'Từ trên xuống', description: 'Lãnh đạo hành pháp chỉ đạo thanh tra và xử lý tham nhũng.' },
+    { id: 'independentAca', label: 'Ủy ban độc lập', description: 'Cơ quan chống tham nhũng độc lập điều tra và giám sát.' },
+    { id: 'capturedAca', label: 'Ủy ban bị thao túng', description: 'Cơ quan chống tham nhũng bị nhóm lợi ích chi phối.' },
+  ] as const;
 
   return (
     <TooltipProvider delayDuration={150}>
@@ -145,6 +157,51 @@ export function CabinetPanel() {
               )}
             </div>
           </CardHeader>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="font-serif text-base">Liêm chính hành chính</CardTitle>
+            <p className="text-xs text-muted-foreground">Giảm sự chi phối của lợi ích tư và củng cố năng lực công vụ.</p>
+          </CardHeader>
+          <CardContent className="space-y-4 text-xs">
+            <section aria-labelledby="state-capture-title" className="space-y-2 rounded-md border bg-muted/30 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 id="state-capture-title" className="font-semibold">Mức độ chiếm đoạt nhà nước</h3>
+                  <p className="text-[10px] text-muted-foreground">Tỷ lệ bộ máy công quyền bị lợi ích chính trị hoặc tư nhân chi phối.</p>
+                </div>
+                <span className="font-mono font-bold tabular-nums">{Math.round(stateCapture)}%</span>
+              </div>
+              <Progress value={stateCapture} aria-label="Mức độ chiếm đoạt nhà nước" className="h-2" />
+              <Slider value={[stateCapture]} min={0} max={100} step={1} aria-label="Điều chỉnh mức độ chiếm đoạt nhà nước" onValueChange={([value]) => setStateCapture(value)} />
+            </section>
+
+            <section aria-labelledby="anti-corruption-title" className="space-y-2">
+              <div>
+                <h3 id="anti-corruption-title" className="font-semibold">Mô hình chống tham nhũng</h3>
+                <p className="text-[10px] text-muted-foreground">Chọn cơ chế giám sát và thực thi liêm chính công vụ.</p>
+              </div>
+              <div role="group" aria-label="Mô hình chống tham nhũng" className="grid gap-2 sm:grid-cols-2">
+                {antiCorruptionOptions.map((option) => (
+                  <button key={option.id} type="button" aria-pressed={antiCorruptionModel === option.id} onClick={() => setAntiCorruptionModel(option.id)} className={`rounded-md border p-2.5 text-left transition ${antiCorruptionModel === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}>
+                    <span className="text-[11px] font-semibold">{option.label}</span>
+                    <span className="mt-1 block text-[10px] leading-snug text-muted-foreground">{option.description}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <button type="button" role="switch" aria-checked={Boolean(game.bureaucracy.competitiveCivilPay)} onClick={() => toggleCompetitiveCivilPay()} className="flex w-full items-center justify-between gap-3 rounded-md border p-3 text-left hover:bg-muted/40">
+              <span>
+                <span className="block font-semibold">Lương công chức cạnh tranh</span>
+                <span className="mt-0.5 block text-[10px] text-muted-foreground">Trả lương tương xứng để thu hút nhân tài và hạn chế động cơ nhận hối lộ.</span>
+              </span>
+              <span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${game.bureaucracy.competitiveCivilPay ? 'bg-emerald-600/15 text-emerald-700 dark:text-emerald-300' : 'bg-muted text-muted-foreground'}`}>
+                {game.bureaucracy.competitiveCivilPay ? 'Đang áp dụng' : 'Chưa áp dụng'}
+              </span>
+            </button>
+          </CardContent>
         </Card>
 
       <div className="grid gap-3 md:grid-cols-2">

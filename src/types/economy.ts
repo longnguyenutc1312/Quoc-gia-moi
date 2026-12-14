@@ -123,6 +123,10 @@ export interface Economy {
   deficitStreak: number;
   highInflationStreak: number;
   imfProgram: { active: boolean; turnsLeft: number } | null;
+  /** Estimated share of economic activity outside formal tax reporting (0–100). */
+  shadowEconomy?: number;
+  /** OECD-style corporate minimum: no global floor, 15%, or 18%. */
+  globalMinTax?: 'none' | 'qdmttOnly' | 'qdmttSbsQti';
 }
 
 export interface EnactedPolicy {

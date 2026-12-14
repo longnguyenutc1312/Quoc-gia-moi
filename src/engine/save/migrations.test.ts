@@ -101,6 +101,26 @@ describe('save/migrations', () => {
     expect(res.state?.asymmetricScenario).toBeNull();
   });
 
+  it('bổ sung mặc định cơ chế thuế và quan liêu mới khi migrate save cũ', () => {
+    const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 911 });
+    const legacy = structuredClone(state) as unknown as Record<string, unknown>;
+    const economy = legacy.economy as Record<string, unknown>;
+    const bureaucracy = legacy.bureaucracy as Record<string, unknown>;
+    delete economy.shadowEconomy;
+    delete economy.globalMinTax;
+    delete bureaucracy.stateCapture;
+    delete bureaucracy.antiCorruptionModel;
+    delete bureaucracy.competitiveCivilPay;
+
+    const migrated = migrateSaveData(legacy);
+    expect(migrated.ok).toBe(true);
+    expect(migrated.state?.economy.shadowEconomy).toBe(18);
+    expect(migrated.state?.economy.globalMinTax).toBe('none');
+    expect(migrated.state?.bureaucracy.stateCapture).toBe(20);
+    expect(migrated.state?.bureaucracy.antiCorruptionModel).toBe('topDown');
+    expect(migrated.state?.bureaucracy.competitiveCivilPay).toBe(false);
+  });
+
   it('tự động bổ sung unicornCompanies khi migrate save cũ chỉ có unicorns: number', () => {
     const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 909 });
     const legacy = structuredClone(state) as unknown as Record<string, unknown>;

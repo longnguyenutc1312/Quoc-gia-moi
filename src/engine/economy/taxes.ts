@@ -28,6 +28,14 @@ export function calculateTaxRevenue(
   derived: DerivedModifiers,
 ): TaxRevenueResult {
   const { taxes } = state.economy;
+  // Informality below 50% is part of the baseline economy; only its excess
+  // erodes the declared tax base, gradually (up to half at 100% shadow share).
+  const shadowExcess = Math.max(0, clamp(state.economy.shadowEconomy ?? 18, 0, 100) - 50);
+  const shadowFactor = 1 - shadowExcess * 0.01;
+  // QDMTT collects the difference to the 15% floor. SBS/QTI coordinates
+  // supplementary rules but does not raise that floor to 18%.
+  const minimumRate = state.economy.globalMinTax === 'none' ? 0 : 0.15;
+  const effectiveCorpRate = taxes.corporate;
   const quarterlyGdp = state.macro.gdp / BALANCE.QUARTERS_PER_YEAR;
   const collectionEff = clamp(
     derived.values.taxCollectionEff *
@@ -37,25 +45,27 @@ export function calculateTaxRevenue(
     1.5,
   );
 
-  const corpIdeal = quarterlyGdp * BALANCE.TAX_BASE_SHARE.corporate * taxes.corporate * collectionEff;
+  const corpIdeal = quarterlyGdp * BALANCE.TAX_BASE_SHARE.corporate * effectiveCorpRate * collectionEff * shadowFactor;
   const corpActual =
-    quarterlyGdp * BALANCE.TAX_BASE_SHARE.corporate * lafferFactor(taxes.corporate) * collectionEff;
+    quarterlyGdp * BALANCE.TAX_BASE_SHARE.corporate * lafferFactor(effectiveCorpRate) * collectionEff * shadowFactor;
+  const qdmttTopUp = quarterlyGdp * BALANCE.TAX_BASE_SHARE.corporate *
+    Math.max(0, minimumRate - taxes.corporate) * collectionEff * shadowFactor;
 
-  const propIdeal = quarterlyGdp * BALANCE.TAX_BASE_SHARE.property * taxes.property * collectionEff;
+  const propIdeal = quarterlyGdp * BALANCE.TAX_BASE_SHARE.property * taxes.property * collectionEff * shadowFactor;
   const propActual =
-    quarterlyGdp * BALANCE.TAX_BASE_SHARE.property * lafferFactor(taxes.property) * collectionEff;
+    quarterlyGdp * BALANCE.TAX_BASE_SHARE.property * lafferFactor(taxes.property) * collectionEff * shadowFactor;
 
   const incomeActual =
-    quarterlyGdp * BALANCE.TAX_BASE_SHARE.income * clamp(taxes.income, 0, 0.8) * collectionEff;
+    quarterlyGdp * BALANCE.TAX_BASE_SHARE.income * clamp(taxes.income, 0, 0.8) * collectionEff * shadowFactor;
 
   // VAT ổn định, ít trốn thuế nhưng chịu suy giảm nhẹ nếu công dân quá bất mãn
   const vatActual =
-    quarterlyGdp * BALANCE.TAX_BASE_SHARE.vat * clamp(taxes.vat, 0, 0.5) * collectionEff;
+    quarterlyGdp * BALANCE.TAX_BASE_SHARE.vat * clamp(taxes.vat, 0, 0.5) * collectionEff * shadowFactor;
 
   const hasFinancialCenter = Boolean(state.policies.enacted['fin_b1_t3']?.active);
   const capitalFlight =
     !hasFinancialCenter &&
-    (taxes.corporate > BALANCE.CAPITAL_FLIGHT_CORP_TAX ||
+      (effectiveCorpRate > BALANCE.CAPITAL_FLIGHT_CORP_TAX ||
       taxes.property > BALANCE.CAPITAL_FLIGHT_PROP_TAX);
 
   const flightMult = capitalFlight ? 0.9 : 1;
@@ -68,7 +78,7 @@ export function calculateTaxRevenue(
     : 0;
 
   const revenue: Record<keyof TaxRates, number> = {
-    corporate: round2(corpActual * flightMult * contractMult + unicornTaxBonus),
+    corporate: round2((corpActual + qdmttTopUp) * flightMult * contractMult + unicornTaxBonus),
     income: round2(incomeActual * contractMult),
     vat: round2(vatActual * contractMult),
     property: round2(propActual * flightMult * contractMult),

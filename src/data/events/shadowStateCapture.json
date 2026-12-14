@@ -1,0 +1,96 @@
+[
+  {
+    "id": "shadow_cashcase_midnight_demonetization",
+    "deck": "dilemma",
+    "title": "Chiếc vali tiền mặt nửa đêm",
+    "dossierPrefix": "KINH TẾ NGẦM #01",
+    "body": "Một lệnh thu hồi tiền mệnh giá lớn trong 24 giờ được quảng bá là đòn kết liễu tiền đen. Nhưng doanh nghiệp nhỏ trả lương bằng tiền mặt đang thiếu vốn lưu động, trong khi mạng lưới thân hữu có thể chuyển tài sản sang kênh khác. Cú sốc có thể làm tê liệt giao dịch trước khi truy được tài sản bất chính.",
+    "conditions": [{ "kind": "stat", "path": "macro.corruption", "op": ">=", "value": 35 }],
+    "weight": 7,
+    "cooldown": 10,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "macro.unemployment", "op": ">=", "value": 0.05 }], "text": "Lao động phi chính thức và hộ kinh doanh thiếu dự phòng sẽ chịu tổn thất việc làm, doanh thu nặng hơn tập đoàn lớn." }],
+    "options": [
+      { "id": "shadow_cash_shock", "label": "Thu hồi tiền mặt ngay lập tức", "tag": "hardline", "description": "Đẩy thanh toán vào hệ thống ngân hàng và tạo cú hích ngắn hạn cho thu ngân sách; chấp nhận đứt gãy giao dịch, tín dụng và chuỗi cung ứng nhỏ.", "effects": [{ "kind": "stat", "path": "macro.corruption", "delta": -3 }, { "kind": "stat", "path": "macro.gdpGrowth", "delta": -2 }, { "kind": "stat", "path": "macro.approval", "delta": -8 }, { "kind": "faction", "id": "labor", "approval": -5 }], "stamp": "KHẨN" },
+      { "id": "shadow_cash_transition", "label": "Mở rộng thanh toán số theo lộ trình", "tag": "pragmatic", "description": "Trợ cấp kết nối thanh toán, đơn giản hóa đăng ký và bảo đảm tiếp cận tiền mặt trong giai đoạn chuyển đổi; nguồn thu tăng chậm nhưng giảm nguy cơ loại hộ nhỏ khỏi thị trường.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.03 }, { "kind": "stat", "path": "macro.corruption", "delta": -1 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }, { "kind": "faction", "id": "labor", "approval": 3 }, { "kind": "faction", "id": "middleClass", "approval": 2 }], "stamp": "ĐÃ PHÊ DUYỆT" }
+    ]
+  },
+  {
+    "id": "shadow_premature_formalization_tax_net",
+    "deck": "dilemma",
+    "title": "Lưới thuế số siết quá sớm",
+    "dossierPrefix": "KINH TẾ NGẦM #02",
+    "body": "Cơ quan thuế muốn buộc mọi hộ kinh doanh dùng hóa đơn điện tử và kê khai nhiều tầng ngay trong quý này. Cơ sở nhỏ thiếu kế toán đang rút lui, còn tập đoàn lớn có cố vấn và quan hệ để thích nghi, thậm chí mua lại thị phần. Chính thức hóa bề mặt không đồng nghĩa tuân thủ thực chất. [[chinh_thuc_hoa_qua_som|Chính thức hóa quá sớm]]",
+    "conditions": [{ "kind": "stat", "path": "macro.corruption", "op": ">=", "value": 30 }],
+    "weight": 8,
+    "cooldown": 9,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "core.ruleOfLaw", "op": "<", "value": 45 }], "text": "Khi pháp quyền yếu, chi phí tuân thủ dễ biến thành hối lộ vặt thay vì năng lực thu thuế bền vững." }],
+    "options": [
+      { "id": "shadow_tax_simplify", "label": "Áp dụng chế độ thuế đơn giản cho hộ nhỏ", "tag": "lawful", "description": "Giảm biểu mẫu, cung cấp hỗ trợ kế toán và mở rộng số hóa theo năng lực; ngân sách chịu chi phí chuyển đổi nhưng cơ sở thuế có thể lớn dần. Với tập đoàn đa quốc gia, quyền thu trước theo [[qdmtt|QDMTT]] giúp tránh để nguồn thu chênh lệch chảy sang nước đặt công ty mẹ.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.02 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }, { "kind": "stat", "path": "macro.gini", "delta": -1 }, { "kind": "faction", "id": "middleClass", "approval": 4 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "shadow_tax_enforce_now", "label": "Bắt buộc kê khai số đồng loạt", "tag": "hardline", "description": "Tăng khả năng đối chiếu và thu phạt trước mắt, nhưng đẩy các cơ sở năng suất thấp ra khỏi thị trường, để lại lợi thế cho doanh nghiệp lớn có quan hệ.", "effects": [{ "kind": "stat", "path": "macro.corruption", "delta": 3 }, { "kind": "stat", "path": "macro.unemployment", "delta": 0.01 }, { "kind": "stat", "path": "macro.gini", "delta": 2 }, { "kind": "faction", "id": "oligarchs", "approval": 3 }, { "kind": "faction", "id": "labor", "approval": -4 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "shadow_capture_consultancy_tax_authority",
+    "deck": "dilemma",
+    "title": "Gói tư vấn tái cấu trúc cơ quan thuế",
+    "dossierPrefix": "THÂU TÓM NHÀ NƯỚC #03",
+    "body": "Một liên danh tư vấn đề nghị tái cấu trúc cơ quan thuế và doanh nghiệp năng lượng nhà nước bằng hợp đồng chỉ định, đồng thời giải thể đơn vị điều tra cấp cao. Điều khoản có vẻ hợp lệ nhưng thiết kế lại quy tắc để triệt tiêu giám sát là dấu hiệu thâu tóm, không đơn thuần là vận động chính sách. [[thau_tom_nha_nuoc|Thâu tóm nhà nước]]",
+    "conditions": [{ "kind": "stat", "path": "macro.corruption", "op": ">=", "value": 40 }],
+    "weight": 8,
+    "cooldown": 10,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "faction", "id": "oligarchs", "field": "power", "op": ">", "value": 60 }], "text": "Quyền lực tập trung của nhóm doanh nghiệp làm tăng khả năng điều khoản hợp đồng được chuyển thành luật chơi lâu dài." }],
+    "options": [
+      { "id": "shadow_capture_open_tender", "label": "Từ chối chỉ định, công khai đánh giá tác động", "tag": "lawful", "description": "Đấu thầu mở, lưu vết sửa đổi và bảo vệ đơn vị điều tra độc lập; quyết định chậm hơn nhưng thu hẹp cửa viết luật cho một nhóm riêng. Để giữ đầu tư sản xuất mà không nhượng bộ luật chơi, có thể thay ưu đãi miễn giảm bằng [[uu_dai_thue_dua_tren_thuc_chat|ưu đãi thuế dựa trên thực chất]].", "effects": [{ "kind": "stat", "path": "macro.corruption", "delta": -4 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }, { "kind": "stat", "path": "macro.approval", "delta": 2 }, { "kind": "faction", "id": "oligarchs", "approval": -5 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "shadow_capture_approve", "label": "Phê duyệt gói chỉ định và bảo mật hồ sơ", "tag": "concession", "description": "Nhận nguồn lực vận động và hứa hẹn tiến độ tái cơ cấu, nhưng để nhóm tư vấn và thân hữu định hình quy định cùng dòng hợp đồng công.", "effects": [{ "kind": "stat", "path": "macro.corruption", "delta": 8 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 }, { "kind": "stat", "path": "macro.gdpGrowth", "delta": -1 }, { "kind": "faction", "id": "oligarchs", "approval": 6 }], "stamp": "TỐI MẬT" }
+    ]
+  },
+  {
+    "id": "shadow_anticorruption_independent_firewall",
+    "deck": "dilemma",
+    "title": "Bức tường lửa của cơ quan điều tra độc lập",
+    "dossierPrefix": "THÂU TÓM NHÀ NƯỚC #04",
+    "body": "Cơ quan chống tham nhũng xin tiếp tục điều tra một bộ trưởng đồng minh. Liên minh cầm quyền đe dọa rút lui nếu cơ quan không bị đặt dưới quyền hành pháp; phe cải cách cảnh báo rằng thiếu chốt chặn hiến định sẽ biến điều tra thành công cụ chọn lọc. [[aca_chot_chan_hien_dinh|Chốt chặn hiến định cho cơ quan chống tham nhũng]]",
+    "conditions": [{ "kind": "stat", "path": "macro.corruption", "op": ">=", "value": 35 }],
+    "weight": 6,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      { "id": "shadow_aca_protect", "label": "Bảo vệ thẩm quyền điều tra và giám sát tư pháp", "tag": "lawful", "description": "Giữ quyền điều tra độc lập, buộc công khai quy trình và cho phép tòa án kiểm tra biện pháp cưỡng chế; liên minh có thể rạn nứt nhưng tăng tính đáng tin của thực thi.", "effects": [{ "kind": "stat", "path": "macro.corruption", "delta": -5 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 4 }, { "kind": "stat", "path": "macro.approval", "delta": 3 }, { "kind": "faction", "id": "bureaucracy", "approval": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "shadow_aca_subordinate", "label": "Chuyển cơ quan về dưới quyền bộ nội vụ", "tag": "hardline", "description": "Giữ đoàn kết nội các trước mắt và tập trung đầu mối chỉ huy, nhưng tạo xung đột lợi ích và làm suy yếu khả năng điều tra cấp cao.", "effects": [{ "kind": "stat", "path": "macro.corruption", "delta": 6 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -5 }, { "kind": "stat", "path": "macro.approval", "delta": -4 }, { "kind": "faction", "id": "bureaucracy", "approval": 3 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "shadow_bureaucratic_slack_frozen_signatures",
+    "deck": "dilemma",
+    "title": "Văn phòng nằm im chờ chỉ thị",
+    "dossierPrefix": "THÂU TÓM NHÀ NƯỚC #05",
+    "body": "Sau nhiều đợt thanh tra, hồ sơ bệnh viện và công trình công bị chuyền qua các bàn mà không ai dám ký. Công chức viện dẫn rủi ro hồi tố; ứng viên giỏi chuyển sang khu vực tư nhân. Tâm lý né tránh trách nhiệm đang biến kỷ luật thành đình trệ hành chính. [[so_sai|Tâm lý sợ sai]]",
+    "conditions": [{ "kind": "stat", "path": "bureaucracy.efficiency", "op": "<", "value": 50 }],
+    "weight": 8,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "macro.corruption", "op": ">=", "value": 60 }], "text": "Kỷ luật tập trung thiếu bảo vệ quyết định chuyên môn không vụ lợi có thể làm cán bộ chọn không làm gì." }],
+    "options": [
+      { "id": "shadow_slack_safe_harbor", "label": "Bảo vệ quyết định thiện chí, kiểm toán hậu kiểm", "tag": "pragmatic", "description": "Quy định rõ vùng an toàn cho quyết định đúng quy trình, tăng lương và công khai hậu kiểm theo rủi ro; chi ngân sách trước mắt đổi lấy tốc độ giải ngân và giữ nhân tài.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.03 }, { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 8 }, { "kind": "stat", "path": "macro.approval", "delta": 3 }, { "kind": "faction", "id": "bureaucracy", "approval": 5 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "shadow_slack_purge", "label": "Mở rộng thanh tra và giữ nguyên chế độ đãi ngộ", "tag": "hardline", "description": "Tạo tín hiệu trừng phạt mạnh nhưng khiến công chức càng né ký duyệt, kéo dài mua sắm công và làm suy giảm chất lượng tuyển dụng.", "effects": [{ "kind": "stat", "path": "bureaucracy.efficiency", "delta": -8 }, { "kind": "stat", "path": "macro.gdpGrowth", "delta": -1 }, { "kind": "stat", "path": "macro.approval", "delta": -3 }, { "kind": "faction", "id": "bureaucracy", "approval": -5 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "shadow_beneficial_ownership_shell_network",
+    "deck": "dilemma",
+    "title": "Sổ đen chủ sở hữu sau lớp công ty vỏ bọc",
+    "dossierPrefix": "THÂU TÓM NHÀ NƯỚC #06",
+    "body": "Công tố viên nước ngoài chuyển hồ sơ cho thấy nhà thầu hạ tầng dùng pháp nhân vỏ bọc để chia nhỏ dòng tiền hối lộ. Một vụ kiện viện dẫn quyền riêng tư để yêu cầu niêm phong sổ đăng ký chủ sở hữu hưởng lợi; công chúng đòi truy trách nhiệm, nhưng công khai đại trà cũng có thể xâm phạm dữ liệu cá nhân. [[chu_so_huu_huong_loi|Chủ sở hữu hưởng lợi và công ty vỏ bọc]]. Với các tập đoàn đa quốc gia, [[goi_thoa_thuan_song_hanh_2026|Gói Thỏa thuận Song hành 2026]] giữ không gian đàm phán quốc tế trong khi bảo toàn quyền thu [[qdmtt|QDMTT]] tại nước sở tại.",
+    "conditions": [{ "kind": "stat", "path": "macro.corruption", "op": ">=", "value": 45 }],
+    "weight": 7,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      { "id": "shadow_ownership_legal_access", "label": "Trao quyền truy cập theo lợi ích hợp pháp", "tag": "lawful", "description": "Phối hợp công tố xuyên biên giới và mở hồ sơ cho cơ quan có thẩm quyền, báo chí điều tra đủ tiêu chuẩn cùng bên chứng minh lợi ích hợp pháp; áp dụng kiểm soát truy cập và khiếu nại tư pháp.", "effects": [{ "kind": "stat", "path": "macro.corruption", "delta": -6 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }, { "kind": "stat", "path": "macro.approval", "delta": 5 }, { "kind": "faction", "id": "oligarchs", "approval": -4 }, { "kind": "faction", "id": "bureaucracy", "approval": 2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "shadow_ownership_seal", "label": "Niêm phong hồ sơ, xử phạt hành chính kín", "tag": "concession", "description": "Tránh tranh chấp công khai về dữ liệu cá nhân và giữ tiến độ dự án trước mắt, nhưng để mạng lưới sở hữu và dòng tiền bất minh tiếp tục khuất dạng.", "effects": [{ "kind": "stat", "path": "macro.corruption", "delta": 7 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -3 }, { "kind": "stat", "path": "macro.approval", "delta": -7 }, { "kind": "faction", "id": "oligarchs", "approval": 4 }], "stamp": "TỐI MẬT" }
+    ]
+  }
+]

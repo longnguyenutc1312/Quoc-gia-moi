@@ -52,7 +52,7 @@ export function tickIndustrial(
   const worldMods = getWorldOrderModifiers(next);
   const fdiAttract = round2(
     clamp(
-      0.4 * (rol - 0.5) * worldMods.fdiRuleOfLawMult +
+         0.4 * (rol - 0.5) * worldMods.fdiRuleOfLawMult - 0.12 * ((next.bureaucracy.stateCapture ?? 20) / 100) +
         0.3 * (0.25 - tCorp) +
         0.2 * (gInfra / gdpQ) -
         0.25 * redTape -

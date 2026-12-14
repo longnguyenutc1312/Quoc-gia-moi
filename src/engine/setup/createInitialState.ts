@@ -258,6 +258,8 @@ export function createInitialState(setup: NationSetup): GameState {
       deficitStreak: 0,
       highInflationStreak: 0,
       imfProgram: null,
+      shadowEconomy: 18,
+      globalMinTax: 'none',
     },
     macroLevers: phase6.macroLevers,
     industrial: phase6.industrial,
@@ -312,6 +314,9 @@ export function createInitialState(setup: NationSetup): GameState {
       redTape: setup.legalSystem === 'civilLaw' ? 34 : 26,
       payrollShare: authoritarian ? 42 : 34,
       eGov: false,
+      stateCapture: 20,
+      antiCorruptionModel: 'topDown',
+      competitiveCivilPay: false,
     },
     factions: createInitialFactions(authoritarian),
     media: {

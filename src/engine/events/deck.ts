@@ -12,6 +12,7 @@ import {
   MULTIPOLAR_EVENTS,
   NEWBORN_EVENTS,
   PHASE6_EVENTS,
+  SHADOW_STATE_CAPTURE_EVENTS,
 } from '@/data';
 import { round1 } from '@/engine/core/math';
 import { nextFloat } from '@/engine/core/rng';
@@ -94,6 +95,7 @@ export function drawTurnEvents(
     ...ECONOMIC_MIRACLES_TRAPS_EVENTS,
     ...CONSTITUTIONAL_CRISIS_EVENTS,
     ...HYBRID_GEOPOLITICS_EVENTS,
+    ...SHADOW_STATE_CAPTURE_EVENTS,
     ...DIPLOMACY_EVENTS,
     ...CONFLICT_MEMOS,
     ...NEWBORN_EVENTS,

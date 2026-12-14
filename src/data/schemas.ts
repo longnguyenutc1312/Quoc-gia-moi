@@ -264,6 +264,7 @@ export const HybridGeopoliticsEventListSchema = z.array(EventCardSchema).length(
 export const EconomicMiraclesTrapsEventListSchema = z.array(EventCardSchema).length(12);
 export const ConstitutionalCrisisPackSchema = z.array(EventCardSchema).length(8);
 export const UrbanHousingWelfarePackSchema = z.array(EventCardSchema).length(8);
+export const ShadowStateCapturePackSchema = z.array(EventCardSchema).length(6);
 
 export const HeadlineTemplateSchema = z.object({
   id: z.string().min(1),

@@ -31,6 +31,7 @@ import {
   POLICIES,
   REGIMES,
   STATE_STRUCTURES,
+  SHADOW_STATE_CAPTURE_EVENTS,
   URBAN_HOUSING_WELFARE_EVENTS,
 } from '@/data';
 import {
@@ -50,6 +51,7 @@ import {
   Phase6EventListSchema,
   PolicyListSchema,
   UrbanHousingWelfarePackSchema,
+  ShadowStateCapturePackSchema,
 } from '@/data/schemas';
 import { validateSetup } from '@/engine/setup/validateSetup';
 
@@ -190,6 +192,34 @@ describe('data integrity', () => {
     for (const id of newRequiredCodexIds) expect(CODEX_MAP[id], `Thiếu Codex bắt buộc ${id}`).toBeDefined();
     const idsInAllEvents = ALL_EVENTS.map((card) => card.id);
     expect(new Set(idsInAllEvents).size).toBe(idsInAllEvents.length);
+  });
+
+  it('6 thẻ Kinh tế ngầm & Thâu tóm Nhà nước hợp lệ, đủ tám thuật ngữ Codex bắt buộc', () => {
+    expect(ShadowStateCapturePackSchema.safeParse(SHADOW_STATE_CAPTURE_EVENTS).success).toBe(true);
+    expect(SHADOW_STATE_CAPTURE_EVENTS).toHaveLength(6);
+    expect(SHADOW_STATE_CAPTURE_EVENTS.every((card) => card.conditions.length > 0)).toBe(true);
+    expect(SHADOW_STATE_CAPTURE_EVENTS.every((card) => card.options.length >= 2 && card.options.every((option) => option.effects.length > 0))).toBe(true);
+    const requiredIds = [
+      'thau_tom_nha_nuoc',
+      'chinh_thuc_hoa_qua_som',
+      'so_sai',
+      'aca_chot_chan_hien_dinh',
+      'qdmtt',
+      'goi_thoa_thuan_song_hanh_2026',
+      'uu_dai_thue_dua_tren_thuc_chat',
+      'chu_so_huu_huong_loi',
+    ];
+    expect(new Set(requiredIds).size).toBe(8);
+    for (const id of requiredIds) expect(CODEX_MAP[id], `Thiếu Codex bắt buộc ${id}`).toBeDefined();
+    const linked = SHADOW_STATE_CAPTURE_EVENTS.flatMap((card) => [
+      card.body,
+      ...card.options.map((option) => option.description),
+      ...(card.systemNotes ?? []).map((note) => note.text),
+    ]);
+    const linkedIds = linked.flatMap((text) => extractCodexLinks(text).map(({ id }) => id));
+    expect(new Set(linkedIds).size).toBe(8);
+    expect([...new Set(linkedIds)].sort()).toEqual([...requiredIds].sort());
+    for (const id of linkedIds) expect(CODEX_MAP[id], `Thiếu Codex ${id}`).toBeDefined();
   });
 
   it('mọi thẻ sự kiện có ID duy nhất trên toàn bộ ALL_EVENTS', () => {

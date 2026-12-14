@@ -4,6 +4,8 @@ import { launchAntiCorruptionCampaign, setRecruitmentModel } from '@/engine/bure
 import { tickPolicies } from '@/engine/policies/implementation';
 import { enactPolicy } from '@/engine/policies/policyTree';
 import { createInitialState } from '@/engine/setup/createInitialState';
+import { computeDerivedModifiers } from '@/engine/modifiers';
+import { applyBureaucracyTick } from '@/engine/bureaucracy';
 
 describe('bureaucracy — Hành chính, Sợ sai & Cù nhầy', () => {
   const setup = { ...NATION_PRESETS[0].setup, seed: 44 };
@@ -29,5 +31,31 @@ describe('bureaucracy — Hành chính, Sợ sai & Cù nhầy', () => {
     const res = setRecruitmentModel(state, 'patronage');
     expect(res.state.bureaucracy.recruitment).toBe('patronage');
     expect(res.state.bureaucracy.efficiency).toBeLessThan(state.bureaucracy.efficiency);
+  });
+
+  it('ACA độc lập giảm tham nhũng tốt hơn, state capture làm chậm thanh tra nội bộ', () => {
+    const state = createInitialState(setup);
+    state.macro.corruption = 50;
+    state.bureaucracy.antiCorruptionModel = 'independentAca';
+    const independent = applyBureaucracyTick(state, computeDerivedModifiers(setup));
+    state.bureaucracy.antiCorruptionModel = 'none';
+    const none = applyBureaucracyTick(state, computeDerivedModifiers(setup));
+    expect(independent.macro.corruption).toBeLessThan(none.macro.corruption);
+
+    state.bureaucracy.antiCorruptionModel = 'topDown';
+    state.bureaucracy.stateCapture = 80;
+    const captured = applyBureaucracyTick(state, computeDerivedModifiers(setup));
+    expect(captured.macro.corruption).toBeGreaterThan(independent.macro.corruption);
+  });
+
+  it('state capture trên 65 làm giảm một nửa hiệu lực các đợt thanh tra', () => {
+    const state = createInitialState(setup);
+    state.resources.politicalCapital = 80;
+    state.macro.corruption = 50;
+    const normal = launchAntiCorruptionCampaign(state, 'moderate').state;
+    state.bureaucracy.stateCapture = 66;
+    const hindered = launchAntiCorruptionCampaign(state, 'moderate').state;
+    expect(50 - normal.macro.corruption).toBeCloseTo(6, 1);
+    expect(50 - hindered.macro.corruption).toBeCloseTo(3, 1);
   });
 });

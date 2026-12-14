@@ -139,6 +139,17 @@ export function ensurePhase6State(state: GameState): GameState {
   );
 
   const next = structuredClone(state);
+  next.economy.shadowEconomy = clamp(next.economy.shadowEconomy ?? 18, 0, 100);
+  if (!['none', 'qdmttOnly', 'qdmttSbsQti'].includes(next.economy.globalMinTax ?? 'none')) {
+    next.economy.globalMinTax = 'none';
+  }
+  next.economy.globalMinTax ??= 'none';
+  next.bureaucracy.stateCapture = clamp(next.bureaucracy.stateCapture ?? 20, 0, 100);
+  if (!['none', 'topDown', 'independentAca', 'capturedAca'].includes(next.bureaucracy.antiCorruptionModel ?? 'topDown')) {
+    next.bureaucracy.antiCorruptionModel = 'topDown';
+  }
+  next.bureaucracy.antiCorruptionModel ??= 'topDown';
+  next.bureaucracy.competitiveCivilPay ??= false;
   if (typeof next.macro.gdpPpp !== 'number') {
     next.macro.gdpPpp = defaults.macroExtensions.gdpPpp;
   }

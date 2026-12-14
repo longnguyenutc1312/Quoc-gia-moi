@@ -58,10 +58,11 @@ export function launchAntiCorruptionCampaign(
   }
 
   const next = structuredClone(state);
+  const inspectionEffectiveness = (next.bureaucracy.stateCapture ?? 20) > 65 ? 0.5 : 1;
   next.resources.politicalCapital = round1(next.resources.politicalCapital - pcCost);
 
   if (intensity === 'moderate') {
-    next.macro.corruption = round1(clamp(next.macro.corruption - 6, 0, 100));
+    next.macro.corruption = round1(clamp(next.macro.corruption - 6 * inspectionEffectiveness, 0, 100));
     next.macro.approval = round1(clamp(next.macro.approval + 3, 0, 100));
     next.factions.bureaucracy.approval = round1(
       clamp(next.factions.bureaucracy.approval - 5, 0, 100),
@@ -70,12 +71,12 @@ export function launchAntiCorruptionCampaign(
       {
         turn: next.calendar.turn,
         category: 'policy' as const,
-        text: 'Thanh tra kỷ luật công vụ mức vừa phải (Tham nhũng -6, Tín nhiệm +3).',
+        text: `Thanh tra kỷ luật công vụ mức vừa phải (Tham nhũng -${round1(6 * inspectionEffectiveness)}, Tín nhiệm +3).`,
       },
       ...next.log,
     ].slice(0, 50);
   } else {
-    next.macro.corruption = round1(clamp(next.macro.corruption - 14, 0, 100));
+    next.macro.corruption = round1(clamp(next.macro.corruption - 14 * inspectionEffectiveness, 0, 100));
     next.macro.approval = round1(clamp(next.macro.approval + 6, 0, 100));
     next.core.ruleOfLaw = round1(clamp(next.core.ruleOfLaw + 4, 0, 100));
     next.factions.bureaucracy.approval = round1(
@@ -87,7 +88,7 @@ export function launchAntiCorruptionCampaign(
       {
         turn: next.calendar.turn,
         category: 'policy' as const,
-        text: 'Chiến dịch Chống tham nhũng Cực đoan: Tham nhũng -14 nhưng kích hoạt tâm lý "Sợ sai" (đóng băng dự án 3 Quý).',
+        text: `Chiến dịch Chống tham nhũng Cực đoan: Tham nhũng -${round1(14 * inspectionEffectiveness)} nhưng kích hoạt tâm lý "Sợ sai" (đóng băng dự án 3 Quý).`,
       },
       ...next.log,
     ].slice(0, 50);
@@ -122,6 +123,26 @@ export function applyBureaucracyTick(
       clamp(next.bureaucracy.redTape + redTapeDrift * derived.values.adminCostMult, 5, 100),
     );
   }
+
+  // Chống tham nhũng thể chế: độc lập và truy tố mạnh hơn nhưng tốn thêm
+  // nguồn lực; bộ phận nội bộ có hiệu quả hạn chế khi nhà nước bị chiếm đoạt.
+  const capture = next.bureaucracy.stateCapture ?? 20;
+  const model = next.bureaucracy.antiCorruptionModel ?? 'topDown';
+  const effectiveness = model === 'independentAca' ? 0.8 : model === 'capturedAca' ? 0.15 : model === 'topDown' ? 0.45 : 0;
+  const capturePenalty = capture > 65 && model === 'topDown' ? 0.5 : 1;
+  const meritBonus = next.bureaucracy.recruitment === 'meritocracy' ? 0.2 : 0;
+  const payBonus = next.bureaucracy.competitiveCivilPay ? 0.35 : 0;
+  next.macro.corruption = round1(clamp(
+    next.macro.corruption - (effectiveness + meritBonus + payBonus) * capturePenalty,
+    0, 100,
+  ));
+  const shadowDelta = model === 'independentAca' ? -0.7 : model === 'capturedAca' ? 0.3 : model === 'topDown' ? -0.25 : 0.15;
+  next.economy.shadowEconomy = round1(clamp(
+    (next.economy.shadowEconomy ?? 18) + shadowDelta + (capture > 65 ? 0.2 : 0),
+    0, 100,
+  ));
+  // Chi phí chống tham nhũng/phúc lợi công vụ được phản ánh trong payrollShare
+  // qua budget.ts; state capture làm tăng rò rỉ ngân sách (cũng tại budget.ts).
 
   if (next.bureaucracy.recruitment === 'meritocracy') {
     next.bureaucracy.efficiency = round1(clamp(next.bureaucracy.efficiency + 0.5, 15, 100));

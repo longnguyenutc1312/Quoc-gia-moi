@@ -48,4 +48,26 @@ describe('economy/taxes — Đường cong Laffer', () => {
     expect(breachRes.socialContractPenalty).toBe(true);
     expect(breachRes.totalRevenue).toBeLessThan(normalRes.totalRevenue * 0.85);
   });
+
+  it('shadow economy erodes revenue; global minimum raises low corporate-rate revenue', () => {
+    const state = createInitialState(setup);
+    state.economy.shadowEconomy = 0;
+    const formal = calculateTaxRevenue(state, derived);
+    state.economy.shadowEconomy = 70;
+    const shadow = calculateTaxRevenue(state, derived);
+    expect(shadow.totalRevenue).toBeLessThan(formal.totalRevenue);
+
+    state.economy.shadowEconomy = 0;
+    state.economy.taxes.corporate = 0.1;
+    const withoutFloor = calculateTaxRevenue(state, derived);
+    state.economy.globalMinTax = 'qdmttOnly';
+    const withFloor = calculateTaxRevenue(state, derived);
+    expect(withFloor.revenue.corporate).toBeGreaterThan(withoutFloor.revenue.corporate);
+    state.economy.globalMinTax = 'qdmttSbsQti';
+    const withSafeHarbour = calculateTaxRevenue(state, derived);
+    expect(withSafeHarbour.revenue.corporate).toBeCloseTo(withFloor.revenue.corporate, 2);
+    state.economy.globalMinTax = 'none';
+    const noMinimum = calculateTaxRevenue(state, derived);
+    expect(noMinimum.revenue.corporate).toBeCloseTo(withoutFloor.revenue.corporate, 2);
+  });
 });

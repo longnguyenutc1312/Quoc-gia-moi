@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Slider } from '@/components/ui/slider';
+import { Progress } from '@/components/ui/progress';
 
 interface TaxMeta {
   key: keyof TaxRates;
@@ -56,6 +57,8 @@ const TAX_ITEMS: TaxMeta[] = [
 export function TaxPanel() {
   const game = useGameStore((s) => s.game);
   const setTaxRate = useGameStore((s) => s.setTaxRate);
+  const setGlobalMinTax = useGameStore((s) => s.setGlobalMinTax);
+  const setShadowEconomy = useGameStore((s) => s.setShadowEconomy);
   const printMoney = useGameStore((s) => s.printMoney);
   const soundEnabled = useUiStore((s) => s.soundEnabled);
   const triggerStamp = useUiStore((s) => s.triggerStamp);
@@ -69,6 +72,8 @@ export function TaxPanel() {
   const financeEff = getMinistryEfficiency(game, 'finance');
   const baseTaxTotal = taxResult.totalRevenue;
   const financeAdjustment = Math.round((totalRevenue - baseTaxTotal) * 10) / 10;
+  const shadowEconomy = Math.max(0, Math.min(100, game.economy.shadowEconomy ?? 0));
+  const globalMinTax = game.economy.globalMinTax ?? 'none';
 
   const handlePrintMoney = () => {
     const res = printMoney();
@@ -146,6 +151,42 @@ export function TaxPanel() {
             </div>
           </div>
         )}
+
+        <section aria-labelledby="shadow-economy-title" className="space-y-2 rounded-md border bg-card/60 p-3">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h3 id="shadow-economy-title" className="text-xs font-semibold">Kinh tế ngầm</h3>
+              <p className="text-[10px] text-muted-foreground">Tỷ trọng hoạt động kinh tế nằm ngoài hệ thống kê khai và thu thuế.</p>
+            </div>
+            <span className="font-mono text-sm font-bold tabular-nums">{Math.round(shadowEconomy)}%</span>
+          </div>
+          <Progress value={shadowEconomy} aria-label="Tỷ trọng kinh tế ngầm" className="h-2" />
+          <Slider value={[shadowEconomy]} min={0} max={100} step={1} aria-label="Điều chỉnh tỷ trọng kinh tế ngầm" onValueChange={([value]) => setShadowEconomy(value)} />
+          {shadowEconomy > 50 && (
+            <div role="alert" className="flex items-start gap-2 rounded border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] text-amber-800 dark:text-amber-300">
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span><strong>Cảnh báo kinh tế ngầm cao:</strong> Trên 50% hoạt động nằm ngoài khu vực chính thức, làm suy giảm cơ sở thuế và năng lực quản lý nhà nước.</span>
+            </div>
+          )}
+        </section>
+
+        <section aria-labelledby="global-min-tax-title" className="space-y-2 rounded-md border bg-muted/30 p-3">
+          <div>
+            <h3 id="global-min-tax-title" className="text-xs font-semibold">Thuế suất tối thiểu toàn cầu</h3>
+            <p className="text-[10px] text-muted-foreground">Mức thuế tối thiểu toàn cầu là 15% ở cả hai lựa chọn. Safe Harbour theo SbS và ưu đãi QTI/QRTC hỗ trợ duy trì đầu tư, không nâng mức thuế suất.</p>
+          </div>
+          <div role="group" aria-label="Mức thuế tối thiểu toàn cầu" className="grid grid-cols-3 gap-2">
+            {([
+              { id: 'none', label: 'Không áp dụng' },
+              { id: 'qdmttOnly', label: 'QDMTT (15%)' },
+              { id: 'qdmttSbsQti', label: 'QDMTT 15% + SbS/QTI/QRTC' },
+            ] as const).map((option) => (
+              <Button key={option.id} type="button" size="sm" variant={globalMinTax === option.id ? 'default' : 'outline'} aria-pressed={globalMinTax === option.id} onClick={() => setGlobalMinTax(option.id)}>
+                {option.label}
+              </Button>
+            ))}
+          </div>
+        </section>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {TAX_ITEMS.map((item) => {
