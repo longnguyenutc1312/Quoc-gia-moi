@@ -7,6 +7,8 @@ import { CodexText } from '@/components/codex/CodexText';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { FOREIGN_DOCTRINE_MAP, FOREIGN_DOCTRINES } from '@/data/foreignDoctrines';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 
 const RECOGNITION_LABELS = {
   unrecognized: 'Chưa công nhận',
@@ -32,13 +34,41 @@ export function DiplomacyPanel() {
   const negotiateSanctionRelief = useGameStore((s) => s.negotiateSanctionRelief);
   const setSoftPowerProgram = useGameStore((s) => s.setSoftPowerProgram);
   const toggleAntiCoercionInstrument = useGameStore((s) => s.toggleAntiCoercionInstrument);
+  const switchForeignDoctrine = useGameStore((s) => s.switchForeignDoctrine);
+  const activateDoctrineSkill = useGameStore((s) => s.activateDoctrineSkill);
 
   if (!game) return null;
 
   const { diplomacy } = game;
+  const doctrineId = diplomacy.doctrine ?? 'bamboo';
+  const doctrine = FOREIGN_DOCTRINE_MAP[doctrineId];
+  const order = game.globalOrder?.worldOrder ?? 'rulesBased';
+  const orderLabel = order === 'rulesBased' ? 'Trật tự Luật lệ' : order === 'coldWar' ? 'Chiến tranh Lạnh' : 'Vô chính phủ';
 
   return (
     <div className="space-y-4">
+      <Card className="border-primary/40 bg-primary/5">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-serif">Học thuyết Đối ngoại Hiện hành</CardTitle>
+          <CardDescription>{doctrine.name} · {doctrine.group}</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-3 text-xs">
+          <p>{doctrine.philosophy}</p>
+          <div className="grid gap-2 md:grid-cols-2"><p><b>Ưu thế:</b> {doctrine.advantages}</p><p><b>Ràng buộc:</b> {doctrine.constraints}</p></div>
+          <p><b>Phù hợp với {orderLabel}:</b> {doctrine.orders[order]}</p>
+          <p className="text-muted-foreground"><b>Kỹ năng:</b> {doctrine.skill} · <b>Bị động:</b> {doctrine.passive} · Hồi chiêu {diplomacy.doctrineCooldown ?? 0} Quý · Độ trễ tích hợp {diplomacy.doctrineTransitionLag ?? 0} Quý</p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" onClick={() => { const result=activateDoctrineSkill(); if(!result.ok)toast.error(result.error); else toast.success('Đã thi hành kỹ năng học thuyết.'); }}>{doctrineId==='pandaWolf'?'Chuyển pha Gấu trúc / Sói chiến':'Kích hoạt Kỹ năng Đặc thù'}</Button>
+            <Dialog>
+              <DialogTrigger asChild><Button size="sm" variant="outline">Chuyển đổi Học thuyết Đối ngoại</Button></DialogTrigger>
+              <DialogContent className="max-h-[85vh] overflow-y-auto">
+                <DialogHeader><DialogTitle>Chuyển đổi Học thuyết Đối ngoại</DialogTitle><DialogDescription>Mỗi lần bẻ lái làm suy giảm quan hệ với các đối tác và uy tín ngoại giao; quá trình tích hợp kéo dài nhiều Quý.</DialogDescription></DialogHeader>
+                <div className="space-y-2">{FOREIGN_DOCTRINES.filter((item)=>item.id!==doctrineId).map((item)=><div key={item.id} className="rounded border p-3 text-xs space-y-1"><div className="font-semibold">{item.name}</div><div>{item.philosophy}</div><div>Chi phí: {item.switchCost} Vốn Chính trị · Sốc quan hệ: −{item.shock} điểm với các đối tác, −{Math.round(item.shock/4)} uy tín ngoại giao.</div><Button size="sm" className="mt-1" variant="secondary" disabled={game.resources.politicalCapital<item.switchCost} onClick={()=>{const result=switchForeignDoctrine(item.id);if(!result.ok)toast.error(result.error);else toast.success(`Đã chuyển sang ${item.name}.`);}}>Xác nhận chuyển đổi</Button></div>)}</div>
+              </DialogContent>
+            </Dialog>
+          </div>
+        </CardContent>
+      </Card>
       {/* Tổng quan Vị thế & Chiến lược */}
       <Card>
         <CardHeader className="pb-2">

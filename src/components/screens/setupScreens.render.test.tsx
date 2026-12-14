@@ -75,6 +75,10 @@ describe('render màn hình khởi tạo quốc gia trên server', () => {
       expect(html).toContain('Tài nguyên &amp; Khí hậu');
       expect(html).toContain('Kéo tăng (+):');
       expect(html).toContain('Kéo giảm (-):');
+      expect(host.textContent).toContain('Học thuyết Đối ngoại Hiện hành');
+      expect(host.textContent).toContain('Kích hoạt Kỹ năng Đặc thù');
+      const buttons=[...host.querySelectorAll('button')].map((button)=>button.textContent ?? '').join(' ');
+      expect(buttons).not.toMatch(/Activate|Switch|Doctrine|Panda|Wolf/i);
       const takeawayLabels = html.match(/Nhận định nhanh:/g) ?? [];
       expect(takeawayLabels.length).toBe(2);
     } finally {
@@ -121,6 +125,8 @@ describe('render màn hình khởi tạo quốc gia trên server', () => {
     for (const preset of NATION_PRESETS) expect(html).toContain(preset.name);
     expect(html).toContain('Kịch bản Chuẩn (4)');
     expect(html).toContain('Ngẫu nhiên');
+    expect(html).toContain('Học thuyết Đối ngoại');
+    expect(html).toContain('Học thuyết Đối ngoại Khởi đầu');
   });
 
   it('render tab kịch bản bất đối xứng với đầy đủ bốn thử thách', () => {

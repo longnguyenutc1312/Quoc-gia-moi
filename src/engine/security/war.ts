@@ -2,6 +2,7 @@ import type { GameState } from '@/types';
 import { NATION_MAP } from '@/data/nations';
 import { clamp, round1 } from '@/engine/core/math';
 import { getEffectiveCombatPower } from './military';
+import { getDoctrineModifiers } from '@/engine/diplomacy/doctrines';
 
 export function startBorderWar(state: GameState, enemyId = 'maravia'): GameState {
   if (state.security.war) return state;
@@ -58,7 +59,9 @@ export function tickWar(state: GameState): GameState {
   const allyBonus = war.allyIntervened ? 18 : 0;
   const enemyPower = NATION_MAP[war.enemy]?.militaryStrength ?? 50;
 
-  const frontDelta = round1((effectivePower + allyBonus - enemyPower) * 0.35);
+  const doctrineBonus = (getDoctrineModifiers(next).defenseMultiplier - 1) * 15;
+  const firstTurnBonus = next.diplomacy.doctrine === 'poisonShrimp' && war.turns === 1 ? 40 : 0;
+  const frontDelta = round1((effectivePower + allyBonus + doctrineBonus + firstTurnBonus - enemyPower) * 0.35);
   war.front = round1(clamp(war.front + frontDelta, 0, 100));
 
   if (war.front >= 100) {

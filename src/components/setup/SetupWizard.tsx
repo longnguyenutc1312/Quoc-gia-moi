@@ -13,6 +13,7 @@ import {
   REGIMES,
   STATE_STRUCTURES,
   VICTORY_GOALS,
+  FOREIGN_DOCTRINES,
 } from '@/data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getCompatibilityMap, reconcileSetup, validateSetup } from '@/engine/setup/validateSetup';
@@ -41,6 +42,7 @@ const STEPS = [
 function createDefaultSetup(): NationSetup {
   return {
     ...NATION_PRESETS[0].setup,
+    startingDoctrine: 'bamboo',
     seed: Math.floor(Date.now() % 1000000),
     randomizeWorld: true,
   };
@@ -156,7 +158,7 @@ export function SetupWizard({ onPreviewThemeChange, initialPresetTab = 'standard
 
   return (
     <div className="min-h-screen bg-background px-4 py-6">
-      <div className="mx-auto max-w-5xl space-y-5">
+        <div className="mx-auto max-w-5xl space-y-5">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -327,7 +329,7 @@ export function SetupWizard({ onPreviewThemeChange, initialPresetTab = 'standard
           </CardContent>
         </Card>
 
-        {/* Thanh 7 bước */}
+        {/* Thanh các bước */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5">
           {STEPS.map((label, idx) => (
             <button
@@ -629,6 +631,7 @@ export function SetupWizard({ onPreviewThemeChange, initialPresetTab = 'standard
               onEnact={() => enactConstitution(setup)}
             />
           )}
+          <Card><CardContent className="p-4 space-y-3"><h3 className="font-serif font-bold">Học thuyết Đối ngoại Khởi đầu</h3><p className="text-xs text-muted-foreground">Đã chọn sẵn một đường lối phù hợp; có thể giữ nguyên hoặc thay đổi tùy ý.</p><select aria-label="Học thuyết Đối ngoại Khởi đầu" className="w-full rounded-md border bg-background p-2 text-sm" value={setup.startingDoctrine ?? 'bamboo'} onChange={(e)=>updateSetup({startingDoctrine:e.target.value as NationSetup['startingDoctrine']})}>{FOREIGN_DOCTRINES.map((doctrine)=><option key={doctrine.id} value={doctrine.id}>{doctrine.name}</option>)}</select></CardContent></Card>
         </div>
 
         {/* Điều hướng dưới cùng */}

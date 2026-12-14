@@ -933,5 +933,69 @@
     "short": "Thế lưỡng nan giữa kiểm soát dữ liệu công dân với quyền lực chi phối thị trường của siêu tập đoàn công nghệ: siết quá mức có thể đẩy startup ra nước ngoài, còn thả lỏng trao quyền định hình dư luận cho doanh nghiệp tư nhân.",
     "source": "Tư liệu Quản trị Kỷ nguyên AI, mục 7.8",
     "category": "kinhTe"
+  },
+  {
+    "id": "ngoai_giao_cay_tre",
+    "term": "Ngoại giao Cây tre (Bamboo Diplomacy)",
+    "short": "Đường lối giữ vững nguyên tắc độc lập, chủ quyền (“gốc vững, thân chắc”) đồng thời ứng xử linh hoạt (“cành uyển chuyển”), gắn với chuẩn mực 4 Không của Việt Nam.",
+    "inGame": "Vô hiệu hóa hình phạt ngoại giao khi kết bạn đồng thời với hai siêu cường đối nghịch, nhưng khóa lựa chọn ký hiệp ước liên minh quân sự chính thức.",
+    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Ngoại giao Cây tre (Bamboo Diplomacy)",
+    "category": "quocTe"
+  },
+  {
+    "id": "bebas_aktif",
+    "term": "Bebas Aktif (Độc lập – Tích cực; Independent and Active Foreign Policy)",
+    "short": "Học thuyết đối ngoại truyền thống của Indonesia: không đứng về khối quân sự nào nhưng chủ động dẫn dắt diễn đàn đa phương và ghép cặp cân xứng.",
+    "inGame": "Cho phép nhận viện trợ và tập trận cùng mọi phe qua cơ chế ghép cặp đối trọng, nhưng làm tăng mạnh chi phí điều phối hành pháp và nguy cơ chia rẽ nội bộ bộ máy.",
+    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Bebas Aktif (Độc lập – Tích cực)",
+    "category": "quocTe"
+  },
+  {
+    "id": "da_lien_ket",
+    "term": "Đa liên kết (Multi-Alignment)",
+    "short": "Chiến lược tham gia đồng thời các tập hợp đối lập nhau theo từng hồ sơ lợi ích cụ thể nhằm tối đa hóa tự chủ chiến lược; gắn với chính sách đối ngoại của Ấn Độ.",
+    "inGame": "Mang lại lợi tức kép từ công nghệ phương Tây và năng lượng giá rẻ ngoài phương Tây, nhưng có thể kích hoạt thuế quan trừng phạt chéo nếu một siêu cường mất kiên nhẫn.",
+    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Đa liên kết (Multi-Alignment)",
+    "category": "quocTe"
+  },
+  {
+    "id": "phan_lan_hoa",
+    "term": "Phần Lan hóa (Finlandization)",
+    "short": "Tình trạng một quốc gia nhỏ nằm sát siêu cường tự kiềm chế chủ quyền đối ngoại và duy trì trung lập bắt buộc để tránh bị nước láng giềng can thiệp quân sự.",
+    "inGame": "Giảm xác suất bị siêu cường láng giềng tấn công trong thời bình, nhưng khóa các lựa chọn liên minh phòng thủ tập thể cho đến khi khủng hoảng an ninh buộc phải đổi hướng.",
+    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Phần Lan hóa (Finlandization)",
+    "category": "quocTe"
+  },
+  {
+    "id": "con_tom_doc",
+    "term": "Con Tôm Độc (Poison Shrimp)",
+    "short": "Chiến lược răn đe của quốc đảo nhỏ Singapore, xây dựng năng lực quân sự công nghệ cao để khiến kẻ xâm lược phải chịu tổn thất không thể chấp nhận.",
+    "inGame": "Cộng 40% sát thương phòng thủ lãnh thổ trong lượt đầu bị tấn công, giúp bù đắp lãnh thổ hẹp; đòi hỏi ngân sách quốc phòng trên đầu người cao và phụ thuộc mạnh vào tự do thương mại.",
+    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Con Tôm Độc (Poison Shrimp)",
+    "category": "quocTe"
+  },
+  {
+    "id": "hieu_ung_brussels",
+    "term": "Hiệu ứng Brussels (Brussels Effect)",
+    "short": "Quyền lực chuẩn mực đơn phương của EU: quy mô Thị trường Chung khiến các tập đoàn toàn cầu áp dụng luật dữ liệu, AI và khí hậu của châu Âu trên toàn thế giới.",
+    "inGame": "Tự động áp đặt chi phí tuân thủ lên đối thủ thương mại và định hình luật chơi toàn cầu trong Trật tự Luật lệ, nhưng có thể gây phản chấn thuế quan và làm suy yếu sức cạnh tranh doanh nghiệp nội khối.",
+    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Hiệu ứng Brussels (Brussels Effect)",
+    "category": "quocTe"
+  },
+  {
+    "id": "ngoai_giao_soi_chien",
+    "term": "Ngoại giao Sói chiến (Wolf Warrior Diplomacy)",
+    "short": "Phong cách ngoại giao công kích trực diện, cứng rắn, mang màu sắc dân tộc chủ nghĩa của Trung Quốc nhằm bảo vệ “lợi ích cốt lõi” và định hướng dư luận trong nước.",
+    "inGame": "Tăng nhanh điểm ủng hộ của phe Diều hâu và lực lượng dân tộc chủ nghĩa trong nước, nhưng tích lũy nhanh Mối đe dọa Toàn cầu, khiến các nước xung quanh có động cơ lập liên minh bao vây.",
+    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Ngoại giao Sói chiến (Wolf Warrior Diplomacy)",
+    "category": "quocTe"
+  },
+  {
+    "id": "ngoai_giao_giao_dich",
+    "term": "Ngoại giao Giao dịch (Transactional Diplomacy)",
+    "short": "Cách tiếp cận thực dụng, ngắn hạn, tập trung trao đổi lợi ích cụ thể theo từng vụ việc và gạt bỏ cam kết chuẩn mực hay thể chế dài hạn.",
+    "inGame": "Cho phép chốt nhanh các thương vụ vũ khí, chip AI và mặc cả phí bảo hộ với chi phí chuyển hướng thấp, nhưng làm xói mòn vĩnh viễn chỉ số Tin cậy Đồng minh dài hạn.",
+    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Ngoại giao Giao dịch (Transactional Diplomacy)",
+    "category": "quocTe"
   }
 ]

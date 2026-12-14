@@ -15,6 +15,7 @@ import { recomputeRecognitionLevel } from '@/engine/diplomacy/recognition';
 import { tickRelations } from '@/engine/diplomacy/relations';
 import { tickSanctions } from '@/engine/diplomacy/sanctions';
 import { tickSoftPower } from '@/engine/diplomacy/softPower';
+import { tickDoctrine } from '@/engine/diplomacy/doctrines';
 import { checkAndTriggerCrises, tickActiveCrises } from '@/engine/events/crises';
 import { deliverScheduledEvents, drawTurnEvents } from '@/engine/events/deck';
 import {
@@ -154,6 +155,7 @@ export function endTurn(state: GameState): GameState {
   next = tickRelations(next);
   next = tickSanctions(next);
   next = tickSoftPower(next);
+  next = tickDoctrine(next);
   next = tickCyberDefense(next);
   next = tickGlobalOrder(next);
 

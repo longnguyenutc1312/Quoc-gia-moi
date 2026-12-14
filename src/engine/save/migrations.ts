@@ -2,6 +2,7 @@ import type { GameState } from '@/types';
 import { BALANCE } from '@/data/balance';
 import { ensureCabinetState } from '@/engine/cabinet/appoint';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
+import { inferForeignDoctrine } from '@/engine/diplomacy/doctrines';
 
 export const CURRENT_SAVE_VERSION = 6;
 
@@ -82,6 +83,14 @@ export function migrateSaveData(raw: unknown): MigrationResult {
     if (typeof dip.hedging !== 'boolean') dip.hedging = false;
     if (dip.softPowerProgram === undefined) dip.softPowerProgram = null;
     if (typeof dip.antiCoercionInstrument !== 'boolean') dip.antiCoercionInstrument = false;
+    const validDoctrines = ['bamboo','bebasAktif','multiAlignment','armedNeutrality','poisonShrimp','transactional','mediation','normativePower','pandaWolf','bigStick'];
+    if (!validDoctrines.includes(String(dip.doctrine))) {
+      const setup = clone.setup && typeof clone.setup === 'object' ? clone.setup as GameState['setup'] : null;
+      dip.doctrine = setup ? inferForeignDoctrine({setup}) : 'bamboo';
+    }
+    if (dip.doctrinePhase !== 'panda' && dip.doctrinePhase !== 'wolf') dip.doctrinePhase = 'panda';
+    if (typeof dip.doctrineCooldown !== 'number') dip.doctrineCooldown = 0;
+    if (typeof dip.doctrineTransitionLag !== 'number') dip.doctrineTransitionLag = 0;
   }
   if (clone.security && typeof clone.security === 'object') {
     const security = clone.security as Record<string, unknown>;

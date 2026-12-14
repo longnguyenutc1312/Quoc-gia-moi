@@ -15,6 +15,7 @@ import hybridGeopoliticsRaw from './events/hybridGeopolitics.json';
 import urbanHousingWelfareRaw from './events/urbanHousingWelfare.json';
 import shadowStateCaptureRaw from './events/shadowStateCapture.json';
 import aiDigitalEraRaw from './events/aiDigitalEra.json';
+import doctrineEventsRaw from './events/doctrineEvents.json';
 import headlinesRaw from './headlines.json';
 import {
   CabinetEventListSchema,
@@ -31,6 +32,7 @@ import {
   UrbanHousingWelfarePackSchema,
   ShadowStateCapturePackSchema,
   AiDigitalEraPackSchema,
+  DoctrineEventListSchema,
   MultipolarEventListSchema,
   NewbornEventListSchema,
   Phase6EventListSchema,
@@ -57,6 +59,7 @@ export * from './asymmetricScenarios';
 export * from './parties';
 export * from './nations';
 export * from './organizations';
+export * from './foreignDoctrines';
 export * from './schemas';
 
 export const CODEX_LIST: CodexEntry[] = CodexListSchema.parse(codexRaw);
@@ -127,6 +130,8 @@ export const AI_DIGITAL_ERA_EVENTS: EventCard[] = AiDigitalEraPackSchema.parse(
   aiDigitalEraRaw,
 ) as EventCard[];
 
+export const DOCTRINE_EVENTS: EventCard[] = DoctrineEventListSchema.parse(doctrineEventsRaw) as EventCard[];
+
 export const ALL_EVENTS: EventCard[] = [
   ...CONFLICT_MEMOS,
   ...DILEMMAS,
@@ -143,6 +148,7 @@ export const ALL_EVENTS: EventCard[] = [
   ...URBAN_HOUSING_WELFARE_EVENTS,
   ...SHADOW_STATE_CAPTURE_EVENTS,
   ...AI_DIGITAL_ERA_EVENTS,
+  ...DOCTRINE_EVENTS,
 ];
 
 export const EVENT_MAP: Record<string, EventCard> = Object.fromEntries(

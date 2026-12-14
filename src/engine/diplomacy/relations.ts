@@ -5,6 +5,7 @@ import { clamp, round1 } from '@/engine/core/math';
 import { createRng } from '@/engine/core/rng';
 
 import { NEWBORN_SCENARIO_MAP } from '@/data/scenarios';
+import { getDoctrineModifiers } from './doctrines';
 
 export function createInitialDiplomacyState(setup: NationSetup): DiplomacyState {
   const isNewborn = setup.gameMode === 'newborn';
@@ -75,6 +76,10 @@ export function createInitialDiplomacyState(setup: NationSetup): DiplomacyState 
     recognitionLevel,
     softPowerProgram: null,
     antiCoercionInstrument: false,
+    doctrine: setup.startingDoctrine ?? (setup.regime === 'militaryJunta' || setup.regime === 'absoluteMonarchy' ? 'bigStick' : setup.regime === 'oneParty' ? 'pandaWolf' : setup.constitutionalReview === 'independentCourt' ? 'normativePower' : 'bamboo'),
+    doctrinePhase: 'panda',
+    doctrineCooldown: 0,
+    doctrineTransitionLag: 0,
   };
 }
 
@@ -141,13 +146,14 @@ export function tickRelations(state: GameState): GameState {
     } else {
       // Nếu kỹ năng ngoại giao yếu, dễ bị cả hai siêu cường nghi ngờ
       if (next.diplomacy.nations.valeria) {
+        const multiplier = getDoctrineModifiers(next).hedgingPenaltyMultiplier;
         next.diplomacy.nations.valeria.relation = round1(
-          clamp(next.diplomacy.nations.valeria.relation - 2, -100, 100),
+          clamp(next.diplomacy.nations.valeria.relation - 2 * multiplier, -100, 100),
         );
       }
       if (next.diplomacy.nations.korsakov) {
         next.diplomacy.nations.korsakov.relation = round1(
-          clamp(next.diplomacy.nations.korsakov.relation - 2, -100, 100),
+          clamp(next.diplomacy.nations.korsakov.relation - 2 * getDoctrineModifiers(next).hedgingPenaltyMultiplier, -100, 100),
         );
       }
     }

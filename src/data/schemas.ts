@@ -82,6 +82,7 @@ export const ConditionSchema: z.ZodTypeAny = z.discriminatedUnion('kind', [
     kind: z.literal('worldOrder'),
     in: z.array(z.enum(['rulesBased', 'coldWar', 'anarchy'])),
   }),
+  z.object({ kind: z.literal('doctrine'), in: z.array(z.string().min(1)) }),
 ]);
 
 export const EffectSchema: z.ZodTypeAny = z.lazy(() =>
@@ -232,7 +233,7 @@ export const EventOptionSchema = z.object({
 
 export const EventCardSchema = z.object({
   id: z.string().min(1),
-  deck: z.enum(['conflictMemo', 'dilemma', 'crisis', 'diplomacy', 'newborn', 'exile', 'multipolar', 'constitutional', 'aiDigitalEra']),
+  deck: z.enum(['conflictMemo', 'dilemma', 'crisis', 'diplomacy', 'newborn', 'exile', 'multipolar', 'constitutional', 'aiDigitalEra', 'doctrine']),
   title: z.string().min(1),
   dossierPrefix: z.string().min(1),
   body: z.string().min(1),
@@ -266,6 +267,7 @@ export const ConstitutionalCrisisPackSchema = z.array(EventCardSchema).length(8)
 export const UrbanHousingWelfarePackSchema = z.array(EventCardSchema).length(8);
 export const ShadowStateCapturePackSchema = z.array(EventCardSchema).length(6);
 export const AiDigitalEraPackSchema = z.array(EventCardSchema).length(6);
+export const DoctrineEventListSchema = z.array(EventCardSchema).length(6);
 
 export const HeadlineTemplateSchema = z.object({
   id: z.string().min(1),

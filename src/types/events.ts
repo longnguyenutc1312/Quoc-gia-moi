@@ -51,7 +51,8 @@ export type Condition =
   | { kind: 'capability'; cap: Capability }
   | { kind: 'mediaModel'; in: MediaModelId[] }
   | { kind: 'region'; anyIdentityDiscontentAbove: number }
-  | { kind: 'worldOrder'; in: WorldOrderId[] };
+  | { kind: 'worldOrder'; in: WorldOrderId[] }
+  | { kind: 'doctrine'; in: string[] };
 
 export type Effect =
   | { kind: 'stat'; path: StatPath; delta: number }
@@ -107,7 +108,7 @@ export interface EventOption {
 
 export interface EventCard {
   id: string;
-  deck: 'conflictMemo' | 'dilemma' | 'crisis' | 'diplomacy' | 'newborn' | 'exile' | 'multipolar' | 'constitutional' | 'aiDigitalEra';
+  deck: 'conflictMemo' | 'dilemma' | 'crisis' | 'diplomacy' | 'newborn' | 'exile' | 'multipolar' | 'constitutional' | 'aiDigitalEra' | 'doctrine';
   title: string;
   dossierPrefix: string;
   body: string;

@@ -1,5 +1,6 @@
 import type { Condition, GameState, RecognitionLevel, StatPath } from '@/types';
 import { computeDerivedModifiers } from '@/engine/modifiers';
+import { FOREIGN_DOCTRINE_EVENT_ALIASES } from '@/data/foreignDoctrines';
 
 const RECOGNITION_RANK: Record<RecognitionLevel, number> = {
   unrecognized: 0,
@@ -156,6 +157,8 @@ export function evaluateCondition(state: GameState, cond: Condition): boolean {
       );
     case 'worldOrder':
       return Boolean(state.globalOrder?.enabled && cond.in.includes(state.globalOrder.worldOrder));
+    case 'doctrine':
+      return cond.in.some((id) => (FOREIGN_DOCTRINE_EVENT_ALIASES[id] ?? id) === (state.diplomacy.doctrine ?? 'bamboo'));
   }
 }
 

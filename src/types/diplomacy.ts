@@ -1,4 +1,5 @@
 export type RecognitionLevel = 'unrecognized' | 'adHoc' | 'deFacto' | 'deJure';
+export type ForeignDoctrineId = 'bamboo' | 'bebasAktif' | 'multiAlignment' | 'armedNeutrality' | 'poisonShrimp' | 'transactional' | 'mediation' | 'normativePower' | 'pandaWolf' | 'bigStick';
 
 export interface NationRelation {
   id: string;
@@ -33,4 +34,9 @@ export interface DiplomacyState {
   softPowerProgram?: 'hallyu' | 'coolJapan' | null;
   /** EU-style Anti-Coercion Instrument response. */
   antiCoercionInstrument?: boolean;
+  /** Foreign-policy doctrine; optional so legacy saves remain readable. */
+  doctrine?: ForeignDoctrineId;
+  doctrinePhase?: 'panda' | 'wolf';
+  doctrineCooldown?: number;
+  doctrineTransitionLag?: number;
 }

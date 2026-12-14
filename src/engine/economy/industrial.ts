@@ -3,6 +3,7 @@ import { BALANCE } from '@/data/balance';
 import { clamp, round1, round2 } from '@/engine/core/math';
 import { nextFloat } from '@/engine/core/rng';
 import { getWorldOrderModifiers } from '@/engine/world/globalOrder';
+import { getDoctrineModifiers } from '@/engine/diplomacy/doctrines';
 import { ensurePhase6State } from './phase6Defaults';
 import {
   computeUnicornMacroImpact,
@@ -67,7 +68,7 @@ export function tickIndustrial(
   );
 
   const deltaFdi = round2(
-    ind.fdiStock * (0.15 * fdiAttract - 0.1 * Math.max(0, pi - 0.08)),
+    ind.fdiStock * (0.15 * fdiAttract * getDoctrineModifiers(next).fdiMultiplier - 0.1 * Math.max(0, pi - 0.08)),
   );
   ind.fdiStock = round1(Math.max(0, ind.fdiStock + deltaFdi));
 

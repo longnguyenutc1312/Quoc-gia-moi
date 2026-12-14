@@ -36,6 +36,7 @@ import { requestRecognition } from '@/engine/diplomacy/recognition';
 import { improveNationRelation, toggleHedging } from '@/engine/diplomacy/relations';
 import { negotiateSanctionRelief } from '@/engine/diplomacy/sanctions';
 import { setSoftPowerProgram, toggleAntiCoercionInstrument, type SoftPowerProgram } from '@/engine/diplomacy/softPower';
+import { activateDoctrineSkill, switchForeignDoctrine } from '@/engine/diplomacy/doctrines';
 import { resolveEventCard } from '@/engine/events/deck';
 import { chooseCitizenshipPolicy } from '@/engine/newborn/citizenship';
 import {
@@ -161,6 +162,8 @@ interface GameStoreState {
   negotiateSanctionRelief: (sanctionId: string) => ActionResult;
   setSoftPowerProgram: (program: SoftPowerProgram | null) => ActionResult;
   toggleAntiCoercionInstrument: () => ActionResult;
+  switchForeignDoctrine: (doctrine: import('@/types').ForeignDoctrineId) => ActionResult;
+  activateDoctrineSkill: () => ActionResult;
   toggleCyberDefense: () => ActionResult;
   joinSoftOrg: (orgId: SoftRecognitionOrg['id']) => ActionResult;
   bidUnMembership: () => ActionResult & { admitted?: boolean };
@@ -691,6 +694,16 @@ export const useGameStore = create<GameStoreState>()(
           draft.game = res.state;
         });
         return { ok: true };
+      },
+      switchForeignDoctrine: (doctrine) => {
+        const current=get().game; if(!current)return {ok:false,error:'Chưa có dữ liệu quốc gia.'};
+        const res=switchForeignDoctrine(current,doctrine); if(!res.ok)return {ok:false,error:res.error};
+        set({game:res.state}); return {ok:true};
+      },
+      activateDoctrineSkill: () => {
+        const current=get().game; if(!current)return {ok:false,error:'Chưa có dữ liệu quốc gia.'};
+        const res=activateDoctrineSkill(current); if(!res.ok)return {ok:false,error:res.error};
+        set({game:res.state}); return {ok:true};
       },
 
       negotiateSanctionRelief: (sanctionId) => {

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ALL_EVENTS,
   AI_DIGITAL_ERA_EVENTS,
+  DOCTRINE_EVENTS,
   ASYMMETRIC_SCENARIOS,
   CABINET_EVENTS,
   CODEX_LIST,
@@ -54,6 +55,7 @@ import {
   UrbanHousingWelfarePackSchema,
   ShadowStateCapturePackSchema,
   AiDigitalEraPackSchema,
+  DoctrineEventListSchema,
 } from '@/data/schemas';
 import { validateSetup } from '@/engine/setup/validateSetup';
 
@@ -82,10 +84,22 @@ function collectSourceFiles(dir: string): string[] {
 }
 
 describe('data integrity', () => {
+  it('6 thẻ Học thuyết hợp lệ, đủ liên kết Codex và không trùng ID Codex', () => {
+    expect(DoctrineEventListSchema.safeParse(DOCTRINE_EVENTS).success).toBe(true);
+    expect(DOCTRINE_EVENTS).toHaveLength(6);
+    expect(new Set(CODEX_LIST.map((entry) => entry.id)).size).toBe(CODEX_LIST.length);
+    const texts=DOCTRINE_EVENTS.flatMap((card)=>[card.body,...card.options.map((option)=>option.description)]);
+    const links=texts.flatMap((text)=>extractCodexLinks(text));
+    expect(links.length).toBeGreaterThan(0);
+    for(const {id} of links)expect(CODEX_MAP[id],`Thiếu Codex ${id}`).toBeDefined();
+  });
   it('codex.json hợp lệ theo Zod schema và có tối thiểu 45 mục', () => {
     const parsed = CodexListSchema.safeParse(CODEX_LIST);
     expect(parsed.success).toBe(true);
     expect(CODEX_LIST.length).toBeGreaterThanOrEqual(45);
+    const foreignDoctrineCodex=['ngoai_giao_cay_tre','bebas_aktif','da_lien_ket','phan_lan_hoa','con_tom_doc','hieu_ung_brussels','ngoai_giao_soi_chien','ngoai_giao_giao_dich'];
+    expect(new Set(CODEX_LIST.map((entry)=>entry.id)).size).toBe(CODEX_LIST.length);
+    for(const id of foreignDoctrineCodex)expect(CODEX_MAP[id]?.category,`Sai/thiếu mục Codex ${id}`).toBe('quocTe');
   });
 
   it('mọi liên kết [[codexId|...]] trong toàn bộ dữ liệu và UI đều tồn tại trong CODEX_MAP và không gán nhầm thuật ngữ', () => {

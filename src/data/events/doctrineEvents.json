@@ -1,0 +1,262 @@
+[
+  {
+    "id": "doctrine_neutrality_border_war",
+    "deck": "doctrine",
+    "title": "Khói lửa sát biên giới — Phá bỏ trung lập hay giữ lời thề?",
+    "dossierPrefix": "HỌC THUYẾT #01",
+    "body": "Một cường quốc láng giềng phát động chiến tranh xâm lược trong khu vực. Các đối tác kinh tế và an ninh đề nghị cho phép tái xuất đạn dược qua lãnh thổ của bạn; quyết định sẽ thử thách cam kết trung lập vũ trang và khả năng tự vệ quốc gia. Trường hợp [[phan_lan_hoa|Phần Lan hóa]] đặt ra câu hỏi liệu kiềm chế có còn bảo đảm được an ninh hay không.",
+    "conditions": [
+      { "kind": "doctrine", "in": ["armed_neutrality", "finlandization"] }
+    ],
+    "weight": 7,
+    "cooldown": 12,
+    "once": false,
+    "options": [
+      {
+        "id": "neutrality_join_defense_framework",
+        "label": "Nới lỏng trung lập, mở đường tái xuất có điều kiện",
+        "tag": "pragmatic",
+        "description": "Cho phép đối tác tái xuất vũ khí theo giấy phép và khởi động đàm phán bảo đảm an ninh tập thể; chấp nhận phản ứng gay gắt từ cường quốc láng giềng.",
+        "cost": { "politicalCapital": 9 },
+        "effects": [
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "relation", "nation": "event", "delta": -12 },
+          { "kind": "flag", "flag": "doctrine_neutrality_relaxed", "value": true }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "neutrality_preserve_embargo",
+        "label": "Giữ nguyên lệnh cấm tái xuất vũ khí",
+        "tag": "lawful",
+        "description": "Bảo toàn quy chế trung lập và tránh khiêu khích láng giềng, nhưng các đối tác có thể hạn chế hợp tác quốc phòng và chuỗi cung ứng khí tài.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "stat", "path": "security.military.combatPower", "delta": -2 },
+          { "kind": "relation", "nation": "allDemocracies", "delta": -8 },
+          { "kind": "flag", "flag": "doctrine_neutrality_preserved", "value": true }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "doctrine_four_nos_superpower_ultimatum",
+    "deck": "doctrine",
+    "title": "Tối hậu thư chọn phe — Sức ép phá vỡ chính sách 4 Không",
+    "dossierPrefix": "HỌC THUYẾT #02",
+    "body": "Xuất khẩu tăng nhờ làn sóng dịch chuyển chuỗi cung ứng, nhưng một siêu cường áp thuế đối ứng vì nghi ngờ hàng hóa bị trung chuyển. Cùng lúc, một cường quốc khác gia tăng hiện diện hải cảnh tại vùng biển tranh chấp. [[ngoai_giao_cay_tre|Ngoại giao Cây tre]] và [[bebas_aktif|Bebas Aktif]] phải tìm cách ứng phó mà không đánh mất quyền tự chủ.",
+    "conditions": [
+      { "kind": "doctrine", "in": ["ngoai_giao_cay_tre", "bebas_aktif"] }
+    ],
+    "weight": 9,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "doctrine_four_nos_balanced_access",
+        "label": "Phân bổ quyền tiếp cận hậu cần cân xứng",
+        "tag": "pragmatic",
+        "description": "Mở rộng hợp tác hậu cần, đào tạo dân sự và khai thác kinh tế theo hành lang riêng, không cho phép lập căn cứ quân sự; giữ nguyên nguyên tắc nhưng tăng gánh nặng điều phối.",
+        "cost": { "politicalCapital": 5 },
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 4 },
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": -3 },
+          { "kind": "gdpGrowth", "delta": 0.3 },
+          { "kind": "flag", "flag": "doctrine_balanced_access", "value": true }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "doctrine_four_nos_align_with_superpower",
+        "label": "Ngả về một siêu cường để đổi lấy bảo hộ",
+        "tag": "concession",
+        "description": "Ký thỏa thuận an ninh sâu rộng và tìm kiếm miễn trừ thuế quan; đổi lại, quan hệ với phía còn lại suy giảm và chuỗi cung ứng có nguy cơ phân mảnh.",
+        "cost": { "politicalCapital": 7 },
+        "effects": [
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 5 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -7 },
+          { "kind": "relation", "nation": "event", "delta": -15 },
+          { "kind": "gdpGrowth", "delta": -0.4 },
+          { "kind": "flag", "flag": "doctrine_four_nos_broken", "value": true }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "doctrine_wolf_warrior_backlash",
+    "deck": "doctrine",
+    "title": "Phản ứng ngược từ Sói chiến — Tẩy chay chuỗi cung ứng",
+    "dossierPrefix": "HỌC THUYẾT #03",
+    "body": "Các tuyên bố ngoại giao đe dọa và hạn chế xuất khẩu khoáng sản chiến lược khiến đối thủ cùng các đối tác thương mại đáp trả. [[ngoai_giao_soi_chien|Ngoại giao Sói chiến]] đang làm tăng nguy cơ tẩy chay, thuế quan và liên kết phòng vệ của các nước láng giềng.",
+    "conditions": [
+      { "kind": "doctrine", "in": ["ngoai_giao_soi_chien"] }
+    ],
+    "weight": 8,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "doctrine_wolf_warrior_deescalate",
+        "label": "Hạ nhiệt phát ngôn, khôi phục ngoại giao đối thoại",
+        "tag": "pragmatic",
+        "description": "Kiềm chế tuyên bố đối đầu và mở kênh đàm phán cấp cao nhằm giảm rủi ro thương mại; phe chủ trương cứng rắn trong nước có thể phản đối.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 5 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.3 },
+          { "kind": "faction", "id": "military", "approval": -3 },
+          { "kind": "stat", "path": "globalOrder.globalTension", "delta": -4 },
+          { "kind": "flag", "flag": "doctrine_wolf_warrior_deescalated", "value": true }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "doctrine_wolf_warrior_escalate",
+        "label": "Tăng cường kiểm soát xuất khẩu và sức ép chiến lược",
+        "tag": "hardline",
+        "description": "Dùng lợi thế chuỗi cung ứng làm đòn bẩy và siết hiện diện tại vùng tranh chấp; đổi lấy nguy cơ đối thủ áp thuế, đẩy nhanh tách rời và tập hợp liên minh chống lại bạn.",
+        "effects": [
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 3 },
+          { "kind": "stat", "path": "globalOrder.globalTension", "delta": 8 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -6 },
+          { "kind": "gdpGrowth", "delta": -0.6 },
+          { "kind": "flag", "flag": "doctrine_wolf_warrior_escalated", "value": true }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "doctrine_mediator_under_fire",
+    "deck": "doctrine",
+    "title": "Bàn đàm phán dưới làn đạn — Nhà hòa giải thành mục tiêu",
+    "dossierPrefix": "HỌC THUYẾT #04",
+    "body": "Một cuộc tập kích bằng tên lửa hoặc thiết bị bay không người lái đánh trúng khu vực đặt phái đoàn đàm phán và hạ tầng thiết yếu. Chính phủ phải lựa chọn giữa bảo vệ chủ quyền bằng biện pháp phòng thủ khẩn cấp và duy trì kênh liên lạc giúp các bên tìm lối thoát.",
+    "conditions": [
+      { "kind": "doctrine", "in": ["mediation"] }
+    ],
+    "weight": 7,
+    "cooldown": 12,
+    "once": false,
+    "options": [
+      {
+        "id": "doctrine_mediator_suspend_and_defend",
+        "label": "Tạm đình chỉ trung gian, ưu tiên phòng thủ lãnh thổ",
+        "tag": "hardline",
+        "description": "Rút phái đoàn khỏi khu vực nguy hiểm, lên án vụ tấn công và tăng cường hợp tác phòng không; vị thế trung gian và niềm tin của các bên suy giảm.",
+        "cost": { "politicalCapital": 5 },
+        "effects": [
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -5 },
+          { "kind": "treasury", "pctAnnualRevenue": -3 },
+          { "kind": "flag", "flag": "doctrine_mediation_suspended", "value": true }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "doctrine_mediator_continue_talks",
+        "label": "Duy trì bàn đàm phán với bảo đảm an ninh",
+        "tag": "lawful",
+        "description": "Tiếp tục chuyển thông điệp và vận động ngừng bắn, đồng thời tăng bảo vệ phái đoàn; cơ sở năng lượng và dịch vụ vẫn đối mặt rủi ro, còn dư luận có thể chỉ trích sự mạo hiểm.",
+        "cost": { "pctAnnualRevenue": 4 },
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 7 },
+          { "kind": "stat", "path": "macro.approval", "delta": -3 },
+          { "kind": "stat", "path": "security.military.combatPower", "delta": -2 },
+          { "kind": "gdpGrowth", "delta": -0.3 },
+          { "kind": "flag", "flag": "doctrine_mediation_continued", "value": true }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "doctrine_brussels_effect_backlash",
+    "deck": "doctrine",
+    "title": "Cú sốc Hiệu ứng Brussels — Chuẩn mực hay năng lực cạnh tranh?",
+    "dossierPrefix": "HỌC THUYẾT #05",
+    "body": "Quy định về trí tuệ nhân tạo và cơ chế điều chỉnh carbon biên giới bắt đầu tạo chi phí tuân thủ lớn. Doanh nghiệp trong nước lo mất sức cạnh tranh, trong khi các đối tác đang phát triển phản đối điều họ coi là hàng rào thương mại. [[hieu_ung_brussels|Hiệu ứng Brussels]] đứng trước phép thử về tính chính danh và hiệu quả.",
+    "conditions": [
+      { "kind": "doctrine", "in": ["hieu_ung_brussels"] }
+    ],
+    "weight": 8,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "doctrine_brussels_simplify_rules",
+        "label": "Đơn giản hóa quy định, mở đàm phán miễn trừ kỹ thuật",
+        "tag": "pragmatic",
+        "description": "Hoãn một số yêu cầu rủi ro cao và hỗ trợ doanh nghiệp thích ứng, đồng thời làm suy giảm phần nào sức lan tỏa của chuẩn mực và sự ủng hộ của các nhóm bảo vệ môi trường.",
+        "effects": [
+          { "kind": "gdpGrowth", "delta": 0.4 },
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 2 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 },
+          { "kind": "flag", "flag": "doctrine_brussels_simplified", "value": true }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "doctrine_brussels_enforce_standards",
+        "label": "Giữ nguyên kỷ luật và thực thi đầy đủ chuẩn mực",
+        "tag": "lawful",
+        "description": "Bảo vệ tính nhất quán của quy định AI, dữ liệu và khí hậu, chấp nhận chi phí điều chỉnh cao hơn và nguy cơ đối tác áp dụng biện pháp trả đũa thương mại.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 5 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "gdpGrowth", "delta": -0.4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 },
+          { "kind": "flag", "flag": "doctrine_brussels_enforced", "value": true }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "doctrine_transactional_ultimatum",
+    "deck": "doctrine",
+    "title": "Cái giá của đấu giá chiến lược — Tối hậu thư về AI và vũ khí",
+    "dossierPrefix": "HỌC THUYẾT #06",
+    "body": "Một siêu cường yêu cầu chấm dứt giao dịch năng lượng hoặc công nghệ với đối thủ, nếu không sẽ áp thuế cao và cắt quyền tiếp cận chip tiên tiến. [[da_lien_ket|Ngoại giao Đa liên kết]] và [[ngoai_giao_giao_dich|Ngoại giao Giao dịch]] phải cân nhắc giữa lợi ích trước mắt, tự chủ chiến lược và độ tin cậy của quan hệ đối tác.",
+    "conditions": [
+      { "kind": "doctrine", "in": ["da_lien_ket", "ngoai_giao_giao_dich"] }
+    ],
+    "weight": 9,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "doctrine_transactional_accept_ultimatum",
+        "label": "Chấp nhận điều kiện để bảo toàn tiếp cận công nghệ",
+        "tag": "concession",
+        "description": "Thu hẹp giao dịch với đối thủ để đổi lấy miễn trừ thuế quan và nguồn cung công nghệ tiên tiến; quan hệ với các đối tác còn lại và dư địa tự chủ chiến lược suy giảm.",
+        "effects": [
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 4 },
+          { "kind": "gdpGrowth", "delta": 0.4 },
+          { "kind": "relation", "nation": "event", "delta": -12 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "flag", "flag": "doctrine_ultimatum_accepted", "value": true }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "doctrine_transactional_reject_ultimatum",
+        "label": "Khước từ tối hậu thư, tăng tốc hệ sinh thái thay thế",
+        "tag": "hardline",
+        "description": "Tiếp tục giao dịch và đầu tư vào thanh toán nội tệ, chuỗi cung ứng thay thế; giữ tự chủ nhưng chịu rủi ro thuế quan, thiếu công nghệ và biến động kinh tế trong ngắn hạn.",
+        "cost": { "pctAnnualRevenue": 3 },
+        "effects": [
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 2 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -4 },
+          { "kind": "gdpGrowth", "delta": -0.7 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "flag", "flag": "doctrine_ultimatum_rejected", "value": true }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  }
+]

@@ -1,4 +1,5 @@
 import type { AsymmetricScenarioId } from './world';
+import type { ForeignDoctrineId } from './diplomacy';
 
 export type StateStructureId =
   | 'unitary'
@@ -64,6 +65,7 @@ export interface NationSetup {
   /** Randomize the initial macroeconomy and diplomatic situation from this setup seed. */
   randomizeWorld?: boolean;
   startingTrait?: string;
+  startingDoctrine?: ForeignDoctrineId;
   seed: number;
 }
 

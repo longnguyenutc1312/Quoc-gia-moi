@@ -18,6 +18,10 @@ describe('v2.6 geopolitics panels server rendering', () => {
     const { DiplomacyPanel } = await import('./DiplomacyPanel');
     const html = renderToStaticMarkup(<DiplomacyPanel />);
     expect(html).toContain('Vị thế Pháp lý');
+    expect(html).toContain('Học thuyết Đối ngoại Hiện hành');
+    expect(html).toContain('Kích hoạt Kỹ năng Đặc thù');
+    const buttonLabels=[...html.matchAll(/<button[^>]*>(.*?)<\/button>/gs)].map((match)=>match[1].replace(/<[^>]*>/g,' ')).join(' ');
+    expect(buttonLabels).not.toMatch(/\b(?:Activate|Switch|Doctrine|Panda|Wolf)\b/i);
   });
 
   it('SecurityPanel renders without runtime errors', async () => {

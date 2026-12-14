@@ -56,6 +56,18 @@ describe('save/migrations', () => {
     expect(result.state?.security.cyberResilience).toBe(0);
   });
 
+  it('migrate save cũ suy ra học thuyết hợp chính thể và mặc định đầy đủ bộ đếm', () => {
+    const state=createInitialState({...NATION_PRESETS[0].setup,seed:919});
+    const legacy=structuredClone(state) as any;
+    delete legacy.diplomacy.doctrine; delete legacy.diplomacy.doctrinePhase;
+    delete legacy.diplomacy.doctrineCooldown; delete legacy.diplomacy.doctrineTransitionLag;
+    const migrated=migrateSaveData(legacy);
+    expect(migrated.state?.diplomacy.doctrine).toBe('normativePower');
+    expect(migrated.state?.diplomacy.doctrinePhase).toBe('panda');
+    expect(migrated.state?.diplomacy.doctrineCooldown).toBe(0);
+    expect(migrated.state?.diplomacy.doctrineTransitionLag).toBe(0);
+  });
+
   it('nâng cấp save Phase 5 (v2) lên Phase 6 (v3) và tự điền đủ 4 slice mới', () => {
     const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 456 });
     const v2 = structuredClone(state) as unknown as Record<string, unknown>;

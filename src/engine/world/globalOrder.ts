@@ -1,5 +1,6 @@
 import type { GameState, GlobalOrderState, WorldOrderId } from '@/types';
 import { clamp, round1, round2 } from '@/engine/core/math';
+import { getDoctrineModifiers } from '@/engine/diplomacy/doctrines';
 
 export interface WorldOrderModifiers {
   fdiRuleOfLawMult: number;
@@ -115,9 +116,10 @@ export function tickGlobalOrder(state: GameState): GameState {
     const korsakov = next.diplomacy.nations['korsakov'];
     if (valeria && korsakov) {
       const diff = Math.abs(valeria.relation - korsakov.relation);
-      if (diff < 20) {
-        valeria.relation = round1(clamp(valeria.relation - 2.0, -100, 100));
-        korsakov.relation = round1(clamp(korsakov.relation - 2.0, -100, 100));
+       if (diff < 20) {
+         const wirePenalty = 2 * getDoctrineModifiers(next).hedgingPenaltyMultiplier;
+         valeria.relation = round1(clamp(valeria.relation - wirePenalty, -100, 100));
+         korsakov.relation = round1(clamp(korsakov.relation - wirePenalty, -100, 100));
       }
 
       if (valeria.relation > 70) {
