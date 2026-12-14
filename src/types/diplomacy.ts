@@ -29,4 +29,8 @@ export interface DiplomacyState {
   patron: string | null;
   hedging: boolean;
   recognitionLevel: RecognitionLevel;
+  /** Optional in legacy saves; cultural diplomacy program currently active. */
+  softPowerProgram?: 'hallyu' | 'coolJapan' | null;
+  /** EU-style Anti-Coercion Instrument response. */
+  antiCoercionInstrument?: boolean;
 }

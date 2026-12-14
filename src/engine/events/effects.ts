@@ -257,6 +257,13 @@ export function applyEffect(
     case 'stat':
       return applyStatDelta(state, effect.path, effect.delta * scale);
 
+    case 'cyberImpact':
+      return applyStatDelta(
+        state,
+        effect.path,
+        effect.delta * scale * (state.security.cyberDefense ? 0.75 : 1),
+      );
+
     case 'treasury': {
       const next = structuredClone(state);
       const delta = round1(next.economy.annualRevenueBaseline * effect.pctAnnualRevenue * scale);

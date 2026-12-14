@@ -29,6 +29,7 @@ import { applyToOrganization, requestImfBailout } from '@/engine/diplomacy/organ
 import { requestRecognition } from '@/engine/diplomacy/recognition';
 import { improveNationRelation, toggleHedging } from '@/engine/diplomacy/relations';
 import { negotiateSanctionRelief } from '@/engine/diplomacy/sanctions';
+import { setSoftPowerProgram, toggleAntiCoercionInstrument, type SoftPowerProgram } from '@/engine/diplomacy/softPower';
 import { resolveEventCard } from '@/engine/events/deck';
 import { chooseCitizenshipPolicy } from '@/engine/newborn/citizenship';
 import {
@@ -57,6 +58,7 @@ import { adjustIntelPower, replaceIntelDirector } from '@/engine/security/intell
 import { setMilitaryDoctrine } from '@/engine/security/military';
 import { setPoliceModel } from '@/engine/security/police';
 import { negotiateCeasefire } from '@/engine/security/war';
+import { toggleCyberDefense } from '@/engine/security/cyberDefense';
 import { launchAntiCorruptionCampaign, setRecruitmentModel } from '@/engine/bureaucracy';
 import { clamp, round2 } from '@/engine/core/math';
 import { executePrintMoney } from '@/engine/economy/debt';
@@ -146,6 +148,9 @@ interface GameStoreState {
   requestImfBailout: () => ActionResult;
   toggleHedging: () => ActionResult;
   negotiateSanctionRelief: (sanctionId: string) => ActionResult;
+  setSoftPowerProgram: (program: SoftPowerProgram | null) => ActionResult;
+  toggleAntiCoercionInstrument: () => ActionResult;
+  toggleCyberDefense: () => ActionResult;
   joinSoftOrg: (orgId: SoftRecognitionOrg['id']) => ActionResult;
   bidUnMembership: () => ActionResult & { admitted?: boolean };
   negotiateAustravaSuccession: (debtSharePct: number, honorBorderTreaty: boolean) => ActionResult;
@@ -640,6 +645,33 @@ export const useGameStore = create<GameStoreState>()(
         set((draft) => {
           draft.game = res.state;
         });
+        return { ok: true };
+      },
+
+      setSoftPowerProgram: (program) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = setSoftPowerProgram(current, program);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => { draft.game = res.state; });
+        return { ok: true };
+      },
+
+      toggleAntiCoercionInstrument: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = toggleAntiCoercionInstrument(current);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => { draft.game = res.state; });
+        return { ok: true };
+      },
+
+      toggleCyberDefense: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = toggleCyberDefense(current);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => { draft.game = res.state; });
         return { ok: true };
       },
 

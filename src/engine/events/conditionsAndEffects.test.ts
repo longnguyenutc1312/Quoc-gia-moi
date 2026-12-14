@@ -26,4 +26,17 @@ describe('events/conditions & effects', () => {
     expect(next.factions.oligarchs.approval).toBeCloseTo(state.factions.oligarchs.approval + 8, 1);
     expect(next.resources.treasury).toBeGreaterThan(state.resources.treasury);
   });
+
+  it('áp dụng phòng thủ mạng giảm 25% tác động cyberImpact, không giảm Effect thường', () => {
+    const state = createInitialState(setup);
+    const before = state.core.diplomacy;
+    const cyberUnprotected = applyEffects(state, [{ kind: 'cyberImpact', path: 'core.diplomacy', delta: -20 }]);
+    const defended = structuredClone(state);
+    defended.security.cyberDefense = true;
+    const cyberProtected = applyEffects(defended, [{ kind: 'cyberImpact', path: 'core.diplomacy', delta: -20 }]);
+    const ordinary = applyEffects(defended, [{ kind: 'stat', path: 'core.diplomacy', delta: -20 }]);
+    expect(cyberUnprotected.core.diplomacy).toBe(before - 20);
+    expect(cyberProtected.core.diplomacy).toBe(before - 15);
+    expect(ordinary.core.diplomacy).toBe(before - 20);
+  });
 });

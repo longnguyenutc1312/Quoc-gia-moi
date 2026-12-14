@@ -714,5 +714,61 @@
     "inGame": "Giúp chính phủ dễ thông qua các dự luật gây tranh cãi, nhưng làm sụt giảm mạnh Pháp quyền và uy tín quốc tế.",
     "source": "Luật Hiến pháp so sánh",
     "category": "hienPhap"
+  },
+  {
+    "id": "hybrid_threat",
+    "term": "Mối đe dọa lai (Hybrid Threat)",
+    "short": "Chiến lược phối hợp công cụ quân sự và phi quân sự, công khai và bí mật, nhằm gây sức ép dưới ngưỡng xung đột vũ trang trực tiếp.",
+    "source": "Nghiên cứu an ninh và Quan hệ Quốc tế",
+    "category": "quocTe"
+  },
+  {
+    "id": "disinformation_campaign",
+    "term": "Chiến dịch thông tin sai lệch",
+    "short": "Hoạt động có tổ chức phát tán nội dung sai hoặc gây hiểu lầm để thao túng nhận thức, làm suy giảm lòng tin và khoét sâu chia rẽ xã hội.",
+    "source": "Nghiên cứu truyền thông chiến lược",
+    "category": "chinhTri"
+  },
+  {
+    "id": "critical_infrastructure_cybersecurity",
+    "term": "An ninh mạng hạ tầng trọng yếu",
+    "short": "Các biện pháp quản trị rủi ro và bảo vệ hệ thống số thiết yếu như cảng biển, viễn thông, điện lực và dịch vụ công trước phá hoại hoặc xâm nhập.",
+    "source": "Quản trị an ninh mạng và bảo vệ hạ tầng trọng yếu",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "gray_zone_operations",
+    "term": "Hoạt động vùng xám",
+    "short": "Hành động cưỡng ép hoặc gây bất ổn nằm giữa cạnh tranh hòa bình và chiến tranh công khai, thường được thiết kế để khó quy kết và khó đáp trả tương xứng.",
+    "source": "Nghiên cứu Chiến lược và An ninh Quốc tế",
+    "category": "quocTe"
+  },
+  {
+    "id": "economic_statecraft",
+    "term": "Đòn bẩy kinh tế trong chính sách đối ngoại",
+    "short": "Việc sử dụng thương mại, đầu tư, tài chính, kiểm soát xuất khẩu hoặc hạn chế kinh tế để thúc đẩy mục tiêu đối ngoại và an ninh.",
+    "source": "Kinh tế Chính trị Quốc tế",
+    "category": "quocTe"
+  },
+  {
+    "id": "attribution_problem",
+    "term": "Bài toán quy kết trong không gian mạng",
+    "short": "Khó khăn xác định chủ thể chịu trách nhiệm cho một hoạt động mạng do thủ phạm có thể che giấu nguồn gốc, dùng hạ tầng trung gian hoặc giả mạo dấu vết.",
+    "source": "Nghiên cứu pháp lý và an ninh mạng quốc tế",
+    "category": "quocTe"
+  },
+  {
+    "id": "dual_use_technology",
+    "term": "Công nghệ lưỡng dụng",
+    "short": "Công nghệ, thiết bị hoặc tri thức có ứng dụng dân sự hợp pháp nhưng cũng có thể được chuyển đổi cho mục đích quân sự hoặc gây hại.",
+    "source": "Kiểm soát xuất khẩu và an ninh kinh tế",
+    "category": "quocTe"
+  },
+  {
+    "id": "strategic_communications",
+    "term": "Truyền thông chiến lược",
+    "short": "Quá trình phối hợp thông tin, hành động và chính sách của nhà nước để giải thích mục tiêu, củng cố lòng tin và hạn chế tác động của tuyên truyền đối địch.",
+    "source": "Nghiên cứu truyền thông công và an ninh quốc gia",
+    "category": "chinhTri"
   }
 ]

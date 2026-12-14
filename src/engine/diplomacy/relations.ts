@@ -73,6 +73,8 @@ export function createInitialDiplomacyState(setup: NationSetup): DiplomacyState 
     patron: null,
     hedging: false,
     recognitionLevel,
+    softPowerProgram: null,
+    antiCoercionInstrument: false,
   };
 }
 

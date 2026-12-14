@@ -14,6 +14,7 @@ import { tickResourcesClimate } from '@/engine/economy/resourcesClimate';
 import { recomputeRecognitionLevel } from '@/engine/diplomacy/recognition';
 import { tickRelations } from '@/engine/diplomacy/relations';
 import { tickSanctions } from '@/engine/diplomacy/sanctions';
+import { tickSoftPower } from '@/engine/diplomacy/softPower';
 import { checkAndTriggerCrises, tickActiveCrises } from '@/engine/events/crises';
 import { deliverScheduledEvents, drawTurnEvents } from '@/engine/events/deck';
 import {
@@ -28,6 +29,7 @@ import { updateRegions } from '@/engine/regions';
 import { tickIntelligence } from '@/engine/security/intelligence';
 import { tickMilitary } from '@/engine/security/military';
 import { tickPolice } from '@/engine/security/police';
+import { tickCyberDefense } from '@/engine/security/cyberDefense';
 import { tickWar } from '@/engine/security/war';
 import { refreshCoreStats } from '@/engine/stats/coreStats';
 import { tickCabinet } from '@/engine/cabinet/cabinetAi';
@@ -151,6 +153,8 @@ export function endTurn(state: GameState): GameState {
 
   next = tickRelations(next);
   next = tickSanctions(next);
+  next = tickSoftPower(next);
+  next = tickCyberDefense(next);
   next = tickGlobalOrder(next);
 
   if (next.asymmetricScenario === 'sinkingArchipelago') {

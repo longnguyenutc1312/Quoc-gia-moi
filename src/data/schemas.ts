@@ -92,6 +92,11 @@ export const EffectSchema: z.ZodTypeAny = z.lazy(() =>
       delta: z.number(),
     }),
     z.object({
+      kind: z.literal('cyberImpact'),
+      path: z.string().min(1),
+      delta: z.number(),
+    }),
+    z.object({
       kind: z.literal('treasury'),
       pctAnnualRevenue: z.number(),
     }),
@@ -255,6 +260,7 @@ export const Phase6EventListSchema = z.array(EventCardSchema).min(9);
 export const CabinetEventListSchema = z.array(EventCardSchema).min(6);
 export const ExileEventListSchema = z.array(EventCardSchema).min(8);
 export const MultipolarEventListSchema = z.array(EventCardSchema).min(4);
+export const HybridGeopoliticsEventListSchema = z.array(EventCardSchema).length(8);
 export const EconomicMiraclesTrapsEventListSchema = z.array(EventCardSchema).length(12);
 export const ConstitutionalCrisisPackSchema = z.array(EventCardSchema).length(8);
 

@@ -30,4 +30,7 @@ export interface SecurityState {
   police: PoliceState;
   intelligence: IntelState;
   war: WarState | null;
+  /** Optional cyber posture fields for backward-compatible saves. */
+  cyberDefense?: boolean;
+  cyberResilience?: number;
 }

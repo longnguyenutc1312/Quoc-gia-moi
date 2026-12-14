@@ -1,0 +1,130 @@
+[
+  {
+    "id": "hybrid_geopolitics_undersea_cable_sabotage",
+    "deck": "multipolar",
+    "title": "Đứt cáp ngầm giữa vùng xám",
+    "dossierPrefix": "ĐỊA CHÍNH TRỊ LAI #01",
+    "body": "Một tuyến cáp viễn thông quốc tế bị phá hoại gần vùng biển tranh chấp. Bằng chứng kỹ thuật chỉ ra hoạt động có chủ đích nhưng chưa đủ quy kết nhà nước bảo trợ; các bên phủ nhận trách nhiệm và chiến dịch tin giả đồng loạt đổ lỗi cho chính phủ của bạn.",
+    "conditions": [{ "kind": "worldOrder", "in": ["coldWar", "anarchy"] }],
+    "weight": 9,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 55 }], "text": "Năng lực công nghệ lõi giúp truy vết và phục hồi mạng nhanh hơn." }],
+    "options": [
+      { "id": "hybrid_cable_joint_investigation", "label": "Mời điều tra kỹ thuật đa phương", "tag": "lawful", "description": "Công bố dữ liệu có kiểm chứng, bảo toàn chứng cứ và phối hợp với đối tác trung lập; tiến trình chậm nhưng củng cố tính chính danh.", "effects": [{ "kind": "stat", "path": "core.diplomacy", "delta": 4 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }, { "kind": "stat", "path": "industrial.coreTech", "delta": -1 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "hybrid_cable_secret_recovery", "label": "Tác chiến bí mật khôi phục tuyến cáp", "tag": "hardline", "description": "Ưu tiên năng lực tình báo và phục hồi hạ tầng nhưng giữ kín kết quả, chấp nhận nguy cơ bị cáo buộc leo thang.", "effects": [{ "kind": "stat", "path": "industrial.coreTech", "delta": 3 }, { "kind": "stat", "path": "globalOrder.globalTension", "delta": 5 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -1 }], "stamp": "TỐI MẬT" }
+    ]
+  },
+  {
+    "id": "hybrid_geopolitics_deepfake_mobilization",
+    "deck": "multipolar",
+    "title": "Video giả mạo kích động biên giới",
+    "dossierPrefix": "ĐỊA CHÍNH TRỊ LAI #02",
+    "body": "Một đoạn video tổng hợp giả giọng nguyên thủ lan truyền, tuyên bố quân đội nước láng giềng chuẩn bị tấn công. Những tài khoản ẩn danh khuếch đại thông tin trước khi báo chí xác minh, làm cộng đồng biên giới hoảng loạn.",
+    "conditions": [{ "kind": "worldOrder", "in": ["rulesBased", "coldWar", "anarchy"] }],
+    "weight": 10,
+    "cooldown": 6,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "mediaModel", "in": ["free"] }], "text": "Truyền thông độc lập có thể kiểm chứng nhanh hơn, nhưng việc hạn chế thông tin sẽ gây tổn hại niềm tin." }],
+    "options": [
+      { "id": "hybrid_deepfake_open_briefing", "label": "Công bố dữ liệu xác minh và họp báo mở", "tag": "lawful", "description": "Cho phép báo chí và chuyên gia kiểm tra chứng cứ, đồng thời phối hợp đường dây nóng với nước láng giềng.", "effects": [{ "kind": "stat", "path": "media.trust", "delta": 4 }, { "kind": "stat", "path": "core.diplomacy", "delta": 3 }, { "kind": "stat", "path": "macro.stability", "delta": 1 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "hybrid_deepfake_emergency_censorship", "label": "Chặn nền tảng và ban bố cảnh báo an ninh", "tag": "hardline", "description": "Hạ tốc độ lan truyền trong ngắn hạn nhưng trao quyền rộng cho cơ quan an ninh và làm suy giảm niềm tin truyền thông.", "effects": [{ "kind": "stat", "path": "macro.stability", "delta": 3 }, { "kind": "stat", "path": "media.trust", "delta": -5 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "hybrid_geopolitics_port_ransomware",
+    "deck": "multipolar",
+    "title": "Mã độc tống tiền làm tê liệt cảng biển",
+    "dossierPrefix": "ĐỊA CHÍNH TRỊ LAI #03",
+    "body": "Hệ thống điều phối cảng biển và hải quan bị mã hóa bằng mã độc. Nhóm tin tặc đòi thanh toán bằng tài sản số; dấu vết hạ tầng số gợi ý có mạng lưới xuyên quốc gia nhưng chưa thể xác định bên chỉ đạo.",
+    "conditions": [{ "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 20 }],
+    "weight": 8,
+    "cooldown": 7,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "budget", "ministry": "interior", "op": ">", "value": 50 }], "text": "Nguồn lực an ninh nội địa tốt tạo điều kiện điều phối ứng cứu liên ngành." }, { "when": [{ "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 50 }], "text": "Năng lực công nghệ cao giúp phục hồi cảng và bảo vệ hệ thống khỏi tái xâm nhập." }],
+    "options": [
+      { "id": "hybrid_port_restore_publicly", "label": "Khôi phục từ bản sao lưu, công khai sự cố", "tag": "pragmatic", "description": "Cô lập mạng bị xâm nhập, huy động chuyên gia và công bố tiến độ để doanh nghiệp chủ động phương án vận tải.", "effects": [{ "kind": "stat", "path": "industrial.coreTech", "delta": 3 }, { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.4 }, { "kind": "treasury", "pctAnnualRevenue": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "hybrid_port_pay_ransom", "label": "Trả tiền chuộc để mở lại hệ thống nhanh", "tag": "concession", "description": "Khôi phục một phần hoạt động trước mắt nhưng tài trợ cho mạng lưới tội phạm và không bảo đảm dữ liệu được trả lại.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -4 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 }, { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 }], "stamp": "PHỦ QUYẾT" }
+    ]
+  },
+  {
+    "id": "hybrid_geopolitics_satellite_spoofing",
+    "deck": "multipolar",
+    "title": "Nhiễu giả tín hiệu vệ tinh định vị",
+    "dossierPrefix": "ĐỊA CHÍNH TRỊ LAI #04",
+    "body": "Tàu thương mại và máy bay dân sự đồng loạt nhận tọa độ sai gần hành lang hàng hải trọng yếu. Nhiễu tín hiệu làm tăng nguy cơ va chạm, trong khi việc quy kết thủ phạm có thể biến sự cố kỹ thuật thành khủng hoảng ngoại giao.",
+    "conditions": [{ "kind": "worldOrder", "in": ["coldWar", "anarchy"] }],
+    "weight": 8,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "core.diplomacy", "op": ">=", "value": 55 }], "text": "Uy tín ngoại giao cao giúp tập hợp đối tác cùng chia sẻ dữ liệu hàng hải." }],
+    "options": [
+      { "id": "hybrid_satellite_multilateral_notice", "label": "Phối hợp cảnh báo hàng hải quốc tế", "tag": "lawful", "description": "Chia sẻ dữ liệu đo đạc với cơ quan hàng hải và đề nghị cơ chế điều tra kỹ thuật chung.", "effects": [{ "kind": "stat", "path": "core.diplomacy", "delta": 3 }, { "kind": "stat", "path": "territory.waters", "delta": 2 }, { "kind": "stat", "path": "globalOrder.globalTension", "delta": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "hybrid_satellite_countermeasure", "label": "Triển khai gây nhiễu đáp trả có giới hạn", "tag": "hardline", "description": "Bảo vệ lực lượng và phương tiện quốc gia bằng biện pháp điện tử, nhưng làm tăng nguy cơ trả đũa và ảnh hưởng dân sự.", "effects": [{ "kind": "stat", "path": "territory.waters", "delta": 4 }, { "kind": "stat", "path": "globalOrder.globalTension", "delta": 5 }, { "kind": "stat", "path": "core.diplomacy", "delta": -2 }], "stamp": "TỐI MẬT" }
+    ]
+  },
+  {
+    "id": "hybrid_geopolitics_diaspora_influence",
+    "deck": "multipolar",
+    "title": "Chiến dịch gây ảnh hưởng qua cộng đồng hải ngoại",
+    "dossierPrefix": "ĐỊA CHÍNH TRỊ LAI #05",
+    "body": "Các tổ chức vận động ở nước ngoài bị cáo buộc nhận tài trợ bí mật để tác động đến tranh luận về một hiệp định an ninh. Một số cáo buộc có chứng cứ tài chính, số khác dựa trên suy đoán, khiến công dân hải ngoại lo ngại bị giám sát tập thể.",
+    "conditions": [{ "kind": "stat", "path": "core.diplomacy", "op": ">=", "value": 20 }],
+    "weight": 7,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "core.ruleOfLaw", "op": ">=", "value": 55 }], "text": "Cơ chế giám sát tư pháp độc lập tăng độ tin cậy của điều tra tài trợ chính trị." }],
+    "options": [
+      { "id": "hybrid_diaspora_transparent_inquiry", "label": "Điều tra theo thủ tục tư pháp minh bạch", "tag": "lawful", "description": "Công bố tiêu chí chứng cứ, bảo vệ quyền hội họp và xử lý riêng từng vi phạm có thể chứng minh.", "effects": [{ "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }, { "kind": "stat", "path": "core.diplomacy", "delta": 2 }, { "kind": "stat", "path": "macro.approval", "delta": 1 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "hybrid_diaspora_collective_restrictions", "label": "Hạn chế tài trợ và hoạt động của toàn bộ tổ chức", "tag": "hardline", "description": "Giảm nhanh một số kênh ảnh hưởng nhưng áp dụng hạn chế rộng, có thể xa lánh cộng đồng và đối tác quốc tế.", "effects": [{ "kind": "stat", "path": "macro.stability", "delta": 2 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 }, { "kind": "stat", "path": "core.diplomacy", "delta": -3 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "hybrid_geopolitics_covert_finance_sanctions",
+    "deck": "multipolar",
+    "title": "Mạng lưới tài chính bí mật né tránh cấm vận",
+    "dossierPrefix": "ĐỊA CHÍNH TRỊ LAI #06",
+    "body": "Cơ quan giám sát phát hiện doanh nghiệp trung gian trong nước chuyển hàng lưỡng dụng qua nhiều pháp nhân để né biện pháp hạn chế quốc tế. Việc thực thi thiếu chọn lọc có thể gây thiệt hại cho lao động và doanh nghiệp không liên quan.",
+    "conditions": [{ "kind": "worldOrder", "in": ["coldWar", "anarchy"] }],
+    "weight": 8,
+    "cooldown": 7,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "industrial.fdiStock", "op": ">=", "value": 50 }], "text": "Mức độ hội nhập kinh tế cao khiến nguy cơ chế tài thứ cấp có thể ảnh hưởng đáng kể đến đầu tư." }],
+    "options": [
+      { "id": "hybrid_sanctions_targeted_compliance", "label": "Điều tra giao dịch và áp dụng biện pháp có mục tiêu", "tag": "lawful", "description": "Phong tỏa giao dịch có chứng cứ, tăng kiểm soát xuất khẩu và duy trì cơ chế khiếu nại cho bên bị ảnh hưởng.", "effects": [{ "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }, { "kind": "stat", "path": "core.diplomacy", "delta": 2 }, { "kind": "stat", "path": "industrial.fdiStock", "delta": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "hybrid_sanctions_turn_blind_eye", "label": "Làm ngơ để bảo vệ dòng thương mại", "tag": "pragmatic", "description": "Giảm gián đoạn kinh tế trước mắt nhưng làm suy giảm uy tín và tăng nguy cơ chế tài thứ cấp.", "effects": [{ "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.5 }, { "kind": "stat", "path": "core.diplomacy", "delta": -4 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 }], "stamp": "PHỦ QUYẾT" }
+    ]
+  },
+  {
+    "id": "hybrid_geopolitics_private_military_contractors",
+    "deck": "multipolar",
+    "title": "Nhà thầu an ninh tư nhân tại vùng đệm",
+    "dossierPrefix": "ĐỊA CHÍNH TRỊ LAI #07",
+    "body": "Một lực lượng vũ trang không mang phù hiệu quốc gia xuất hiện quanh cơ sở hạ tầng chiến lược của nước láng giềng. Nhóm này nhận hợp đồng từ nhiều doanh nghiệp, song hoạt động của họ tạo áp lực lên an ninh biên giới và trách nhiệm bảo hộ dân thường.",
+    "conditions": [{ "kind": "worldOrder", "in": ["coldWar", "anarchy"] }],
+    "weight": 7,
+    "cooldown": 9,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "security.military.combatPower", "op": "<", "value": 35 }], "text": "Năng lực phòng thủ hạn chế làm tăng nhu cầu phối hợp khu vực và bảo vệ dân thường." }],
+    "options": [
+      { "id": "hybrid_pmc_regional_monitoring", "label": "Đề nghị cơ chế giám sát khu vực và bảo vệ dân sự", "tag": "lawful", "description": "Kết hợp quan sát viên, trao đổi thông tin và phương án sơ tán thay vì mặc nhiên coi mọi hoạt động là hành vi nhà nước.", "effects": [{ "kind": "stat", "path": "core.diplomacy", "delta": 4 }, { "kind": "stat", "path": "security.military.combatPower", "delta": 1 }, { "kind": "stat", "path": "globalOrder.globalTension", "delta": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "hybrid_pmc_proxy_deterrence", "label": "Hỗ trợ lực lượng địa phương để răn đe", "tag": "hardline", "description": "Tăng năng lực đối trọng nhưng kéo quốc gia vào cuộc cạnh tranh ủy nhiệm, làm nguy cơ leo thang và tổn hại dân sự cao hơn.", "effects": [{ "kind": "stat", "path": "security.military.combatPower", "delta": 4 }, { "kind": "stat", "path": "globalOrder.globalTension", "delta": 7 }, { "kind": "stat", "path": "core.diplomacy", "delta": -2 }], "stamp": "TỐI MẬT" }
+    ]
+  },
+  {
+    "id": "hybrid_geopolitics_ai_export_controls",
+    "deck": "multipolar",
+    "title": "Kiểm soát xuất khẩu chip và mô hình trí tuệ nhân tạo",
+    "dossierPrefix": "ĐỊA CHÍNH TRỊ LAI #08",
+    "body": "Một nhóm đối tác đề nghị phối hợp kiểm soát chip tiên tiến, thiết bị chế tạo và mô hình AI có khả năng ứng dụng quân sự. Tham gia có thể củng cố lòng tin chiến lược nhưng làm đứt nguồn cung và đặt doanh nghiệp trong nước trước lựa chọn khó khăn.",
+    "conditions": [{ "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 30 }],
+    "weight": 8,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 65 }], "text": "Năng lực công nghệ nội địa cao giảm chi phí chuyển đổi và xây dựng chuỗi cung ứng thay thế." }],
+    "options": [
+      { "id": "hybrid_ai_narrow_controls", "label": "Áp dụng kiểm soát hẹp, có rà soát định kỳ", "tag": "pragmatic", "description": "Giới hạn danh mục công nghệ quân sự nhạy cảm, cấp phép minh bạch và đầu tư thay thế để giảm phụ thuộc nguồn cung.", "effects": [{ "kind": "stat", "path": "industrial.coreTech", "delta": 3 }, { "kind": "stat", "path": "core.diplomacy", "delta": 3 }, { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "hybrid_ai_reject_controls", "label": "Từ chối kiểm soát, duy trì tiếp cận thị trường rộng", "tag": "concession", "description": "Bảo vệ cơ hội thương mại trước mắt nhưng khiến đối tác nghi ngờ cam kết an ninh và có thể hạn chế hợp tác công nghệ.", "effects": [{ "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.3 }, { "kind": "stat", "path": "core.diplomacy", "delta": -3 }, { "kind": "stat", "path": "industrial.fdiStock", "delta": -2 }], "stamp": "PHỦ QUYẾT" }
+    ]
+  }
+]

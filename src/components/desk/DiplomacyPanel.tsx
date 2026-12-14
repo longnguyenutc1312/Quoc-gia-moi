@@ -30,6 +30,8 @@ export function DiplomacyPanel() {
   const requestImfBailout = useGameStore((s) => s.requestImfBailout);
   const toggleHedging = useGameStore((s) => s.toggleHedging);
   const negotiateSanctionRelief = useGameStore((s) => s.negotiateSanctionRelief);
+  const setSoftPowerProgram = useGameStore((s) => s.setSoftPowerProgram);
+  const toggleAntiCoercionInstrument = useGameStore((s) => s.toggleAntiCoercionInstrument);
 
   if (!game) return null;
 
@@ -75,6 +77,26 @@ export function DiplomacyPanel() {
           >
             {diplomacy.hedging ? 'Đang Đi dây (Tắt)' : 'Bật Đi dây'}
           </Button>
+        </CardContent>
+      </Card>
+
+      {/* Cấm vận đang hiệu lực */}
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-serif">Quyền lực mềm &amp; Phòng vệ địa kinh tế</CardTitle>
+          <CardDescription className="text-xs">Hallyu cần kiểm duyệt dưới 40%; Cool Japan tăng vị thế ngay nhưng tiêu tốn ngân khố mỗi quý.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-2 text-xs">
+          <Button size="sm" variant={diplomacy.softPowerProgram === 'hallyu' ? 'default' : 'outline'} onClick={() => { const res = setSoftPowerProgram(diplomacy.softPowerProgram === 'hallyu' ? null : 'hallyu'); if (!res.ok) toast.error(res.error); else toast.success('Đã cập nhật chiến lược Hallyu.'); }}>
+            Hallyu (+1 vị thế/quý, +0,5% thu ngân sách)
+          </Button>
+          <Button size="sm" variant={diplomacy.softPowerProgram === 'coolJapan' ? 'default' : 'outline'} onClick={() => { const res = setSoftPowerProgram(diplomacy.softPowerProgram === 'coolJapan' ? null : 'coolJapan'); if (!res.ok) toast.error(res.error); else toast.success('Đã cập nhật Quỹ Cool Japan.'); }}>
+            Cool Japan (+4 vị thế; duy trì 0,4% thu ngân sách/quý)
+          </Button>
+          <Button size="sm" variant={diplomacy.antiCoercionInstrument ? 'default' : 'outline'} onClick={() => { const res = toggleAntiCoercionInstrument(); if (!res.ok) toast.error(res.error); else toast.success(diplomacy.antiCoercionInstrument ? 'Đã tắt ACI.' : 'Đã kích hoạt ACI; giảm 30% thiệt hại cấm vận kinh tế, công nghệ và SWIFT.'); }}>
+            {diplomacy.antiCoercionInstrument ? 'Tắt ACI' : 'Kích hoạt ACI (-8 PC)'}
+          </Button>
+          <p className="w-full text-muted-foreground">Hallyu hiện {diplomacy.softPowerProgram === 'hallyu' ? 'đang hoạt động' : 'chưa hoạt động'}; ACI {diplomacy.antiCoercionInstrument ? 'đang có hiệu lực' : 'đang tắt'}.</p>
         </CardContent>
       </Card>
 

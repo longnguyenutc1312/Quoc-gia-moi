@@ -17,6 +17,7 @@ import {
   ELECTORAL_SYSTEMS,
   EXILE_EVENTS,
   GAME_MODES,
+  HYBRID_GEOPOLITICS_EVENTS,
   HEADLINES_DATA,
   LEGACY_ARCHETYPES,
   LEGAL_SYSTEMS,
@@ -42,6 +43,7 @@ import {
   ConstitutionalCrisisPackSchema,
   ExileEventListSchema,
   HeadlinesDataSchema,
+  HybridGeopoliticsEventListSchema,
   MultipolarEventListSchema,
   NewbornEventListSchema,
   Phase6EventListSchema,
@@ -137,6 +139,23 @@ describe('data integrity', () => {
     for (const text of linked) {
       for (const { id } of extractCodexLinks(text)) expect(CODEX_MAP[id], `Thiếu Codex ${id}`).toBeDefined();
     }
+  });
+
+  it('8 thẻ Địa chính trị Lai hợp lệ, có đầy đủ điều kiện/systemNotes/options/effects và Codex', () => {
+    expect(HybridGeopoliticsEventListSchema.safeParse(HYBRID_GEOPOLITICS_EVENTS).success).toBe(true);
+    expect(HYBRID_GEOPOLITICS_EVENTS).toHaveLength(8);
+    expect(HYBRID_GEOPOLITICS_EVENTS.every((card) => card.conditions.length > 0)).toBe(true);
+    expect(HYBRID_GEOPOLITICS_EVENTS.every((card) => (card.systemNotes?.length ?? 0) > 0)).toBe(true);
+    expect(HYBRID_GEOPOLITICS_EVENTS.every((card) => card.options.every((option) => option.effects.length > 0))).toBe(true);
+    const linked = HYBRID_GEOPOLITICS_EVENTS.flatMap((card) => [card.body, ...card.options.map((option) => option.description)]);
+    for (const text of linked) {
+      for (const { id } of extractCodexLinks(text)) expect(CODEX_MAP[id], `Thiếu Codex ${id}`).toBeDefined();
+    }
+  });
+
+  it('mọi thẻ sự kiện có ID duy nhất trên toàn bộ ALL_EVENTS', () => {
+    const ids = ALL_EVENTS.map((card) => card.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('dữ liệu Phase 1-4 (policies, conflictMemos, dilemmas, crises, diplomacy, nations, orgs) đạt chuẩn', () => {

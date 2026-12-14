@@ -80,6 +80,13 @@ export function migrateSaveData(raw: unknown): MigrationResult {
     if (typeof dip.recognitionLevel !== 'string') dip.recognitionLevel = 'deJure';
     if (!Array.isArray(dip.sanctions)) dip.sanctions = [];
     if (typeof dip.hedging !== 'boolean') dip.hedging = false;
+    if (dip.softPowerProgram === undefined) dip.softPowerProgram = null;
+    if (typeof dip.antiCoercionInstrument !== 'boolean') dip.antiCoercionInstrument = false;
+  }
+  if (clone.security && typeof clone.security === 'object') {
+    const security = clone.security as Record<string, unknown>;
+    if (typeof security.cyberDefense !== 'boolean') security.cyberDefense = false;
+    if (typeof security.cyberResilience !== 'number') security.cyberResilience = 0;
   }
 
   if (clone.newborn === undefined) {

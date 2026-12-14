@@ -55,6 +55,8 @@ export type Condition =
 
 export type Effect =
   | { kind: 'stat'; path: StatPath; delta: number }
+  /** Loss/effect caused by a cyber operation; cyber defense attenuates its magnitude. */
+  | { kind: 'cyberImpact'; path: StatPath; delta: number }
   | { kind: 'treasury'; pctAnnualRevenue: number }
   | { kind: 'gdpGrowth'; delta: number }
   | { kind: 'debt'; pctGdp: number }

@@ -21,6 +21,7 @@ export function SecurityPanel() {
   const adjustIntelPower = useGameStore((s) => s.adjustIntelPower);
   const replaceIntelDirector = useGameStore((s) => s.replaceIntelDirector);
   const negotiateCeasefire = useGameStore((s) => s.negotiateCeasefire);
+  const toggleCyberDefense = useGameStore((s) => s.toggleCyberDefense);
 
   if (!game) return null;
 
@@ -146,6 +147,21 @@ export function SecurityPanel() {
               );
             })}
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Cảnh sát & Tình báo */}
+      <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-serif">Phòng thủ mạng &amp; Khả năng chống chịu</CardTitle>
+          <CardDescription className="text-xs">Giảm 25% tác động sự kiện mạng; mỗi quý tăng +1 độ chính xác tình báo và +1 khả năng chống chịu.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap items-center gap-2 text-xs">
+          <Badge variant={game.security.cyberDefense ? 'success' : 'outline'}>{game.security.cyberDefense ? 'Đang triển khai' : 'Chưa triển khai'}</Badge>
+          <span>Chống chịu: {game.security.cyberResilience ?? 0}%</span>
+          <Button size="sm" variant={game.security.cyberDefense ? 'destructive' : 'outline'} onClick={() => { const res = toggleCyberDefense(); if (!res.ok) toast.error(res.error); else toast.success(game.security.cyberDefense ? 'Đã ngừng đầu tư phòng thủ mạng.' : 'Đã triển khai phòng thủ mạng.'); }}>
+            {game.security.cyberDefense ? 'Ngừng đầu tư' : 'Triển khai (-5 PC; 0,25% thu ngân sách/quý)'}
+          </Button>
         </CardContent>
       </Card>
 

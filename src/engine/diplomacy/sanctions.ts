@@ -43,6 +43,7 @@ export function tickSanctions(state: GameState): GameState {
   // Lá chắn Silicon (Core_Tech >= 75) giảm 60% thiệt hại cấm vận; Kỳ lân/Siêu Kỳ lân tăng sức chống chịu
   const shieldScale = next.industrial?.siliconShieldActive ? 0.4 : 1.0;
   const unicornResilience = Math.min(0.25, (next.industrial?.unicorns ?? 0) * 0.05);
+  const aciScale = next.diplomacy.antiCoercionInstrument ? 0.7 : 1;
   const dmgScale = Math.max(0.25, shieldScale * (1 - unicornResilience));
 
   for (const s of next.diplomacy.sanctions) {
@@ -56,22 +57,22 @@ export function tickSanctions(state: GameState): GameState {
         );
         break;
       case 'economic':
-        next.macro.gdpGrowth = round1(clamp(next.macro.gdpGrowth - 0.8 * dmgScale, -10, 15));
+        next.macro.gdpGrowth = round1(clamp(next.macro.gdpGrowth - 0.8 * dmgScale * aciScale, -10, 15));
         next.macro.investmentSafety = round1(
-          clamp(next.macro.investmentSafety - 4 * dmgScale, 0, 100),
+          clamp(next.macro.investmentSafety - 4 * dmgScale * aciScale, 0, 100),
         );
         break;
       case 'technology':
-        next.macro.gdpGrowth = round1(clamp(next.macro.gdpGrowth - 0.5 * dmgScale, -10, 15));
+        next.macro.gdpGrowth = round1(clamp(next.macro.gdpGrowth - 0.5 * dmgScale * aciScale, -10, 15));
         next.bureaucracy.efficiency = round1(
-          clamp(next.bureaucracy.efficiency - 2 * dmgScale, 0, 100),
+          clamp(next.bureaucracy.efficiency - 2 * dmgScale * aciScale, 0, 100),
         );
         break;
       case 'swiftCutoff':
-        next.macro.gdpGrowth = round1(clamp(next.macro.gdpGrowth - 1.5 * dmgScale, -10, 15));
-        next.macro.inflation = round1(clamp(next.macro.inflation + 1.5 * dmgScale, -5, 100));
+        next.macro.gdpGrowth = round1(clamp(next.macro.gdpGrowth - 1.5 * dmgScale * aciScale, -10, 15));
+        next.macro.inflation = round1(clamp(next.macro.inflation + 1.5 * dmgScale * aciScale, -5, 100));
         next.resources.treasury = round1(
-          next.resources.treasury - next.macro.gdp * 0.015 * dmgScale,
+          next.resources.treasury - next.macro.gdp * 0.015 * dmgScale * aciScale,
         );
         break;
     }
