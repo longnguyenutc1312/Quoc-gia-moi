@@ -66,4 +66,36 @@ describe('save/migrations', () => {
     const res = migrateSaveData({ version: CURRENT_SAVE_VERSION + 5 });
     expect(res.ok).toBe(false);
   });
+
+  it('nâng cấp save Phase 7 (v4) lên Phase 8 (v5) và tự điền globalOrder, dynasty, exile, asymmetricScenario', () => {
+    const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 808 });
+    const v4 = structuredClone(state) as unknown as Record<string, unknown>;
+    v4.version = 4;
+    delete v4.globalOrder;
+    delete v4.dynasty;
+    delete v4.exile;
+    delete v4.asymmetricScenario;
+
+    const res = migrateSaveData(v4);
+    expect(res.ok).toBe(true);
+    expect(res.migratedFrom).toBe(4);
+    expect(res.state?.version).toBe(CURRENT_SAVE_VERSION);
+    expect(res.state?.globalOrder?.worldOrder).toBe('rulesBased');
+    expect(res.state?.dynasty?.generation).toBe(1);
+    expect(res.state?.exile).toBeNull();
+    expect(res.state?.asymmetricScenario).toBeNull();
+  });
+
+  it('tự động bổ sung unicornCompanies khi migrate save cũ chỉ có unicorns: number', () => {
+    const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 909 });
+    const legacy = structuredClone(state) as unknown as Record<string, unknown>;
+    const ind = legacy.industrial as Record<string, unknown>;
+    ind.unicorns = 3;
+    delete ind.unicornCompanies;
+
+    const res = migrateSaveData(legacy);
+    expect(res.ok).toBe(true);
+    expect(res.state?.industrial?.unicorns).toBe(3);
+    expect(res.state?.industrial?.unicornCompanies?.length).toBe(3);
+  });
 });

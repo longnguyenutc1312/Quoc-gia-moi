@@ -45,7 +45,7 @@ export function DiplomacyPanel() {
               <Globe2 className="h-4 w-4 text-primary" />
               Vị thế Pháp lý &amp; Chiến lược Đối ngoại
             </CardTitle>
-            <Badge variant="outline" className="text-xs">
+            <Badge variant="outline" className="text-xs whitespace-nowrap shrink-0">
               Công nhận toàn cầu: {RECOGNITION_LABELS[diplomacy.recognitionLevel]}
             </Badge>
           </div>
@@ -137,7 +137,7 @@ export function DiplomacyPanel() {
                     <div className="font-semibold">{meta.name}</div>
                     <div className="text-[11px] text-muted-foreground">{meta.role}</div>
                   </div>
-                  <Badge variant="outline" className="text-[10px]">
+                  <Badge variant="outline" className="text-[10px] whitespace-nowrap shrink-0">
                     {RECOGNITION_LABELS[rel.recognition]}
                   </Badge>
                 </div>

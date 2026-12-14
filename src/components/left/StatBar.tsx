@@ -7,6 +7,7 @@ interface StatBarProps {
   value: number;
   delta?: number;
   previewDelta?: number;
+  isPreviewActive?: boolean;
   approx?: boolean;
   subtitle?: string;
 }
@@ -16,14 +17,21 @@ export function StatBar({
   value,
   delta = 0,
   previewDelta = 0,
+  isPreviewActive = false,
   approx = false,
   subtitle,
 }: StatBarProps) {
   const indicatorColor =
     value >= 65 ? 'bg-emerald-600' : value >= 35 ? 'bg-amber-500' : 'bg-rose-600';
+  const showPreviewHighlight = isPreviewActive && Math.abs(previewDelta) >= 0.1;
 
   return (
-    <div className="space-y-1">
+    <div
+      className={cn(
+        'space-y-1 rounded-md transition-all',
+        showPreviewHighlight && 'bg-primary/5 ring-1 ring-primary/50 px-1.5 py-1 -mx-1.5',
+      )}
+    >
       <div className="flex items-center justify-between text-xs gap-1">
         <span className="font-medium text-foreground truncate">{label}</span>
         <div className="flex items-center gap-1.5 shrink-0">
@@ -32,6 +40,7 @@ export function StatBar({
               title="Dự báo thay đổi khi Kết thúc Quý"
               className={cn(
                 'inline-flex items-center rounded px-1 py-0.5 text-[10px] font-semibold',
+                showPreviewHighlight && 'animate-pulse ring-1 ring-current/30',
                 previewDelta > 0
                   ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                   : 'bg-rose-500/15 text-rose-700 dark:text-rose-300',

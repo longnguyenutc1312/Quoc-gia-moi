@@ -1,3 +1,5 @@
+import type { AsymmetricScenarioId } from './world';
+
 export type StateStructureId =
   | 'unitary'
   | 'devolved'
@@ -57,6 +59,11 @@ export interface NationSetup {
   gameMode: GameModeId;
   scenario: NewbornScenarioId | null;
   victoryGoal: VictoryGoalId;
+  asymmetricScenario?: AsymmetricScenarioId | null;
+  multipolarEnabled?: boolean;
+  /** Randomize the initial macroeconomy and diplomatic situation from this setup seed. */
+  randomizeWorld?: boolean;
+  startingTrait?: string;
   seed: number;
 }
 

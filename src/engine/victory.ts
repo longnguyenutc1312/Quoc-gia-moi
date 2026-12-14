@@ -174,6 +174,70 @@ export function checkOutcome(
     };
   }
 
+  // 5c. Thắng / Thua — 4 Kịch bản Bất đối xứng (Phase 8)
+  if (!state.calendar.endlessMode && state.asymmetricScenario) {
+    const turn = state.calendar.turn;
+    const sc = state.asymmetricScenario;
+    if (sc === 'debtCrisis') {
+      const debtRatio = state.macro.publicDebt / Math.max(1, state.macro.gdp);
+      if (turn >= 12 && (debtRatio < 1.2 || state.macro.inflation < 20)) {
+        return {
+          kind: 'victory',
+          reason: 'survival',
+          turn,
+          summary:
+            'Cứu quốc gia khỏi vực thẳm vỡ nợ công 165% GDP và lạm phát 45% trong 12 Quý đầy kịch tính!',
+        };
+      }
+    } else if (sc === 'rentierState') {
+      const coreTech = state.industrial?.coreTech ?? 0;
+      const resStock = state.resourcesClimate?.resStock ?? 0;
+      if (coreTech > 65) {
+        return {
+          kind: 'victory',
+          reason: 'greatReformer',
+          turn,
+          summary:
+            'Thoát khỏi Lời nguyền Vàng đen thành công: Công nghệ lõi vượt 65 trước khi cạn kiệt tài nguyên!',
+        };
+      }
+      if (resStock <= 0 && turn <= 24) {
+        return {
+          kind: 'gameOver',
+          reason: 'default',
+          turn,
+          summary:
+            'Trữ lượng tài nguyên cạn kiệt về 0 trong khi nền kinh tế chưa chuyển đổi được sang công nghệ lõi.',
+        };
+      }
+    } else if (sc === 'bufferState') {
+      if (turn >= 20 && state.macro.gdpGrowth > 0 && !state.security.war) {
+        return {
+          kind: 'victory',
+          reason: 'survival',
+          turn,
+          summary:
+            'Đứng vững 20 Quý giữa hai làn đạn siêu cường mà không bị xâm lược và giữ tăng trưởng GDP dương!',
+        };
+      }
+    } else if (sc === 'sinkingArchipelago') {
+      const coreTech = state.industrial?.coreTech ?? 0;
+      const treasury = state.resources.treasury;
+      if (
+        (coreTech >= 60 && treasury >= 250) ||
+        (state.core.diplomacy >= 85 && treasury >= 180)
+      ) {
+        return {
+          kind: 'victory',
+          reason: 'survival',
+          turn,
+          summary:
+            'Bảo vệ thành công dân tộc trước thảm họa nước biển dâng nhờ siêu dự án đê biển hoặc đặc khu di tản ngoại giao!',
+        };
+      }
+    }
+  }
+
   // 6. Thắng — Hoàn thành nhiệm kỳ 32 lượt
   if (!state.calendar.endlessMode && state.calendar.turn >= state.calendar.maxTurns) {
     const isGreatReformer =

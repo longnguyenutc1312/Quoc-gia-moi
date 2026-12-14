@@ -95,6 +95,22 @@
   }
 }
 
+@layer utilities {
+  .dashboard-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.35) transparent;
+  }
+  .dashboard-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+  .dashboard-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .dashboard-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.32);
+    border-radius: 9999px;
+  }
+  .dashboard-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.55);
+  }
+}
+
 @keyframes stamp-slam {
   0% {
     opacity: 0;

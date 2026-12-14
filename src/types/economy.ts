@@ -38,9 +38,30 @@ export interface MacroPolicyLevers {
   };
 }
 
+export type UnicornSector =
+  | 'semiconductor'
+  | 'aiCloud'
+  | 'biotech'
+  | 'fintech'
+  | 'cleanEnergy';
+
+export type UnicornTier = 'startup' | 'unicorn' | 'decacorn';
+
+export interface UnicornCompany {
+  id: string;
+  name: string;
+  sector: UnicornSector;
+  valuation: number; // tỷ USD
+  tier: UnicornTier;
+  satisfaction: number; // 0-100 hài lòng với chính phủ
+  rdBoostTurns?: number;
+  antitrustSplit?: boolean;
+}
+
 export interface IndustrialState {
   fdiStock: number; // tỷ
   unicorns: number; // số lượng kỳ lân (>= 0)
+  unicornCompanies?: UnicornCompany[];
   coreTech: number; // 0–100 (>= 75 kích hoạt Lá chắn Silicon)
   siliconShieldActive: boolean;
   techTransfer: 0 | 1; // ép FDI chuyển giao công nghệ

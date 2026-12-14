@@ -2,7 +2,10 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 import type {
+  DynastyTransitionMode,
   EnergyMixId,
+  ExileAllocations,
+  ExileRestorationPath,
   FactionId,
   GameState,
   GameStatus,
@@ -17,7 +20,11 @@ import type {
 } from '@/types';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
 import { appointMinister, dismissMinister } from '@/engine/cabinet/appoint';
+import { canEnterExile, enterExileMode } from '@/engine/exile/exileInit';
+import { normalizeExileAllocations } from '@/engine/exile/exileTurn';
+import { executeRestoration } from '@/engine/exile/restoration';
 import { buildLegacyRecord, saveLegacyRecord } from '@/engine/legacy/archetypes';
+import { startNextGeneration } from '@/engine/legacy/dynasty';
 import { applyToOrganization, requestImfBailout } from '@/engine/diplomacy/organizations';
 import { requestRecognition } from '@/engine/diplomacy/recognition';
 import { improveNationRelation, toggleHedging } from '@/engine/diplomacy/relations';
@@ -53,6 +60,7 @@ import { negotiateCeasefire } from '@/engine/security/war';
 import { launchAntiCorruptionCampaign, setRecruitmentModel } from '@/engine/bureaucracy';
 import { clamp, round2 } from '@/engine/core/math';
 import { executePrintMoney } from '@/engine/economy/debt';
+import { applyUnicornAction, type UnicornActionType } from '@/engine/economy/unicorns';
 import { appeaseFaction } from '@/engine/factions';
 import {
   introduceBill,
@@ -161,12 +169,21 @@ interface GameStoreState {
   setEnergyMix: (mix: EnergyMixId) => void;
   setEnergyImport: (val: number) => void;
   // Phase 7: Nội các Có Cái tôi (Cabinet AI)
+  interactUnicorn: (
+    companyId: string,
+    action: UnicornActionType,
+  ) => ActionResult & { message?: string };
   appointCabinetMinister: (ministry: MinistryId, candidateId: string) => ActionResult;
   dismissCabinetMinister: (
     ministry: MinistryId,
     mode: 'normal' | 'scapegoat',
     replacementId?: string,
   ) => ActionResult;
+  // Phase 8: Chính phủ Lưu vong & Chơi Nối tiếp (Dynasty)
+  enterExile: () => ActionResult;
+  setExileAllocation: (allocations: Partial<ExileAllocations>) => void;
+  restoreFromExile: (path: ExileRestorationPath) => ActionResult;
+  startDynasty: (mode?: DynastyTransitionMode) => ActionResult;
   loadGameState: (state: GameState) => void;
   endTurn: () => { completedYear: number | null };
   enableEndlessMode: () => void;
@@ -798,6 +815,20 @@ export const useGameStore = create<GameStoreState>()(
         });
       },
 
+      interactUnicorn: (companyId, action) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có phiên chơi.' };
+        const hydrated = ensurePhase6State(current);
+        const res = applyUnicornAction(hydrated, companyId, action);
+        if (!res.ok || !res.state) {
+          return { ok: false, error: res.error ?? 'Không thể thực hiện thao tác Kỳ lân.' };
+        }
+        set((draft) => {
+          draft.game = res.state!;
+        });
+        return { ok: true, message: res.message };
+      },
+
       setRetireAge: (age) => {
         const current = get().game;
         if (!current) return;
@@ -926,10 +957,61 @@ export const useGameStore = create<GameStoreState>()(
           draft.turnStartEconomy = captureBaseline(nextGame);
           if (nextGame.outcome) {
             draft.screen = nextGame.outcome.kind;
+          } else {
+            draft.screen = nextGame.status;
           }
         });
 
         return { completedYear };
+      },
+
+      enterExile: () => {
+        const current = get().game;
+        if (!current || !canEnterExile(current)) {
+          return { ok: false, error: 'Kết cục hiện tại không hỗ trợ thành lập Chính phủ Lưu vong.' };
+        }
+        const exileState = enterExileMode(current);
+        set((draft) => {
+          draft.game = exileState;
+          draft.screen = 'exile';
+        });
+        return { ok: true };
+      },
+
+      setExileAllocation: (patch) => {
+        set((draft) => {
+          if (!draft.game?.exile?.active) return;
+          const merged = { ...draft.game.exile.allocations, ...patch };
+          draft.game.exile.allocations = normalizeExileAllocations(
+            merged,
+            draft.game.exile.exileFund,
+          );
+        });
+      },
+
+      restoreFromExile: (path) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const res = executeRestoration(current, path);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+          draft.turnStartEconomy = captureBaseline(res.state);
+          draft.screen = 'playing';
+        });
+        return { ok: true };
+      },
+
+      startDynasty: (mode = 'peaceful') => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const nextGen = startNextGeneration(current, mode);
+        set((draft) => {
+          draft.game = nextGen;
+          draft.turnStartEconomy = captureBaseline(nextGen);
+          draft.screen = 'playing';
+        });
+        return { ok: true };
       },
 
       enableEndlessMode: () => {

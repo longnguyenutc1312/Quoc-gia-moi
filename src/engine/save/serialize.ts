@@ -15,7 +15,7 @@ const SLOT_STORAGE_KEYS: Record<SaveSlotId, string> = {
 const GameStateCoreSchema = z
   .object({
     version: z.number().int().positive(),
-    status: z.enum(['title', 'setup', 'playing', 'gameOver', 'victory']),
+    status: z.enum(['title', 'setup', 'playing', 'exile', 'gameOver', 'victory']),
     setup: z.object({
       name: z.string().min(1),
       capital: z.string().min(1),

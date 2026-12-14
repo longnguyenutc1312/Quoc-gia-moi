@@ -37,6 +37,18 @@ function writeBoolPref(key: string, val: boolean): void {
   window.localStorage.setItem(key, val ? 'true' : 'false');
 }
 
+export interface TurnSummaryHighlight {
+  label: string;
+  deltaText: string;
+  positive: boolean;
+}
+
+export interface LastTurnSummary {
+  turn: number;
+  activatedPolicies: string[];
+  highlights: TurnSummaryHighlight[];
+}
+
 interface UiStoreState {
   deskTab: DeskTab;
   mobileTab: MobileTab;
@@ -45,6 +57,7 @@ interface UiStoreState {
   reducedMotion: boolean;
   selectedRegionId: string;
   hoveredOptionEffects: Effect[] | null;
+  lastTurnSummary: LastTurnSummary | null;
   annualReportTurn: number | null;
   codexOpen: boolean;
   codexSearch: string;
@@ -62,6 +75,7 @@ interface UiStoreState {
   setReducedMotion: (reduced: boolean) => void;
   setSelectedRegionId: (id: string) => void;
   setHoveredOptionEffects: (effects: Effect[] | null) => void;
+  setLastTurnSummary: (summary: LastTurnSummary | null) => void;
   openAnnualReport: (turn: number) => void;
   closeAnnualReport: () => void;
   openCodex: (search?: string) => void;
@@ -85,6 +99,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   reducedMotion: readBoolPref(REDUCED_MOTION_KEY, false),
   selectedRegionId: 'capitalRegion',
   hoveredOptionEffects: null,
+  lastTurnSummary: null,
   annualReportTurn: null,
   codexOpen: false,
   codexSearch: '',
@@ -124,6 +139,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   },
   setSelectedRegionId: (selectedRegionId) => set({ selectedRegionId }),
   setHoveredOptionEffects: (hoveredOptionEffects) => set({ hoveredOptionEffects }),
+  setLastTurnSummary: (lastTurnSummary) => set({ lastTurnSummary }),
   openAnnualReport: (annualReportTurn) => set({ annualReportTurn }),
   closeAnnualReport: () => set({ annualReportTurn: null }),
   openCodex: (search = '') => set({ codexOpen: true, codexSearch: search }),

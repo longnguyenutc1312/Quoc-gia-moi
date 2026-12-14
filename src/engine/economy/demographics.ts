@@ -3,6 +3,7 @@ import { BALANCE } from '@/data/balance';
 import { clamp, round1, round2 } from '@/engine/core/math';
 import { refreshCoreStats } from '@/engine/stats/coreStats';
 import { classifyDemographicStage, ensurePhase6State } from './phase6Defaults';
+import { computeUnicornMacroImpact, ensureUnicornCompanies } from './unicorns';
 
 export interface DemographicsTickResult {
   state: GameState;
@@ -53,10 +54,11 @@ export function tickDemographics(state: GameState): DemographicsTickResult {
   const deathRate = Math.max(0.01, 0.04 - 0.5 * (gHealth / gdpQ));
   const deaths = demo.elderly * deathRate;
 
-  // 3. Di cư quốc tế & Chảy máu chất xám
+  // 3. Di cư quốc tế & Chảy máu chất xám (Kỳ lân & Lá chắn Silicon giữ chân nhân tài)
   const rol = next.core.ruleOfLaw / 100;
   const pi = next.macro.inflation / 100;
-  const brainDrainMult = ind.siliconShieldActive ? 0.5 : 1.0;
+  const unicornImpact = computeUnicornMacroImpact(ensureUnicornCompanies(ind));
+  const brainDrainMult = (ind.siliconShieldActive ? 0.5 : 1.0) * unicornImpact.brainDrainMult;
 
   const netMigration = round2(
     demo.working *

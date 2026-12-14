@@ -31,6 +31,10 @@ function buildSetupForStrategy(index: number, seed: number): NationSetup {
     { ...NATION_PRESETS[3].setup, scenario: 'velvetDivorce', seed },
     { ...NATION_PRESETS[3].setup, scenario: 'ashesOfIndependence', seed },
     { ...NATION_PRESETS[3].setup, scenario: 'namelessIsland', seed },
+    { ...NATION_PRESETS[0].setup, asymmetricScenario: 'debtCrisis', multipolarEnabled: true, seed },
+    { ...NATION_PRESETS[1].setup, asymmetricScenario: 'rentierState', multipolarEnabled: true, seed },
+    { ...NATION_PRESETS[0].setup, asymmetricScenario: 'bufferState', multipolarEnabled: true, seed },
+    { ...NATION_PRESETS[0].setup, asymmetricScenario: 'sinkingArchipelago', multipolarEnabled: true, seed },
   ];
   return scenariosPool[index % scenariosPool.length];
 }

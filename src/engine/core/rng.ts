@@ -3,6 +3,16 @@ export interface RngResult<T> {
   nextState: number;
 }
 
+/** Tạo hàm PRNG có trạng thái riêng, xác định hoàn toàn theo seed ban đầu. */
+export function createRng(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    const result = mulberry32(state);
+    state = result.nextState;
+    return result.value;
+  };
+}
+
 /**
  * Bộ sinh số giả ngẫu nhiên xác định Mulberry32.
  * Nhận seed/state nguyên 32-bit và trả về số thực [0, 1) cùng state kế tiếp.

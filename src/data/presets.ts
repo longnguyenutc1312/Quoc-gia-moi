@@ -7,7 +7,7 @@ export const NATION_PRESETS: NationPreset[] = [
     tagline: 'Liên bang • Tổng thống • FPTP • Tòa độc lập',
     difficultyLabel: 'Cân bằng',
     description:
-      'Mô hình cộng hòa liên bang thu hút FDI mạnh nhờ Tòa án Hiến pháp độc lập và Thông luật, nhưng phải đối mặt với nguy cơ bế tắc Quốc hội.',
+      'Liên bang thu hút FDI mạnh nhờ Tòa án Hiến pháp độc lập và Thông luật, nhưng có nguy cơ bế tắc Quốc hội.',
     setup: {
       name: 'Liên bang Tân Hải',
       capital: 'Khải Minh',
@@ -32,7 +32,7 @@ export const NATION_PRESETS: NationPreset[] = [
     tagline: 'Phi tập trung • Quân chủ Lập hiến • PR • Tiền kiểm',
     difficultyLabel: 'Ổn định cao',
     description:
-      'Quân chủ lập hiến ổn định với bầu cử Đại diện Tỷ lệ và Hội đồng Bảo hiến tiền kiểm; dễ thông qua cải cách nếu giữ được liên minh đa số.',
+      'Quân chủ lập hiến ổn định với bầu cử Đại diện Tỷ lệ và Hội đồng Bảo hiến tiền kiểm; dễ cải cách nếu giữ liên minh đa số.',
     setup: {
       name: 'Vương quốc Lam Châu',
       capital: 'Hoàng Thành',
@@ -57,7 +57,7 @@ export const NATION_PRESETS: NationPreset[] = [
     tagline: 'Đơn nhất • Quân sự • Không bầu cử • Tư pháp lệ thuộc',
     difficultyLabel: 'Quyền lực tập trung',
     description:
-      'Ban hành quyết sách tức thì không qua nghị trường, nhưng phải liên tục kiềm chế nguy cơ đảo chính quân sự, tham nhũng và áp lực cấm vận.',
+      'Ban hành quyết sách tức thì không qua nghị trường, nhưng phải kiềm chế đảo chính quân sự, tham nhũng và áp lực cấm vận.',
     setup: {
       name: 'Cộng hòa Thiết Đỉnh',
       capital: 'Trấn Quốc',
@@ -82,7 +82,7 @@ export const NATION_PRESETS: NationPreset[] = [
     tagline: 'Newborn State • Đại nghị • MMP • Tòa độc lập',
     difficultyLabel: 'Thử thách sinh tồn',
     description:
-      'Tách ra từ Cộng hòa Liên hiệp Austrava trong hòa bình; bắt đầu ở bậc De facto để đàm phán kế thừa nợ công và vận động gia nhập Liên Hợp Quốc.',
+      'Tách ra từ Cộng hòa Liên hiệp Austrava trong hòa bình; bắt đầu De facto để đàm phán nợ công và gia nhập Liên Hợp Quốc.',
     setup: {
       name: 'Cộng hòa Đông Ánh',
       capital: 'Tân Lập',

@@ -6,6 +6,7 @@ import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
 import { usePreviewImpact } from '@/hooks/usePreviewImpact';
 import { canPrintMoney } from '@/engine/economy/debt';
+import { getMinistryEfficiency } from '@/engine/cabinet/efficiency';
 import { computeDerivedModifiers } from '@/engine/modifiers';
 import { formatBillion } from '@/lib/format';
 import { playStampSound } from '@/lib/sound';
@@ -65,6 +66,9 @@ export function TaxPanel() {
   const derived = computeDerivedModifiers(game.setup);
   const printCheck = canPrintMoney(game, derived);
   const { taxResult, totalRevenue } = budgetSummary;
+  const financeEff = getMinistryEfficiency(game, 'finance');
+  const baseTaxTotal = taxResult.totalRevenue;
+  const financeAdjustment = Math.round((totalRevenue - baseTaxTotal) * 10) / 10;
 
   const handlePrintMoney = () => {
     const res = printMoney();
@@ -94,6 +98,32 @@ export function TaxPanel() {
       </CardHeader>
 
       <CardContent className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border bg-muted/35 px-3 py-2 text-[11px]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground">
+            <span>
+              Thu 4 loại thuế (gốc):{' '}
+              <strong className="text-foreground">{formatBillion(baseTaxTotal)}</strong>
+            </span>
+            <span>+</span>
+            <span>
+              Hiệu suất Bộ Tài chính (×{financeEff.toFixed(2).replace('.', ',')}):{' '}
+              <strong
+                className={
+                  financeAdjustment >= 0
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-rose-600 dark:text-rose-400'
+                }
+              >
+                {financeAdjustment >= 0 ? '+' : ''}
+                {formatBillion(financeAdjustment)}
+              </strong>
+            </span>
+          </div>
+          <div className="font-semibold">
+            = Tổng thu dự kiến: <span className="text-primary">{formatBillion(totalRevenue)}/Quý</span>
+          </div>
+        </div>
+
         {taxResult.capitalFlight && (
           <div className="flex items-start gap-2 rounded-md border border-rose-500/40 bg-rose-500/10 p-2.5 text-xs text-rose-700 dark:text-rose-300">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
@@ -145,7 +175,16 @@ export function TaxPanel() {
                   step={1}
                   aria-label={item.label}
                   onValueChange={([v]) => setTaxRate(item.key, v / 100)}
+                  onValueCommit={([v]) => {
+                    toast.info(
+                      `${item.label}: ${v}% (dự kiến thu ${formatBillion(rev)}/Quý — áp dụng khi Kết thúc Quý).`,
+                    );
+                  }}
                 />
+
+                <p className="text-[10px] leading-snug text-muted-foreground">
+                  Kéo tăng (+): {item.key === 'corporate' ? 'tăng thu ngân sách nhưng giảm đầu tư; vượt 40% dễ chảy máu vốn' : item.key === 'income' ? 'tăng thu trực tiếp nhưng giảm thu nhập khả dụng và tiêu dùng' : item.key === 'vat' ? 'tăng nguồn thu ổn định nhưng làm tăng gánh nặng hộ thu nhập thấp và lạm phát' : 'tăng thu từ tài sản nhưng tăng động cơ né thuế, rút vốn'} • Kéo giảm (-): {item.key === 'corporate' ? 'kích thích đầu tư nhưng hụt thu' : item.key === 'income' ? 'tăng thu nhập khả dụng và tiêu dùng nhưng hụt thu' : item.key === 'vat' ? 'giảm áp lực giá và gánh nặng hộ gia đình nhưng hụt thu' : 'giảm né thuế, khuyến khích giữ vốn nhưng hụt thu'}
+                </p>
 
                 <div className="flex items-center justify-between text-[11px] text-muted-foreground">
                   <span>Thu dự kiến:</span>

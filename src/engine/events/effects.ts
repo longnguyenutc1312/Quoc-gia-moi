@@ -2,6 +2,11 @@ import type { Effect, GameState, StatPath } from '@/types';
 import { BALANCE } from '@/data/balance';
 import { clamp, round1, round2 } from '@/engine/core/math';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
+import {
+  createUnicornCompany,
+  ensureUnicornCompanies,
+  syncUnicornCount,
+} from '@/engine/economy/unicorns';
 import { refreshCoreStats } from '@/engine/stats/coreStats';
 
 export interface EffectContext {
@@ -116,9 +121,23 @@ export function applyStatDelta(state: GameState, path: StatPath, delta: number):
     }
     case 'industrial.unicorns': {
       const p6 = ensurePhase6State(next);
+      const companies = ensureUnicornCompanies(p6.industrial!);
+      const intDelta = Math.round(delta);
+      if (intDelta > 0) {
+        for (let i = 0; i < intDelta; i++) {
+          companies.push(
+            createUnicornCompany(companies.length + next.calendar.turn + i, 1.5, `_ev${next.calendar.turn}_${i}`),
+          );
+        }
+      } else if (intDelta < 0) {
+        for (let i = 0; i < Math.abs(intDelta) && companies.length > 0; i++) {
+          companies.pop();
+        }
+      }
       next.industrial = {
         ...p6.industrial!,
-        unicorns: Math.max(0, Math.round(p6.industrial!.unicorns + delta)),
+        unicornCompanies: companies,
+        unicorns: syncUnicornCount(companies),
       };
       break;
     }
@@ -189,6 +208,38 @@ export function applyStatDelta(state: GameState, path: StatPath, delta: number):
         ...p6.resourcesClimate!,
         energySupply: round1(Math.max(10, p6.resourcesClimate!.energySupply + delta)),
       };
+      break;
+    }
+    case 'exile.exileFund': {
+      if (next.exile) {
+        next.exile.exileFund = round1(Math.max(0, next.exile.exileFund + delta));
+      }
+      break;
+    }
+    case 'exile.legitimacy': {
+      if (next.exile) {
+        next.exile.legitimacy = round1(clamp(next.exile.legitimacy + delta, 0, 100));
+      }
+      break;
+    }
+    case 'exile.network': {
+      if (next.exile) {
+        next.exile.network = round1(clamp(next.exile.network + delta, 0, 100));
+      }
+      break;
+    }
+    case 'exile.enemyInstability': {
+      if (next.exile) {
+        next.exile.enemyInstability = round1(clamp(next.exile.enemyInstability + delta, 0, 100));
+      }
+      break;
+    }
+    case 'globalOrder.globalTension': {
+      if (next.globalOrder) {
+        next.globalOrder.globalTension = round1(
+          clamp(next.globalOrder.globalTension + delta, 0, 100),
+        );
+      }
       break;
     }
   }
@@ -351,6 +402,26 @@ export function applyEffect(
         turn: next.calendar.turn,
         summary: 'Chính phủ sụp đổ do khủng hoảng không thể kiểm soát.',
       };
+      return next;
+    }
+
+    case 'setWorldOrder': {
+      const next = structuredClone(state);
+      if (!next.globalOrder) {
+        next.globalOrder = {
+          enabled: true,
+          worldOrder: effect.worldOrder,
+          globalTension: 35,
+          nextShiftInTurns: 12,
+        };
+      } else {
+        next.globalOrder.worldOrder = effect.worldOrder;
+      }
+      if (effect.tensionDelta !== undefined) {
+        next.globalOrder.globalTension = round1(
+          clamp(next.globalOrder.globalTension + effect.tensionDelta, 0, 100),
+        );
+      }
       return next;
     }
   }

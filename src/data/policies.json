@@ -5,7 +5,7 @@
     "branch": 1,
     "tier": 1,
     "name": "Đặc khu Kinh tế & Ưu đãi Đầu tư",
-    "description": "Thành lập đặc khu ưu đãi thuế cho doanh nghiệp công nghệ và xuất khẩu, thu hút [[unclos_1982|vốn FDI]] nhưng giảm nhẹ thu ngân sách ngắn hạn.",
+    "description": "Thành lập đặc khu ưu đãi thuế cho doanh nghiệp công nghệ và xuất khẩu, thu hút [[von_fdi|vốn FDI]] nhưng giảm nhẹ thu ngân sách ngắn hạn.",
     "pcCost": 6,
     "budgetCost": 8,
     "upkeep": 1.0,
@@ -13,16 +13,36 @@
     "sensitive": false,
     "constitutional": false,
     "requires": [],
-    "excludes": ["fin_b2_t1", "fin_b2_t2", "fin_b2_t3"],
+    "excludes": [
+      "fin_b2_t1",
+      "fin_b2_t2",
+      "fin_b2_t3"
+    ],
     "minFunding": 80,
     "effects": [
-      { "kind": "popGroup", "id": "foreigners", "satisfaction": 8, "sizePct": 10 },
-      { "kind": "stat", "path": "macro.investmentSafety", "delta": 6 }
+      {
+        "kind": "popGroup",
+        "id": "foreigners",
+        "satisfaction": 8,
+        "sizePct": 10
+      },
+      {
+        "kind": "stat",
+        "path": "macro.investmentSafety",
+        "delta": 6
+      }
     ],
     "ongoing": [
-      { "kind": "gdpGrowth", "delta": 0.4 }
+      {
+        "kind": "gdpGrowth",
+        "delta": 0.4
+      }
     ],
-    "factionReactions": { "oligarchs": 10, "international": 6, "labor": -4 }
+    "factionReactions": {
+      "oligarchs": 10,
+      "international": 6,
+      "labor": -4
+    }
   },
   {
     "id": "fin_b1_t2",
@@ -37,18 +57,44 @@
     "baseLag": 2,
     "sensitive": false,
     "constitutional": false,
-    "requires": ["fin_b1_t1"],
-    "excludes": ["fin_b2_t1", "fin_b2_t2", "fin_b2_t3"],
+    "requires": [
+      "fin_b1_t1"
+    ],
+    "excludes": [
+      "fin_b2_t1",
+      "fin_b2_t2",
+      "fin_b2_t3"
+    ],
     "minFunding": 100,
     "effects": [
-      { "kind": "stat", "path": "core.diplomacy", "delta": 5 },
-      { "kind": "stat", "path": "macro.investmentSafety", "delta": 8 },
-      { "kind": "stat", "path": "macro.inflation", "delta": -1.2 }
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": 5
+      },
+      {
+        "kind": "stat",
+        "path": "macro.investmentSafety",
+        "delta": 8
+      },
+      {
+        "kind": "stat",
+        "path": "macro.inflation",
+        "delta": -1.2
+      }
     ],
     "ongoing": [
-      { "kind": "stat", "path": "macro.inflation", "delta": -0.3 }
+      {
+        "kind": "stat",
+        "path": "macro.inflation",
+        "delta": -0.3
+      }
     ],
-    "factionReactions": { "international": 10, "middleClass": 6, "oligarchs": 5 }
+    "factionReactions": {
+      "international": 10,
+      "middleClass": 6,
+      "oligarchs": 5
+    }
   },
   {
     "id": "fin_b1_t3",
@@ -63,19 +109,51 @@
     "baseLag": 3,
     "sensitive": false,
     "constitutional": false,
-    "requires": ["fin_b1_t2"],
-    "excludes": ["fin_b2_t1", "fin_b2_t2", "fin_b2_t3", "jus_b2_t1", "jus_b2_t2", "jus_b2_t3"],
+    "requires": [
+      "fin_b1_t2"
+    ],
+    "excludes": [
+      "fin_b2_t1",
+      "fin_b2_t2",
+      "fin_b2_t3",
+      "jus_b2_t1",
+      "jus_b2_t2",
+      "jus_b2_t3"
+    ],
     "minFunding": 115,
     "effects": [
-      { "kind": "stat", "path": "core.diplomacy", "delta": 8 },
-      { "kind": "stat", "path": "macro.investmentSafety", "delta": 12 },
-      { "kind": "popGroup", "id": "foreigners", "satisfaction": 10, "sizePct": 15 }
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": 8
+      },
+      {
+        "kind": "stat",
+        "path": "macro.investmentSafety",
+        "delta": 12
+      },
+      {
+        "kind": "popGroup",
+        "id": "foreigners",
+        "satisfaction": 10,
+        "sizePct": 15
+      }
     ],
     "ongoing": [
-      { "kind": "gdpGrowth", "delta": 0.7 },
-      { "kind": "treasury", "pctAnnualRevenue": 0.04 }
+      {
+        "kind": "gdpGrowth",
+        "delta": 0.7
+      },
+      {
+        "kind": "treasury",
+        "pctAnnualRevenue": 0.04
+      }
     ],
-    "factionReactions": { "oligarchs": 12, "international": 12, "middleClass": 4 }
+    "factionReactions": {
+      "oligarchs": 12,
+      "international": 12,
+      "middleClass": 4
+    }
   },
   {
     "id": "fin_b2_t1",
@@ -91,16 +169,36 @@
     "sensitive": false,
     "constitutional": false,
     "requires": [],
-    "excludes": ["fin_b1_t1", "fin_b1_t2", "fin_b1_t3"],
+    "excludes": [
+      "fin_b1_t1",
+      "fin_b1_t2",
+      "fin_b1_t3"
+    ],
     "minFunding": 80,
     "effects": [
-      { "kind": "popGroup", "id": "citizens", "satisfaction": 6 },
-      { "kind": "stat", "path": "core.diplomacy", "delta": -4 }
+      {
+        "kind": "popGroup",
+        "id": "citizens",
+        "satisfaction": 6
+      },
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": -4
+      }
     ],
     "ongoing": [
-      { "kind": "stat", "path": "macro.nationalSpirit", "delta": 0.4 }
+      {
+        "kind": "stat",
+        "path": "macro.nationalSpirit",
+        "delta": 0.4
+      }
     ],
-    "factionReactions": { "labor": 8, "international": -6, "oligarchs": -3 }
+    "factionReactions": {
+      "labor": 8,
+      "international": -6,
+      "oligarchs": -3
+    }
   },
   {
     "id": "fin_b2_t2",
@@ -115,18 +213,43 @@
     "baseLag": 3,
     "sensitive": true,
     "constitutional": false,
-    "requires": ["fin_b2_t1"],
-    "excludes": ["fin_b1_t1", "fin_b1_t2", "fin_b1_t3"],
+    "requires": [
+      "fin_b2_t1"
+    ],
+    "excludes": [
+      "fin_b1_t1",
+      "fin_b1_t2",
+      "fin_b1_t3"
+    ],
     "minFunding": 100,
     "effects": [
-      { "kind": "stat", "path": "macro.corruption", "delta": 5 },
-      { "kind": "stat", "path": "macro.investmentSafety", "delta": -8 }
+      {
+        "kind": "stat",
+        "path": "macro.corruption",
+        "delta": 5
+      },
+      {
+        "kind": "stat",
+        "path": "macro.investmentSafety",
+        "delta": -8
+      }
     ],
     "ongoing": [
-      { "kind": "treasury", "pctAnnualRevenue": 0.05 },
-      { "kind": "stat", "path": "macro.corruption", "delta": 0.4 }
+      {
+        "kind": "treasury",
+        "pctAnnualRevenue": 0.05
+      },
+      {
+        "kind": "stat",
+        "path": "macro.corruption",
+        "delta": 0.4
+      }
     ],
-    "factionReactions": { "bureaucracy": 8, "labor": 6, "oligarchs": -12 }
+    "factionReactions": {
+      "bureaucracy": 8,
+      "labor": 6,
+      "oligarchs": -12
+    }
   },
   {
     "id": "fin_b2_t3",
@@ -141,18 +264,38 @@
     "baseLag": 3,
     "sensitive": true,
     "constitutional": false,
-    "requires": ["fin_b2_t2"],
-    "excludes": ["fin_b1_t1", "fin_b1_t2", "fin_b1_t3"],
+    "requires": [
+      "fin_b2_t2"
+    ],
+    "excludes": [
+      "fin_b1_t1",
+      "fin_b1_t2",
+      "fin_b1_t3"
+    ],
     "minFunding": 115,
     "newbornOnly": true,
     "effects": [
-      { "kind": "stat", "path": "macro.inflation", "delta": -1.5 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 }
+      {
+        "kind": "stat",
+        "path": "macro.inflation",
+        "delta": -1.5
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": -4
+      }
     ],
     "ongoing": [
-      { "kind": "treasury", "pctAnnualRevenue": 0.04 }
+      {
+        "kind": "treasury",
+        "pctAnnualRevenue": 0.04
+      }
     ],
-    "factionReactions": { "oligarchs": 6, "international": -8 }
+    "factionReactions": {
+      "oligarchs": 6,
+      "international": -8
+    }
   },
   {
     "id": "int_b1_t1",
@@ -168,15 +311,34 @@
     "sensitive": false,
     "constitutional": false,
     "requires": [],
-    "excludes": ["int_b2_t1", "int_b2_t2", "int_b2_t3"],
+    "excludes": [
+      "int_b2_t1",
+      "int_b2_t2",
+      "int_b2_t3"
+    ],
     "minFunding": 80,
     "effects": [
-      { "kind": "popGroup", "id": "stateless", "satisfaction": 18 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": 5 },
-      { "kind": "stat", "path": "core.diplomacy", "delta": 5 }
+      {
+        "kind": "popGroup",
+        "id": "stateless",
+        "satisfaction": 18
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": 5
+      },
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": 5
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "international": 10, "middleClass": -3 }
+    "factionReactions": {
+      "international": 10,
+      "middleClass": -3
+    }
   },
   {
     "id": "int_b1_t2",
@@ -191,18 +353,44 @@
     "baseLag": 3,
     "sensitive": false,
     "constitutional": false,
-    "requires": ["int_b1_t1"],
-    "excludes": ["int_b2_t1", "int_b2_t2", "int_b2_t3"],
+    "requires": [
+      "int_b1_t1"
+    ],
+    "excludes": [
+      "int_b2_t1",
+      "int_b2_t2",
+      "int_b2_t3"
+    ],
     "minFunding": 100,
     "effects": [
-      { "kind": "popGroup", "id": "citizens", "satisfaction": 12 },
-      { "kind": "stat", "path": "macro.stability", "delta": 6 }
+      {
+        "kind": "popGroup",
+        "id": "citizens",
+        "satisfaction": 12
+      },
+      {
+        "kind": "stat",
+        "path": "macro.stability",
+        "delta": 6
+      }
     ],
     "ongoing": [
-      { "kind": "popGroup", "id": "citizens", "satisfaction": 0.8 },
-      { "kind": "stat", "path": "macro.approval", "delta": 0.6 }
+      {
+        "kind": "popGroup",
+        "id": "citizens",
+        "satisfaction": 0.8
+      },
+      {
+        "kind": "stat",
+        "path": "macro.approval",
+        "delta": 0.6
+      }
     ],
-    "factionReactions": { "labor": 14, "middleClass": 8, "oligarchs": -6 }
+    "factionReactions": {
+      "labor": 14,
+      "middleClass": 8,
+      "oligarchs": -6
+    }
   },
   {
     "id": "int_b1_t3",
@@ -217,17 +405,39 @@
     "baseLag": 3,
     "sensitive": false,
     "constitutional": false,
-    "requires": ["int_b1_t2"],
-    "excludes": ["int_b2_t1", "int_b2_t2", "int_b2_t3"],
+    "requires": [
+      "int_b1_t2"
+    ],
+    "excludes": [
+      "int_b2_t1",
+      "int_b2_t2",
+      "int_b2_t3"
+    ],
     "minFunding": 115,
     "effects": [
-      { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 14 },
-      { "kind": "stat", "path": "macro.corruption", "delta": -8 }
+      {
+        "kind": "stat",
+        "path": "bureaucracy.efficiency",
+        "delta": 14
+      },
+      {
+        "kind": "stat",
+        "path": "macro.corruption",
+        "delta": -8
+      }
     ],
     "ongoing": [
-      { "kind": "stat", "path": "macro.corruption", "delta": -0.4 }
+      {
+        "kind": "stat",
+        "path": "macro.corruption",
+        "delta": -0.4
+      }
     ],
-    "factionReactions": { "middleClass": 12, "oligarchs": 6, "bureaucracy": -8 }
+    "factionReactions": {
+      "middleClass": 12,
+      "oligarchs": 6,
+      "bureaucracy": -8
+    }
   },
   {
     "id": "int_b2_t1",
@@ -243,15 +453,34 @@
     "sensitive": true,
     "constitutional": false,
     "requires": [],
-    "excludes": ["int_b1_t1", "int_b1_t2", "int_b1_t3"],
+    "excludes": [
+      "int_b1_t1",
+      "int_b1_t2",
+      "int_b1_t3"
+    ],
     "minFunding": 80,
     "effects": [
-      { "kind": "popGroup", "id": "citizens", "satisfaction": 6 },
-      { "kind": "popGroup", "id": "stateless", "satisfaction": -12 },
-      { "kind": "stat", "path": "core.diplomacy", "delta": -4 }
+      {
+        "kind": "popGroup",
+        "id": "citizens",
+        "satisfaction": 6
+      },
+      {
+        "kind": "popGroup",
+        "id": "stateless",
+        "satisfaction": -12
+      },
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": -4
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "international": -8, "military": 4 }
+    "factionReactions": {
+      "international": -8,
+      "military": 4
+    }
   },
   {
     "id": "int_b2_t2",
@@ -266,18 +495,44 @@
     "baseLag": 2,
     "sensitive": true,
     "constitutional": false,
-    "requires": ["int_b2_t1"],
-    "excludes": ["int_b1_t1", "int_b1_t2", "int_b1_t3"],
+    "requires": [
+      "int_b2_t1"
+    ],
+    "excludes": [
+      "int_b1_t1",
+      "int_b1_t2",
+      "int_b1_t3"
+    ],
     "minFunding": 100,
     "effects": [
-      { "kind": "stat", "path": "media.trust", "delta": -10 },
-      { "kind": "stat", "path": "resources.intelAccuracy", "delta": -10 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -6 }
+      {
+        "kind": "stat",
+        "path": "media.trust",
+        "delta": -10
+      },
+      {
+        "kind": "stat",
+        "path": "resources.intelAccuracy",
+        "delta": -10
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": -6
+      }
     ],
     "ongoing": [
-      { "kind": "stat", "path": "hidden.undergroundPressure", "delta": 1.5 }
+      {
+        "kind": "stat",
+        "path": "hidden.undergroundPressure",
+        "delta": 1.5
+      }
     ],
-    "factionReactions": { "middleClass": -8, "international": -10, "bureaucracy": 5 }
+    "factionReactions": {
+      "middleClass": -8,
+      "international": -10,
+      "bureaucracy": 5
+    }
   },
   {
     "id": "int_b2_t3",
@@ -292,17 +547,39 @@
     "baseLag": 3,
     "sensitive": true,
     "constitutional": false,
-    "requires": ["int_b2_t2"],
-    "excludes": ["int_b1_t1", "int_b1_t2", "int_b1_t3"],
+    "requires": [
+      "int_b2_t2"
+    ],
+    "excludes": [
+      "int_b1_t1",
+      "int_b1_t2",
+      "int_b1_t3"
+    ],
     "minFunding": 115,
     "effects": [
-      { "kind": "stat", "path": "macro.stability", "delta": 8 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -8 }
+      {
+        "kind": "stat",
+        "path": "macro.stability",
+        "delta": 8
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": -8
+      }
     ],
     "ongoing": [
-      { "kind": "stat", "path": "hidden.undergroundPressure", "delta": 2.0 }
+      {
+        "kind": "stat",
+        "path": "hidden.undergroundPressure",
+        "delta": 2.0
+      }
     ],
-    "factionReactions": { "labor": -10, "international": -10, "military": 6 }
+    "factionReactions": {
+      "labor": -10,
+      "international": -10,
+      "military": 6
+    }
   },
   {
     "id": "def_b1_t1",
@@ -318,16 +595,34 @@
     "sensitive": false,
     "constitutional": false,
     "requires": [],
-    "excludes": ["def_b2_t1", "def_b2_t2", "def_b2_t3"],
+    "excludes": [
+      "def_b2_t1",
+      "def_b2_t2",
+      "def_b2_t3"
+    ],
     "minFunding": 80,
     "effects": [
-      { "kind": "stat", "path": "territory.waters", "delta": 10 },
-      { "kind": "stat", "path": "security.military.combatPower", "delta": 6 }
+      {
+        "kind": "stat",
+        "path": "territory.waters",
+        "delta": 10
+      },
+      {
+        "kind": "stat",
+        "path": "security.military.combatPower",
+        "delta": 6
+      }
     ],
     "ongoing": [
-      { "kind": "treasury", "pctAnnualRevenue": 0.02 }
+      {
+        "kind": "treasury",
+        "pctAnnualRevenue": 0.02
+      }
     ],
-    "factionReactions": { "military": 8, "international": 3 }
+    "factionReactions": {
+      "military": 8,
+      "international": 3
+    }
   },
   {
     "id": "def_b1_t2",
@@ -342,15 +637,32 @@
     "baseLag": 3,
     "sensitive": false,
     "constitutional": false,
-    "requires": ["def_b1_t1"],
-    "excludes": ["def_b2_t1", "def_b2_t2", "def_b2_t3"],
+    "requires": [
+      "def_b1_t1"
+    ],
+    "excludes": [
+      "def_b2_t1",
+      "def_b2_t2",
+      "def_b2_t3"
+    ],
     "minFunding": 100,
     "effects": [
-      { "kind": "stat", "path": "territory.airspace", "delta": 10 },
-      { "kind": "stat", "path": "security.military.combatPower", "delta": 8 }
+      {
+        "kind": "stat",
+        "path": "territory.airspace",
+        "delta": 10
+      },
+      {
+        "kind": "stat",
+        "path": "security.military.combatPower",
+        "delta": 8
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "military": 10, "oligarchs": 4 }
+    "factionReactions": {
+      "military": 10,
+      "oligarchs": 4
+    }
   },
   {
     "id": "def_b1_t3",
@@ -365,16 +677,38 @@
     "baseLag": 4,
     "sensitive": false,
     "constitutional": false,
-    "requires": ["def_b1_t2"],
-    "excludes": ["def_b2_t1", "def_b2_t2", "def_b2_t3"],
+    "requires": [
+      "def_b1_t2"
+    ],
+    "excludes": [
+      "def_b2_t1",
+      "def_b2_t2",
+      "def_b2_t3"
+    ],
     "minFunding": 115,
     "effects": [
-      { "kind": "stat", "path": "security.military.combatPower", "delta": 20 },
-      { "kind": "stat", "path": "security.military.loyalty", "delta": 12 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": 6 }
+      {
+        "kind": "stat",
+        "path": "security.military.combatPower",
+        "delta": 20
+      },
+      {
+        "kind": "stat",
+        "path": "security.military.loyalty",
+        "delta": 12
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": 6
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "military": 12, "international": 8, "middleClass": 6 }
+    "factionReactions": {
+      "military": 12,
+      "international": 8,
+      "middleClass": 6
+    }
   },
   {
     "id": "def_b2_t1",
@@ -390,14 +724,29 @@
     "sensitive": true,
     "constitutional": false,
     "requires": [],
-    "excludes": ["def_b1_t1", "def_b1_t2", "def_b1_t3"],
+    "excludes": [
+      "def_b1_t1",
+      "def_b1_t2",
+      "def_b1_t3"
+    ],
     "minFunding": 80,
     "effects": [
-      { "kind": "stat", "path": "security.military.combatPower", "delta": -10 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 }
+      {
+        "kind": "stat",
+        "path": "security.military.combatPower",
+        "delta": -10
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": -4
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "military": -6, "bureaucracy": 4 }
+    "factionReactions": {
+      "military": -6,
+      "bureaucracy": 4
+    }
   },
   {
     "id": "def_b2_t2",
@@ -412,17 +761,38 @@
     "baseLag": 2,
     "sensitive": true,
     "constitutional": false,
-    "requires": ["def_b2_t1"],
-    "excludes": ["def_b1_t1", "def_b1_t2", "def_b1_t3"],
+    "requires": [
+      "def_b2_t1"
+    ],
+    "excludes": [
+      "def_b1_t1",
+      "def_b1_t2",
+      "def_b1_t3"
+    ],
     "minFunding": 100,
     "effects": [
-      { "kind": "stat", "path": "territory.land", "delta": 6 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -8 }
+      {
+        "kind": "stat",
+        "path": "territory.land",
+        "delta": 6
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": -8
+      }
     ],
     "ongoing": [
-      { "kind": "stat", "path": "hidden.undergroundPressure", "delta": 2.0 }
+      {
+        "kind": "stat",
+        "path": "hidden.undergroundPressure",
+        "delta": 2.0
+      }
     ],
-    "factionReactions": { "middleClass": -10, "international": -8 }
+    "factionReactions": {
+      "middleClass": -10,
+      "international": -8
+    }
   },
   {
     "id": "def_b2_t3",
@@ -437,18 +807,44 @@
     "baseLag": 2,
     "sensitive": true,
     "constitutional": true,
-    "requires": ["def_b2_t2"],
-    "excludes": ["def_b1_t1", "def_b1_t2", "def_b1_t3"],
+    "requires": [
+      "def_b2_t2"
+    ],
+    "excludes": [
+      "def_b1_t1",
+      "def_b1_t2",
+      "def_b1_t3"
+    ],
     "minFunding": 115,
     "effects": [
-      { "kind": "stat", "path": "territory.land", "delta": 12 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -18 },
-      { "kind": "stat", "path": "core.diplomacy", "delta": -12 }
+      {
+        "kind": "stat",
+        "path": "territory.land",
+        "delta": 12
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": -18
+      },
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": -12
+      }
     ],
     "ongoing": [
-      { "kind": "stat", "path": "hidden.undergroundPressure", "delta": 3.0 }
+      {
+        "kind": "stat",
+        "path": "hidden.undergroundPressure",
+        "delta": 3.0
+      }
     ],
-    "factionReactions": { "military": 10, "middleClass": -14, "international": -16 }
+    "factionReactions": {
+      "military": 10,
+      "middleClass": -14,
+      "international": -16
+    }
   },
   {
     "id": "jus_b1_t1",
@@ -464,16 +860,35 @@
     "sensitive": false,
     "constitutional": false,
     "requires": [],
-    "excludes": ["jus_b2_t1", "jus_b2_t2", "jus_b2_t3"],
+    "excludes": [
+      "jus_b2_t1",
+      "jus_b2_t2",
+      "jus_b2_t3"
+    ],
     "minFunding": 80,
     "effects": [
-      { "kind": "stat", "path": "macro.corruption", "delta": -6 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": 5 }
+      {
+        "kind": "stat",
+        "path": "macro.corruption",
+        "delta": -6
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": 5
+      }
     ],
     "ongoing": [
-      { "kind": "stat", "path": "macro.corruption", "delta": -0.3 }
+      {
+        "kind": "stat",
+        "path": "macro.corruption",
+        "delta": -0.3
+      }
     ],
-    "factionReactions": { "middleClass": 8, "bureaucracy": -10 }
+    "factionReactions": {
+      "middleClass": 8,
+      "bureaucracy": -10
+    }
   },
   {
     "id": "jus_b1_t2",
@@ -481,23 +896,45 @@
     "branch": 1,
     "tier": 2,
     "name": "Củng cố Tòa án Hiến pháp Độc lập",
-    "description": "Đảm bảo quyền tài phán độc lập cho [[toa_an_hien_phap|Tòa án Hiến pháp]], thúc đẩy mạnh FDI và Pháp quyền dù sắc lệnh hành pháp dễ bị kiểm tra chặt.",
+    "description": "Đảm bảo quyền tài phán độc lập cho [[toa_an_hien_phap|Tòa án Hiến pháp]], thúc đẩy mạnh [[von_fdi|FDI]] và Pháp quyền dù sắc lệnh hành pháp dễ bị kiểm tra chặt.",
     "pcCost": 11,
     "budgetCost": 8,
     "upkeep": 1.0,
     "baseLag": 3,
     "sensitive": false,
     "constitutional": true,
-    "requires": ["jus_b1_t1"],
-    "excludes": ["jus_b2_t1", "jus_b2_t2", "jus_b2_t3"],
+    "requires": [
+      "jus_b1_t1"
+    ],
+    "excludes": [
+      "jus_b2_t1",
+      "jus_b2_t2",
+      "jus_b2_t3"
+    ],
     "minFunding": 100,
     "effects": [
-      { "kind": "stat", "path": "judiciary.courtIndependence", "delta": 14 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": 10 },
-      { "kind": "stat", "path": "macro.investmentSafety", "delta": 8 }
+      {
+        "kind": "stat",
+        "path": "judiciary.courtIndependence",
+        "delta": 14
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": 10
+      },
+      {
+        "kind": "stat",
+        "path": "macro.investmentSafety",
+        "delta": 8
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "international": 10, "middleClass": 8, "oligarchs": 5 }
+    "factionReactions": {
+      "international": 10,
+      "middleClass": 8,
+      "oligarchs": 5
+    }
   },
   {
     "id": "jus_b1_t3",
@@ -505,24 +942,46 @@
     "branch": 1,
     "tier": 3,
     "name": "Luật Bảo vệ Người tố cáo & Chống tham nhũng",
-    "description": "Thiết lập cơ chế chống tham nhũng chuyên trách độc lập giúp triệt tiêu tham nhũng lớn, nhưng cần kiểm soát để tránh tâm lý sợ sai trong công vụ.",
+    "description": "Thiết lập cơ chế chống tham nhũng chuyên trách độc lập giúp triệt tiêu tham nhũng lớn, nhưng cần kiểm soát để tránh tâm lý \"[[so_sai|sợ sai]]\" trong công vụ.",
     "pcCost": 15,
     "budgetCost": 12,
     "upkeep": 1.5,
     "baseLag": 3,
     "sensitive": false,
     "constitutional": false,
-    "requires": ["jus_b1_t2"],
-    "excludes": ["jus_b2_t1", "jus_b2_t2", "jus_b2_t3"],
+    "requires": [
+      "jus_b1_t2"
+    ],
+    "excludes": [
+      "jus_b2_t1",
+      "jus_b2_t2",
+      "jus_b2_t3"
+    ],
     "minFunding": 115,
     "effects": [
-      { "kind": "stat", "path": "macro.corruption", "delta": -10 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": 8 }
+      {
+        "kind": "stat",
+        "path": "macro.corruption",
+        "delta": -10
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": 8
+      }
     ],
     "ongoing": [
-      { "kind": "stat", "path": "macro.corruption", "delta": -0.5 }
+      {
+        "kind": "stat",
+        "path": "macro.corruption",
+        "delta": -0.5
+      }
     ],
-    "factionReactions": { "middleClass": 12, "international": 8, "bureaucracy": -8 }
+    "factionReactions": {
+      "middleClass": 12,
+      "international": 8,
+      "bureaucracy": -8
+    }
   },
   {
     "id": "jus_b2_t1",
@@ -530,7 +989,7 @@
     "branch": 2,
     "tier": 1,
     "name": "Quyền Bổ nhiệm Thẩm phán Trực tiếp",
-    "description": "Chuyển quyền bổ nhiệm thẩm phán tối cao về cho nhánh hành pháp theo mô hình [[lawfare|Tư pháp Công cụ]], khóa hoàn toàn Trung tâm Tài chính Quốc tế.",
+    "description": "Chuyển quyền bổ nhiệm thẩm phán tối cao về cho nhánh hành pháp theo mô hình [[lawfare|Tư pháp Công cụ]] và \"[[nhoi_tham_phan|nhồi thẩm phán]]\", khóa hoàn toàn Trung tâm Tài chính Quốc tế.",
     "pcCost": 8,
     "budgetCost": 6,
     "upkeep": 0.5,
@@ -538,14 +997,31 @@
     "sensitive": true,
     "constitutional": true,
     "requires": [],
-    "excludes": ["jus_b1_t1", "jus_b1_t2", "jus_b1_t3", "fin_b1_t3"],
+    "excludes": [
+      "jus_b1_t1",
+      "jus_b1_t2",
+      "jus_b1_t3",
+      "fin_b1_t3"
+    ],
     "minFunding": 80,
     "effects": [
-      { "kind": "stat", "path": "judiciary.courtIndependence", "delta": -18 },
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -8 }
+      {
+        "kind": "stat",
+        "path": "judiciary.courtIndependence",
+        "delta": -18
+      },
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": -8
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "international": -10, "middleClass": -6, "bureaucracy": 4 }
+    "factionReactions": {
+      "international": -10,
+      "middleClass": -6,
+      "bureaucracy": 4
+    }
   },
   {
     "id": "jus_b2_t2",
@@ -560,16 +1036,39 @@
     "baseLag": 2,
     "sensitive": true,
     "constitutional": true,
-    "requires": ["jus_b2_t1"],
-    "excludes": ["jus_b1_t1", "jus_b1_t2", "jus_b1_t3", "fin_b1_t3"],
+    "requires": [
+      "jus_b2_t1"
+    ],
+    "excludes": [
+      "jus_b1_t1",
+      "jus_b1_t2",
+      "jus_b1_t3",
+      "fin_b1_t3"
+    ],
     "minFunding": 100,
     "effects": [
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -10 },
-      { "kind": "stat", "path": "macro.corruption", "delta": 5 },
-      { "kind": "stat", "path": "macro.stability", "delta": 4 }
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": -10
+      },
+      {
+        "kind": "stat",
+        "path": "macro.corruption",
+        "delta": 5
+      },
+      {
+        "kind": "stat",
+        "path": "macro.stability",
+        "delta": 4
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "military": 6, "international": -12, "middleClass": -8 }
+    "factionReactions": {
+      "military": 6,
+      "international": -12,
+      "middleClass": -8
+    }
   },
   {
     "id": "jus_b2_t3",
@@ -584,16 +1083,38 @@
     "baseLag": 3,
     "sensitive": true,
     "constitutional": true,
-    "requires": ["jus_b2_t2"],
-    "excludes": ["jus_b1_t1", "jus_b1_t2", "jus_b1_t3", "fin_b1_t3"],
+    "requires": [
+      "jus_b2_t2"
+    ],
+    "excludes": [
+      "jus_b1_t1",
+      "jus_b1_t2",
+      "jus_b1_t3",
+      "fin_b1_t3"
+    ],
     "minFunding": 115,
     "effects": [
-      { "kind": "stat", "path": "core.ruleOfLaw", "delta": -15 },
-      { "kind": "stat", "path": "core.diplomacy", "delta": -14 },
-      { "kind": "stat", "path": "macro.polarization", "delta": 12 }
+      {
+        "kind": "stat",
+        "path": "core.ruleOfLaw",
+        "delta": -15
+      },
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": -14
+      },
+      {
+        "kind": "stat",
+        "path": "macro.polarization",
+        "delta": 12
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "international": -18, "middleClass": -12 }
+    "factionReactions": {
+      "international": -18,
+      "middleClass": -12
+    }
   },
   {
     "id": "for_b1_t1",
@@ -609,14 +1130,29 @@
     "sensitive": false,
     "constitutional": false,
     "requires": [],
-    "excludes": ["for_b2_t1", "for_b2_t2", "for_b2_t3"],
+    "excludes": [
+      "for_b2_t1",
+      "for_b2_t2",
+      "for_b2_t3"
+    ],
     "minFunding": 80,
     "effects": [
-      { "kind": "stat", "path": "core.diplomacy", "delta": 7 },
-      { "kind": "stat", "path": "macro.nationalSpirit", "delta": 6 }
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": 7
+      },
+      {
+        "kind": "stat",
+        "path": "macro.nationalSpirit",
+        "delta": 6
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "international": 8, "middleClass": 5 }
+    "factionReactions": {
+      "international": 8,
+      "middleClass": 5
+    }
   },
   {
     "id": "for_b1_t2",
@@ -631,17 +1167,36 @@
     "baseLag": 3,
     "sensitive": false,
     "constitutional": false,
-    "requires": ["for_b1_t1"],
-    "excludes": ["for_b2_t1", "for_b2_t2", "for_b2_t3"],
+    "requires": [
+      "for_b1_t1"
+    ],
+    "excludes": [
+      "for_b2_t1",
+      "for_b2_t2",
+      "for_b2_t3"
+    ],
     "minFunding": 100,
     "effects": [
-      { "kind": "stat", "path": "core.diplomacy", "delta": 10 },
-      { "kind": "debt", "pctGdp": 0.04 }
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": 10
+      },
+      {
+        "kind": "debt",
+        "pctGdp": 0.04
+      }
     ],
     "ongoing": [
-      { "kind": "gdpGrowth", "delta": 0.5 }
+      {
+        "kind": "gdpGrowth",
+        "delta": 0.5
+      }
     ],
-    "factionReactions": { "international": 12, "oligarchs": 8 }
+    "factionReactions": {
+      "international": 12,
+      "oligarchs": 8
+    }
   },
   {
     "id": "for_b1_t3",
@@ -656,16 +1211,37 @@
     "baseLag": 3,
     "sensitive": false,
     "constitutional": false,
-    "requires": ["for_b1_t2"],
-    "excludes": ["for_b2_t1", "for_b2_t2", "for_b2_t3"],
+    "requires": [
+      "for_b1_t2"
+    ],
+    "excludes": [
+      "for_b2_t1",
+      "for_b2_t2",
+      "for_b2_t3"
+    ],
     "minFunding": 115,
     "effects": [
-      { "kind": "stat", "path": "core.diplomacy", "delta": 10 },
-      { "kind": "stat", "path": "territory.land", "delta": 6 },
-      { "kind": "stat", "path": "security.military.combatPower", "delta": 10 }
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": 10
+      },
+      {
+        "kind": "stat",
+        "path": "territory.land",
+        "delta": 6
+      },
+      {
+        "kind": "stat",
+        "path": "security.military.combatPower",
+        "delta": 10
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "international": 10, "military": 6 }
+    "factionReactions": {
+      "international": 10,
+      "military": 6
+    }
   },
   {
     "id": "for_b2_t1",
@@ -681,13 +1257,24 @@
     "sensitive": false,
     "constitutional": false,
     "requires": [],
-    "excludes": ["for_b1_t1", "for_b1_t2", "for_b1_t3"],
+    "excludes": [
+      "for_b1_t1",
+      "for_b1_t2",
+      "for_b1_t3"
+    ],
     "minFunding": 80,
     "effects": [
-      { "kind": "stat", "path": "core.diplomacy", "delta": 8 }
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": 8
+      }
     ],
     "ongoing": [],
-    "factionReactions": { "international": 4, "middleClass": -3 }
+    "factionReactions": {
+      "international": 4,
+      "middleClass": -3
+    }
   },
   {
     "id": "for_b2_t2",
@@ -702,17 +1289,36 @@
     "baseLag": 2,
     "sensitive": false,
     "constitutional": false,
-    "requires": ["for_b2_t1"],
-    "excludes": ["for_b1_t1", "for_b1_t2", "for_b1_t3"],
+    "requires": [
+      "for_b2_t1"
+    ],
+    "excludes": [
+      "for_b1_t1",
+      "for_b1_t2",
+      "for_b1_t3"
+    ],
     "minFunding": 100,
     "effects": [
-      { "kind": "stat", "path": "core.diplomacy", "delta": 6 },
-      { "kind": "treasury", "pctAnnualRevenue": 0.08 }
+      {
+        "kind": "stat",
+        "path": "core.diplomacy",
+        "delta": 6
+      },
+      {
+        "kind": "treasury",
+        "pctAnnualRevenue": 0.08
+      }
     ],
     "ongoing": [
-      { "kind": "treasury", "pctAnnualRevenue": 0.03 }
+      {
+        "kind": "treasury",
+        "pctAnnualRevenue": 0.03
+      }
     ],
-    "factionReactions": { "oligarchs": 6, "international": 4 }
+    "factionReactions": {
+      "oligarchs": 6,
+      "international": 4
+    }
   },
   {
     "id": "for_b2_t3",
@@ -727,17 +1333,41 @@
     "baseLag": 3,
     "sensitive": true,
     "constitutional": false,
-    "requires": ["for_b2_t2"],
-    "excludes": ["for_b1_t1", "for_b1_t2", "for_b1_t3"],
+    "requires": [
+      "for_b2_t2"
+    ],
+    "excludes": [
+      "for_b1_t1",
+      "for_b1_t2",
+      "for_b1_t3"
+    ],
     "minFunding": 115,
     "effects": [
-      { "kind": "stat", "path": "territory.land", "delta": 8 },
-      { "kind": "stat", "path": "macro.stability", "delta": 6 },
-      { "kind": "stat", "path": "macro.nationalSpirit", "delta": -8 }
+      {
+        "kind": "stat",
+        "path": "territory.land",
+        "delta": 8
+      },
+      {
+        "kind": "stat",
+        "path": "macro.stability",
+        "delta": 6
+      },
+      {
+        "kind": "stat",
+        "path": "macro.nationalSpirit",
+        "delta": -8
+      }
     ],
     "ongoing": [
-      { "kind": "treasury", "pctAnnualRevenue": 0.05 }
+      {
+        "kind": "treasury",
+        "pctAnnualRevenue": 0.05
+      }
     ],
-    "factionReactions": { "military": 8, "middleClass": -6 }
+    "factionReactions": {
+      "military": 8,
+      "middleClass": -6
+    }
   }
 ]

@@ -1,7 +1,8 @@
 import { AlertCircle, ArrowRightCircle, BarChart3, Coins, Flag, GitBranch, Globe2, Scale, Shield, Users } from 'lucide-react';
 import { toast } from 'sonner';
+import { POLICY_MAP } from '@/data';
 import { useGameStore } from '@/store/useGameStore';
-import { useUiStore, type DeskTab } from '@/store/useUiStore';
+import { useUiStore, type DeskTab, type TurnSummaryHighlight } from '@/store/useUiStore';
 import { usePreviewImpact } from '@/hooks/usePreviewImpact';
 import { useStampSound } from '@/hooks/useStampSound';
 import { formatBillion } from '@/lib/format';
@@ -29,6 +30,7 @@ export function Desk() {
   const endTurn = useGameStore((s) => s.endTurn);
   const deskTab = useUiStore((s) => s.deskTab);
   const setDeskTab = useUiStore((s) => s.setDeskTab);
+  const setLastTurnSummary = useUiStore((s) => s.setLastTurnSummary);
   const openAnnualReport = useUiStore((s) => s.openAnnualReport);
   const { stamp } = useStampSound();
   const { coreDeltas, macroDeltas, pendingChanges } = usePreviewImpact();
@@ -44,44 +46,111 @@ export function Desk() {
   ).length;
 
   const handleEndTurn = () => {
+    const prev = game;
+    const prevActiveIds = new Set(
+      Object.entries(prev.policies.enacted)
+        .filter(([, p]) => p.active)
+        .map(([id]) => id),
+    );
+
     const { completedYear } = endTurn();
+    const next = useGameStore.getState().game;
     stamp('KẾT THÚC QUÝ', 'blue', 700);
-    if (completedYear !== null) {
+
+    if (next) {
+      const activatedPolicies = Object.entries(next.policies.enacted)
+        .filter(([id, p]) => p.active && !prevActiveIds.has(id))
+        .map(([id]) => POLICY_MAP[id]?.name ?? id);
+
+      const candidates: Array<{ score: number; item: TurnSummaryHighlight }> = [];
+      const pushDelta = (
+        label: string,
+        delta: number,
+        formatFn: (d: number) => string,
+        minAbs = 0.2,
+        invertGood = false,
+      ) => {
+        if (Math.abs(delta) < minAbs) return;
+        candidates.push({
+          score: Math.abs(delta),
+          item: {
+            label,
+            deltaText: `${delta > 0 ? '+' : ''}${formatFn(delta)}`,
+            positive: invertGood ? delta < 0 : delta > 0,
+          },
+        });
+      };
+
+      pushDelta(
+        'Ngân khố',
+        next.resources.treasury - prev.resources.treasury,
+        (d) => formatBillion(d),
+        0.5,
+      );
+      pushDelta('Lòng dân', next.core.population - prev.core.population, (d) => d.toFixed(1));
+      pushDelta('Pháp quyền', next.core.ruleOfLaw - prev.core.ruleOfLaw, (d) => d.toFixed(1));
+      pushDelta('Quốc tế', next.core.diplomacy - prev.core.diplomacy, (d) => d.toFixed(1));
+      pushDelta('Ổn định', next.macro.stability - prev.macro.stability, (d) => d.toFixed(1));
+      pushDelta(
+        'Tăng trưởng',
+        next.macro.gdpGrowth - prev.macro.gdpGrowth,
+        (d) => `${d.toFixed(1)}%`,
+        0.1,
+      );
+
+      const highlights = candidates
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 4)
+        .map((c) => c.item);
+
+      setLastTurnSummary({
+        turn: next.calendar.turn,
+        activatedPolicies,
+        highlights,
+      });
+
+      if (completedYear !== null) {
+        openAnnualReport(completedYear);
+      } else {
+        const parts: string[] = [];
+        if (activatedPolicies.length > 0) {
+          parts.push(`Hiệu lực: ${activatedPolicies.join(', ')}`);
+        }
+        if (highlights.length > 0) {
+          parts.push(highlights.slice(0, 3).map((h) => `${h.label} ${h.deltaText}`).join(' • '));
+        }
+        toast.info(parts.length > 0 ? `Quyết toán Quý: ${parts.join(' | ')}` : 'Đã hoàn tất quyết toán Quý.');
+      }
+    } else if (completedYear !== null) {
       openAnnualReport(completedYear);
-    } else {
-      toast.info('Đã hoàn tất quyết toán Quý.');
     }
   };
 
   return (
-    <div className="space-y-4">
-      <Tabs value={effectiveTab} onValueChange={(v) => setDeskTab(v as DeskTab)}>
-        <TabsList
-          className={`grid w-full grid-cols-2 sm:grid-cols-4 ${
-            isNewborn ? 'lg:grid-cols-9' : 'lg:grid-cols-8'
-          } h-auto`}
-        >
-          <TabsTrigger value="urgent" className="gap-1.5 py-1.5">
-            <AlertCircle className="h-3.5 w-3.5" />
-            <span className="truncate">Hồ sơ</span>
+    <div className="flex flex-col lg:min-h-full justify-between gap-3">
+      <Tabs value={effectiveTab} onValueChange={(v) => setDeskTab(v as DeskTab)} className="pb-24">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-1 h-auto p-1">
+          <TabsTrigger value="urgent" className="gap-1.5 py-1.5 px-2 text-xs">
+            <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Hồ sơ</span>
             {pendingMemosCount > 0 && (
               <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
                 {pendingMemosCount}
               </Badge>
             )}
           </TabsTrigger>
-          <TabsTrigger value="economy" className="gap-1.5 py-1.5">
-            <Coins className="h-3.5 w-3.5" />
-            <span className="truncate">Kinh tế</span>
+          <TabsTrigger value="economy" className="gap-1.5 py-1.5 px-2 text-xs">
+            <Coins className="h-3.5 w-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Kinh tế</span>
             {pendingChanges.length > 0 && (
               <Badge variant="warning" className="ml-0.5 h-4 px-1 text-[10px]">
                 {pendingChanges.length}
               </Badge>
             )}
           </TabsTrigger>
-          <TabsTrigger value="macroHub" className="gap-1.5 py-1.5">
-            <BarChart3 className="h-3.5 w-3.5" />
-            <span className="truncate">Vĩ mô</span>
+          <TabsTrigger value="macroHub" className="gap-1.5 py-1.5 px-2 text-xs">
+            <BarChart3 className="h-3.5 w-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Vĩ mô</span>
             {game.macro.stagflation ? (
               <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
                 !
@@ -92,9 +161,9 @@ export function Desk() {
               </Badge>
             ) : null}
           </TabsTrigger>
-          <TabsTrigger value="cabinet" className="gap-1.5 py-1.5">
-            <Users className="h-3.5 w-3.5" />
-            <span className="truncate">Nội các</span>
+          <TabsTrigger value="cabinet" className="gap-1.5 py-1.5 px-2 text-xs">
+            <Users className="h-3.5 w-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Nội các</span>
             {game.cabinet &&
               Object.values(game.cabinet.ministers).some((m) => m.loyalty < 30) && (
                 <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
@@ -102,34 +171,34 @@ export function Desk() {
                 </Badge>
               )}
           </TabsTrigger>
-          <TabsTrigger value="policies" className="gap-1.5 py-1.5">
-            <GitBranch className="h-3.5 w-3.5" />
-            <span className="truncate">Chính sách</span>
+          <TabsTrigger value="policies" className="gap-1.5 py-1.5 px-2 text-xs">
+            <GitBranch className="h-3.5 w-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Chính sách</span>
             <Badge variant="outline" className="ml-0.5 h-4 px-1 text-[10px]">
               {activePoliciesCount}/30
             </Badge>
           </TabsTrigger>
-          <TabsTrigger value="legislature" className="gap-1.5 py-1.5">
-            <Scale className="h-3.5 w-3.5" />
-            <span className="truncate">Tam quyền</span>
+          <TabsTrigger value="legislature" className="gap-1.5 py-1.5 px-2 text-xs">
+            <Scale className="h-3.5 w-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Tam quyền</span>
             {pendingBillsCount > 0 && (
               <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
                 {pendingBillsCount}
               </Badge>
             )}
           </TabsTrigger>
-          <TabsTrigger value="security" className="gap-1.5 py-1.5">
-            <Shield className="h-3.5 w-3.5" />
-            <span className="truncate">An ninh</span>
+          <TabsTrigger value="security" className="gap-1.5 py-1.5 px-2 text-xs">
+            <Shield className="h-3.5 w-3.5 shrink-0" />
+            <span className="whitespace-nowrap">An ninh</span>
             {game.security.war && (
               <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
                 !
               </Badge>
             )}
           </TabsTrigger>
-          <TabsTrigger value="diplomacy" className="gap-1.5 py-1.5">
-            <Globe2 className="h-3.5 w-3.5" />
-            <span className="truncate">Đối ngoại</span>
+          <TabsTrigger value="diplomacy" className="gap-1.5 py-1.5 px-2 text-xs">
+            <Globe2 className="h-3.5 w-3.5 shrink-0" />
+            <span className="whitespace-nowrap">Đối ngoại</span>
             {game.diplomacy.sanctions.length > 0 && (
               <Badge variant="destructive" className="ml-0.5 h-4 px-1 text-[10px]">
                 {game.diplomacy.sanctions.length}
@@ -137,9 +206,9 @@ export function Desk() {
             )}
           </TabsTrigger>
           {isNewborn && (
-            <TabsTrigger value="newborn" className="gap-1.5 py-1.5">
-              <Flag className="h-3.5 w-3.5" />
-              <span className="truncate">Độc lập</span>
+            <TabsTrigger value="newborn" className="gap-1.5 py-1.5 px-2 text-xs">
+              <Flag className="h-3.5 w-3.5 shrink-0" />
+              <span className="whitespace-nowrap">Độc lập</span>
             </TabsTrigger>
           )}
         </TabsList>
@@ -188,12 +257,12 @@ export function Desk() {
         )}
       </Tabs>
 
-      {/* Thanh tổng hợp thay đổi chờ áp dụng & Nút Kết thúc Quý */}
-      <div className="rounded-lg border bg-card p-3.5 shadow-sm space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-semibold">
-            Dự báo khi Kết thúc Quý:
-            <span className="ml-2 text-muted-foreground font-normal">
+      {/* Thanh tổng hợp gọn nhẹ & Nút Kết thúc Quý */}
+      <div className="lg:sticky lg:bottom-0 z-20 rounded-lg border bg-card/95 backdrop-blur px-3 py-2 shadow-md space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] min-w-0">
+            <span className="font-semibold text-foreground shrink-0">Dự báo Quý:</span>
+            <span className="text-muted-foreground truncate">
               Quỹ {macroDeltas.treasury >= 0 ? '+' : ''}
               {formatBillion(macroDeltas.treasury)} • Lòng dân {coreDeltas.population >= 0 ? '+' : ''}
               {coreDeltas.population} • Pháp quyền {coreDeltas.ruleOfLaw >= 0 ? '+' : ''}
@@ -202,18 +271,18 @@ export function Desk() {
               {coreDeltas.diplomacy}
             </span>
           </div>
-          <Button onClick={handleEndTurn} size="default" className="gap-2 font-serif shrink-0">
+          <Button onClick={handleEndTurn} size="sm" className="gap-1.5 font-serif shrink-0 h-8 px-3">
             Kết thúc Quý
-            <ArrowRightCircle className="h-4 w-4" />
+            <ArrowRightCircle className="h-3.5 w-3.5" />
           </Button>
         </div>
 
         {pendingChanges.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t text-[11px]">
-            <span className="text-muted-foreground font-medium">Chờ áp dụng:</span>
+          <div className="flex flex-wrap items-center gap-1 pt-1 border-t text-[10px]">
+            <span className="text-muted-foreground font-medium">Chờ:</span>
             {pendingChanges.map((item) => (
-              <Badge key={item.label} variant="secondary" className="text-[10px]">
-                {item.label}: {item.from} → {item.to}
+              <Badge key={item.label} variant="secondary" className="h-4 px-1.5 text-[10px]">
+                {item.label}: {item.from}→{item.to}
               </Badge>
             ))}
           </div>

@@ -1,6 +1,9 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ALL_EVENTS,
+  ASYMMETRIC_SCENARIOS,
   CABINET_EVENTS,
   CODEX_LIST,
   CODEX_MAP,
@@ -10,11 +13,13 @@ import {
   DILEMMAS,
   DIPLOMACY_EVENTS,
   ELECTORAL_SYSTEMS,
+  EXILE_EVENTS,
   GAME_MODES,
   HEADLINES_DATA,
   LEGACY_ARCHETYPES,
   LEGAL_SYSTEMS,
   MINISTER_POOL,
+  MULTIPOLAR_EVENTS,
   NATIONS,
   NATION_PRESETS,
   NEWBORN_EVENTS,
@@ -31,21 +36,37 @@ import {
   CrisisListSchema,
   DilemmaListSchema,
   DiplomacyEventListSchema,
+  ExileEventListSchema,
   HeadlinesDataSchema,
+  MultipolarEventListSchema,
   NewbornEventListSchema,
   Phase6EventListSchema,
   PolicyListSchema,
 } from '@/data/schemas';
 import { validateSetup } from '@/engine/setup/validateSetup';
 
-function extractCodexIds(text: string): string[] {
-  const ids: string[] = [];
-  const regex = /\[\[([^|\]]+)\|[^\]]+\]\]/g;
+function extractCodexLinks(text: string): Array<{ id: string; label: string }> {
+  const links: Array<{ id: string; label: string }> = [];
+  const regex = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
   let match: RegExpExecArray | null;
   while ((match = regex.exec(text)) !== null) {
-    ids.push(match[1]);
+    if (match[1] === 'codexId') continue;
+    links.push({ id: match[1], label: match[2] });
   }
-  return ids;
+  return links;
+}
+
+function collectSourceFiles(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectSourceFiles(full));
+    } else if (/\.(json|ts|tsx)$/.test(entry.name) && !entry.name.endsWith('.test.ts')) {
+      results.push(full);
+    }
+  }
+  return results;
 }
 
 describe('data integrity', () => {
@@ -55,7 +76,7 @@ describe('data integrity', () => {
     expect(CODEX_LIST.length).toBeGreaterThanOrEqual(45);
   });
 
-  it('mọi liên kết [[codexId|...]] trong toàn bộ thể chế, chính sách và thẻ sự kiện đều tồn tại trong CODEX_MAP', () => {
+  it('mọi liên kết [[codexId|...]] trong toàn bộ dữ liệu và UI đều tồn tại trong CODEX_MAP và không gán nhầm thuật ngữ', () => {
     const allTexts = [
       ...STATE_STRUCTURES.map((i) => i.description),
       ...REGIMES.map((i) => i.description),
@@ -71,9 +92,25 @@ describe('data integrity', () => {
       ]),
     ];
 
+    const files = collectSourceFiles(path.resolve(__dirname, '..'));
+    for (const file of files) {
+      allTexts.push(fs.readFileSync(file, 'utf8'));
+    }
+
+    const forbiddenMismatches: Array<{ labelPattern: RegExp; wrongId: string }> = [
+      { labelPattern: /fdi/i, wrongId: 'unclos_1982' },
+      { labelPattern: /^eez$/i, wrongId: 'unclos_1982' },
+      { labelPattern: /kỳ lân/i, wrongId: 'unclos_1982' },
+    ];
+
     for (const text of allTexts) {
-      for (const id of extractCodexIds(text)) {
-        expect(CODEX_MAP[id], `Thiếu codex id: ${id}`).toBeDefined();
+      for (const { id, label } of extractCodexLinks(text)) {
+        expect(CODEX_MAP[id], `Thiếu codex id: ${id} (nhãn: ${label})`).toBeDefined();
+        for (const rule of forbiddenMismatches) {
+          if (rule.labelPattern.test(label)) {
+            expect(id, `Gắn nhầm codex "${id}" cho nhãn "${label}"`).not.toBe(rule.wrongId);
+          }
+        }
       }
     }
   });
@@ -98,10 +135,18 @@ describe('data integrity', () => {
     expect(NEWBORN_EVENTS.length).toBeGreaterThanOrEqual(8);
 
     expect(Phase6EventListSchema.safeParse(PHASE6_EVENTS).success).toBe(true);
-    expect(PHASE6_EVENTS.length).toBe(6);
+    expect(PHASE6_EVENTS.length).toBeGreaterThanOrEqual(9);
 
     expect(CabinetEventListSchema.safeParse(CABINET_EVENTS).success).toBe(true);
     expect(CABINET_EVENTS.length).toBeGreaterThanOrEqual(6);
+
+    expect(ExileEventListSchema.safeParse(EXILE_EVENTS).success).toBe(true);
+    expect(EXILE_EVENTS.length).toBeGreaterThanOrEqual(8);
+
+    expect(MultipolarEventListSchema.safeParse(MULTIPOLAR_EVENTS).success).toBe(true);
+    expect(MULTIPOLAR_EVENTS.length).toBeGreaterThanOrEqual(4);
+
+    expect(ASYMMETRIC_SCENARIOS.length).toBe(4);
 
     expect(MINISTER_POOL.length).toBeGreaterThanOrEqual(15);
     expect(MINISTER_POOL.length).toBeLessThanOrEqual(20);

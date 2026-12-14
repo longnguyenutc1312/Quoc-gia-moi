@@ -4,6 +4,7 @@ export const CodexEntrySchema = z.object({
   id: z.string().min(1),
   term: z.string().min(1),
   short: z.string().min(1),
+  inGame: z.string().min(1).optional(),
   source: z.string().min(1),
   category: z.enum(['quocTe', 'hienPhap', 'chinhTri', 'kinhTe', 'hanhChinh']),
 });
@@ -76,6 +77,10 @@ export const ConditionSchema: z.ZodTypeAny = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('region'),
     anyIdentityDiscontentAbove: z.number(),
+  }),
+  z.object({
+    kind: z.literal('worldOrder'),
+    in: z.array(z.enum(['rulesBased', 'coldWar', 'anarchy'])),
   }),
 ]);
 
@@ -153,6 +158,11 @@ export const EffectSchema: z.ZodTypeAny = z.lazy(() =>
       kind: z.literal('gameOver'),
       reason: z.string().min(1),
     }),
+    z.object({
+      kind: z.literal('setWorldOrder'),
+      worldOrder: z.enum(['rulesBased', 'coldWar', 'anarchy']),
+      tensionDelta: z.number().optional(),
+    }),
   ]),
 );
 
@@ -215,7 +225,7 @@ export const EventOptionSchema = z.object({
 
 export const EventCardSchema = z.object({
   id: z.string().min(1),
-  deck: z.enum(['conflictMemo', 'dilemma', 'crisis', 'diplomacy', 'newborn']),
+  deck: z.enum(['conflictMemo', 'dilemma', 'crisis', 'diplomacy', 'newborn', 'exile', 'multipolar']),
   title: z.string().min(1),
   dossierPrefix: z.string().min(1),
   body: z.string().min(1),
@@ -239,8 +249,10 @@ export const DilemmaListSchema = z.array(EventCardSchema).min(20);
 export const CrisisListSchema = z.array(EventCardSchema).length(5);
 export const DiplomacyEventListSchema = z.array(EventCardSchema).min(6);
 export const NewbornEventListSchema = z.array(EventCardSchema).min(8);
-export const Phase6EventListSchema = z.array(EventCardSchema).length(6);
+export const Phase6EventListSchema = z.array(EventCardSchema).min(9);
 export const CabinetEventListSchema = z.array(EventCardSchema).min(6);
+export const ExileEventListSchema = z.array(EventCardSchema).min(8);
+export const MultipolarEventListSchema = z.array(EventCardSchema).min(4);
 
 export const HeadlineTemplateSchema = z.object({
   id: z.string().min(1),

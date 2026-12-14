@@ -1,0 +1,261 @@
+[
+  {
+    "id": "multipolar_un_charter_summit",
+    "deck": "multipolar",
+    "title": "Hội nghị Cải tổ Hiến chương & Luật Quốc tế",
+    "dossierPrefix": "TRẬT TỰ THẾ GIỚI #01",
+    "body": "Các cường quốc nhóm họp nhằm khôi phục cơ chế trọng tài thương mại WTO và thực thi [[unclos_1982|Công ước UNCLOS 1982]]. Quốc gia bạn được mời đóng vai trò đồng bảo trợ nghị quyết.",
+    "conditions": [
+      { "kind": "worldOrder", "in": ["coldWar", "anarchy"] }
+    ],
+    "weight": 9,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "champion_rules_based",
+        "label": "Ký kết và cam kết tuân thủ chuẩn mực Pháp quyền",
+        "tag": "lawful",
+        "description": "Thúc đẩy [[trat_tu_da_cuc|Trật tự Thế giới]] quay lại quỹ đạo Pháp quyền Đa phương và tăng uy tín ngoại giao.",
+        "cost": { "politicalCapital": 8 },
+        "effects": [
+          { "kind": "setWorldOrder", "worldOrder": "rulesBased", "tensionDelta": -20 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 6 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "keep_sovereign_veto",
+        "label": "Bảo lưu quyền tự quyết, từ chối ràng buộc",
+        "tag": "pragmatic",
+        "description": "Giữ rảnh tay về chính sách nội địa nhưng làm căng thẳng toàn cầu tiếp tục leo thang.",
+        "effects": [
+          { "kind": "stat", "path": "globalOrder.globalTension", "delta": 8 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "multipolar_strait_blockade_crisis",
+    "deck": "multipolar",
+    "title": "Khủng hoảng Eo biển Chiến lược & Lưỡng cực",
+    "dossierPrefix": "TRẬT TỰ THẾ GIỚI #02",
+    "body": "Liên bang Valeria và Đế quốc Korsakov điều tàu khu trục đối đầu trực diện tại tuyến hàng hải quốc tế. Chuỗi cung ứng toàn cầu đứt gãy, thế giới trượt vào [[trat_tu_da_cuc|Chiến tranh Lạnh Mới]].",
+    "conditions": [
+      { "kind": "worldOrder", "in": ["rulesBased", "coldWar"] }
+    ],
+    "weight": 10,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "hedge_diplomatic_corridor",
+        "label": "Đề xuất hành lang hàng hải trung lập",
+        "tag": "pragmatic",
+        "description": "Cố gắng giảm nhiệt căng thẳng, dù cả hai siêu cường đều nghi ngờ lập trường [[hedging|đi dây]] của bạn.",
+        "effects": [
+          { "kind": "setWorldOrder", "worldOrder": "coldWar", "tensionDelta": 10 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "fortify_energy_reserves",
+        "label": "Kích hoạt dự trữ năng lượng và phòng thủ lãnh hải",
+        "tag": "hardline",
+        "description": "Chuẩn bị cho kịch bản phong tỏa dài ngày, tăng sức mạnh quân sự nhưng đẩy giá cả leo thang.",
+        "effects": [
+          { "kind": "setWorldOrder", "worldOrder": "coldWar", "tensionDelta": 18 },
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 4 },
+          { "kind": "stat", "path": "macro.inflation", "delta": 1.5 }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "multipolar_wto_paralysis",
+    "deck": "multipolar",
+    "title": "Tê liệt Định chế Đa phương — Kỷ nguyên Cường quyền",
+    "dossierPrefix": "TRẬT TỰ THẾ GIỚI #03",
+    "body": "Các siêu cường đồng loạt rút khỏi cơ chế giải quyết tranh chấp quốc tế. Luật pháp quốc tế mất hiệu lực bảo vệ các nước nhỏ; an ninh năng lượng và [[core_tech|Công nghệ lõi]] trở thành lá chắn sinh tồn duy nhất.",
+    "conditions": [
+      { "kind": "worldOrder", "in": ["coldWar"] },
+      { "kind": "stat", "path": "globalOrder.globalTension", "op": ">=", "value": 60 }
+    ],
+    "weight": 10,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "pivot_tech_autarky",
+        "label": "Chuyển hướng tự chủ Công nghệ lõi & Chuỗi cung ứng",
+        "tag": "pragmatic",
+        "description": "Đổ ngân sách vào tự chủ công nghệ để tận dụng lợi thế trong thế giới Vô chính phủ.",
+        "cost": { "pctAnnualRevenue": 4 },
+        "effects": [
+          { "kind": "setWorldOrder", "worldOrder": "anarchy", "tensionDelta": 15 },
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "mobilize_territorial_defense",
+        "label": "Nâng cấp phòng thủ biển đảo và biên giới",
+        "tag": "hardline",
+        "description": "Tăng cường răn đe quân sự khi luật quốc tế không còn ngăn được xâm phạm [[vung_dac_quyen_kinh_te|EEZ]].",
+        "effects": [
+          { "kind": "setWorldOrder", "worldOrder": "anarchy", "tensionDelta": 12 },
+          { "kind": "stat", "path": "territory.waters", "delta": 4 },
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 5 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "multipolar_superpower_ultimatum",
+    "deck": "multipolar",
+    "title": "Tối hậu thư Chọn phe từ Hai Siêu cường",
+    "dossierPrefix": "TRẬT TỰ THẾ GIỚI #04",
+    "body": "Trong bối cảnh Chiến tranh Lạnh Mới, cả Valeria lẫn Korsakov đều gây sức ép buộc bạn chấm dứt chính sách [[hedging|đi dây trung lập]] và ký hiệp ước liên minh độc quyền.",
+    "conditions": [
+      { "kind": "worldOrder", "in": ["coldWar"] }
+    ],
+    "weight": 11,
+    "cooldown": 6,
+    "once": false,
+    "options": [
+      {
+        "id": "align_valeria",
+        "label": "Ngả về Liên bang Valeria (Hưởng gói FDI & Tài chính)",
+        "tag": "lawful",
+        "description": "Tăng mạnh quan hệ với Valeria để nhận viện trợ, nhưng chấp nhận rủi ro căng thẳng với Korsakov.",
+        "effects": [
+          { "kind": "relation", "nation": "valeria", "delta": 28 },
+          { "kind": "relation", "nation": "korsakov", "delta": -25 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 12 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "align_korsakov",
+        "label": "Ngả về Đế quốc Korsakov (Đảm bảo Năng lượng & Vũ khí)",
+        "tag": "hardline",
+        "description": "Nhận bảo đảm năng lượng và khí tài từ Korsakov, đổi lại rạn nứt sâu sắc với khối dân chủ.",
+        "effects": [
+          { "kind": "relation", "nation": "korsakov", "delta": 28 },
+          { "kind": "relation", "nation": "valeria", "delta": -25 },
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": 14 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "insist_non_aligned",
+        "label": "Kiên quyết giữ thế trung lập cùng khối Taldor",
+        "tag": "pragmatic",
+        "description": "Bảo vệ độc lập tự chủ nhưng cả hai siêu cường đều tỏ thái độ lạnh nhạt.",
+        "effects": [
+          { "kind": "relation", "nation": "valeria", "delta": -8 },
+          { "kind": "relation", "nation": "korsakov", "delta": -8 },
+          { "kind": "relation", "nation": "taldor", "delta": 15 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 5 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "multipolar_semiconductor_pact",
+    "deck": "multipolar",
+    "title": "Hiệp ước Chuỗi cung ứng Bán dẫn Đa phương",
+    "dossierPrefix": "TRẬT TỰ THẾ GIỚI #05",
+    "body": "Các nền kinh tế công nghệ đề xuất thành lập liên minh bảo vệ chuỗi cung ứng chip bán dẫn, đặt ra tiêu chuẩn [[nha_nuoc_phap_quyen|Pháp quyền]] và bảo hộ sở hữu trí tuệ nghiêm ngặt.",
+    "conditions": [
+      { "kind": "worldOrder", "in": ["rulesBased", "anarchy"] }
+    ],
+    "weight": 9,
+    "cooldown": 6,
+    "once": false,
+    "options": [
+      {
+        "id": "join_chip_alliance",
+        "label": "Gia nhập Hiệp ước & Mở rộng Ưu đãi R&D",
+        "tag": "lawful",
+        "description": "Đẩy nhanh [[core_tech|Công nghệ lõi]] và củng cố [[silicon_shield|Lá chắn Silicon]].",
+        "cost": { "pctAnnualRevenue": 3 },
+        "effects": [
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 6 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 10 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "stay_open_market",
+        "label": "Giữ thị trường mở không liên kết",
+        "tag": "pragmatic",
+        "description": "Tránh chọc giận phe đối lập nhưng bỏ lỡ cơ hội bứt phá công nghệ.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "multipolar_anarchy_eez_incursion",
+    "deck": "multipolar",
+    "title": "Xâm phạm Vùng Đặc quyền Kinh tế giữa Hỗn loạn Đa cực",
+    "dossierPrefix": "TRẬT TỰ THẾ GIỚI #06",
+    "body": "Lợi dụng lúc trật tự quốc tế tê liệt, tàu khảo sát vũ trang nước ngoài tiến sâu vào [[vung_dac_quyen_kinh_te|EEZ]] của bạn. Các công hàm phản đối dựa trên [[unclos_1982|UNCLOS]] hầu như bị phớt lờ.",
+    "conditions": [
+      { "kind": "worldOrder", "in": ["anarchy"] }
+    ],
+    "weight": 11,
+    "cooldown": 5,
+    "once": false,
+    "options": [
+      {
+        "id": "scramble_naval_patrol",
+        "label": "Điều hải quân áp sát xua đuổi quyết liệt",
+        "tag": "hardline",
+        "description": "Bảo vệ chủ quyền vùng biển bằng thực lực, nhưng làm tăng nguy cơ đụng độ.",
+        "effects": [
+          { "kind": "stat", "path": "territory.waters", "delta": 4 },
+          { "kind": "stat", "path": "globalOrder.globalTension", "delta": 6 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "asymmetric_drone_deterrence",
+        "label": "Triển khai UAV và hệ thống giám sát công nghệ cao",
+        "tag": "pragmatic",
+        "description": "Tận dụng Công nghệ lõi để răn đe hiệu quả với chi phí nhân mạng thấp.",
+        "requires": [
+          { "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 45 }
+        ],
+        "effects": [
+          { "kind": "stat", "path": "territory.waters", "delta": 6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "protest_diplomatically_only",
+        "label": "Chỉ gửi công hàm phản đối ra quốc tế",
+        "tag": "concession",
+        "description": "Tránh xung đột quân sự nhưng mất dần kiểm soát thực tế trên biển.",
+        "effects": [
+          { "kind": "stat", "path": "territory.waters", "delta": -6 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  }
+]

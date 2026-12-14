@@ -1,4 +1,5 @@
 import { Building2, TrendingDown, TrendingUp } from 'lucide-react';
+import { toast } from 'sonner';
 import { MINISTRIES } from '@/data';
 import { useGameStore } from '@/store/useGameStore';
 import { usePreviewImpact } from '@/hooks/usePreviewImpact';
@@ -109,6 +110,11 @@ export function BudgetPanel() {
                   step={5}
                   aria-label={ministry.name}
                   onValueChange={([v]) => setMinistryBudget(ministry.id, v)}
+                  onValueCommit={([v]) => {
+                    toast.info(
+                      `Ngân sách ${ministry.shortName}: ${v}% (${formatBillion(cost)}/Quý — cán cân dự kiến ${isSurplus ? '+' : ''}${formatBillion(report.balance)}).`,
+                    );
+                  }}
                 />
 
                 <div
@@ -126,6 +132,9 @@ export function BudgetPanel() {
                     : tier === 'invest'
                       ? ministry.investBonusNote
                       : ministry.description}
+                </div>
+                <div className="text-[10px] leading-snug text-muted-foreground">
+                  Kéo tăng (+): cấp thêm nguồn lực, hỗ trợ mục tiêu của bộ nhưng thu hẹp dư địa ngân sách • Kéo giảm (-): tiết kiệm ngân khố nhưng làm giảm năng lực bộ và có thể chịu phạt cắt giảm.
                 </div>
               </div>
             );

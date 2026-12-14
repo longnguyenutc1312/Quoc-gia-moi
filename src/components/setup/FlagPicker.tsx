@@ -1,10 +1,13 @@
 import type { FlagConfig } from '@/types';
 import { FlagSvg } from './FlagSvg';
+import { RefreshCcw } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 interface FlagPickerProps {
   value: FlagConfig;
   onChange: (next: FlagConfig) => void;
+  onRandomize?: () => void;
 }
 
 const LAYOUTS: Array<{ id: FlagConfig['layout']; label: string }> = [
@@ -35,7 +38,7 @@ const PALETTE = [
   '#7c2d12',
 ];
 
-export function FlagPicker({ value, onChange }: FlagPickerProps) {
+export function FlagPicker({ value, onChange, onRandomize }: FlagPickerProps) {
   const updateColor = (idx: 0 | 1 | 2, color: string) => {
     const nextColors: [string, string, string] = [...value.colors] as [string, string, string];
     nextColors[idx] = color;
@@ -45,8 +48,20 @@ export function FlagPicker({ value, onChange }: FlagPickerProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-5 items-start rounded-md border bg-card p-4">
       <div className="flex flex-col items-center gap-2">
-        <FlagSvg flag={value} className="w-44 h-28" />
+        <div className="bg-muted/50 p-3 rounded-lg border border-border shadow-sm">
+          <FlagSvg flag={value} className="w-44 h-28" />
+        </div>
         <span className="text-[11px] text-muted-foreground">Xem trước Quốc kỳ</span>
+        {onRandomize && (
+          <Button
+            size="sm"
+            variant="outline"
+            className="mt-2 text-xs gap-1.5"
+            onClick={onRandomize}
+          >
+            <RefreshCcw className="h-3 w-3" /> Ngẫu nhiên
+          </Button>
+        )}
       </div>
 
       <div className="space-y-4">

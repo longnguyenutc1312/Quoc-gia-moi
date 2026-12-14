@@ -1,0 +1,308 @@
+[
+  {
+    "id": "exile_frozen_reserves_lawsuit",
+    "deck": "exile",
+    "title": "Vụ kiện Tài sản Dự trữ Đóng băng",
+    "dossierPrefix": "HỒ SƠ LƯU VONG #01",
+    "body": "Chính quyền mới trong nước cử phái đoàn luật sư tới London và New York đòi giải tỏa 12 tỷ USD dự trữ vàng quốc gia đang bị đóng băng. Tòa án quốc tế yêu cầu [[chinh_phu_luu_vong|Chính phủ Lưu vong]] chứng minh tư cách [[de_jure|đại diện hợp pháp]] trước khi ra phán quyết.",
+    "conditions": [],
+    "weight": 12,
+    "cooldown": 4,
+    "once": false,
+    "options": [
+      {
+        "id": "hire_intl_litigators",
+        "label": "Thuê tổ hợp luật sư quốc tế phản tố",
+        "tag": "lawful",
+        "description": "Chi ngân sách lưu vong để phong tỏa tài khoản của chính quyền đảo chính và giữ quyền kiểm soát quỹ dự trữ.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": -1.5 },
+          { "kind": "stat", "path": "exile.legitimacy", "delta": 7 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "compromise_humanitarian_escrow",
+        "label": "Đề xuất chuyển vào Quỹ Bảo trợ Nhân đạo LHQ",
+        "tag": "pragmatic",
+        "description": "Không bên nào được rút tiền mặt, nhưng giữ được uy tín ngoại giao và thiện cảm quốc tế.",
+        "effects": [
+          { "kind": "stat", "path": "exile.legitimacy", "delta": 4 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "leak_embezzlement_dossier",
+        "label": "Tung hồ sơ tham nhũng của tướng lĩnh địch",
+        "tag": "hardline",
+        "description": "Kích động dư luận hải ngoại và mạng lưới ngầm trong nước làm mất uy tín phái đoàn địch.",
+        "effects": [
+          { "kind": "stat", "path": "exile.network", "delta": 5 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 6 },
+          { "kind": "stat", "path": "exile.exileFund", "delta": -0.6 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "exile_diaspora_freedom_bonds",
+    "deck": "exile",
+    "title": "Trái phiếu Tự do & Kiều hối Hải ngoại",
+    "dossierPrefix": "HỒ SƠ LƯU VONG #02",
+    "body": "Cộng đồng kiều bào và giới doanh nhân di tản đề xuất phát hành 'Trái phiếu Phục quốc' nhằm gây quỹ cho mạng lưới ngầm. Tuy nhiên, phe cực đoan muốn dùng tiền này mua vũ khí thay vì truyền thông.",
+    "conditions": [],
+    "weight": 11,
+    "cooldown": 3,
+    "once": false,
+    "options": [
+      {
+        "id": "transparent_diaspora_fund",
+        "label": "Phát hành trái phiếu minh bạch có kiểm toán",
+        "tag": "lawful",
+        "description": "Thu hút kiều hối ổn định và củng cố tính chính danh với các nước dân chủ.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": 3.5 },
+          { "kind": "stat", "path": "exile.legitimacy", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "channel_to_underground_unions",
+        "label": "Chuyển thẳng tiền mặt cho công đoàn ngầm",
+        "tag": "pragmatic",
+        "description": "Nuôi sống mạng lưới đình công trong nước dù quỹ công khai thu về ít hơn.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": 1.8 },
+          { "kind": "stat", "path": "exile.network", "delta": 7 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "exile_military_insider_mole",
+    "deck": "exile",
+    "title": "Đường dây Nội gián trong Bộ Tổng tham mưu",
+    "dossierPrefix": "HỒ SƠ LƯU VONG #03",
+    "body": "Một sĩ quan cấp cao trong chính quyền mới bí mật liên lạc qua kênh mã hóa, tiết lộ nội bộ quân đội đang rạn nứt vì [[cam_van_muc_tieu|cấm vận mục tiêu]] và nợ lương binh sĩ. Ông ta ra giá cho sự hợp tác.",
+    "conditions": [
+      { "kind": "stat", "path": "exile.enemyInstability", "op": ">=", "value": 35 }
+    ],
+    "weight": 10,
+    "cooldown": 4,
+    "once": false,
+    "options": [
+      {
+        "id": "pay_insider_bribe",
+        "label": "Chuyển 2.5 tỷ USD vào tài khoản mật ở Zurich",
+        "tag": "hardline",
+        "description": "Mua chuộc sĩ quan nội gián để làm tê liệt bộ máy đàn áp và kích động chia rẽ nội bộ địch.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": -2.5 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 12 },
+          { "kind": "stat", "path": "exile.network", "delta": 6 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "promise_amnesty_and_rank",
+        "label": "Cam kết ân xá và giữ quân hàm sau Phục quốc",
+        "tag": "concession",
+        "description": "Không tốn tiền mặt ngay, đổi lại sự dao động trong hàng ngũ sĩ quan địch.",
+        "effects": [
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 7 },
+          { "kind": "stat", "path": "exile.legitimacy", "delta": -2 }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "exile_un_credentials_vote",
+    "deck": "exile",
+    "title": "Phiên bỏ phiếu Ủy ban Thẩm tra Tư cách LHQ",
+    "dossierPrefix": "HỒ SƠ LƯU VONG #04",
+    "body": "Đại hội đồng Liên Hợp Quốc sắp bỏ phiếu xem xét trao ghế đại diện quốc gia cho chính quyền thực tế hay tiếp tục công nhận phái đoàn [[chinh_phu_luu_vong|Chính phủ Lưu vong]].",
+    "conditions": [],
+    "weight": 12,
+    "cooldown": 4,
+    "once": false,
+    "options": [
+      {
+        "id": "diplomatic_marathon",
+        "label": "Vận động hành lang toàn diện tại New York & Geneva",
+        "tag": "lawful",
+        "description": "Dồn ngân sách ngoại giao để giữ vững ghế Đại sứ và duy trì tính chính danh De jure.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": -2.0 },
+          { "kind": "stat", "path": "exile.legitimacy", "delta": 11 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "present_human_rights_report",
+        "label": "Công bố báo cáo vi phạm nhân quyền kèm nhân chứng",
+        "tag": "pragmatic",
+        "description": "Chi phí thấp hơn, tạo sức ép dư luận lên các nước trung lập.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": -0.8 },
+          { "kind": "stat", "path": "exile.legitimacy", "delta": 6 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "exile_firewall_satellite_broadcast",
+    "deck": "exile",
+    "title": "Chiến dịch Vượt tường lửa & Phát sóng Vệ tinh",
+    "dossierPrefix": "HỒ SƠ LƯU VONG #05",
+    "body": "Chính quyền mới siết chặt kiểm duyệt internet và tung tin giả rằng bạn đã bỏ trốn vĩnh viễn. Nhóm kỹ sư trẻ đề xuất thuê băng thông vệ tinh phủ sóng trực tiếp về nước.",
+    "conditions": [],
+    "weight": 11,
+    "cooldown": 3,
+    "once": false,
+    "options": [
+      {
+        "id": "launch_satellite_tv",
+        "label": "Tài trợ kênh truyền hình vệ tinh & VPN miễn phí",
+        "tag": "pragmatic",
+        "description": "Phá vỡ bẫy mù thông tin, khơi dậy phong trào [[cach_mang_nhung|bất tuân dân sự]] trong giới sinh viên.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": -1.4 },
+          { "kind": "stat", "path": "exile.network", "delta": 9 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "cyber_leaflet_drop",
+        "label": "Chiến dịch rải truyền đơn số trên mạng xã hội",
+        "tag": "lawful",
+        "description": "Tiết kiệm ngân sách nhưng hiệu quả lan tỏa vừa phải.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": -0.5 },
+          { "kind": "stat", "path": "exile.network", "delta": 4 },
+          { "kind": "stat", "path": "exile.legitimacy", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "exile_mercenary_arms_offer",
+    "deck": "exile",
+    "title": "Đề nghị Cung cấp Vũ khí từ Lái súng Quốc tế",
+    "dossierPrefix": "HỒ SƠ LƯU VONG #06",
+    "body": "Một công ty quân sự tư nhân chào bán lô vũ khí hạng nhẹ cho lực lượng du kích biên giới. Nếu chấp nhận, chính quyền địch sẽ chao đảo dữ dội, nhưng bạn có nguy cơ bị LHQ lên án.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 4,
+    "once": false,
+    "options": [
+      {
+        "id": "reject_arms_deal",
+        "label": "Từ chối thẳng thừng, giữ cam kết phi bạo lực",
+        "tag": "lawful",
+        "description": "Bảo toàn uy tín với các định chế quốc tế và chuẩn bị cho con đường Cách mạng Nhung.",
+        "effects": [
+          { "kind": "stat", "path": "exile.legitimacy", "delta": 6 },
+          { "kind": "stat", "path": "exile.network", "delta": 3 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "secretly_fund_rebels",
+        "label": "Bật đèn xanh chuyển vũ khí qua biên giới",
+        "tag": "hardline",
+        "description": "Đẩy bất ổn của địch lên cao nhưng làm sụt giảm mạnh Tính chính danh quốc tế.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": -2.2 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 14 },
+          { "kind": "stat", "path": "exile.legitimacy", "delta": -10 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "exile_target_oligarchs_sanctions",
+    "deck": "exile",
+    "title": "Danh sách Đen Tài phiệt Hậu thuẫn Chính quyền mới",
+    "dossierPrefix": "HỒ SƠ LƯU VONG #07",
+    "body": "Nhóm tài phiệt thân hữu đang bơm tiền cho chính quyền mới lại gửi gia đình và bất động sản ở nước ngoài. Bạn có cơ hội thuyết phục Valeria đóng băng khối tài sản này.",
+    "conditions": [],
+    "weight": 10,
+    "cooldown": 4,
+    "once": false,
+    "options": [
+      {
+        "id": "push_magnitsky_sanctions",
+        "label": "Đệ trình hồ sơ [[cam_van_muc_tieu|Cấm vận Mục tiêu]] lên Valeria",
+        "tag": "lawful",
+        "description": "Đánh trúng ví tiền của giới tài phiệt mà không làm hại thường dân trong nước.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": -1.0 },
+          { "kind": "stat", "path": "exile.legitimacy", "delta": 5 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 8 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "blackmail_oligarchs",
+        "label": "Ra tối hậu thư ngầm buộc tài phiệt đóng góp quỹ",
+        "tag": "hardline",
+        "description": "Thu được tiền mặt nhanh chóng nhưng mang tiếng tống tiền trên trường quốc tế.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": 3.0 },
+          { "kind": "stat", "path": "exile.legitimacy", "delta": -5 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 4 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "exile_port_general_strike",
+    "deck": "exile",
+    "title": "Tổng đình công tại Cảng Chiến lược",
+    "dossierPrefix": "HỒ SƠ LƯU VONG #08",
+    "body": "Công đoàn bến cảng và công nhân vận tải trong nước sẵn sàng ngừng việc toàn diện để phản đối chính quyền mới tăng thuế và cắt trợ cấp, nhưng họ cần quỹ hỗ trợ lương thực.",
+    "conditions": [
+      { "kind": "stat", "path": "exile.network", "op": ">=", "value": 25 }
+    ],
+    "weight": 11,
+    "cooldown": 3,
+    "once": false,
+    "options": [
+      {
+        "id": "fund_strike_sustenance",
+        "label": "Bơm quỹ hỗ trợ tổng đình công 7 ngày",
+        "tag": "pragmatic",
+        "description": "Làm tê liệt chuỗi cung ứng của chính quyền địch, đẩy bất ổn lên mức báo động.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": -1.8 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 11 },
+          { "kind": "stat", "path": "exile.network", "delta": 4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "coordinate_peaceful_boycott",
+        "label": "Phát động chiến dịch tẩy chay thuế và làm việc cầm chừng",
+        "tag": "lawful",
+        "description": "Giảm rủi ro đổ máu cho người lao động trong khi vẫn bào mòn ngân sách địch.",
+        "effects": [
+          { "kind": "stat", "path": "exile.exileFund", "delta": -0.6 },
+          { "kind": "stat", "path": "exile.enemyInstability", "delta": 6 },
+          { "kind": "stat", "path": "exile.legitimacy", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  }
+]

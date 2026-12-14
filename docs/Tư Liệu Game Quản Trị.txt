@@ -1,0 +1,395 @@
+﻿Tư liệu Thiết kế Game Quản trị Quốc gia: Đô thị hóa, Khủng hoảng Nhà ở, Siêu dự án Hạ tầng và Hệ thống Phúc lợi Hưu trí
+Bản tư liệu thiết kế game quản trị quốc gia này hệ thống hóa dữ liệu thực nghiệm (cập nhật giai đoạn 2024–2026), cơ chế kinh tế – thể chế và các biến số cân bằng cho bốn mô-đun cốt lõi: Đô thị hóa, Thị trường Nhà ở, Siêu dự án Hạ tầng và Hệ thống Phúc lợi – Hưu trí. Trong cấu trúc mô phỏng chiến lược vĩ mô, bốn trụ cột này vận hành như một động cơ phản hồi có độ trễ thời gian lớn: các quyết định tối ưu hóa ngân sách hoặc tỷ lệ ủng hộ ngắn hạn—như siết quỹ đất để bảo vệ giá tài sản cho cử tri sở hữu nhà, tài trợ ngân sách địa phương bằng bán quyền sử dụng đất, vay ngoại tệ xây siêu dự án biểu tượng, hoặc đóng băng tuổi nghỉ hưu trước áp lực biểu tình—thường kích hoạt khủng hoảng cấu trúc ở các trụ cột khác sau 10 đến 25 năm trong chu kỳ mô phỏng.
+Khi chuyển hóa dữ liệu thực tế thành tham số game, nhà thiết kế cần lưu ý ba giới hạn phương pháp luận từ các nguồn nghiên cứu. Thứ nhất, các mối liên hệ như giá nhà tăng đi kèm tổng tỷ suất sinh (TFR) giảm chủ yếu được ghi nhận dưới dạng tương quan và ước lượng thực nghiệm tại từng thị trường, chịu tác động đồng thời từ thu nhập và thị trường lao động chứ không phải nhân quả đơn tuyến1. Thứ hai, các bảng xếp hạng chi tiêu xã hội hay khả năng chi trả nhà ở phụ thuộc mạnh vào ranh giới thống kê và phạm vi đo lường, chẳng hạn chi tiêu công gộp so với chi tiêu ròng có tính thuế và phúc lợi tư nhân3. Thứ ba, các khái niệm mang tính chính trị như "bẫy nợ" hạ tầng thường đơn giản hóa thực tế khi bỏ qua vai trò của trái phiếu thương mại quốc tế và thâm hụt kép nội tại của nước đi vay6.
+1. Đô thị hóa: Phân kỳ Giữa Tích tụ Tăng trưởng và Bẫy Đô thị hóa Không Tăng trưởng
+1.1 Động lực Tích tụ và Hiện tượng Đô thị hóa Không Tăng trưởng
+Trên bình diện toàn cầu, tỷ lệ dân số đô thị đã vượt 55% vào năm 2018 và được Liên Hợp Quốc dự báo đạt khoảng hai phần ba vào năm 2050, với 2 tỷ cư dân đô thị mới xuất hiện tính đến năm 2045 theo đánh giá của Ngân hàng Thế giới8. Các thành phố hiện đóng góp hơn 80% GDP toàn cầu nhưng đồng thời tạo ra 70% lượng phát thải khí nhà kính10. Trong cơ chế game, đô thị hóa tạo ra hiệu ứng tích tụ (agglomeration economies): khi hộ gia đình và doanh nghiệp tập trung hợp lý, chi phí giao thông – năng lượng trên đầu người giảm, trong khi năng suất lao động và tốc độ đổi mới tăng lên8.
+Tuy nhiên, thực tiễn tại khu vực Nam bán cầu cho thấy mối liên hệ lịch sử giữa đô thị hóa và công nghiệp hóa – tăng thu nhập có thể đứt gãy, tạo ra hiện tượng đô thị hóa không đi kèm tăng trưởng10. Phân tích của Ngân hàng Thế giới chỉ ra rằng mối quan hệ giữa công nghiệp hóa và đô thị hóa gần như vắng bóng tại khu vực châu Phi cận Sahara12. Khi dòng di cư vào đô thị vượt xa tốc độ tạo việc làm chính thức và đầu tư hạ tầng, thành phố mở rộng hỗn loạn với khu ổ chuột và khu vực kinh tế phi chính thức8. Báo cáo của Viện Tài nguyên Thế giới (WRI) ghi nhận hơn 1,2 tỷ người—tương đương một phần ba cư dân đô thị toàn cầu—không được tiếp cận đầy đủ các dịch vụ thiết yếu hằng ngày như nhà ở đạt chuẩn, giao thông, nước sạch, vệ sinh và năng lượng, khiến bất bình đẳng tiếp cận dịch vụ tác động nặng nề hơn cả chênh lệch thu nhập10. Về mặt quản trị, đánh giá độc lập của Ngân hàng Thế giới (IEG) cho thấy chính phủ và các chương trình tài trợ thường phản ứng muộn: chỉ 8% dự án nâng cấp đô thị áp dụng cách tiếp cận phòng ngừa trước khi khu ổ chuột và dàn trải hình thành, phần còn lại đều là giải pháp chữa cháy tốn kém8.
+1.2 Tài chính Đất đai và Đô thị hóa Lệch pha tại Trung Quốc
+Một cơ chế tài khóa – không gian đặc thù nên được mô phỏng là mô hình "tài chính đất đai" (land finance) của Trung Quốc sau cải cách phân chia thuế và phân quyền từ giữa thập niên 199013. Do thiếu các sắc thuế tài sản định kỳ dài hạn trong khi nguồn thu thuế chia sẻ với trung ương bị thu hẹp, chính quyền địa phương có động lực thu hồi đất nông nghiệp (thuộc sở hữu tập thể nông thôn) chuyển thành đất đô thị (thuộc sở hữu nhà nước) để thu tiền chuyển nhượng quyền sử dụng đất một lần (Land Conveyance Fees)13.
+Cơ chế này sinh ra tình trạng "đô thị hóa không đồng bộ", nơi tốc độ mở rộng đất đô thị vượt xa tốc độ đô thị hóa dân số thực tế14. Trên thực địa, mô hình tạo ra ba dạng dàn trải đồng thời: các khu công nghiệp nhảy cóc bị bỏ trống hoặc sử dụng kém hiệu quả, các khu nhà ở mật độ thấp nhằm tối đa hóa nguồn thu bán đất một lần, và các khu định cư phi chính thức ở vùng ven do tập thể nông thôn chuyển nhượng đất trái phép13. Song song đó, hệ thống hộ khẩu (hukou) khiến hàng trăm triệu lao động nhập cư—ước tính ít nhất 250 triệu người vào năm 2011 theo số liệu Cục Thống kê Quốc gia Trung Quốc được trích dẫn trong nghiên cứu đô thị—sống tại thành phố nhưng không được hưởng bảo hiểm hưu trí, y tế và giáo dục đô thị14. Hệ quả dài hạn là hiệu suất sử dụng đất suy giảm, chi phí hạ tầng bình quân tăng và gánh nặng nợ công địa phương tích tụ15.
+1.3 Giao thông Công cộng Định hướng Phát triển (TOD) đối lập Dàn trải Đô thị
+Trái ngược với mô hình dàn trải là mô hình Phát triển Định hướng Giao thông Công cộng (TOD) tiêu biểu tại Nhật Bản11. Bằng cách tập trung mật độ xây dựng cao và đa chức năng quanh các nhà ga đường sắt—cho phép cửa hàng nhỏ, nhà ở, trường học và phòng khám đan xen trong khoảng cách đi bộ—hệ thống tạo ra vòng lặp tự củng cố: mật độ cao nuôi dưỡng lượng hành khách tàu điện ổn định; giao thông công cộng mạnh làm giảm sự phụ thuộc vào ô tô cá nhân; giảm ô tô giúp cắt giảm quỹ đất làm bãi đỗ xe; và quỹ đất giải phóng tiếp tục phục vụ nhà ở, hạ chi phí hạ tầng trên mỗi đầu người11.
+
+
+Mô hình Đô thị hóa
+	Động lực Cốt lõi
+	Cấu trúc Ngân sách & Đất đai
+	Tác động Kinh tế – Xã hội
+	Điểm gãy / Khủng hoảng trong Game
+	Đô thị hóa không tăng trưởng (Nam bán cầu)8
+	Di cư đẩy từ nông thôn, thiếu công nghiệp hóa tương ứng12
+	Quản trị đất yếu, chỉ 8% dự án nâng cấp mang tính phòng ngừa8
+	1/3 dân đô thị thiếu dịch vụ thiết yếu, kinh tế phi chính thức lớn10
+	Bạo loạn dịch vụ công, khủng hoảng vệ sinh, kẹt bẫy thu nhập thấp
+	Đô thị hóa Tài chính Đất đai (Trung Quốc)13
+	Cạnh tranh tăng trưởng địa phương, thu tiền đất một lần13
+	Tách biệt đất đô thị/nông thôn; hộ khẩu (hukou) hạn chế phúc lợi14
+	Đô thị hóa đất nhanh hơn dân số; lao động nhập cư thiếu an sinh14
+	Đô thị ma, nợ công ngầm địa phương, sụp đổ thu ngân sách khi đất ế
+	Đô thị hóa Nén / TOD (Nhật Bản)11
+	Quy hoạch hỗn hợp quanh trục đường sắt11
+	Quy hoạch thống nhất cấp quốc gia, giảm diện tích đỗ xe11
+	Chi phí hạ tầng bình quân thấp, giảm phát thải, khả năng đi bộ cao11
+	Quá tải hạ tầng lõi nếu ngừng đầu tư đường sắt, chi phí giải phóng mặt bằng cao
+	2. Khủng hoảng Nhà ở: Từ Bong bóng Tài sản đến Sụp đổ Nhân khẩu học
+2.1 Thước đo Chuẩn hóa và Bức tranh Toàn cầu 2024–2026
+Chỉ số chuẩn hóa phổ biến nhất mà Ngân hàng Thế giới, IMF và OECD sử dụng để đo lường khả năng chi trả nhà ở là "bội số trung vị" (Median Multiple)—tức giá nhà trung vị chia cho thu nhập hộ gia đình gộp trung vị18. Theo khung phân loại của Demographia International Housing Affordability, mức từ 3,0 trở xuống là "Có thể chi trả"; 3,1–4,0 là "Khó chi trả vừa phải"; 4,1–5,0 là "Khó chi trả nghiêm trọng"; 5,1–8,9 là "Khó chi trả trầm trọng"; và từ 9,0 trở lên là "Bất khả thi để chi trả"3.
+Theo báo cáo Demographia ấn bản năm 2026 (dữ liệu quý 3 năm 2025 tại 96 thị trường lớn thuộc 8 quốc gia thu nhập cao gồm Úc, Canada, Trung Quốc/Hồng Kông, Ireland, New Zealand, Singapore, Anh và Mỹ), không có bất kỳ thị trường nào trong 96 đô thị đạt ngưỡng "Có thể chi trả"3. Cụ thể, có 11 thị trường ở mức "Bất khả thi", 36 thị trường "Trầm trọng", 30 "Nghiêm trọng" và 19 "Vừa phải"3. Theo bảng xếp hạng công bố năm 2026 của Demographia (được tổng hợp trên ấn bản Urban Reform Institute và truyền thông Hồng Kông), Hồng Kông tiếp tục đắt đỏ nhất thế giới năm thứ 16 liên tiếp với hệ số 14,1, kế đến là Sydney (14,0), San Jose (11,3), Adelaide (11,2), Vancouver (10,8), Los Angeles (10,7), Honolulu (10,4), Brisbane (9,9), Melbourne (9,5), San Francisco (9,4) và San Diego (9,0)3. Trên cấp độ quốc gia, ấn bản năm 2024 ghi nhận Úc ở mức trung vị 9,7 (tăng từ 6,9 năm 2019), trước khi một phân tích thời sự tháng 2/2026 dẫn số liệu tháng 9/2025 đặt mức này tại 8,2; trong khi Canada ghi nhận mức 5,4 ở ấn bản năm 202518. Tương tự, dữ liệu OECD Analytical House Prices Indicators (cập nhật tháng 10/2026, tổng hợp qua BuildStreet) cho thấy tỷ số giá nhà trên thu nhập chuẩn hóa năm 2025 so với trung bình dài hạn đạt 150,4% tại Canada và 147,9% tại Úc (tăng lên 154,1% vào quý 1/2026)22.
+Về nguyên nhân cấu trúc, nhóm nghiên cứu thị trường nhà ở và cơ quan quản lý nhà ở Canada (CMHC) xác định bốn động lực chính: chính sách khoanh vùng hạn chế mở rộng đô thị (urban containment) làm khan hiếm đất ở3; rào cản cấp phép và tâm lý phản đối xây dựng tại địa phương (NIMBYism)16; chi phí vay thấp kéo dài cộng hưởng với tăng trưởng dân số nhanh trong khi nguồn cung không theo kịp23; và sự rút lui dài hạn của nhà nước khỏi đầu tư nhà ở xã hội tại các nước Anglo-Saxon, khiến tỷ trọng nhà ở xã hội tại Canada và Úc thu hẹp xuống chỉ còn khoảng 5% số hộ gia đình24.
+2.2 Vòng xoáy Độc hại: Nợ Hộ gia đình, Bất bình đẳng Tài sản và Sụp đổ Tỷ suất Sinh
+Khi bội số giá nhà trên thu nhập duy trì ở ngưỡng cao kéo dài, thị trường nhà ở kích hoạt ba hệ quả vĩ mô nghiêm trọng.
+Thứ nhất là bẫy nợ hộ gia đình và phân hóa tài sản liên thế hệ. Theo số liệu Ủy ban Dịch vụ Tài chính Hàn Quốc (FSC), tỷ lệ nợ hộ gia đình trên GDP của nước này đạt đỉnh 99,1% vào quý 3/2021 và giảm dần xuống 89,6% cuối năm 2024 rồi 89,3% vào quý 3/2025 (báo cáo tài chính BigGo tháng 8/2026 ước tính tổng dư nợ lần đầu vượt mốc 2.000 nghìn tỷ won, tương đương khoảng 1,4 nghìn tỷ USD, với tỷ lệ trên GDP là 88,6%)25. Dù đã hạ nhiệt, tỷ lệ này vẫn vượt xa dữ liệu cuối năm 2024 của Ngân hàng Thanh toán Quốc tế (BIS) tại Mỹ (68,1%), Nhật Bản (61,1%), Anh (73,6%) và Pháp (59,7%)26. Chỉ số Khả năng Chi trả Nhà ở tại Seoul (K-HAI) đạt 90,1, hàm ý một hộ gia đình thu nhập trung vị mua căn hộ giá trung vị phải dùng 90,1% mức chi trả hợp lý (khoảng 25% thu nhập hộ) chỉ để trả nợ vay thế chấp28. Hệ lụy trực tiếp là phân hóa giàu nghèo qua tài sản: số liệu khảo sát chính thức của Hàn Quốc cuối năm 2026 cho thấy nhóm 20% hộ giàu nhất nắm giữ 65,5% tổng tài sản ròng hộ gia đình; trong 9 năm trước đó, tài sản bất động sản của nhóm này tăng bình quân 6,3%/năm trong khi hai nhóm 40% thấp nhất gần như đứng yên ở mức 0–0,1%/năm, kéo hệ số Gini thu nhập thị trường năm 2026 lên 0,412—mức cao nhất kể từ năm 201229. Tại Hồng Kông, chi phí nhà ở cao kết hợp thuế suất thấp và lưới an sinh mỏng đã giữ hệ số Gini liên tục trên 0,44 kể từ năm 1997 (khoảng 0,46 năm 2024)32.
+Thứ hai là áp lực kìm hãm tổng tỷ suất sinh (TFR). Số liệu nhân khẩu học giai đoạn 2023–2025 ghi nhận mức sinh thấp kỷ lục tại các nền kinh tế đô thị hóa đắt đỏ: TFR Hàn Quốc chạm đáy 0,72 vào năm 2023 trước khi nhích lên 0,80 năm 2025 (riêng Seoul chỉ đạt 0,57 năm 2022 và 0,63 năm 2025)2. Theo báo cáo tổng hợp của AEI và số liệu Liên Hợp Quốc, TFR năm 2025 tại Đài Loan giảm xuống 0,695, Singapore 0,87, Trung Quốc từ 0,87 đến 0,96 (tùy bộ thống kê), Nhật Bản 1,12 và Mỹ 1,57–1,62; tại Ma Cao, nguồn AEI báo cáo 0,47 năm 2025 trong khi dữ liệu UNPD qua GeoFactbook ghi nhận 0,69; còn Hồng Kông ghi nhận 0,73 năm 2024 trên UN DESA và Canada rơi xuống 1,26 năm 2023 (riêng Vancouver đạt 0,94 năm 2024)33. Tại Hàn Quốc, Viện Kinh tế Hàn Quốc tại Mỹ (KEI) lưu ý rằng 94% trẻ em năm 2025 được sinh ra trong hôn nhân, gần 60% người dân viện dẫn hạn chế tài chính và chi phí – không gian nhà ở là lý do sinh ít con hơn kỳ vọng, trong khi 82% thanh niên tuổi 20–29 (năm 2024) vẫn sống cùng cha mẹ2. Một nghiên cứu trường hợp về Hồng Kông cũng ước lượng mức tăng 1% giá nhà đi kèm mức giảm trung bình 0,52% tỷ suất sinh1.
+Thứ ba là rủi ro giảm phát tài sản khi bong bóng tín dụng vỡ, thể hiện qua chính sách "Ba lằn ranh đỏ" (Three Red Lines) được Trung Quốc áp dụng từ tháng 8/202038. Ở đỉnh chu kỳ, bất động sản và các ngành liên quan đóng góp ước tính 25–30% GDP Trung Quốc (theo số liệu Ngân hàng Thế giới 2021 được trích dẫn trong các nghiên cứu vĩ mô) và chiếm 60–70% tài sản hộ gia đình đô thị (theo khảo sát CHFS 2019)40. Khi quy định áp trần tỷ lệ nợ/tài sản (≤70%), nợ ròng/vốn chủ sở hữu (≤100%) và tiền mặt/nợ ngắn hạn (≥100%), các tập đoàn đòn bẩy cao như Evergrande (nghĩa vụ nợ vượt 300 tỷ USD) rơi vào vỡ nợ cuối năm 202138. Hàng loạt dự án trả tiền trước bị đình trệ thi công trong khi người mua vẫn phải trả nợ vay, tạo ra hiệu ứng tài sản âm, suy giảm niềm tin tiêu dùng và gia tăng tiết kiệm phòng ngừa—làm chững lại động lực tăng trưởng khi tiêu dùng hộ gia đình chỉ chiếm khoảng 37–39% GDP Trung Quốc40.
+2.3 Ba Mô hình Can thiệp Thành công và Các Đánh đổi Thể chế
+Thực tiễn quản trị đô thị cung cấp ba cơ chế can thiệp điển hình với những đánh đổi riêng để thiết kế cây chính sách trong game.
+Mô hình Nhà ở Xã hội Toàn dân tại Vienna (Áo) duy trì khoảng 60% dân số sống trong nhà ở xã hội thuộc sở hữu thành phố hoặc được trợ cấp, trên nền thị trường thuê chiếm tới 78% tổng quỹ nhà và kiểm soát giá thuê áp dụng cho 77% hợp đồng thuê tư nhân41. Hệ thống được tài trợ bởi khoản thuế 1% trên tiền lương và sử dụng tiêu chuẩn phân bổ minh bạch mở rộng cho cả tầng lớp trung lưu nhằm ngăn phân tầng khu ổ chuột41. Đánh đổi của mô hình này, theo các đánh giá phản biện và báo cáo thực địa, là chi phí xây dựng – bảo trì ngân sách rất lớn, bộ máy hành chính phức tạp và sự thu hẹp của thị trường thuê tư nhân thuần túy (chỉ còn khoảng 10% người thuê sống trong căn hộ hoàn toàn tư nhân, tỷ lệ sở hữu nhà tại Vienna chỉ khoảng 20% so với 51% toàn nước Áo), khiến người mới nhập cư gặp khó khăn nếu nguồn cung xây mới chậm lại41.
+Mô hình Sở hữu Nhà Nước – Tư nhân tại Singapore kết hợp Hội đồng Phát triển Nhà ở (HDB, thành lập năm 1960) với Đạo luật Thu hồi Đất năm 1966 cho phép nhà nước tích lũy đất công giá rẻ để xây và bán căn hộ thuê 99 năm dưới giá thị trường45. Khoảng 80% dân số sống trong căn hộ HDB (9/10 cư dân HDB là chủ sở hữu), góp phần đưa tỷ lệ sở hữu nhà của cư dân từ 29% năm 1970 lên hơn 90% vào năm 2000 (và đạt 89% theo báo cáo Demographia 2024)20. Đánh đổi nằm ở yêu cầu quyền lực thu hồi đất tập trung rất cao và thực tế là quyền sở hữu nhà cao vẫn không tự động ngăn được sự sụt giảm tỷ suất sinh xuống 0,87 vào năm 202533.
+Mô hình Tự do hóa Quy hoạch Cấp Quốc gia tại Tokyo (Nhật Bản) tước bỏ quyền phủ quyết quy hoạch của chính quyền cơ sở bằng bộ 12 phân khu sử dụng đất thống nhất toàn quốc (thêm phân khu thứ 13 vào năm 2018)16. Các phân khu hoạt động theo nguyên tắc cộng dồn: 11 trên 12 phân khu cho phép xây dựng nhà ở (chỉ trừ phân khu công nghiệp độc quyền) theo cơ chế cấp phép mặc định (as-of-right)—hồ sơ đạt chuẩn kỹ thuật bắt buộc phải được cấp phép mà không cần điều trần cộng đồng hay kéo dài kiện tụng16. Nhờ vậy, Tokyo khởi công trung bình khoảng 130.000–150.000 căn hộ mỗi năm giai đoạn 1995–2015 (142.417 căn năm 2014, vượt cả nước Anh với 137.010 căn và gấp đôi số giấy phép của bang California là 83.657), nâng gấp 3 lần quỹ nhà từ năm 1963 và giữ giá thuê ổn định cho vùng đô thị gần 40 triệu dân17. Đánh đổi của mô hình này là người dân địa phương mất tiếng nói phủ quyết đối với bộ mặt khu phố và các công trình lịch sử ít được bảo vệ nghiêm ngặt16. Trong khi đó, các biện pháp can thiệp phía cầu như cấm người nước ngoài mua nhà tại Canada (áp dụng từ 2023 và đang được cân nhắc nới lỏng cho nhà xây mới vào năm 2026) hay giới hạn khấu trừ lỗ cho thuê (negative gearing) đối với nhà cũ tại Úc (hiệu lực từ tháng 7/2027) thường chỉ là công cụ phụ trợ nếu không giải quyết nút thắt nguồn cung49.
+
+
+Chính sách Nhà ở
+	Cơ cấu Sở hữu / Thuê đặc trưng
+	Nguồn lực Tài trợ & Pháp lý
+	Tác động đến Giá & Nguồn cung
+	Tác dụng phụ cần lập trình trong Game
+	Vienna (Nhà ở xã hội)41
+	~60% nhà ở xã hội; ~20% sở hữu tư nhân41
+	Thuế 1% tiền lương; kiểm soát giá thuê 77% quỹ tư41
+	Ổn định giá thuê dài hạn, hòa nhập đa tầng lớp42
+	Chi phí bảo trì ngân sách nặng, hành chính cồng kềnh, thiếu nhà thuê tư nhân41
+	Singapore (HDB 99 năm)20
+	~80% sống tại HDB; 89–90% sở hữu nhà20
+	Đạo luật thu hồi đất 1966; quy hoạch đồng bộ45
+	Tạo tài sản tích lũy cho dân; chặn khu ổ chuột45
+	Đòi hỏi tập quyền cao; không tự động đảo ngược TFR thấp (0,87)33
+	Tokyo (Phân khu Quốc gia)16
+	Cung tư nhân áp đảo; >8% nhà giá rẻ công/tư17
+	12/13 phân khu quốc gia; cấp phép mặc định (as-of-right)16
+	Khởi công 130k–150k căn/năm, giá thuê ổn định dù dân số ~40 triệu17
+	Bất mãn từ cử tri địa phương mất quyền phủ quyết; di sản đô thị ít được bảo vệ16
+	Khoanh vùng chặt + Tự do hóa tài chính (Úc, Canada, HK)3
+	Nhà ở xã hội thu hẹp (~5% ở Úc/Canada)24
+	Ranh giới đô thị (UGB), quy hoạch địa phương3
+	Bội số trung vị >8,0–14,1; tăng nhanh giá tài sản3
+	Nợ hộ gia đình phình to, bất bình đẳng tài sản tăng, TFR sụt giảm1
+	3. Siêu dự án Hạ tầng: Quy luật Sắt, Voi trắng và Địa chính trị Hạ tầng
+3.1 Quy luật Sắt của Siêu dự án và Bẫy Sự kiện Biểu tượng
+Nghiên cứu thực nghiệm dài hạn của Bent Flyvbjerg (Đại học Oxford) đúc kết "Quy luật Sắt của Siêu dự án": Vượt dự toán, trễ tiến độ, hụt lợi ích—hết lần này đến lần khác53. Trên bộ dữ liệu qua 90 năm tại 104 quốc gia, 9 trên 10 siêu dự án bị đội vốn thực tế53. Mức đội vốn thực tế trung bình là 20% với đường bộ, 34% với cầu và hầm lớn, 40–45% với đường sắt (đi kèm hụt 34% nhu cầu thực tế), 90–96% với siêu đập thủy điện (hụt 11% nhu cầu), và 107% với các dự án CNTT quy mô lớn53. Rủi ro phân phối "đuôi dày" thể hiện qua Đường hầm eo biển Manche (vượt 80% vốn xây dựng và 140% chi phí tài chính, doanh thu ban đầu chỉ đạt 10% rồi tăng lên 50% dự báo, tỷ suất hoàn vốn nội bộ âm -14,5%), dự án Big Dig ở Boston (+220%), hệ thống đăng ký súng Canada (+590%) và Nhà hát Opera Sydney (+1.400%)—bắt nguồn từ thiên kiến lạc quan và việc cố tình bóp méo số liệu để thắng thầu ngân sách53.
+Rủi ro này đạt cực đại khi đăng cai Thế vận hội. Theo nghiên cứu của Oxford (giai đoạn 1960–2016), 100% các kỳ Olympic đều đội vốn (0% đúng hoặc dưới ngân sách), với mức đội vốn thực tế trung bình 156% trong báo cáo năm 2016 và 172% trong cập nhật năm 2021 (trung vị 118%; Mùa hè 213%, Mùa đông 142%), trong đó 47% vượt quá 100%55. Cơ chế khiến chi phí mất kiểm soát nằm ở hạn chót cứng không thể dời ngày khai mạc, tước bỏ quyền đánh đổi giữa tiến độ và tiền bạc, kết hợp với cam kết pháp lý "ký séc trắng" buộc chính phủ nước chủ nhà chịu toàn bộ thâm hụt55. Hệ quả lịch sử rất nặng nề: Montreal 1976 đội vốn 720% khiến địa phương mất 30 năm trả nợ55; Athens 2004 tiêu tốn 9 tỷ USD (hoặc 15–18,7 tỷ USD tùy phạm vi hạ tầng) với mức đội vốn 49%, làm suy yếu nền tài khóa Hy Lạp trước khủng hoảng nợ 200756; Sochi 2014 tăng từ 12 tỷ USD lên khoảng 50–51 tỷ USD (ước tính khác tới 55–59,7 tỷ USD, tương đương +289% thực tế)56; Bắc Kinh 2022 từ 1,6 tỷ lên 38,5 tỷ USD (theo tổng hợp truyền thông từ Statista)59; và Paris 2024 tăng từ 3,6 tỷ EUR lên 8,8 tỷ EUR (khoảng 9,7–10,8 tỷ USD)57.
+3.2 Dự án Voi trắng, Nợ Hạ tầng và Nghịch lý Đường sắt Cao tốc
+Trong game quản trị, một siêu dự án "voi trắng" (white elephant) làm kiệt quệ ngân sách qua chi phí vận hành vĩnh viễn hoặc dẫn tới chuyển giao tài sản chiến lược. Trường hợp điển hình về sai lầm đánh giá nhu cầu là Sân bay Trung tâm Ciudad Real (Tây Ban Nha): tiêu tốn 1–1,1 tỷ EUR để xây dựng gần thị trấn 75.000 dân cách Madrid hai giờ lái xe, khai trương năm 2009, phá sản năm 2012 và bị bán đấu giá năm 2015 với giá tượng trưng 10.000 EUR61.
+Ở nhóm dự án vay vốn nước ngoài thuộc Sáng kiến Vành đai và Con đường (BRI) của Trung Quốc—thu hút 154 trong tổng số 193 nước thành viên Liên Hợp Quốc với cam kết lũy kế trên 1 nghìn tỷ USD, nhưng theo phân tích của Trung tâm Wilson (tháng 1/2024) có tới 80% khoản vay chính phủ rơi vào các nước gặp khó khăn nợ nần—bốn trường hợp thực tế minh họa rõ các cơ chế khủng hoảng khác nhau65.
+Sri Lanka thường được dẫn chứng qua Sân bay Mattala (vay 200 triệu USD từ Trung Quốc, vắng khách đến mức từng không đủ doanh thu trả tiền điện) và Cảng Hambantota (vay hơn 1 tỷ USD từ Exim Bank Trung Quốc, dẫn tới hợp đồng nhượng quyền 99 năm cho tập đoàn CMPort năm 2017)68. Tuy nhiên, các nghiên cứu học thuật phản biện chỉ ra rằng trong hơn 3.000 dự án do Trung Quốc tài trợ, Hambantota là trường hợp ngoại lệ hiếm hoi; cú vỡ nợ tháng 4/2022 của Sri Lanka bắt nguồn trực tiếp từ việc phát hành ồ ạt 17 tỷ USD trái phiếu chủ quyền quốc tế (ISBs) lãi suất thương mại 5–8% trên nền "thâm hụt kép" nội tại, dù khoản nợ các chủ nợ Trung Quốc vẫn chiếm khoảng 20% tổng nợ cần tái cơ cấu6.
+Lào thể hiện rủi ro quy mô khi một quốc gia nhỏ (GDP khoảng 12,5 tỷ USD theo nghiên cứu học thuật năm 2023) gánh chi phí tuyến đường sắt Lào – Trung tương đương một phần ba GDP (gồm 1,06 tỷ USD nghĩa vụ nợ trực tiếp và nợ ẩn qua liên doanh, theo báo chí khu vực) cùng khoản đầu tư 18 tỷ USD cho bốn đập thủy điện, dẫn tới việc Lào năm 2020 phải nhượng quyền kiểm soát lưới điện quốc gia cho phía Trung Quốc để cấn trừ nợ73.
+Indonesia với tuyến đường sắt cao tốc Jakarta–Bandung ("Whoosh", dài 142 km, rút ngắn hành trình từ 3 giờ xuống 45 phút) cho thấy bẫy dòng tiền ngay cả tại nền kinh tế lớn76. Vốn dự án tăng từ 6,07 tỷ USD lên 7,27 tỷ USD (đội vốn 1,2 tỷ USD), với 75% vốn vay từ Ngân hàng Phát triển Trung Quốc ở mức lãi suất 2% cho gốc và 3,4% cho phần đội vốn77. Theo tổng hợp của Asia Media Centre cuối năm 2025, tuyến tàu chỉ thu khoảng 1 tỷ NZD/năm so với nghĩa vụ trả nợ 3,2 tỷ NZD/năm, khiến doanh nghiệp đường sắt nhà nước KAI lỗ 1,24 nghìn tỷ rupiah (75 triệu USD) riêng nửa đầu năm 2025, làm bùng phát cuộc điều tra tham nhũng (với suất đầu tư mỗi km cao gấp 3 lần tại Trung Quốc và nghi vấn thổi giá giải phóng mặt bằng) cùng tranh cãi tài khóa gay gắt năm 2025–2026 giữa Bộ Tài chính và quỹ đầu tư quốc gia Danantara76.
+Nhật Bản minh họa nghịch lý nội bộ ngay cả với công trình thành công về mặt kỹ thuật. Tuyến Tokaido Shinkansen khai trương năm 1964 dù đội vốn gần gấp đôi lên 380 tỷ yên vẫn đạt hiệu quả kinh tế xuất sắc nhờ hành lang đô thị Tokyo–Osaka siêu đông đúc81. Trớ trêu thay, năm 1964 cũng đánh dấu năm đầu tiên Đường sắt Quốc gia Nhật Bản (JNR) thua lỗ83. Dưới sức ép chính trị gia ép xây dựng các tuyến địa phương thua lỗ và mở rộng thiếu hiệu quả sau khi nhu cầu vận tải hàng hóa (1970) và hành khách (1974) đạt đỉnh, cộng với quản trị cứng nhắc, JNR tích lũy khoản nợ 37,1 nghìn tỷ yên (237,8 tỷ USD) khi bị chia tách và tư nhân hóa năm 198782. Theo số liệu Bộ Đất đai – Hạ tầng Nhật Bản công bố tháng 2/2026, gần 40 năm sau cải cách, ngân sách nhà nước vẫn đang phải tiếp tục trả khoản dư nợ JNR còn lại là 14,95 nghìn tỷ yên87.
+3.3 Hạ tầng Chiến lược Sinh lời và Hạ tầng Gây Xung đột Xuyên biên giới
+Ngược với các dự án voi trắng, siêu cảng trung chuyển nếu hội đủ lợi thế địa lý và tự động hóa có thể trở thành động cơ tăng trưởng quốc gia. Năm 2024, Cảng Singapore đạt kỷ lục 41,12 triệu TEU (+5,4% so với năm trước) và 54,92 triệu tấn nhiên liệu hàng hải, trong đó khoảng 85% là hàng trung chuyển nhờ năng suất hơn 40 lượt cẩu/giờ giúp xoay vòng tàu 10.000 TEU dưới 18 giờ88. Để đối phó cạnh tranh khu vực, Singapore tập trung toàn bộ các bến cảng nội đô về Siêu cảng Tự động Tuas rộng 13,37 km² nhằm nâng công suất lên 65 triệu TEU vào thập niên 2040, khác biệt với mô hình phức hợp công nghiệp – cảng biển nối thẳng nội địa châu Âu rộng 125 km² của Cảng Rotterdam89.
+Ngược lại, các siêu đập thủy điện trên sông xuyên biên giới lại chuyển hóa thành điểm nóng địa chính trị. Đập Đại Phục hưng Ethiopia (GERD, tổng vốn trên 5 tỷ USD, công suất 5.150 MW, hồ chứa 74 tỷ m³ tương đương hơn 1,5 lần dòng chảy năm của sông Nile Xanh) chính thức khánh thành tháng 9/2025 mang lại độc lập năng lượng cho Ethiopia, nhưng bị Ai Cập—quốc gia phụ thuộc 90–95% nguồn nước ngọt vào sông Nile với mức bình quân chỉ khoảng 560 m³/người/năm—xem là mối đe dọa sinh tồn và chưa đạt thỏa thuận ràng buộc92. Trong giai đoạn tích nước 2020–2024, lượng mưa dồi dào bất thường (71 tỷ m³/năm so với trung bình 50 tỷ m³) đã giúp hạ lưu tránh được thiếu hụt tức thì95. Tại lưu vực sông Mekong, 12 đập dòng chính của Trung Quốc trên sông Lan Thương (32 GW vào năm 2025) cùng chuỗi đập tại Lào (Xayaburi 2019, Don Sahong 2020, Luang Prabang và Pak Beng 2029) đã làm đảo lộn chu kỳ lũ – hạn, đẩy dòng chảy ngược vào Biển Hồ Tonle Sap giảm 40–50% giai đoạn 1998–2018 (dự báo giảm 60% vào năm 2038), gây thiệt hại thủy sản và phù sa ước tính hơn 17 tỷ USD—vượt xa doanh thu điện—trong khi Ủy hội Sông Mekong (MRC 1995) thiếu quyền cưỡng chế và không có Trung Quốc lẫn Myanmar làm thành viên chính thức98. Trên bàn cờ tài trợ hạ tầng, các nước đang phát triển cân nhắc giữa vốn vay nhà nước quy mô lớn của BRI (trên 1 nghìn tỷ USD), sáng kiến Global Gateway của EU (300 tỷ EUR giai đoạn 2021–2027 gắn chuẩn mực bền vững và quản trị) và PGII của Mỹ (cam kết 600 tỷ USD nhưng danh mục của cơ quan DFC thực tế đạt khoảng 40 tỷ USD do phụ thuộc dòng vốn tư nhân)66.
+
+
+Loại Siêu dự án
+	Đội vốn Thực tế TB (Flyvbjerg)
+	Hụt Lợi ích TB
+	Ví dụ Thực tế Tiêu biểu
+	Hệ quả / Rủi ro Cần mô phỏng trong Game
+	Thế vận hội / Sự kiện lớn55
+	156–172% (Mùa hè 213%, Đông 142%; 0% đúng dự toán)55
+	Rất cao (chi phí duy tu sau giải đấu)55
+	Montreal 1976 (+720%), Sochi 2014 ($50–59,7 tỷ), Athens 200456
+	Hạn chót cứng + "séc trắng" phá hủy cân đối ngân sách nhiều thập kỷ55
+	Đường sắt & Cao tốc53
+	40–45%53
+	-34% sản lượng hành khách53
+	JNR (nợ ¥37,1 nghìn tỷ), Whoosh (doanh thu ~1/3 tiền trả nợ)78
+	Sinh lời cao ở hành lang siêu đông; thâm hụt vĩnh viễn nếu mở rộng theo ý chí chính trị82
+	Siêu đập Thủy điện53
+	90–96%53
+	-11%53
+	GERD (5.150 MW, $5 tỷ+), chuỗi đập Mekong – Lan Thương92
+	Tự chủ điện nội địa nhưng kích hoạt khủng hoảng ngoại giao/nước với hạ lưu98
+	Cầu, Hầm & Cảng biển53
+	34% (cầu và hầm lớn)53
+	Phụ thuộc vị trí địa lý & tự động hóa88
+	Đường hầm Manche (IRR -14,5%), Cảng Tuas (65M TEU)53
+	Phân hóa cực mạnh: tạo động cơ thương mại nếu đúng cửa ngõ, hoặc thua lỗ nặng53
+	Dự án CNTT Chính phủ53
+	107%55
+	Dễ thất bại triển khai53
+	Hệ thống đăng ký súng Canada (+590%)53
+	Rủi ro tê liệt hành chính và mất niềm tin công chúng
+	4. Các Mô hình Phúc lợi Xã hội Thực tế và Khủng hoảng Quỹ Hưu trí khi Dân số Già hóa
+4.1 Bốn Mô hình Phúc lợi Xã hội trong Dữ liệu OECD
+Theo Cơ sở dữ liệu Chi tiêu Xã hội của OECD (SOCX), chi tiêu xã hội công trung bình khối OECD sau đỉnh dịch COVID-19 (23% GDP năm 2020) đã lùi về mức 20,5–21% GDP vào năm 2022, trong khi chi tiêu xã hội tư nhân trung bình đạt 3,1–3,5% GDP4. Dựa trên dữ liệu thuế (trung bình OECD 34,1% GDP năm 2024) và mức độ tái phân phối, bốn mô hình phúc lợi thực tế tạo ra bốn bộ chỉ số cân bằng khác biệt trong game104.
+Mô hình Bắc Âu / Dân chủ Xã hội (Đan Mạch, Thụy Điển, Na Uy, Phần Lan) thu thuế ở ngưỡng cao nhất OECD: Đan Mạch dẫn đầu năm 2024 ở mức 45,2% GDP (và 43,7% năm 2025), còn Thụy Điển đạt 41,4% năm 2024105. Nhà nước cung cấp phúc lợi phổ quát rộng rãi đồng thời đánh thuế ngược vào trợ cấp ("hiệu ứng thuế ròng" tương đương 5–7,1% GDP tại Bắc Âu và cao nhất ở Đan Mạch năm 2021)103. Hiệu quả giảm bất bình đẳng rất mạnh: tại Đan Mạch, hệ số Gini giảm từ 0,45 trước thuế và chuyển giao xuống 0,25–0,27 sau tái phân phối, và nhóm Bắc Âu (Đan Mạch, Na Uy, Phần Lan, Thụy Điển) duy trì mức Gini sau tái phân phối quanh 0,26–0,28107.
+Mô hình Lục địa / Bismarck (Pháp, Đức, Ý, Áo) duy trì tỷ lệ thuế trên GDP tương đương Bắc Âu—năm 2025 Pháp dẫn đầu OECD ở mức 44,2%, Áo 43,7% và Ý 43,1%—trong đó Pháp đứng số 1 OECD về cả chi tiêu xã hội công gộp lẫn chi xã hội ròng4. Nguồn thu gắn chặt với đóng góp bảo hiểm xã hội theo tiền lương của lao động chính thức. Tại Đức, hệ thống thuế và chuyển giao kéo hệ số Gini từ 0,49 xuống 0,29 (dữ liệu 2016)107. Điểm yếu chí tử của mô hình này là chi phí lao động bị đội lên cao và quỹ bảo hiểm cực kỳ dễ vỡ trận khi tỷ số người nghỉ hưu trên người đi làm tăng109.
+Mô hình Tự do / Anglo-Saxon (Mỹ, Anh, Úc, Canada) giữ thuế trên GDP thấp (Mỹ chỉ đạt 25,6% năm 2024, đứng thứ 29/36 nước OECD công bố) và chi tiêu xã hội công trực tiếp khiêm tốn (Mỹ xếp thứ 23 OECD)4. Tuy nhiên, hệ thống này bù đắp bằng chi tiêu xã hội tư nhân và ưu đãi thuế: riêng chi xã hội tư nhân tại Mỹ đạt 12,8% GDP năm 2021 (chỉ sau Thụy Sĩ 13,2%), đưa tổng chi tiêu xã hội ròng của Mỹ lên vị trí thứ 2 toàn OECD chỉ sau Pháp4. Dù vậy, do chuyển giao tiền mặt công hạn chế, bất bình đẳng thu nhập sau thuế vẫn cao (Gini của Mỹ thường quanh mức 0,41)32.
+Mô hình Đông Á Phát triển (Hàn Quốc, Singapore) duy trì chi tiêu xã hội công thấp (khoảng 10–12% GDP tại Hàn Quốc, mức "phi hàng hóa hóa" sức lao động thấp tương đương Mexico hay Chile dù thu nhập bình quân cao hơn hẳn), dựa chủ yếu vào tính chọn lọc, gia đình và tích lũy tài sản cá nhân46. Tính chung toàn khối OECD (năm 2021), thuế và chuyển giao kéo Gini trung bình từ 0,46 xuống 0,32, chủ yếu nhờ quy mô các khoản chuyển giao bảo hiểm tiền mặt; ngược lại, tại các quốc gia tái phân phối ít như Mỹ, Hàn Quốc hay Nhật Bản, thuế thu nhập cá nhân lũy tiến đóng vai trò chủ đạo111.
+
+
+Mô hình Phúc lợi
+	Thuế / GDP (2024–2025)
+	Chi Xã hội Công & Tư
+	Nén Hệ số Gini (Trước → Sau)
+	Điểm mạnh & Điểm gãy Cấu trúc
+	Bắc Âu (Đan Mạch, Thụy Điển)103
+	Rất cao (41,4–45,2%)105
+	Công rất cao; hoàn thuế qua trợ cấp (5–7,1% GDP)103
+	Đan Mạch: 0,45 → 0,25–0,27; Bắc Âu sau thuế: 0,26–0,28107
+	Đồng thuận cao, giảm nghèo tốt; dễ tổn thương nếu xói mòn cơ sở thuế
+	Lục địa (Pháp, Đức, Ý)4
+	Cao (43,1–44,2%)106
+	Công cao nhất (Pháp #1); nặng lương hưu & y tế4
+	Đức: 0,49 → 0,29 (2016)107
+	Bảo vệ người lao động chính thức tốt; dễ vỡ trận tài khóa và đình công khi già hóa109
+	Tự do (Mỹ, Anh, Úc)4
+	Thấp–Trung bình (Mỹ 25,6%)105
+	Công thấp–TB; Tư nhân cực cao (Mỹ 12,8% GDP)4
+	Yếu hơn (Mỹ sau thuế ~0,41)32
+	Linh hoạt thị trường lao động; phân hóa tiếp cận y tế – hưu trí lớn4
+	Đông Á (Hàn Quốc, Singapore)46
+	Thấp104
+	Công thấp (~10–12% GDP tại Hàn Quốc)104
+	Thấp qua ngân sách (phụ thuộc thuế TNCN)111
+	Giữ tăng trưởng nhanh thời dân số vàng; dễ sụp đổ khi gia đình tan rã & TFR <1,02
+	4.2 Khủng hoảng Quỹ Hưu trí và Chăm sóc Dài hạn: Năm Nghiên cứu Tình huống Thực tiễn
+Hệ thống hưu trí kiểu Trả lương trực tiếp (Pay-As-You-Go – PAYG)—nơi đóng góp của thế hệ đang làm việc chi trả trực tiếp cho người nghỉ hưu cùng thời điểm—đang bộc lộ năm kịch bản khủng hoảng khác nhau tại các nền kinh tế lớn.
+Nhật Bản đại diện cho giai đoạn siêu già hóa hoàn chỉnh với 29,6% dân số từ 65 tuổi trở lên (36,24 triệu người) và 17,7% từ 75 tuổi trở lên (21,68 triệu người) tính đến tháng 9/2026, trong đó số người từ 100 tuổi trở lên lần đầu vượt 100.000 (đạt 107.677 người)116. Trong ngân sách chung năm tài khóa 2025, chi an sinh xã hội đạt 38,3 nghìn tỷ yên (khoảng một phần ba ngân sách)117; tính tổng hợp cả tài khoản đặc biệt trung ương, chính phủ đã chi 79,8 nghìn tỷ yên trong năm tài khóa 2025 (52,1 nghìn tỷ cho hưu trí, 24,5 nghìn tỷ cho y tế và 3,14 nghìn tỷ cho chăm sóc dài hạn), dự kiến tăng lên 84,8 nghìn tỷ yên trong dự toán năm tài khóa 2026119. Đáng chú ý là cú sốc của hệ thống bảo hiểm chăm sóc dài hạn (LTCI): tổng chi toàn quốc đạt kỷ lục 12,1–12,2 nghìn tỷ yên giai đoạn 2024–2025 (tăng gần 3 lần so với mức 4,4 nghìn tỷ yên năm 2001) phục vụ 7,6 triệu người được chứng nhận hỗ trợ vào tháng 4/2026, nhưng có tới 38,3% cơ sở cung cấp dịch vụ chăm sóc báo lỗ trong năm tài khóa 2025116. Ở cấp độ hộ gia đình, cặp đôi nghỉ hưu không đi làm năm 2025 có thu nhập khả dụng trung bình 221.544 yên/tháng nhưng chi tiêu tới 263.979 yên/tháng116. Nhật Bản ứng phó bằng cách tăng ngưỡng đồng chi trả y tế ngoại trú với người trên 70 tuổi từ tháng 8/2026, thu hút lao động nước ngoài (đạt 4,28 triệu cư dân nước ngoài vào tháng 6/2026) và đầu tư công nghệ chăm sóc tự động116.
+Ý minh họa bẫy chi tiêu hưu trí cao nhất EU, chiếm 15,9% GDP năm 2024 theo Eurostat (so với trung bình EU 12,6% và Đức 11,7%), tương đương 371 tỷ EUR trước thuế năm 2025 chi cho 16,4 triệu người hưởng109. Dù mức đóng góp theo bảng lương lên tới 33% (khoảng 9% từ người lao động và gần 24% từ chủ sử dụng lao động—cao nhất trong 38 nước OECD), nguồn thu này vẫn hụt khiến ngân sách thuế chung phải bù hơn một phần tư tổng chi khi tỷ số lao động trên người hưởng hưu chỉ còn 1,48109. Theo ước tính kinh tế Ý được báo chí chuyên ngành dẫn lại, việc đóng băng lộ trình tăng tuổi nghỉ hưu theo tuổi thọ (từ 67 tuổi hiện tại lên 67 tuổi 3 tháng vào năm 2028) sẽ đẩy chi hưu trí lên 18% GDP và làm nợ công tăng thêm 17 điểm phần trăm GDP vào năm 2045; ngược lại, cắt giảm điều chỉnh lạm phát hay tự động ghi danh quỹ bổ sung từ tháng 7/2026 đều châm ngòi tổng đình công của công đoàn CGIL109.
+Đức cho thấy gánh nặng thuế liên bang ngầm khi tỷ số phụ thuộc người già dự kiến tăng từ 34% năm 2024 lên 51% năm 2050 theo nghiên cứu của Allianz (kịch bản cực đoan của Destatis lên tới 61), khiến tỷ lệ người trong độ tuổi lao động 20–64 trên mỗi người 65+ giảm từ 3:1 năm 2022 xuống 2:1 từ khoảng năm 2040123. Để giữ tỷ lệ đóng góp PAYG ở mức 18,6% năm 2026 (dự báo vẫn phải tăng lên 20,0% năm 2028 và 22,3% năm 2035), khoản trợ cấp trực tiếp từ ngân sách liên bang (Bundeszuschuss) đã phình từ 111,9 tỷ EUR năm 2023 (23,5% toàn bộ ngân sách liên bang) lên ước tính 127 tỷ EUR năm 2026124. Gói cải cách Rentenpaket II khóa sàn lương hưu 48% thu nhập bình quân đến năm 2031–2040 và mở rộng "lương hưu bà mẹ" bị Cơ quan Kiểm toán Liên bang ước tính đội thêm 145 tỷ EUR đến năm 2040 (một số bản tin tài chính ước tính 185 tỷ EUR trong 15 năm), buộc Đức phải lập quỹ đầu tư chứng khoán toàn cầu dùng vốn vay (Generationenkapital) nhắm tới quy mô 200 tỷ EUR năm 2036 để sinh lời 10 tỷ EUR/năm110.
+Pháp cung cấp trường hợp điển hình về bế tắc chính trị – nghị viện. Với chi lương hưu quanh 14% GDP (dữ liệu OECD 2019), Hội đồng Định hướng Hưu trí (COR) cảnh báo hệ thống sẽ thâm hụt 12,4 tỷ EUR năm 2027, 13,5 tỷ EUR năm 2030 và 30 tỷ EUR vào năm 2045 nếu không cải cách129. Đạo luật năm 2023 nâng tuổi nghỉ hưu từ 62 lên 64 (và số năm đóng lên 43 năm) dự kiến tiết kiệm 10 tỷ EUR vào năm 2030 theo Tòa Kiểm toán Pháp114. Tuy nhiên, việc Thủ tướng Élisabeth Borne kích hoạt Điều 49.3 (tổng cộng 23 lần trong 20 tháng) để thông qua luật không cần bỏ phiếu đã châm ngòi biểu tình 1,12–2,8 triệu người và mở màn cuộc khủng hoảng chính phủ: Thủ tướng Michel Barnier bị bãi nhiệm bởi kiến nghị bất tín nhiệm ngày 4/12/2024 (331 phiếu, lần đầu thành công kể từ 1962), Thủ tướng kế nhiệm François Bayrou sụp đổ tháng 9/2025, và đến năm 2026 cải cách hưu trí 2023 bị đình chỉ đến tháng 1/2028, làm phát sinh thêm 1,8 tỷ EUR chi phí/năm đến 2032114.
+Trung Quốc đối mặt bài toán "già hóa trước khi giàu". Năm 2026, nước này có hơn 323 triệu người trên 60 tuổi (23% dân số) và gần 16% trên 65 tuổi; dự báo Liên Hợp Quốc đặt tỷ lệ 65+ ở mức 28,9% với độ tuổi trung vị 51,9 vào năm 2046, trong khi 300 triệu người sẽ nghỉ hưu trong một thập kỷ tới37. Khi dân số giảm năm thứ tư liên tiếp, GNI bình quân đầu người của Trung Quốc (14.230 USD) vẫn nằm sát dưới ngưỡng thu nhập cao 14.375 USD của Ngân hàng Thế giới37. Một nghiên cứu học thuật dự báo quỹ hưu trí cơ bản có thể thâm hụt từ khoảng năm 2028 và các phân tích ngành cảnh báo nguy cơ cạn quỹ vào năm 2035139. Từ tháng 1/2025, Trung Quốc triển khai lộ trình 15 năm nâng tuổi nghỉ hưu (nam từ 60 lên 63, nữ trí óc từ 55 lên 58, nữ chân tay từ 50 lên 55) và nâng thời gian đóng tối thiểu từ 15 lên 20 năm từ năm 2030138. Theo phân tích của IMF (tháng 2/2026), cải cách này giúp tăng trưởng GDP thêm 0,2 điểm phần trăm/năm và giảm chi hưu trí năm 2050 từ 15,3% xuống 11,9% GDP—chủ yếu giúp kéo dài "cửa sổ thời gian" tới giữa thập niên 2030 trước áp lực cấu trúc dài hạn37.
+
+
+Quốc gia
+	Tỷ lệ Già hóa / Phụ thuộc
+	Chi Hưu trí (% GDP hoặc Tuyệt đối)
+	Thuế suất Lương hưu
+	Tuổi nghỉ hưu & Cải cách
+	Điểm bùng phát Khủng hoảng
+	Nhật Bản116
+	29,6% từ 65+ và 17,7% từ 75+ (9/2026)116
+	Tổng chi hưu + y tế + LTC: ¥79,8 nghìn tỷ (FY2025)119
+	Kết hợp thuế chung & phí bảo hiểm119
+	Đẩy mạnh tuyển dụng cao tuổi & lao động ngoại; tăng đồng chi trả y tế116
+	38,3% đơn vị chăm sóc lỗ (FY2025); hộ hưu trí thâm hụt chi tiêu116
+	Ý109
+	Tỷ lệ lao động / người hưởng hưu: 1,48109
+	15,9% GDP (2024); €371 tỷ (2025)109
+	33% lương gộp (cao nhất OECD) + >25% từ thuế109
+	67 tuổi → 67 tuổi 3 tháng (2028)109
+	Đình công công đoàn; đóng băng tuổi hưu đẩy nợ công +17% GDP (2045)109
+	Đức123
+	Phụ thuộc 34% (2024) → 51% (2050)123
+	Trợ cấp liên bang €111,9 tỷ (2023) → €127 tỷ (2026)124
+	18,6% (2026) → 22,3% (2035)126
+	67 tuổi (2031); khóa sàn 48% + quỹ vốn €200 tỷ124
+	23,5% ngân sách liên bang bị hút vào bù lỗ hưu trí124
+	Pháp129
+	Chi hưu trí cao trên nền tuổi nghỉ hưu thấp129
+	~14% GDP; thâm hụt COR €13,5 tỷ (2030)129
+	Đóng góp cao, thuế/GDP 44,2% (2025)106
+	62 → 64 (2023 qua Điều 49.3), bị đình chỉ tới 2028135
+	Sụp đổ liên tiếp chính phủ (Barnier, Bayrou), bạo động134
+	Trung Quốc37
+	16% từ 65+ (2026) → 28,9% (2046)37
+	>5% GDP hiện tại → 11,9–15,3% GDP (2050)37
+	Phí đóng mở rộng sàn tối thiểu 15 → 20 năm141
+	60 → 63 (nam), 50/55 → 55/58 (nữ) trong 15 năm138
+	Nguy cơ thâm hụt/cạn quỹ hưu trí từ 2028–2035 trước khi đạt thu nhập cao37
+	5. Kiến trúc Hệ thống và Thông số Hóa cho Game Quản trị Quốc gia
+5.1 Các Phương trình Thiết kế Cân bằng Cốt lõi
+Phần dưới đây đề xuất các phương trình mô phỏng cho game engine, được tham số hóa từ các mức đối chuẩn thực nghiệm đã nêu ở các mục trên (các hệ số độ nhạy    do nhà thiết kế tinh chỉnh tùy độ khó của game).
+1. Phương trình Cân bằng Quỹ Hưu trí PAYG:
+Trong mỗi chu kỳ ngân sách, cán cân quỹ hưu trí (  ) được tính từ tỷ lệ đóng góp (  , ví dụ 18,6% ở Đức hoặc 33% ở Ý), lực lượng lao động chính thức (  ), mức lương trung bình (  ), số người hưởng hưu (  ), tỷ lệ thay thế lương hưu (  , ví dụ 48% ở Đức hoặc 64–79% ở Ý) và chi phí chăm sóc dài hạn (  ):
+  
+
+Khi   , giao diện ngân sách buộc người chơi chọn một trong bốn lối thoát đều trả giá chính trị: bù từ thuế chung như Bundeszuschuss của Đức (cắt giảm ngân sách hạ tầng hoặc quốc phòng)124; tăng    (làm giảm năng lực cạnh tranh và đẩy lao động sang khu vực phi chính thức); cắt giảm    hoặc điều chỉnh lạm phát lương hưu (gây nghèo hóa người cao tuổi); hoặc nâng tuổi nghỉ hưu để chuyển dân số từ    sang    (kích hoạt rủi ro tổng đình công và bỏ phiếu bất tín nhiệm như tại Pháp và Ý)109.
+2. Hàm Mô phỏng Khả năng Chi trả Nhà ở và Tỷ suất Sinh Trễ: Bội số giá nhà/thu nhập (  ) tăng khi tốc độ mở rộng hộ gia đình và đòn bẩy tín dụng vượt quá tốc độ cấp phép xây dựng (bị kiềm chế bởi chỉ số phủ quyết địa phương   ). Khi    vượt các ngưỡng 5,0 và 9,0 của thang Demographia18, TFR thực tế bị kéo giảm xuống dưới mức mong muốn (  )2:
+  
+
+Trong đó tham số    được hiệu chỉnh để tái tạo trạng thái TFR rơi vào vùng 0,7–1,0 nếu    và nợ hộ gia đình cao kéo dài (như thực tế Hồng Kông và Hàn Quốc)1. Độ trễ nhân khẩu học khiến cú sốc    chỉ làm thu hẹp lực lượng lao động    sau 20–25 năm, biến chính sách nhà ở ngắn hạn thành "bom hẹn giờ" đối với quỹ PAYG.
+3. Hàm Rủi ro Đuôi dày cho Siêu dự án Hạ tầng: Thay vì hiển thị giá cố định khi khởi công, động cơ game cần áp dụng phân phối lệch phải từ dữ liệu Flyvbjerg53:
+  
+
+Với kỳ vọng    đặt theo số liệu thực nghiệm: +0,34 cho cầu/hầm lớn, +0,45 cho đường sắt (hụt cầu   ), +0,96 cho siêu đập (  ) và +1,72 cho Thế vận hội (cùng xác suất vượt 100% ở mức 47% và đuôi phân phối vươn tới +289% hay +720%)53. Nếu dự án gắn cờ Fixed_Deadline = True, người chơi bị tước quyền giãn tiến độ để giảm chi phí, buộc phải gánh toàn bộ phần đội vốn phát sinh55.
+5.2 Ba Vòng lặp Khủng hoảng Liên hoàn (Cross-System Loops)
+1. Vòng lặp Tài chính Đất đai và Giảm phát Tài sản (Mô hình Trung Quốc): Cho phép chính quyền địa phương dùng phí chuyển nhượng đất bù thâm hụt ngân sách giúp tăng tốc GDP và xây dựng trong 10 năm đầu, nhưng đẩy tỷ trọng bất động sản lên 25–30% GDP và làm giá nhà tăng nóng13. Khi người chơi siết tín dụng nhà phát triển (Three Red Lines), dự án đình trệ làm bốc hơi tài sản hộ gia đình, kéo sập tiêu dùng nội địa và nguồn thu đất38.
+2. Vòng lặp Bảo vệ Cử tri Sở hữu Nhà → Sụp đổ Nhân khẩu học (Mô hình Anglo-Saxon / Đông Á): Duy trì quyền phủ quyết quy hoạch địa phương (NIMBY) giúp tối đa hóa sự ủng hộ của cử tri sở hữu nhà16. Nhưng nguồn cung bị nghẽn đẩy    lên 9,0–14,1, tập trung >60–65% tài sản ròng vào nhóm 20% giàu nhất, nâng nợ hộ gia đình sát 90% GDP và kéo TFR xuống dưới 1,0—dẫn tới sụp đổ lực lượng lao động và vỡ quỹ hưu trí sau hai thập kỷ19.
+3. Vòng lặp Siêu dự án Uy tín → Thâm hụt Kép và Mất Chủ quyền Tài sản: Đầu tư đồng loạt các tuyến cao tốc hoặc sân bay thiếu nhu cầu bằng trái phiếu thương mại lãi suất cao hoặc vay ngoại tệ tạo lỗ vận hành kéo dài (như Ciudad Real, Mattala, Whoosh hay JNR giai đoạn sau)6. Khi lãi suất tăng hoặc cạn dự trữ ngoại hối, người chơi đối mặt khủng hoảng cán cân thanh toán, buộc phải nhượng quyền tài sản chiến lược (cảng, lưới điện) dài hạn hoặc cắt giảm phúc lợi68.
+5.3 Bảng Tham số Triển khai Chính sách trong Engine Game
+
+
+Đòn bẩy Chính sách
+	Hiệu ứng Tức thì (0–2 năm)
+	Hiệu ứng Trung – Dài hạn (5–25 năm)
+	Trạng thái Thất bại / Biến cố Kích hoạt
+	Cải cách Phân khu Quốc gia (As-of-right Zoning, kiểu Tokyo)16
+	Mất điểm tín nhiệm ở nhóm cử tri địa phương sở hữu nhà; tốc độ xây dựng tăng vọt16
+	Giữ    ổn định, giảm chi phí đi lại, bảo toàn sức tiêu dùng11
+	Biểu tình địa phương hoặc bất mãn từ nhóm bảo tồn di sản đô thị16
+	Xây Quỹ Nhà ở Xã hội Toàn dân (kiểu Vienna)41
+	Cần tăng thuế lương ~1% và chi vốn đầu tư công lớn; giảm bất bình đẳng thuê nhà41
+	Giảm phân tầng giàu nghèo đô thị, ổn định lực lượng lao động trẻ42
+	Thâm hụt bảo trì ngân sách, quan liêu hóa phân bổ nhà và thiếu cung thuê tư nhân41
+	Nâng tuổi nghỉ hưu & siết điều kiện đóng (kiểu Pháp / Trung Quốc)114
+	Bùng nổ đình công từ công đoàn và người lao động; giảm áp lực thuế lên doanh nghiệp114
+	Cắt giảm chi hưu trí dài hạn (từ 15,3% xuống 11,9% GDP ở ca mô phỏng TQ), kéo dài tuổi thọ quỹ PAYG37
+	Kích hoạt lách nghị viện (Điều 49.3) → bỏ phiếu bất tín nhiệm làm sụp đổ nội các (Pháp)133
+	Chuyển sang Đánh thuế Cao – Phúc lợi Phổ quát (Bắc Âu)103
+	Tăng thuế/GDP lên 41–45%; rủi ro giảm sức cạnh tranh nếu quản trị kém105
+	Giảm mạnh Gini (tới ngưỡng 0,25–0,28); giảm bất ổn xã hội107
+	Khủng hoảng chi phí y tế – chăm sóc dài hạn (LTCI) khi nhóm 75+ vượt 15–17%116
+	Phát động Siêu dự án Hạn chót Cứng / Đập Xuyên biên giới55
+	Điểm uy tín quốc gia (Prestige) tăng mạnh; kích cầu xây dựng ngắn hạn102
+	Gánh nợ công kéo dài 30–40 năm (Montreal, JNR) hoặc căng thẳng ngoại giao hạ lưu55
+	Vỡ nợ công, buộc nhượng quyền cảng/lưới điện, hoặc xung đột tài nguyên nước khu vực68
+	Nguồn trích dẫn
+   1. Housing price and fertility rate - ResearchGate, https://www.researchgate.net/publication/263753689_Housing_price_and_fertility_rate
+   2. Why South Korea's Rising Birth Rate May Not Last, https://keia.org/analysis/why-south-koreas-rising-birth-rate-may-not-last/
+   3. Demographia International Housing Affordability, 2026 Edition, http://www.demographia.com/dhi.pdf
+   4. Sizing up Welfare States: How do OECD countries compare?, https://oecdstatistics.blog/2023/02/02/sizing-up-welfare-states-how-do-oecd-countries-compare/
+   5. Taxes, transfers and income inequality - Public Spending Data, https://publicspendingdata.org/deep-dives/redistribution/?lang=en
+   6. China's Debt Trap and Its Role in the Sri Lankan Debt Crisis, https://www.bscapitalmarkets.com/chinas-debt-trap-and-its-role-in-the-sri-lankan-debt-crisis.html
+   7. The Debt-Trap Diplomacy Revisited: A Case Study on Sri Lanka's, https://www.researchgate.net/publication/347586679_The_Debt-Trap_Diplomacy_Revisited_A_Case_Study_on_Sri_Lanka's_Hambantota_Port
+   8. Managing Urban Spatial Growth - | Independent Evaluation Group, https://ieg.worldbankgroup.org/sites/default/files/Data/Evaluation/files/UrbanSpatialGrowth_0.pdf
+   9. Demographic Trends and Urbanization - World Bank Document, https://documents1.worldbank.org/curated/en/260581617988607640/pdf/Demographic-Trends-and-Urbanization.pdf
+   10. The Realities of Current Urbanization in the Global South - Research, https://publications.wri.org/transformations-equitable-sustainable-cities/current-urbanization-global-south-realities
+   11. Japan's Zoning: Creating Mixed-Use, Walkable Cities, https://strongtownslangley.org/library/casestudies/japan-zoning
+   12. Publication: Urbanization and the Geography of Development, https://openknowledge.worldbank.org/entities/publication/88d2badf-ab29-5a51-ba28-753688690e34
+   13. Impacts of land finance on urban sprawl in China, https://cdr.lib.unc.edu/downloads/bg257x43s
+   14. URBANIZATION, LAND DEVELOPMENT, AND LAND FINANCING, https://alfredmwu.wordpress.com/wp-content/uploads/2014/03/lin-ye-and-alfred-wu-2014-urbanization-land-development-and-land-financing-journal-of-urban-affairs.pdf
+   15. Land Financialization, Uncoordinated Development of Population, https://www.mdpi.com/2073-445x/9/12/481
+   16. Why Japanese Housing Stays Affordable: Zoning, Not Depopulation, https://nipponhomes.com/en/blog/yukihomes/zoning-and-lack-of-nimbyism-is-the
+   17. Japan Zoning: Why Tokyo Housing Stays Affordable - VanPlex.ca, https://www.vanplex.ca/global-multiplex-zoning/japan/
+   18. Demographia International Housing Affordability, 2025 Edition, https://www.chapman.edu/communication/_files/Demographia-International-Housing-Affordability-2025-Edition.pdf
+   19. Hong Kong remains the world's most expensive housing market for, https://www.timeout.hk/things-to-do/hong-kong-remains-the-worlds-most-expensive-housing-market-for-the-16th-year-in-a-row-071326-2
+   20. Demographia International Housing Affordability — 2024 Edition, https://ti.org/pdfs/dhi2024.pdf
+   21. Australian housing crisis: Unaffordability at record levels, https://www.wsws.org/en/articles/2026/02/28/nkzi-f28.html
+   22. House price-to-income ratio: Australia vs OECD (2026) - BuildStreet, https://buildstreet.com.au/price-to-income-ratios-international/
+   23. Canada house prices vs peer countries and why we stand apart, https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/housing-research/research-reports/accelerate-supply/canada-house-prices-vs-peer-countries-why-we-stand-apart
+   24. (PDF) Housing Policy Retrenchment: Australia and Canada Compared, https://www.researchgate.net/publication/228389668_Housing_Policy_Retrenchment_Australia_and_Canada_Compared
+   25. Press Releases - Financial Services Commission - 금융위원회, https://www.fsc.go.kr/eng/pr010101/86046
+   26. South Korea's Household Debt Tops ₩2000 Trillion for First Time, https://finance.biggo.com/news/6b7d0e99-9de0-4619-957b-5f9a137cffc4
+   27. South Korea Households Debt To GDP - Trading Economics, https://tradingeconomics.com/south-korea/households-debt-to-gdp
+   28. Korea Housing Affordability Index - 주택금융통계시스템, https://houstat.hf.go.kr/research/portal/theme/indexStatKHAIEngPage.do
+   29. South Korea's Top 20% Households Average 1.63 Billion Won in, https://finance.biggo.com/news/b465c1c8-be9a-42f1-94c6-33d72c5bf5ca
+   30. South Korea's top 20% hold 65.5% of net assets - IntelliNews, https://www.intellinews.com/south-koreas-top-20-hold-65-5-of-net-assets/
+   31. Housing Prices Widen Record Wealth Gap Between South Koreans, https://www.mk.co.kr/en/economy/12225427
+   32. Tracking 25 Years of Hong Kong's Gini Coefficient: What the Data, https://socialindicators.org.hk/tracking-25-years-of-hong-kongs-gini-coefficient-what-the-data-says-about-long-term-inequality/
+   33. The Incredible Global Birth Crash | American Enterprise Institute - AEI, https://www.aei.org/research-products/report/the-incredible-global-birth-crash/
+   34. Total fertility rate - Wikipedia, https://en.wikipedia.org/wiki/Total_fertility_rate
+   35. Total fertility rate | International Federation of Fertility Societies, https://www.iffsreproduction.org/total-fertility-rate/
+   36. Total fertility rate by Country 2025 - World Rankings & Map, https://geofactbook.com/fact/total-fertility-rate/2025
+   37. Whether China is aging before becoming rich — it clearly is., https://www.bricsinstitute.in/news-events/whether-china-is-aging-before-becoming-rich-it-clearly-is
+   38. Three red lines - Wikipedia, https://en.wikipedia.org/wiki/Three_red_lines
+   39. The Impact of Three Red Lines Policy on China's Real Estate Industry, https://www.researchgate.net/publication/373896412_The_Impact_of_Three_Red_Lines_Policy_on_China's_Real_Estate_Industry
+   40. KTVM KTEE204: Impact of China's Property Crisis on Household, https://www.studocu.vn/vn/document/truong-dai-hoc-ngoai-thuong/macroeconomics/ktvm-ktee204-impact-of-chinas-property-crisis-on-household-consumption/181470972
+   41. Does Social Housing Actually Work? Setting the Record Straight on, https://www.aei.org/research-products/report/does-social-housing-actually-work-setting-the-record-straight-on-the-vienna-model/
+   42. Vienna´s Housing Policy:, https://www.iurc.eu/wp-content/uploads/2025/02/BEST.PRATICE.-VIENNA%C2%B4S-HOUSING-POLICY.pdf
+   43. The Vienna model - Socialhousing, https://socialhousing.wien/policy/the-vienna-model
+   44. Vienna's Social Housing Model: Why 60% Of Residents Live In, https://www.acash.org.pk/vienna-s-social-housing-model-why-60-of-residents-live-in-subsidized-homes
+   45. Affordable Housing Case Studies: Singapore, Vienna, GK - Scribd, https://www.scribd.com/document/927479647/Case-Study-Housing
+   46. What We Can Learn From Social Housing in Singapore and Vienna, https://www.commondreams.org/opinion/social-housing
+   47. The Housing Crisis and Policy Responses: A Comparative Analysis, https://mondointernazionale.org/en/focus-allegati/the-housing-crisis-and-policy-responses-a-comparative-analysis-of-vienna-finland-and-singapore
+   48. Affordable Housing in Tokyo's Japan - ResearchGate, https://www.researchgate.net/publication/397417491_Affordable_Housing_in_Tokyo's_Japan
+   49. Investment - Federal Budget Tax - PwC Australia, https://www.pwc.com.au/insights/federal-budget-tax-analysis-and-insights/investment.html
+   50. Foreign buyers are back, but will that end Canada's real estate slump?, https://www.youtube.com/watch?v=sqVfPXA-rIQ
+   51. What Australia Can Teach Canada About Foreign Buyers ... - YouTube, https://www.youtube.com/watch?v=m0fpferj7hQ
+   52. Affordable Housing in Japan - SV@Home, https://siliconvalleyathome.org/affordable-housing-in-japan/
+   53. (PDF) Introduction: The Iron Law of Megaproject Management, https://www.researchgate.net/publication/299393235_Introduction_The_Iron_Law_of_Megaproject_Management
+   54. Introduction: The Iron Law of Megaproject Management, https://ti.org/pdfs/IronLawofMegaprojects.pdf
+   55. How Big Is Cost Overrun for the Olympics? | by Bent Flyvbjerg, https://medium.com/data-science/how-big-is-cost-overrun-for-the-olympics-46e803cbf7d5
+   56. (PDF) The Oxford Olympics Study 2016: Cost and Cost Overrun at, https://www.researchgate.net/publication/386612548_The_Oxford_Olympics_Study_2016_Cost_and_Cost_Overrun_at_the_Games
+   57. The Most Expensive Olympic Games Ever Cost a Staggering $51, https://247wallst.com/sports/2024/08/07/the-most-expensive-olympic-games-ever-cost-a-shocking-51-billion/
+   58. 11 Most Expensive Olympics Games Ever Held - Prestige Singapore, https://www.prestigeonline.com/kh/lifestyle/most-expensive-olympics-games-ever-held/
+   59. Crazy Expensive: What the Olympics Cost Over the Past 25 Years, https://www.moneytalksnews.com/slideshows/what-the-olympic-games-cost-through-the-years/
+   60. Olympic Records in Cost Overruns - Conversable Economist, https://conversableeconomist.com/2024/07/30/olympic-records-in-cost-overruns/
+   61. Chinese group buys Ciudad Real 'ghost' airport for ... - elpais english, https://english.elpais.com/elpais/2015/07/17/inenglish/1437141343_057819.html
+   62. Spain's Ciudad Real Central Airport sold for €10000 in bankruptcy, https://www.airport-technology.com/news/newsspains-ciudad-real-central-airport-sold-for-10000-in-bankruptcy-auction-4626461/
+   63. Chinese group buys Spanish airport for $11,000 - YouTube, https://www.youtube.com/watch?v=rmlH9zoPTtg
+   64. Spanish 'ghost airport' in Ciudad Real up for sale | The Independent, https://www.independent.co.uk/news/world/europe/spanish-ghost-airport-in-ciudad-real-up-for-sale-8994119.html
+   65. Debt Distress on the Road to “Belt and Road” - Wilson Center, https://www.wilsoncenter.org/blog-post/debt-distress-road-belt-and-road
+   66. BRI vs Global Gateway: Battle for Infrastructure - EPIS Thinktank, https://epis-thinktank.com/publications/bri-vs-global-gateway-battle-for-infrastructure
+   67. Belt and Road Initiative vs. Global Gateway vs. PGII - Diplomatie AI, https://diplomatie.ai/comparisons/comparison-6/
+   68. THE CASE OF THE 99-YEAR CHINESE LEASE OF HAMBANTOTA, https://nyujilp.org/wp-content/uploads/2019/09/NYI401.pdf
+   69. Chinese-Funded Projects Deepen Sri Lanka's Economic Woes - VOA, https://www.voanews.com/a/chinese-funded-projects-deepen-sri-lanka-s-economic-woes-/6888652.html
+   70. String of debts: Sri Lanka's cautionary tale of doing business with, https://afghanistan.asia-news.com/en_GB/articles/cnmi_st/features/2022/07/22/feature-01
+   71. Debt or Diplomacy? Inside China's Controversial Loans to Sri Lanka, https://ceias.eu/debt-or-diplomacy-inside-chinas-controversial-loans-to-sri-lanka-laos-and-malaysia/
+   72. The Trap: China's Debt Restructuring and Strategic Manipulation in, https://www.isdp.eu/the-trap-chinas-debt-restructuring-and-strategic-manipulation-in-sri-lanka/
+   73. The Impacts of Upstream Dams on the Mekong River in Cambodia, http://gmsarnjournal.com/home/wp-content/uploads/2023/06/vol18no1-2.pdf
+   74. Laos Railway Leaves Country in Chinese Debt Trap, https://www.chosun.com/english/special-en/2026/08/10/XB7V3CALJNBZXPFE7Y6UGD3BSM/
+   75. Laos opens scenic railway built on mountain of Chinese debt, https://www.dailysabah.com/business/transportation/laos-opens-scenic-railway-built-on-mountain-of-chinese-debt
+   76. Danantara Steps In as Whoosh Train Saves Time but Bleeds Cash, https://jakartaglobe.id/business/danantara-steps-in-as-whoosh-train-saves-time-but-bleeds-cash
+   77. The Whoosh debt debacle: what the need for speed will cost Indonesia, https://indonesiaatmelbourne.unimelb.edu.au/the-whoosh-debt-debacle-what-the-need-for-speed-will-cost-indonesia/
+   78. Indonesia's "Whoosh" Problem - Asia Media Centre, https://www.asiamediacentre.org.nz/indonesia-s-whoosh-problem
+   79. The Jakarta-Bandung Fast Train: Torn between Dreams and Debt, https://stratsea.com/2023/05/05/the-jakarta-bandung-fast-train-torn-between-dreams-and-debt/
+   80. Whoosh or noose: Uncertain future of high-speed rail project, https://windonesia.com/article/whoosh-or-noose-uncertain-future-of-highspeed-rail-project
+   81. Fifty Years of the Shinkansen 新幹線５０年 - Asia-Pacific Journal, https://apjjf.org/2014/12/48/vaclav-smil/4227
+   82. Transportation Investment and Japan's Experience, https://www.ejrcf.or.jp/jrtr/jrtr11/f04_kak.html
+   83. Changes in Japan's Transport Market and JNR Privatization, https://www.ejrcf.or.jp/jrtr/jrtr13/pdf/his_13.pdf
+   84. Reform of the Japanese National Railways (JNR) dossier, https://www.network-industries.org/wp-content/uploads/2019/07/Reform-of-the-Japanese-National-Railways-JNR.pdf
+   85. Assessment of Success of 1987 Railway Reforms and Future Issues, https://www.ejrcf.or.jp/jrtr/jrtr60/pdf/45-51_web.pdf
+   86. The Privatization of Japan Railways and Japan Post, https://www.adb.org/sites/default/files/publication/539746/adbi-wp1039.pdf
+   87. Even though the Japanese National Railways is gone, 15 trillion yen, https://note.com/finalvent/n/nef54f0999e90?hl=en
+   88. Port of Singapore: Complete Trading & Transshipment Strategy Guide, https://content.ballastmarkets.com/ports/singapore/
+   89. Rotterdam port vs Singapore port - PLACE INSIGHTS, https://placeinsights.io/rotterdam-port-vs-singapore-port/
+   90. Singapore Port: Competitive Strategies | PDF - Scribd, https://www.scribd.com/document/614594016/S3651323-A1
+   91. Box Story: Port and The City - Balancing Growth and Liveability, https://knowledgehub.clc.gov.sg/liveability-in-action/box-story--port-and-the-city-balancing-growth-and-liveability/
+   92. The Grand Ethiopian Renaissance Dam (GERD) - Nile Basin Initiative, https://nilebasin.org/aid-dashboard/project/427
+   93. Grand Ethiopian Renaissance Dam - Wikipedia, https://en.wikipedia.org/wiki/Grand_Ethiopian_Renaissance_Dam
+   94. INSIGHTBRIEF - United Nations University, https://unu.edu/sites/default/files/2026-04/IB25.08%20-%20Adja-Kwesi.pdf
+   95. (PDF) The first filling of the Grand Ethiopian Renaissance Dam, https://www.researchgate.net/publication/417612822_The_first_filling_of_the_Grand_Ethiopian_Renaissance_Dam_GERD_hydrological_and_operational_insights?_tp=eyJjb250ZXh0Ijp7InBhZ2UiOiJqb3VybmFsIiwicHJldmlvdXNQYWdlIjoic2NpZW50aWZpY0NvbnRyaWJ1dGlvbnMiLCJzZWN0aW9uIjoiaGVhZGVyIiwicG9zaXRpb24iOiJwYWdlSGVhZGVyIiwic3ViUGFnZSI6Im92ZXJ2aWV3In19
+   96. Courts or Compromise? Resolving the Nile River Dispute Under, https://auilr.org/2025/03/24/courts-or-compromise-resolving-the-nile-river-dispute-under-international-law/
+   97. The Grand Ethiopian Renaissance Dam (GERD), http://www.egyptembassy.net/media/2021-GERD_Egypt-Fact-Sheet_012921-1.pdf
+   98. The promise and perils of the 1995 Mekong River Agreement, https://news.mongabay.com/2026/03/the-promise-and-perils-of-the-1995-mekong-river-agreement-commentary/
+   99. The Promise and Perils of the 1995 Mekong River Agreement, https://www.researchgate.net/publication/400947568_The_Promise_and_Perils_of_the_1995_Mekong_River_Agreement
+   100. New Evidence: How China Turned Off the Tap on the Mekong River, https://www.stimson.org/2020/new-evidence-how-china-turned-off-the-mekong-tap/
+   101. Dam projects and disputes in the Mekong River Basin, https://climate-diplomacy.org/case-studies/dam-projects-and-disputes-mekong-river-basin
+   102. Ethiopia's Renaissance Dam Is Redefining Nile Basin Geopolitics, https://earth.org/how-ethiopias-renaissance-dam-is-redefining-nile-basin-geopolitics/
+   103. Social spending - OECD, https://www.oecd.org/en/topics/social-spending.html
+   104. A Study on the Welfare State Model in Korea - Global Vision Press, https://gvpress.com/journals/IJSWPM/vol7_no3/5.pdf
+   105. Tax-to-GDP Ratio by OECD Country: Preliminary 2024 - StatRanker, https://statranker.org/economy/budget-and-taxes-tax-to-gdp-ratio-by-country/
+   106. Tax revenue trends 1965-2025: Revenue Statistics 2026 | OECD, https://www.oecd.org/en/publications/revenue-statistics-2026_a8a96038-en/full-report/tax-revenue-trends-1965-2025_f5f4be9f.html
+   107. Gini coefficient of income - Gut leben in Deutschland, https://www.gut-leben-in-deutschland.de/indicators/income/gini-coefficient-income/
+   108. Public finance main indicators - government at a glance, 2025 edition, https://data-explorer.oecd.org/vis?lc=en&df%5Bds%5D=DisseminateFinalDMZ&df%5Bid%5D=DSD_GOV%40DF_GOV_PF_2025&df%5Bag%5D=OECD.GOV.GIP&av=true&dq=A..INEQ_G_BTAXTR%2BINEQ_G_ATAXTR%2BPR_ATAXTR%2BPR_BTAXTR....&pd=2007%2C&to%5BTIME_PERIOD%5D=false&vw=tb
+   109. No EU country spends more on pensions than Italy, https://theitalydesk.com/stories/346-no-eu-country-spends-more-on-pensions-than-italy
+   110. Germany Pension Bill Impact - Key Points Analysis, https://www.globalbankingandfinance.com/germany-economy-pensions-eight/
+   111. Income Redistribution through Taxes and Transfers across OECD, https://www.emerald.com/books/edited-volume/15102/chapter/86270366/Income-Redistribution-through-Taxes-and-Transfers
+   112. Globalisation, Welfare Models and Social Expenditure in OECD, https://pmc.ncbi.nlm.nih.gov/articles/PMC8604703/
+   113. Poverty and inequality: Government at a Glance 2025 | OECD, https://www.oecd.org/en/publications/government-at-a-glance-2025_0efd0bcd-en/full-report/poverty-and-inequality_5f7b56a0.html
+   114. 2023 French pension reform strikes - Wikipedia, https://en.wikipedia.org/wiki/2023_French_pension_reform_strikes
+   115. Total tax revenue as a share of GDP in OECD countries | IFS Taxlab, https://ifs.org.uk/taxlab/taxlab-data-item/total-tax-revenue-share-gdp-oecd-countries
+   116. Japan Elderly Care Statistics 2026 - Japan Care Concierge, https://japancareconcierge.com/en/blog/japan-elderly-care-statistics/
+   117. Highlights of the FY2025 Draft Budget, https://www.mof.go.jp/english/policy/budget/budget/fy2025/01.pdf
+   118. Stabilizing Japan's Healthcare System: Proposals for New Funding, https://theasiagroup.com/stabilizing-japans-healthcare-system-proposals-for-new-funding-sources/
+   119. Aging Japan Budget Map, https://z0z0.jp/budget-map/en/
+   120. Japan's Nursing Care Expenditure Reaches Record ¥12 Trillion, https://www.nippon.com/en/articles/-/56226
+   121. Japan Long-Term Care Crisis: 38.3% of Providers in Deficit, https://silvereco.com/japan-long-term-care-crisis-provider-deficits/
+   122. Japan Elderly Care Innovation Trends 2026 | DMPJ, https://daishomediapartners.jp/why-japan-worlds-testing-ground-elderly-care-innovation/
+   123. Germany's old-age dependency ratio set to increase to 51% by 2050, https://www.europeanpensions.net/ep/Germanys-old-age-dependency-ratio-set-to-increase-to-51-per-cent-by-2050.php
+   124. Chapter 5 – Population ageing surge and pension reforms, https://www.sachverstaendigenrat-wirtschaft.de/fileadmin/dateiablage/gutachten/jg202324/JG202324_Chapter_5.pdf
+   125. By 2035, one quarter of Germany's population will be aged 67 or over, https://www.destatis.de/EN/Press/2025/12/PE25_446_12.html
+   126. Pensions in Germany: a system undergoing reform - deutschland.de, https://www.deutschland.de/en/topic/life/german-pension-system-reforms
+   127. Latest German Pension Changes: The New Reform, https://stayinsured.de/retirement-investments-blog/german-pension-changes-and-reform/
+   128. The Hidden Multi Billion Euro Costs of Germany's Pension Package, https://www.ifo.de/en/opinion/2025-10-08/hidden-multi-billion-euro-costs-germanys-pension-package
+   129. More Retirement Savings Needed in All OECD Countries, https://www.apolloacademy.com/more-retirement-savings-needed-in-all-oecd-countries/
+   130. 2023 Country Report - France - Economy and Finance, https://economy-finance.ec.europa.eu/system/files/2023-06/ip234_en.pdf
+   131. France. Pensions: a deficit of 30 billion euros in 2045 without new, https://www.pensionpolicyinternational.com/france-pensions-a-deficit-of-30-billion-euros-in-2045-without-new-reform/
+   132. France's Persistent Political Turmoil Deepens Fiscal Uncertainty, https://www.fitchratings.com/research/sovereigns/frances-persistent-political-turmoil-deepens-fiscal-uncertainty-15-10-2025
+   133. How does the article 49.3 in France work, https://leopoldstoeger.com/france-493/
+   134. 49.3 et motion de censure : le mode d'emploi avant le budget 2027, https://nosparlementaires.fr/actualites/49-3-motion-censure-mode-emploi
+   135. Lecornu se résigne au 49.3 : une arme constitutionnelle utilisée plus, https://www.boursorama.com/actualite-economique/actualites/lecornu-se-resigne-au-49-3-une-arme-constitutionnelle-utilisee-plus-de-100-fois-sous-la-veme-republique-eeaf0d1d752a22cfb3b507289a747c0c
+   136. French pension system deficit estimated at €5.1bn in 2025, https://www.europeanpensions.net/ep/French-pension-system-deficit-estimated-at-5-1bn-in-2025.php
+   137. Council Recommendation of 10 July 2026 on the economic, social, https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C_202603923
+   138. China to Raise Retirement Age, Starting in 2025 - Ai-CIO, https://www.ai-cio.com/news/china-to-raise-retirement-age-starting-in-2025/
+   139. China's New Pension & Retirement Age Rules | Atlas HXM, https://www.atlashxm.com/resources/china-new-pension-requirements
+   140. Change in population structure, policy adjustment, and China's, https://pmc.ncbi.nlm.nih.gov/articles/PMC12469360/
+   141. China to Gradually Raise Statutory Retirement Age from 2025, https://research.hktdc.com/en/article/MTgxNTI4NDgzMw
+   142. China's Retirement Reform and the 2035 Statutory Working-Age, https://www.rand.org/pubs/research_reports/RRA4750-1.html
+   143. Population Aging and Pension Reforms in China, https://www.imf.org/en/publications/wp/issues/2026/02/19/population-aging-and-pension-reforms-in-china-574061
+   144. Macron signs controversial pension changes into law after months of, https://www.theguardian.com/world/2023/apr/15/macron-signs-controversial-pension-changes-into-law-after-months-of-protests
+   145. (PDF) China's Debt Trap in Indonesia: A Case Study of the Jakarta, https://www.researchgate.net/publication/380660644_China's_Debt_Trap_in_Indonesia_A_Case_Study_of_the_Jakarta-Bandung_High-Speed_Rail_Project
+   146. Feasibility Study for Jakarta-Bandung High-Speed Railway Project, https://openjicareport.jica.go.jp/pdf/12235396.pdf

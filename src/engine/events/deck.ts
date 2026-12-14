@@ -5,6 +5,8 @@ import {
   DILEMMAS,
   DIPLOMACY_EVENTS,
   EVENT_MAP,
+  EXILE_EVENTS,
+  MULTIPOLAR_EVENTS,
   NEWBORN_EVENTS,
   PHASE6_EVENTS,
 } from '@/data';
@@ -87,8 +89,22 @@ export function drawTurnEvents(
     ...CONFLICT_MEMOS,
     ...NEWBORN_EVENTS,
     ...PHASE6_EVENTS,
+    ...(state.globalOrder?.enabled ? MULTIPOLAR_EVENTS : []),
   ];
   return pickWeightedEvents(state, toDraw, combinedPool);
+}
+
+export function drawExileEvents(
+  state: GameState,
+  count = 2,
+): { drawn: PendingEvent[]; nextRngState: number } {
+  const maxHand = 3;
+  const slots = Math.max(0, maxHand - state.events.hand.length);
+  const toDraw = Math.min(count, slots);
+  if (toDraw <= 0) {
+    return { drawn: [], nextRngState: state.rngState };
+  }
+  return pickWeightedEvents(state, toDraw, EXILE_EVENTS);
 }
 
 export function resolveEventCard(

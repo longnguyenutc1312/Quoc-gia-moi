@@ -11,7 +11,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
 
 const CATEGORY_LABELS: Record<CodexEntry['category'] | 'all', string> = {
   all: 'Tất cả',
@@ -39,6 +38,7 @@ export function CodexBrowser() {
         entry.id.toLowerCase().includes(q) ||
         entry.term.toLowerCase().includes(q) ||
         entry.short.toLowerCase().includes(q) ||
+        (entry.inGame?.toLowerCase().includes(q) ?? false) ||
         entry.source.toLowerCase().includes(q)
       );
     });
@@ -69,23 +69,29 @@ export function CodexBrowser() {
             />
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            {(Object.keys(CATEGORY_LABELS) as Array<CodexEntry['category'] | 'all'>).map((cat) => (
-              <Button
-                key={cat}
-                size="sm"
-                variant={category === cat ? 'default' : 'outline'}
-                className="h-7 text-xs"
-                onClick={() => setCategory(cat)}
-              >
-                {CATEGORY_LABELS[cat]}
-              </Button>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              {(Object.keys(CATEGORY_LABELS) as Array<CodexEntry['category'] | 'all'>).map((cat) => (
+                <Button
+                  key={cat}
+                  size="sm"
+                  variant={category === cat ? 'default' : 'outline'}
+                  className="h-7 text-xs"
+                  onClick={() => setCategory(cat)}
+                >
+                  {CATEGORY_LABELS[cat]}
+                </Button>
+              ))}
+            </div>
+            <span className="text-xs text-muted-foreground tabular-nums">
+              Hiển thị <strong className="text-foreground">{filtered.length}</strong> /{' '}
+              {CODEX_LIST.length} mục
+            </span>
           </div>
         </div>
 
-        <ScrollArea className="flex-1 pr-3 mt-1 max-h-[52vh]">
-          <div className="space-y-2.5 pb-2">
+        <div className="flex-1 min-h-0 overflow-y-auto pr-2 mt-1">
+          <div className="space-y-2.5 pb-4">
             {filtered.length === 0 ? (
               <div className="rounded-md border border-dashed p-6 text-center text-sm text-muted-foreground">
                 Không tìm thấy thuật ngữ phù hợp.
@@ -102,6 +108,11 @@ export function CodexBrowser() {
                     </Badge>
                   </div>
                   <p className="text-xs leading-relaxed text-foreground/90">{entry.short}</p>
+                  {entry.inGame && (
+                    <p className="rounded bg-primary/10 px-2 py-1 text-[11px] leading-snug text-primary">
+                      <span className="font-semibold">Trong game:</span> {entry.inGame}
+                    </p>
+                  )}
                   <div className="text-[11px] text-muted-foreground">
                     Nguồn tham chiếu: <span className="font-medium">{entry.source}</span>
                   </div>
@@ -109,7 +120,7 @@ export function CodexBrowser() {
               ))
             )}
           </div>
-        </ScrollArea>
+        </div>
       </DialogContent>
     </Dialog>
   );

@@ -9,6 +9,7 @@ import { BALANCE } from '@/data/balance';
 import { MINISTRIES, POLICY_MAP } from '@/data';
 import { clamp, round1, round2 } from '@/engine/core/math';
 import { getMinistryEfficiency } from '@/engine/cabinet/efficiency';
+import { getWorldOrderModifiers } from '@/engine/world/globalOrder';
 import { getAnnualInterestRate } from './debt';
 import { calculateTaxRevenue, type TaxRevenueResult } from './taxes';
 
@@ -49,12 +50,14 @@ export function calculateBudgetSummary(
       ? 2.0
       : 1.0;
 
+  const worldMods = getWorldOrderModifiers(state);
   const ministrySpending = {} as Record<MinistryId, number>;
   let ministryTotal = 0;
 
   for (const meta of MINISTRIES) {
     const pct = clamp(state.economy.budget[meta.id] ?? 100, 0, 150) / 100;
-    const defenseMult = meta.id === 'defense' ? coupProofDefenseMult : 1;
+    const defenseMult =
+      meta.id === 'defense' ? coupProofDefenseMult * worldMods.militaryCostMult : 1;
     const cost = round2(meta.baseQuarterlyCost * pct * adminMult * defenseMult);
     ministrySpending[meta.id] = cost;
     ministryTotal += cost;

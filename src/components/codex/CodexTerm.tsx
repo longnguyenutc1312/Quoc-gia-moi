@@ -42,6 +42,11 @@ export function CodexTerm({ codexId, label }: CodexTermProps) {
             </Badge>
           </div>
           <p className="text-xs leading-relaxed text-foreground/90">{entry.short}</p>
+          {entry.inGame && (
+            <p className="rounded bg-primary/10 px-2 py-1 text-[11px] leading-snug text-primary">
+              <span className="font-semibold">Trong game:</span> {entry.inGame}
+            </p>
+          )}
           <p className="text-[11px] italic text-muted-foreground">Nguồn: {entry.source}</p>
         </div>
       </HoverCardContent>

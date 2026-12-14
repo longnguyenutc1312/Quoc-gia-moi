@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { NATION_PRESETS } from '@/data';
 import { imposeSanction, tickSanctions } from '@/engine/diplomacy/sanctions';
 import { tickIndustrial } from '@/engine/economy/industrial';
+import { applyUnicornAction, computeUnicornMacroImpact, ensureUnicornCompanies } from '@/engine/economy/unicorns';
 import { createInitialState } from '@/engine/setup/createInitialState';
 
 describe('economy/industrial — FDI, Kỳ lân, Công nghệ lõi & Lá chắn Silicon', () => {
@@ -54,5 +55,36 @@ describe('economy/industrial — FDI, Kỳ lân, Công nghệ lõi & Lá chắn 
     const lossNoShield = baseGrowth - afterNoShield.macro.gdpGrowth;
     const lossWithShield = baseGrowth - afterWithShield.macro.gdpGrowth;
     expect(lossWithShield).toBeCloseTo(lossNoShield * 0.4, 1);
+  });
+
+  it('hệ sinh thái Kỳ lân đóng góp thuế, Core_Tech, Vị thế QT và hỗ trợ Trợ vốn / Thuế siêu LN / Chống độc quyền', () => {
+    const state = createInitialState(setup);
+    state.resources.treasury = 40;
+    const companies = ensureUnicornCompanies(state.industrial!);
+    expect(companies.length).toBeGreaterThanOrEqual(1);
+    const firstId = companies[0].id;
+
+    const sub = applyUnicornAction(state, firstId, 'subsidize');
+    expect(sub.ok).toBe(true);
+    expect(sub.state!.industrial!.unicornCompanies![0].valuation).toBeGreaterThan(companies[0].valuation);
+    expect(sub.state!.industrial!.coreTech).toBeGreaterThan(state.industrial!.coreTech);
+
+    const tax = applyUnicornAction(sub.state!, firstId, 'windfallTax');
+    expect(tax.ok).toBe(true);
+    expect(tax.state!.resources.treasury).toBeGreaterThan(sub.state!.resources.treasury);
+    expect(tax.state!.industrial!.unicornCompanies![0].satisfaction).toBeLessThan(
+      sub.state!.industrial!.unicornCompanies![0].satisfaction,
+    );
+
+    const split = applyUnicornAction(tax.state!, firstId, 'antitrustSplit');
+    expect(split.ok).toBe(true);
+    expect(split.state!.macro.gini!).toBeLessThan(tax.state!.macro.gini!);
+    expect(split.state!.factions.oligarchs.power).toBeLessThan(tax.state!.factions.oligarchs.power);
+
+    const impact = computeUnicornMacroImpact(sub.state!.industrial!.unicornCompanies!);
+    expect(impact.taxBonus).toBeGreaterThan(0);
+    expect(impact.coreTechBonus).toBeGreaterThan(0);
+    expect(impact.diplomacyDelta).toBeGreaterThan(0);
+    expect(impact.brainDrainMult).toBeLessThan(1);
   });
 });

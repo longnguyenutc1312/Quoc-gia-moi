@@ -5,6 +5,7 @@ import type { MinistryId, PolicyNode } from '@/types';
 import { FACTION_MAP, MINISTRIES, POLICIES } from '@/data';
 import { canEnactPolicy } from '@/engine/policies/policyTree';
 import { formatBillion } from '@/lib/format';
+import { formatEffectsSummary, getPolicyImpactChips } from '@/lib/policyFormat';
 import { playStampSound } from '@/lib/sound';
 import { cn } from '@/lib/utils';
 import { useGameStore } from '@/store/useGameStore';
@@ -21,6 +22,7 @@ export function PolicyTree() {
   const enactPolicy = useGameStore((s) => s.enactPolicy);
   const soundEnabled = useUiStore((s) => s.soundEnabled);
   const triggerStamp = useUiStore((s) => s.triggerStamp);
+  const setHoveredOptionEffects = useUiStore((s) => s.setHoveredOptionEffects);
 
   if (!game) return null;
 
@@ -64,6 +66,12 @@ export function PolicyTree() {
         name: FACTION_MAP[fId as keyof typeof FACTION_MAP]?.name.split('&')[0].trim() ?? fId,
         val: val as number,
       }));
+    const impactChips = getPolicyImpactChips(node);
+    const previewEffects = [
+      ...node.effects,
+      ...node.ongoing,
+    ];
+    const actionSummary = formatEffectsSummary(node.effects);
 
     return (
       <div
@@ -93,6 +101,26 @@ export function PolicyTree() {
         <p className="text-[11px] text-muted-foreground leading-relaxed">
           <CodexText text={node.description} />
         </p>
+
+        {impactChips.length > 0 && (
+          <div className="flex flex-wrap gap-1">
+            {impactChips.map((chip, idx) => (
+              <span
+                key={`${chip.label}-${idx}`}
+                className={cn(
+                  'rounded px-1.5 py-0.5 text-[10px] font-medium border',
+                  chip.tone === 'positive'
+                    ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                    : chip.tone === 'negative'
+                      ? 'border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                      : 'border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300',
+                )}
+              >
+                {chip.label}
+              </span>
+            ))}
+          </div>
+        )}
 
         {factionChips.length > 0 && (
           <div className="flex flex-wrap gap-1">
@@ -145,7 +173,11 @@ export function PolicyTree() {
                     size="sm"
                     className="flex-1 h-7 text-xs gap-1.5"
                     disabled={!eligibility.ok}
+                    title={`Trình dự luật (-${node.pcCost} PC, -${formatBillion(node.budgetCost)}, hoàn tất sau ${node.baseLag} Quý)${actionSummary ? ` • ${actionSummary}` : ''}`}
+                    onMouseEnter={() => eligibility.ok && setHoveredOptionEffects(previewEffects)}
+                    onMouseLeave={() => setHoveredOptionEffects(null)}
                     onClick={() => {
+                      setHoveredOptionEffects(null);
                       const res = enactPolicy(node.id, false);
                       if (!res.ok) {
                         toast.error(res.error ?? 'Không thể trình dự luật.');
@@ -153,7 +185,9 @@ export function PolicyTree() {
                       }
                       if (soundEnabled) playStampSound();
                       triggerStamp('TRÌNH DỰ LUẬT', 'blue');
-                      toast.success(`Đã trình dự luật "${node.name}" — mở tab Tam quyền & Báo chí để theo dõi.`);
+                      toast.success(
+                        `Đã trình "${node.name}" (-${node.pcCost} PC, -${formatBillion(node.budgetCost)}, độ trễ ${node.baseLag} Quý).`,
+                      );
                     }}
                   >
                     <Sparkles className="h-3 w-3" />
@@ -165,8 +199,17 @@ export function PolicyTree() {
                       variant="secondary"
                       className="h-7 text-[11px] px-2 shrink-0"
                       disabled={!eligibility.ok}
-                      title="Ra Sắc lệnh hành pháp bỏ qua Quốc hội (+6 PC, Pháp quyền -4)"
+                      title={`Ra Sắc lệnh hành pháp bỏ qua Quốc hội (-${node.pcCost + 6} PC, Pháp quyền -4, -${formatBillion(node.budgetCost)})`}
+                      onMouseEnter={() =>
+                        eligibility.ok &&
+                        setHoveredOptionEffects([
+                          ...previewEffects,
+                          { kind: 'stat', path: 'core.ruleOfLaw', delta: -4 },
+                        ])
+                      }
+                      onMouseLeave={() => setHoveredOptionEffects(null)}
                       onClick={() => {
+                        setHoveredOptionEffects(null);
                         const res = enactPolicy(node.id, true);
                         if (!res.ok) {
                           toast.error(res.error ?? 'Không thể ra sắc lệnh.');
@@ -174,7 +217,9 @@ export function PolicyTree() {
                         }
                         if (soundEnabled) playStampSound();
                         triggerStamp('SẮC LỆNH', 'red');
-                        toast.info(`Đã ban hành Sắc lệnh cho "${node.name}".`);
+                        toast.info(
+                          `Đã ban hành Sắc lệnh "${node.name}" (-${node.pcCost + 6} PC, Pháp quyền -4, -${formatBillion(node.budgetCost)}).`,
+                        );
                       }}
                     >
                       Sắc lệnh
@@ -194,8 +239,7 @@ export function PolicyTree() {
       <CardHeader className="pb-3">
         <CardTitle className="text-base font-serif">Cây Chính sách Quốc gia (30 Ô)</CardTitle>
         <p className="text-xs text-muted-foreground">
-          Mỗi Bộ gồm 2 nhánh tư tưởng đối lập × 3 cấp. Chọn một nhánh sẽ khóa chéo nhánh còn lại và
-          chính sách xung khắc.
+          <CodexText text='Mỗi Bộ gồm 2 nhánh tư tưởng đối lập × 3 cấp. Chọn một nhánh sẽ "[[khoa_cheo_chinh_sach|khóa chéo]]" nhánh còn lại và chính sách xung khắc.' />
         </p>
       </CardHeader>
 

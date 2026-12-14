@@ -30,7 +30,16 @@ export function EventCard() {
 
   const eventCards = game.events.hand
     .map((h) => ALL_EVENTS.find((c) => c.id === h.eventId))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c && (c.deck === 'dilemma' || c.deck === 'diplomacy')));
+    .filter(
+      (c): c is NonNullable<typeof c> =>
+        Boolean(
+          c &&
+            (c.deck === 'dilemma' ||
+              c.deck === 'diplomacy' ||
+              c.deck === 'multipolar' ||
+              c.deck === 'exile'),
+        ),
+    );
 
   if (eventCards.length === 0) return null;
 
@@ -50,7 +59,11 @@ export function EventCard() {
             classification={
               card.deck === 'diplomacy'
                 ? 'HỒ SƠ ĐỐI NGOẠI'
-                : 'TIẾN THOÁI LƯỠNG NAN'
+                : card.deck === 'multipolar'
+                  ? 'TRẬT TỰ THẾ GIỚI'
+                  : card.deck === 'exile'
+                    ? 'HỒ SƠ LƯU VONG'
+                    : 'TIẾN THOÁI LƯỠNG NAN'
             }
           >
             <div className="space-y-3">

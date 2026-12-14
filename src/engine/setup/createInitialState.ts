@@ -12,6 +12,9 @@ import { computePopulationStat, computeTerritoryStat } from '@/engine/stats/core
 import { isAuthoritarianRegime } from '@/engine/setup/validateSetup';
 import { createInitialDiplomacyState } from '@/engine/diplomacy/relations';
 import { drawConflictMemos, drawTurnEvents } from '@/engine/events/deck';
+import { createInitialGlobalOrder } from '@/engine/world/globalOrder';
+import { createRng } from '@/engine/core/rng';
+import { createUnicornCompany } from '@/engine/economy/unicorns';
 
 function createInitialNewbornState(setup: NationSetup): NewbornState | null {
   if (setup.gameMode !== 'newborn' || !setup.scenario) return null;
@@ -43,6 +46,9 @@ function createInitialNewbornState(setup: NationSetup): NewbornState | null {
 }
 
 export function createInitialState(setup: NationSetup): GameState {
+  const randomizeWorld = setup.randomizeWorld === true && setup.gameMode !== 'newborn' && !setup.asymmetricScenario;
+  const worldRng = createRng((setup.seed + 999) >>> 0);
+  const randomBetween = (min: number, max: number) => min + worldRng() * (max - min);
   const authoritarian = isAuthoritarianRegime(setup.regime);
   const derived = computeDerivedModifiers(setup);
   const newbornScenario =
@@ -114,7 +120,7 @@ export function createInitialState(setup: NationSetup): GameState {
 
   const treasury = newbornScenario
     ? newbornScenario.startingTreasury
-    : BALANCE.STARTING_TREASURY;
+    : randomizeWorld ? round1(randomBetween(110, 185)) : BALANCE.STARTING_TREASURY;
 
   const core = {
     population: computePopulationStat(population),
@@ -125,7 +131,35 @@ export function createInitialState(setup: NationSetup): GameState {
 
   const parties = createPartiesForSystem(setup);
   const hasElection = setup.electoralSystem !== 'none';
-  const phase6 = createDefaultPhase6State(BALANCE.STARTING_GDP, ruleOfLaw, corruption);
+  const startingGdp = randomizeWorld ? round1(randomBetween(850, 1250)) : BALANCE.STARTING_GDP;
+  const startingInflation = randomizeWorld ? round1(randomBetween(2, 5)) : BALANCE.STARTING_INFLATION;
+  const phase6 = createDefaultPhase6State(startingGdp, ruleOfLaw, corruption, randomizeWorld, setup.seed);
+  if (randomizeWorld) {
+    phase6.resourcesClimate.greenRatio = round1(randomBetween(15, 45));
+  }
+  let startingDebt = randomizeWorld ? round1(randomBetween(200, 450)) : BALANCE.STARTING_PUBLIC_DEBT;
+  if (randomizeWorld) {
+    phase6.industrial.coreTech = round1(randomBetween(20, 45));
+    phase6.industrial.siliconShieldActive = false;
+    if (phase6.industrial.unicorns === 0 && worldRng() > 0.65) {
+      phase6.industrial.unicornCompanies = [createUnicornCompany(0, 1.1 + worldRng() * 1.4, `_seed${setup.seed}`)];
+      phase6.industrial.unicorns = 1;
+    }
+  }
+  let startingTrait: string | undefined;
+  if (randomizeWorld) {
+    const traits = [
+      'Mỏ Tài nguyên Dồi dào',
+      'Cảng Biển Chiến lược',
+      'Di sản Nợ công Cũ',
+      'Hạt giống Công nghệ',
+    ];
+    startingTrait = traits[Math.floor(worldRng() * traits.length)];
+    if (startingTrait === 'Mỏ Tài nguyên Dồi dào') phase6.resourcesClimate.resStock = round1(randomBetween(65, 80));
+    if (startingTrait === 'Di sản Nợ công Cũ') startingDebt = round1(randomBetween(350, 450));
+    if (startingTrait === 'Hạt giống Công nghệ') phase6.industrial.coreTech = round1(randomBetween(38, 45));
+  }
+  phase6.industrial.siliconShieldActive = phase6.industrial.coreTech >= 75;
 
   const snapshot: TurnSnapshot = {
     turn: 1,
@@ -133,10 +167,10 @@ export function createInitialState(setup: NationSetup): GameState {
     stability,
     approval,
     gdpGrowth: BALANCE.STARTING_GDP_GROWTH,
-    inflation: BALANCE.STARTING_INFLATION,
+    inflation: startingInflation,
     treasury,
     corruption,
-    gdp: BALANCE.STARTING_GDP,
+    gdp: startingGdp,
     gdpPpp: phase6.macroExtensions.gdpPpp,
     unemployment: phase6.macroExtensions.unemployment,
     gini: phase6.macroExtensions.gini,
@@ -157,6 +191,7 @@ export function createInitialState(setup: NationSetup): GameState {
     version: BALANCE.GAME_VERSION,
     status: 'playing',
     setup: { ...setup },
+    startingTrait,
     calendar: {
       turn: 1,
       year: 1,
@@ -178,14 +213,14 @@ export function createInitialState(setup: NationSetup): GameState {
     macro: {
       stability,
       approval,
-      gdp: BALANCE.STARTING_GDP,
+    gdp: startingGdp,
       gdpGrowth: BALANCE.STARTING_GDP_GROWTH,
       gdpIndex: 55,
-      inflation: BALANCE.STARTING_INFLATION,
+      inflation: startingInflation,
       corruption,
       publicDebt: newbornScenario
-        ? Math.round((BALANCE.STARTING_GDP * newbornScenario.startingDebtPctGdp) / 100)
-        : BALANCE.STARTING_PUBLIC_DEBT,
+        ? Math.round((startingGdp * newbornScenario.startingDebtPctGdp) / 100)
+        : startingDebt,
       creditRating: authoritarian ? 'BBB' : 'A',
       investmentSafety: clamp(Math.round(52 * derived.values.fdiMult), 10, 95),
       polarization: clamp(Math.round(28 + derived.values.polarizationDrift * 10), 5, 90),
@@ -216,7 +251,7 @@ export function createInitialState(setup: NationSetup): GameState {
         foreign: 100,
       },
       lastReport: null,
-      annualRevenueBaseline: BALANCE.STARTING_ANNUAL_REVENUE,
+      annualRevenueBaseline: round1(BALANCE.STARTING_ANNUAL_REVENUE * startingGdp / BALANCE.STARTING_GDP),
       centralBankIndependent:
         newbornScenario?.startingCurrency === 'dollarized' ? true : !authoritarian,
       currency: newbornScenario ? newbornScenario.startingCurrency : 'national',
@@ -324,6 +359,19 @@ export function createInitialState(setup: NationSetup): GameState {
       activeCrises: [],
     },
     cabinet: createDefaultCabinetState(setup, parties),
+    globalOrder: createInitialGlobalOrder(
+      Boolean(setup.multipolarEnabled || setup.asymmetricScenario === 'bufferState'),
+      setup.asymmetricScenario === 'bufferState' ? 'coldWar' : 'rulesBased',
+      setup.asymmetricScenario === 'bufferState' ? 65 : 25,
+    ),
+    dynasty: {
+      generation: 1,
+      totalYearsElapsed: 0,
+      previousLeaders: [],
+      inheritedBuffs: [],
+    },
+    exile: null,
+    asymmetricScenario: setup.asymmetricScenario ?? null,
     history: [snapshot],
     log: [
       {
@@ -334,6 +382,44 @@ export function createInitialState(setup: NationSetup): GameState {
     ],
     outcome: null,
   };
+
+  if (setup.asymmetricScenario === 'debtCrisis') {
+    initialState.macro.publicDebt = round1(initialState.macro.gdp * 1.65);
+    initialState.macro.inflation = 45;
+    initialState.macro.corruption = 75;
+    initialState.macro.creditRating = 'B';
+    initialState.resources.treasury = 0;
+  } else if (setup.asymmetricScenario === 'rentierState') {
+    initialState.resources.treasury = 300;
+    initialState.core.ruleOfLaw = 25;
+    initialState.macro.polarization = 78;
+    if (initialState.resourcesClimate) {
+      initialState.resourcesClimate.resStock = 100;
+    }
+    if (initialState.industrial) {
+      initialState.industrial.coreTech = 5;
+      initialState.industrial.siliconShieldActive = false;
+    }
+  } else if (setup.asymmetricScenario === 'bufferState') {
+    if (initialState.industrial) {
+      initialState.industrial.fdiStock = 180;
+    }
+    if (initialState.resourcesClimate) {
+      initialState.resourcesClimate.energyImport = 80;
+    }
+    if (initialState.diplomacy.nations['valeria']) {
+      initialState.diplomacy.nations['valeria'].relation = 25;
+    }
+    if (initialState.diplomacy.nations['korsakov']) {
+      initialState.diplomacy.nations['korsakov'].relation = 15;
+    }
+  } else if (setup.asymmetricScenario === 'sinkingArchipelago') {
+    initialState.resources.treasury = 120;
+    initialState.territory.land = 68;
+    if (initialState.resourcesClimate) {
+      initialState.resourcesClimate.climateRisk = 75;
+    }
+  }
 
   const memoDraw = drawConflictMemos(initialState, 1);
   initialState.events.hand = memoDraw.drawn;

@@ -3,7 +3,7 @@ import { BALANCE } from '@/data/balance';
 import { ensureCabinetState } from '@/engine/cabinet/appoint';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
 
-export const CURRENT_SAVE_VERSION = 4;
+export const CURRENT_SAVE_VERSION = 5;
 
 export interface MigrationResult {
   ok: boolean;
@@ -80,6 +80,30 @@ export function migrateSaveData(raw: unknown): MigrationResult {
 
   const hydrated = ensurePhase6State(clone as unknown as GameState);
   hydrated.cabinet = ensureCabinetState(hydrated);
+
+  if (!hydrated.globalOrder) {
+    hydrated.globalOrder = {
+      enabled: Boolean(hydrated.setup?.multipolarEnabled),
+      worldOrder: 'rulesBased',
+      globalTension: 25,
+      nextShiftInTurns: 12,
+    };
+  }
+  if (!hydrated.dynasty) {
+    hydrated.dynasty = {
+      generation: 1,
+      totalYearsElapsed: 0,
+      previousLeaders: [],
+      inheritedBuffs: [],
+    };
+  }
+  if (hydrated.exile === undefined) {
+    hydrated.exile = null;
+  }
+  if (hydrated.asymmetricScenario === undefined) {
+    hydrated.asymmetricScenario = hydrated.setup?.asymmetricScenario ?? null;
+  }
+
   hydrated.version = CURRENT_SAVE_VERSION;
 
   return {

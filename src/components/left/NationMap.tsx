@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { EEZ_SVG_PATH, REGIONS } from '@/data/regions';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
 import { formatNumber } from '@/lib/format';
+import { generateMap } from '@/engine/mapGenerator';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -22,12 +23,22 @@ const AUTONOMY_LABELS = {
   autonomous: 'Bang / Vùng Tự trị',
 };
 
+function getRegionLabelLines(name: string): string[] {
+  const short = name.replace('Vùng ', '').replace('Đồng bằng ', 'ĐB ');
+  const words = short.split(' ');
+  if (words.length <= 2) return [short];
+  const mid = Math.ceil(words.length / 2);
+  return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
+}
+
 export function NationMap() {
   const game = useGameStore((s) => s.game);
   const handleRegionSecession = useGameStore((s) => s.handleRegionSecession);
   const selectedRegionId = useUiStore((s) => s.selectedRegionId);
   const setSelectedRegionId = useUiStore((s) => s.setSelectedRegionId);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const mapSeed = game?.setup.seed ?? 0;
+  const map = useMemo(() => generateMap(mapSeed), [mapSeed]);
 
   if (!game) return null;
 
@@ -41,22 +52,35 @@ export function NationMap() {
         <div className="flex items-center justify-between gap-2">
           <CardTitle className="text-sm font-serif">Bản đồ Lãnh thổ &amp; Vùng biển</CardTitle>
           <span className="text-[11px] text-muted-foreground">
-            <CodexText text="[[unclos_1982|EEZ]]" />
+            <CodexText text="[[vung_dac_quyen_kinh_te|EEZ]]" />
           </span>
         </div>
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="rounded-md border bg-sky-950/10 dark:bg-sky-950/30 p-2">
-          <svg viewBox="0 0 370 255" className="w-full h-auto select-none">
+          <svg viewBox="0 0 370 255" className="w-full h-auto select-none overflow-visible">
+            <defs>
+              <linearGradient id="sea-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#38bdf8" stopOpacity=".16" />
+                <stop offset="100%" stopColor="#0369a1" stopOpacity=".32" />
+              </linearGradient>
+              <filter id="land-shadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="1" dy="3" stdDeviation="2" floodColor="#0f172a" floodOpacity=".28" />
+              </filter>
+              <pattern id="map-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38bdf8" strokeOpacity=".12" strokeWidth=".5" />
+              </pattern>
+            </defs>
+            <rect width="370" height="255" fill="url(#map-grid)" />
             {/* Vùng biển & EEZ */}
             <path
-              d={EEZ_SVG_PATH}
-              fill="#0ea5e9"
-              fillOpacity={0.16}
+              d={map.eezPath || EEZ_SVG_PATH}
+              fill="url(#sea-gradient)"
               stroke="#0284c7"
-              strokeWidth={1.2}
-              strokeDasharray="4 3"
+              strokeWidth={1.4}
+              strokeDasharray="5 4"
             />
+            {map.islands.map((path, i) => <path key={`island-${i}`} d={path} fill="#94a3b8" stroke="#64748b" strokeWidth=".8" />)}
             <text
               x="306"
               y="148"
@@ -66,40 +90,57 @@ export function NationMap() {
               EEZ ({game.territory.waters}%)
             </text>
 
-            {/* 6 vùng lãnh thổ */}
-            {REGIONS.map((def) => {
-              const region = game.regions[def.id];
-              const fill = region
-                ? getRegionFill(region.control, region.discontent, region.insurgency)
-                : '#16a34a';
-              const isSelected = activeRegion?.id === def.id;
+            {/* 6 vùng lãnh thổ (vẽ vùng đang chọn sau cùng để viền nổi bật không bị che) */}
+            {[...map.regions]
+              .sort((a, b) => {
+                const aSel = activeRegion?.id === a.id ? 1 : 0;
+                const bSel = activeRegion?.id === b.id ? 1 : 0;
+                return aSel - bSel;
+              })
+              .map((def) => {
+                const region = game.regions[def.id];
+                const fill = region
+                  ? getRegionFill(region.control, region.discontent, region.insurgency)
+                  : '#16a34a';
+                const isSelected = activeRegion?.id === def.id;
 
-              return (
-                <g
-                  key={def.id}
-                  className="cursor-pointer transition-opacity"
-                  onMouseEnter={() => setHoveredId(def.id)}
-                  onMouseLeave={() => setHoveredId(null)}
-                  onClick={() => setSelectedRegionId(def.id)}
-                >
-                  <path
-                    d={def.svgPath}
-                    fill={fill}
-                    fillOpacity={isSelected ? 0.78 : 0.56}
-                    stroke={isSelected ? '#0f172a' : '#334155'}
-                    strokeWidth={isSelected ? 2.2 : 1.1}
-                  />
-                  <text
-                    x={def.labelPos[0]}
-                    y={def.labelPos[1]}
-                    textAnchor="middle"
-                    className="fill-slate-950 dark:fill-slate-100 text-[8.5px] font-semibold pointer-events-none"
+                return (
+                  <g
+                    key={def.id}
+                    className="cursor-pointer transition-opacity"
+                    onMouseEnter={() => setHoveredId(def.id)}
+                    onMouseLeave={() => setHoveredId(null)}
+                    onClick={() => setSelectedRegionId(def.id)}
                   >
-                    {def.name.replace('Vùng ', '').replace('Đồng bằng ', 'ĐB ')}
-                  </text>
-                </g>
-              );
-            })}
+                    <path
+                      d={def.svgPath}
+                      fill={fill}
+                      fillOpacity={isSelected ? 0.85 : 0.56}
+                      stroke={isSelected ? '#f59e0b' : '#334155'}
+                      strokeWidth={isSelected ? 2.6 : 1.1}
+                      filter="url(#land-shadow)"
+                    />
+                  </g>
+                );
+              })}
+            {/* La bàn trang trí */}
+            <g transform="translate(337 42)" opacity=".78" aria-hidden="true">
+              <circle r="13" fill="none" stroke="#64748b" strokeWidth=".7" />
+              <path d="M0 -10 L2 0 0 10 -2 0Z" fill="#0f4c81" />
+              <path d="M-10 0 L0 -2 10 0 0 2Z" fill="#e2e8f0" />
+              <text x="0" y="-16" textAnchor="middle" fontSize="5" fill="#334155">B</text>
+            </g>
+            {/* Nhãn luôn nằm trên cùng để đường viền vùng không che chữ */}
+            <g className="pointer-events-none">
+              {map.regions.map((def) => {
+                const lines = getRegionLabelLines(def.name);
+                const icon = def.id === 'capitalRegion' ? '★' : def.id === 'northMountain' || def.id === 'westHighland' ? '▲' : def.id === 'eastCoast' ? '⚓' : def.id === 'goldValley' ? '◆' : '●';
+                return <text key={`label-${def.id}`} x={def.labelPos[0]} y={def.labelPos[1]} textAnchor="middle" dominantBaseline="central" stroke="#f8fafc" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" className="fill-slate-950 dark:fill-white text-[8px] font-bold">
+                  <tspan x={def.labelPos[0]} dy={lines.length === 1 ? '0' : '-0.35em'}>{icon} {lines[0]}</tspan>
+                  {lines[1] && <tspan x={def.labelPos[0]} dy="1.05em">{lines[1]}</tspan>}
+                </text>;
+              })}
+            </g>
           </svg>
         </div>
 

@@ -2,6 +2,7 @@ import type { DiplomacyState, GameState, NationSetup, RecognitionLevel } from '@
 import { NATIONS } from '@/data/nations';
 import { ORGANIZATIONS } from '@/data/organizations';
 import { clamp, round1 } from '@/engine/core/math';
+import { createRng } from '@/engine/core/rng';
 
 import { NEWBORN_SCENARIO_MAP } from '@/data/scenarios';
 
@@ -15,6 +16,7 @@ export function createInitialDiplomacyState(setup: NationSetup): DiplomacyState 
       : 'deJure';
 
   const nations: DiplomacyState['nations'] = {};
+  const random = createRng((setup.seed + 999) >>> 0);
   for (const n of NATIONS) {
     let nationRecognition: RecognitionLevel = n.initialRecognition;
     let embassy = n.initialEmbassy;
@@ -38,10 +40,13 @@ export function createInitialDiplomacyState(setup: NationSetup): DiplomacyState 
       }
     }
 
+    const randomized = setup.randomizeWorld === true && !isNewborn;
+    const relationShift = randomized ? Math.round((random() * 2 - 1) * 20) : 0;
+    const tensionShift = randomized ? Math.round((random() * 2 - 1) * 15) : 0;
     nations[n.id] = {
       id: n.id,
-      relation: n.initialRelation,
-      tension: n.initialTension,
+      relation: clamp(n.initialRelation + relationShift, -100, 100),
+      tension: clamp(n.initialTension + tensionShift, 0, 100),
       recognition: nationRecognition,
       tradeOpen,
       embassy,

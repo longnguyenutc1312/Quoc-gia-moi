@@ -8,6 +8,7 @@ import { StampOverlay } from '@/components/desk/StampOverlay';
 import { TitleScreen } from '@/components/screens/TitleScreen';
 import { SetupWizard } from '@/components/setup/SetupWizard';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
+import { ExileDashboard } from '@/components/exile/ExileDashboard';
 import { GameOverScreen } from '@/components/screens/GameOverScreen';
 import { HallOfFameDialog } from '@/components/screens/HallOfFameDialog';
 import { VictoryScreen } from '@/components/screens/VictoryScreen';
@@ -36,6 +37,7 @@ export default function App() {
       {screen === 'title' && <TitleScreen />}
       {screen === 'setup' && <SetupWizard onPreviewThemeChange={handlePreviewThemeChange} />}
       {screen === 'playing' && game && <DashboardLayout />}
+      {screen === 'exile' && game && game.exile?.active && <ExileDashboard />}
       {screen === 'gameOver' && game && <GameOverScreen />}
       {screen === 'victory' && game && <VictoryScreen />}
       <HallOfFameDialog />

@@ -16,9 +16,16 @@ import type { SecurityState } from './security';
 import type { NationSetup, VictoryGoalId } from './setup';
 import type { CoreStats, Hidden, Macro, PopGroup, PopGroupId, RegionState, Territory } from './stats';
 
+import type {
+  AsymmetricScenarioId,
+  DynastyState,
+  ExileState,
+  GlobalOrderState,
+} from './world';
+
 export type Quarter = 1 | 2 | 3 | 4;
 export type TurnPhase = 'briefing' | 'cabinet' | 'legislature' | 'world' | 'resolution';
-export type GameStatus = 'title' | 'setup' | 'playing' | 'gameOver' | 'victory';
+export type GameStatus = 'title' | 'setup' | 'playing' | 'exile' | 'gameOver' | 'victory';
 
 export type GameOverReason =
   | 'electionLost'
@@ -31,7 +38,9 @@ export type GameOverReason =
   | 'revolution'
   | 'default'
   | 'reannexation'
-  | 'secessionCollapse';
+  | 'secessionCollapse'
+  | 'exileForgotten'
+  | 'exileBankrupt';
 
 export interface Calendar {
   turn: number;
@@ -89,7 +98,9 @@ export interface LogEntry {
     | 'security'
     | 'diplomacy'
     | 'media'
-    | 'cabinet';
+    | 'cabinet'
+    | 'world'
+    | 'exile';
   text: string;
 }
 
@@ -104,6 +115,7 @@ export interface GameState {
   version: number;
   status: GameStatus;
   setup: NationSetup;
+  startingTrait?: string;
   calendar: Calendar;
   rngState: number;
   resources: Resources;
@@ -130,6 +142,10 @@ export interface GameState {
   events: EventsState;
   cabinet?: CabinetState;
   legacy?: LegacyRecord;
+  globalOrder?: GlobalOrderState;
+  dynasty?: DynastyState;
+  exile?: ExileState | null;
+  asymmetricScenario?: AsymmetricScenarioId | null;
   history: TurnSnapshot[];
   log: LogEntry[];
   outcome: Outcome | null;

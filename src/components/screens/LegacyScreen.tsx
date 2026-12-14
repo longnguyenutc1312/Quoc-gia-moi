@@ -1,6 +1,7 @@
-import { Award, BookOpenCheck, Compass, History, Quote, Scale, Sparkles } from 'lucide-react';
+import { Award, BookOpenCheck, Compass, FastForward, History, Quote, Scale, Sparkles } from 'lucide-react';
 import type { ExitType, FutureOutcome, GameState } from '@/types';
 import { buildLegacyRecord } from '@/engine/legacy/archetypes';
+import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -39,8 +40,10 @@ const EXIT_LABELS: Record<ExitType, string> = {
 
 export function LegacyScreen({ game }: LegacyScreenProps) {
   const setHallOfFameOpen = useUiStore((s) => s.setHallOfFameOpen);
+  const startDynasty = useGameStore((s) => s.startDynasty);
   const record = game.legacy ?? buildLegacyRecord(game);
   const future = FUTURE_META[record.futureOutcome];
+  const isRegimeShock = record.exitType === 'COUP_OR_REVOLT';
 
   return (
     <div className="space-y-4">
@@ -115,7 +118,16 @@ export function LegacyScreen({ game }: LegacyScreenProps) {
             </div>
           </div>
 
-          <div className="flex justify-end">
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <Button
+              variant="default"
+              size="sm"
+              className="gap-1.5 text-xs"
+              onClick={() => startDynasty(isRegimeShock ? 'regimeShift' : 'peaceful')}
+            >
+              <FastForward className="h-3.5 w-3.5" />
+              Chơi nối tiếp — Thế hệ mới ({isRegimeShock ? '+5 năm' : '+20 năm'})
+            </Button>
             <Button
               variant="outline"
               size="sm"

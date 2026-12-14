@@ -40,8 +40,10 @@ export function tickSanctions(state: GameState): GameState {
 
   const next = structuredClone(state);
   const remaining: Sanction[] = [];
-  // Lá chắn Silicon (Core_Tech >= 75) giảm 60% thiệt hại cấm vận
-  const dmgScale = next.industrial?.siliconShieldActive ? 0.4 : 1.0;
+  // Lá chắn Silicon (Core_Tech >= 75) giảm 60% thiệt hại cấm vận; Kỳ lân/Siêu Kỳ lân tăng sức chống chịu
+  const shieldScale = next.industrial?.siliconShieldActive ? 0.4 : 1.0;
+  const unicornResilience = Math.min(0.25, (next.industrial?.unicorns ?? 0) * 0.05);
+  const dmgScale = Math.max(0.25, shieldScale * (1 - unicornResilience));
 
   for (const s of next.diplomacy.sanctions) {
     switch (s.type) {

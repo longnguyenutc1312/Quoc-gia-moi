@@ -8,6 +8,8 @@ import type {
 } from '@/types';
 import { BALANCE } from '@/data/balance';
 import { clamp, round1, round2 } from '@/engine/core/math';
+import { createRng } from '@/engine/core/rng';
+import { createUnicornCompany, ensureUnicornCompanies } from './unicorns';
 
 export function classifyDemographicStage(
   demographics: Pick<DemographicsState, 'young' | 'working' | 'elderly' | 'tfr'>,
@@ -50,9 +52,17 @@ export function createDefaultPhase6State(
   gdp: number = BALANCE.STARTING_GDP,
   ruleOfLaw = 55,
   corruption = 25,
+  randomizeWorld = false,
+  seed = 0,
 ): Phase6DefaultsBundle {
+  const random = createRng((seed + 999) >>> 0);
   const safeGdp = Math.max(100, gdp);
-  const coreTech = round1(clamp(28 + (ruleOfLaw - 50) * 0.12 - corruption * 0.08, 12, 65));
+  const coreTech = randomizeWorld
+    ? round1(20 + random() * 25)
+    : round1(clamp(28 + (ruleOfLaw - 50) * 0.12 - corruption * 0.08, 12, 65));
+  const initialUnicorns = randomizeWorld ? Math.floor(random() * 3) : 1;
+  const resStock = randomizeWorld ? round1(30 + random() * 50) : 55;
+  const greenRatio = randomizeWorld ? round1(15 + random() * 30) : 26;
 
   const demographicsBase: Omit<DemographicsState, 'stage'> = {
     young: 9.5,
@@ -67,7 +77,7 @@ export function createDefaultPhase6State(
   return {
     macroExtensions: {
       gdpPpp: round1(safeGdp * 1.15),
-      unemployment: 0.055,
+      unemployment: randomizeWorld ? round2(0.04 + random() * 0.04) : 0.055,
       gini: round1(clamp(35 + corruption * 0.08, 25, 65)),
       stagflation: false,
     },
@@ -84,7 +94,8 @@ export function createDefaultPhase6State(
     },
     industrial: {
       fdiStock: round1(safeGdp * 0.12),
-      unicorns: 1,
+      unicorns: initialUnicorns,
+      unicornCompanies: Array.from({ length: initialUnicorns }, (_, index) => createUnicornCompany(index, 1.1 + random() * 1.4, `_seed${seed}`)),
       coreTech,
       siliconShieldActive: coreTech >= 75,
       techTransfer: 0,
@@ -95,13 +106,13 @@ export function createDefaultPhase6State(
       stage: classifyDemographicStage(demographicsBase, coreTech),
     },
     resourcesClimate: {
-      resStock: 55,
+      resStock,
       resExploit: 0.25,
       energyMix: 'fossil',
       energyDemand: round1(safeGdp * 0.1),
       energySupply: round1(safeGdp * 0.108),
       energyImport: 0.25,
-      greenRatio: 26,
+      greenRatio,
       climateRisk: 18,
       nuclearBuildTurnsLeft: 0,
     },
@@ -113,6 +124,8 @@ export function ensurePhase6State(state: GameState): GameState {
     state.macro.gdp,
     state.core.ruleOfLaw,
     state.macro.corruption,
+    false,
+    state.setup.seed,
   );
 
   const next = structuredClone(state);
@@ -142,6 +155,8 @@ export function ensurePhase6State(state: GameState): GameState {
 
   if (!next.industrial) {
     next.industrial = defaults.industrial;
+  } else if (!Array.isArray(next.industrial.unicornCompanies)) {
+    next.industrial.unicornCompanies = ensureUnicornCompanies(next.industrial);
   }
   if (!next.demographics) {
     next.demographics = defaults.demographics;

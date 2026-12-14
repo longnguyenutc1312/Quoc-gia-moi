@@ -1,6 +1,7 @@
 import type { DerivedModifiers, GameState, TaxRates } from '@/types';
 import { BALANCE } from '@/data/balance';
 import { clamp, round1, round2 } from '@/engine/core/math';
+import { computeUnicornMacroImpact, ensureUnicornCompanies } from './unicorns';
 
 export interface TaxRevenueResult {
   revenue: Record<keyof TaxRates, number>;
@@ -62,8 +63,12 @@ export function calculateTaxRevenue(
     state.population.citizens.satisfaction < BALANCE.SOCIAL_CONTRACT_BREACH_SATISFACTION;
   const contractMult = socialContractPenalty ? 1 - BALANCE.SOCIAL_CONTRACT_TAX_PENALTY : 1;
 
+  const unicornTaxBonus = state.industrial
+    ? computeUnicornMacroImpact(ensureUnicornCompanies(state.industrial)).taxBonus
+    : 0;
+
   const revenue: Record<keyof TaxRates, number> = {
-    corporate: round2(corpActual * flightMult * contractMult),
+    corporate: round2(corpActual * flightMult * contractMult + unicornTaxBonus),
     income: round2(incomeActual * contractMult),
     vat: round2(vatActual * contractMult),
     property: round2(propActual * flightMult * contractMult),

@@ -2,7 +2,15 @@ import type { GameState } from '@/types';
 import { BALANCE } from '@/data/balance';
 import { clamp, round1, round2 } from '@/engine/core/math';
 import { nextFloat } from '@/engine/core/rng';
+import { getWorldOrderModifiers } from '@/engine/world/globalOrder';
 import { ensurePhase6State } from './phase6Defaults';
+import {
+  computeUnicornMacroImpact,
+  createUnicornCompany,
+  ensureUnicornCompanies,
+  resolveUnicornTier,
+  syncUnicornCount,
+} from './unicorns';
 
 export interface IndustrialTickResult {
   state: GameState;
@@ -40,10 +48,11 @@ export function tickIndustrial(
   const financeSpend = next.economy.lastReport?.spending.finance ?? 15;
   const gInfra = financeSpend * 0.65;
 
-  // 1. Dòng vốn FDI
+  // 1. Dòng vốn FDI (chịu ảnh hưởng Trật tự Thế giới đối với hiệu quả Pháp quyền)
+  const worldMods = getWorldOrderModifiers(next);
   const fdiAttract = round2(
     clamp(
-      0.4 * (rol - 0.5) +
+      0.4 * (rol - 0.5) * worldMods.fdiRuleOfLawMult +
         0.3 * (0.25 - tCorp) +
         0.2 * (gInfra / gdpQ) -
         0.25 * redTape -
@@ -58,7 +67,7 @@ export function tickIndustrial(
   );
   ind.fdiStock = round1(Math.max(0, ind.fdiStock + deltaFdi));
 
-  // 2. Tiến hóa Startup -> Kỳ lân
+  // 2. Tiến hóa Startup -> Kỳ lân -> Siêu Kỳ lân
   const startupScore =
     10.0 * (gRd / gdpQ) +
     0.2 * (1 - redTape) -
@@ -69,16 +78,109 @@ export function tickIndustrial(
   const roll = nextFloat(next.rngState);
   next.rngState = roll.nextState;
   const unicornSpawned = roll.value < probUnicorn;
+
+  let companies = ensureUnicornCompanies(ind);
+
+  // Cập nhật tăng trưởng định giá & hài lòng của từng Kỳ lân hiện có
+  const growthBase =
+    0.04 +
+    1.2 * (gRd / gdpQ) +
+    0.08 * (1 - ind.antitrust) -
+    0.15 * Math.max(0, tCorp - 0.28) -
+    0.15 * Math.max(0, interestRate - 0.06);
+
+  const updatedCompanies = [];
+  for (const company of companies) {
+    const c = { ...company };
+    const prevTier = c.tier;
+    const rdBoost = (c.rdBoostTurns ?? 0) > 0 ? 0.06 : 0;
+    if ((c.rdBoostTurns ?? 0) > 0) {
+      c.rdBoostTurns = Math.max(0, (c.rdBoostTurns ?? 0) - 1);
+    }
+    const splitPenalty = c.antitrustSplit ? 0.6 : 1.0;
+    const valDelta = c.valuation * clamp((growthBase + rdBoost) * splitPenalty, -0.15, 0.25);
+    c.valuation = round2(Math.max(0.4, c.valuation + valDelta));
+    c.tier = resolveUnicornTier(c.valuation);
+
+    // Thuế DN quá cao hoặc siết chống độc quyền quá mạnh làm Kỳ lân bất mãn
+    let satDelta = 0.5;
+    if (tCorp > 0.35) satDelta -= (tCorp - 0.35) * 40;
+    if (ind.antitrust > 0.7) satDelta -= (ind.antitrust - 0.7) * 20;
+    if ((c.rdBoostTurns ?? 0) > 0) satDelta += 2;
+    c.satisfaction = round1(clamp(c.satisfaction + satDelta, 0, 100));
+
+    if (prevTier !== 'decacorn' && c.tier === 'decacorn') {
+      next.log = [
+        {
+          turn: next.calendar.turn,
+          category: 'economy' as const,
+          text: `${c.name} vượt mốc định giá 10 tỷ USD, chính thức trở thành Siêu Kỳ lân (Decacorn)!`,
+        },
+        ...next.log,
+      ].slice(0, 50);
+    }
+
+    if (c.satisfaction < 15 && companies.length > 1) {
+      next.log = [
+        {
+          turn: next.calendar.turn,
+          category: 'economy' as const,
+          text: `Cảnh báo: ${c.name} bất mãn sâu sắc với chính sách thuế/siết độc quyền và đã dời trụ sở ra nước ngoài!`,
+        },
+        ...next.log,
+      ].slice(0, 50);
+      continue;
+    }
+
+    updatedCompanies.push(c);
+  }
+  companies = updatedCompanies;
+
   if (unicornSpawned) {
-    ind.unicorns += 1;
+    const newCo = createUnicornCompany(
+      companies.length + next.calendar.turn,
+      round2(1.1 + (gRd / gdpQ) * 15),
+      `_t${next.calendar.turn}`,
+    );
+    companies.push(newCo);
+    next.log = [
+      {
+        turn: next.calendar.turn,
+        category: 'economy' as const,
+        text: `Hệ sinh thái khởi nghiệp bứt phá: Công ty Kỳ lân mới "${newCo.name}" vừa hình thành!`,
+      },
+      ...next.log,
+    ].slice(0, 50);
   }
 
-  // Tác dụng phụ khi Kỳ lân không bị kiểm soát chống độc quyền
+  ind.unicornCompanies = companies;
+  ind.unicorns = syncUnicornCount(companies);
+
+  const unicornImpact = computeUnicornMacroImpact(companies);
+
+  // Tác dụng phụ khi Kỳ lân / Siêu Kỳ lân không bị kiểm soát chống độc quyền
   if (ind.unicorns > 0 && ind.antitrust < 0.3) {
-    next.macro.gini = round1(clamp((next.macro.gini ?? 35) + 0.3 * ind.unicorns, 20, 80));
+    next.macro.gini = round1(
+      clamp((next.macro.gini ?? 35) + 0.3 * ind.unicorns + 0.25 * unicornImpact.decacornCount, 20, 80),
+    );
     next.macro.corruption = round1(
       clamp(next.macro.corruption + 0.5 * ind.unicorns, 0, 100),
     );
+  }
+
+  // Siêu Kỳ lân tăng quyền lực phe Tài phiệt & Doanh nghiệp; Kỳ lân giảm thất nghiệp & tăng Quyền lực mềm
+  if (unicornImpact.oligarchPowerDelta > 0) {
+    next.factions.oligarchs.power = round1(
+      clamp(next.factions.oligarchs.power + unicornImpact.oligarchPowerDelta, 5, 100),
+    );
+  }
+  if (unicornImpact.unemploymentReduction > 0 && typeof next.macro.unemployment === 'number') {
+    next.macro.unemployment = round2(
+      clamp(next.macro.unemployment - unicornImpact.unemploymentReduction, 0.015, 0.45),
+    );
+  }
+  if (unicornImpact.diplomacyDelta > 0) {
+    next.core.diplomacy = round1(clamp(next.core.diplomacy + unicornImpact.diplomacyDelta, 0, 100));
   }
 
   // 3. Tích lũy Công nghệ lõi (Core_Tech) & Lá chắn Silicon
@@ -86,7 +188,7 @@ export function tickIndustrial(
   const deltaTech = round2(
     25.0 * (gRd / gdpQ) +
       0.02 * ind.fdiStock * (0.2 + 0.8 * ind.techTransfer) +
-      0.4 * ind.unicorns +
+      Math.max(0.4 * ind.unicorns, unicornImpact.coreTechBonus) +
       0.8 * edu01 -
       0.5 +
       dutchDiseaseTechPenalty,
@@ -113,8 +215,10 @@ export function tickIndustrial(
   const rawGrowthQ =
     0.025 * (ind.fdiStock / Math.max(100, next.macro.gdp)) +
     0.002 * ind.unicorns +
-    0.0003 * ind.coreTech;
-  const gdpGrowthBonus = round2(clamp(rawGrowthQ * 400 * 0.25, 0, 4.5));
+    0.0003 * ind.coreTech * worldMods.coreTechValueMult;
+  const gdpGrowthBonus = round2(
+    clamp(rawGrowthQ * 400 * 0.25 + unicornImpact.gdpGrowthBonus * 0.5, 0, 5.0),
+  );
 
   return {
     state: next,

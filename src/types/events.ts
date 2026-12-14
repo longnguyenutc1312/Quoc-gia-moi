@@ -5,6 +5,7 @@ import type { Capability } from './modifiers';
 import type { FactionId, MediaModelId } from './politics';
 import type { NationSetup } from './setup';
 import type { CoreStats, PopGroupId, RegionState, Territory } from './stats';
+import type { WorldOrderId } from './world';
 
 export type StatPath =
   | `core.${keyof CoreStats}`
@@ -29,7 +30,12 @@ export type StatPath =
   | 'judiciary.courtIndependence'
   | 'bureaucracy.efficiency'
   | 'media.trust'
-  | `security.military.${'loyalty' | 'combatPower'}`;
+  | `security.military.${'loyalty' | 'combatPower'}`
+  | 'exile.exileFund'
+  | 'exile.legitimacy'
+  | 'exile.network'
+  | 'exile.enemyInstability'
+  | 'globalOrder.globalTension';
 
 export type FlagValue = boolean | number | string;
 
@@ -44,7 +50,8 @@ export type Condition =
   | { kind: 'budget'; ministry: MinistryId; op: '<' | '>'; value: number }
   | { kind: 'capability'; cap: Capability }
   | { kind: 'mediaModel'; in: MediaModelId[] }
-  | { kind: 'region'; anyIdentityDiscontentAbove: number };
+  | { kind: 'region'; anyIdentityDiscontentAbove: number }
+  | { kind: 'worldOrder'; in: WorldOrderId[] };
 
 export type Effect =
   | { kind: 'stat'; path: StatPath; delta: number }
@@ -71,7 +78,8 @@ export type Effect =
   | { kind: 'sanction'; from: string; type: Sanction['type']; turns: number | null }
   | { kind: 'startCrisis'; crisisId: string }
   | { kind: 'queueEvent'; eventId: string; delay: number }
-  | { kind: 'gameOver'; reason: GameOverReason };
+  | { kind: 'gameOver'; reason: GameOverReason }
+  | { kind: 'setWorldOrder'; worldOrder: WorldOrderId; tensionDelta?: number };
 
 export interface TimedEffect {
   id: string;
@@ -95,7 +103,7 @@ export interface EventOption {
 
 export interface EventCard {
   id: string;
-  deck: 'conflictMemo' | 'dilemma' | 'crisis' | 'diplomacy' | 'newborn';
+  deck: 'conflictMemo' | 'dilemma' | 'crisis' | 'diplomacy' | 'newborn' | 'exile' | 'multipolar';
   title: string;
   dossierPrefix: string;
   body: string;
@@ -141,6 +149,7 @@ export interface CodexEntry {
   id: string;
   term: string;
   short: string;
+  inGame?: string;
   source: string;
   category: 'quocTe' | 'hienPhap' | 'chinhTri' | 'kinhTe' | 'hanhChinh';
 }

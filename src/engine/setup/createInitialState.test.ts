@@ -30,4 +30,27 @@ describe('createInitialState', () => {
     expect(state.diplomacy.recognitionLevel).toBe('deFacto');
     expect(state.newborn?.effectiveControl).toBe(90);
   });
+
+  it('thế giới ngẫu nhiên tái lập theo seed và khác nhau giữa các seed', () => {
+    const setupA: NationSetup = { ...NATION_PRESETS[0].setup, seed: 317, randomizeWorld: true };
+    const setupB: NationSetup = { ...NATION_PRESETS[0].setup, seed: 938, randomizeWorld: true };
+    const firstA = createInitialState(setupA);
+    const repeatA = createInitialState(setupA);
+    const firstB = createInitialState(setupB);
+
+    expect(firstA).toEqual(repeatA);
+    expect(firstA.macro.gdp).toBeGreaterThanOrEqual(850);
+    expect(firstA.macro.gdp).toBeLessThanOrEqual(1250);
+    expect(firstA.resources.treasury).toBeGreaterThanOrEqual(110);
+    expect(firstA.resources.treasury).toBeLessThanOrEqual(185);
+    expect(firstA.macro.publicDebt).toBeGreaterThanOrEqual(200);
+    expect(firstA.macro.publicDebt).toBeLessThanOrEqual(450);
+    expect(firstA.resourcesClimate?.resStock).toBeGreaterThanOrEqual(30);
+    expect(firstA.resourcesClimate?.resStock).toBeLessThanOrEqual(80);
+    expect(firstA.startingTrait).toBeTruthy();
+    expect(firstA.macro.gdp).not.toBe(firstB.macro.gdp);
+    expect(firstA.resources.treasury).not.toBe(firstB.resources.treasury);
+    expect(firstA.diplomacy.nations.ostria.relation).not.toBe(firstB.diplomacy.nations.ostria.relation);
+    expect(firstA.diplomacy.nations.ostria.tension).not.toBe(firstB.diplomacy.nations.ostria.tension);
+  });
 });

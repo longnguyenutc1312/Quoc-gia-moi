@@ -1,17 +1,20 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Sparkles, Zap } from 'lucide-react';
-import type { NationPreset, NationSetup } from '@/types';
+import type { FlagConfig, NationPreset, NationSetup } from '@/types';
 import {
+  ASYMMETRIC_SCENARIOS,
   CONSTITUTIONAL_REVIEWS,
   ELECTORAL_SYSTEMS,
   GAME_MODES,
   LEGAL_SYSTEMS,
   NATION_PRESETS,
   NEWBORN_SCENARIOS,
+  NATIONS,
   REGIMES,
   STATE_STRUCTURES,
   VICTORY_GOALS,
 } from '@/data';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getCompatibilityMap, reconcileSetup, validateSetup } from '@/engine/setup/validateSetup';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
@@ -39,15 +42,18 @@ function createDefaultSetup(): NationSetup {
   return {
     ...NATION_PRESETS[0].setup,
     seed: Math.floor(Date.now() % 1000000),
+    randomizeWorld: true,
   };
 }
 
 interface SetupWizardProps {
   onPreviewThemeChange?: (setup: NationSetup) => void;
+  initialPresetTab?: 'standard' | 'asymmetric';
 }
 
-export function SetupWizard({ onPreviewThemeChange }: SetupWizardProps) {
+export function SetupWizard({ onPreviewThemeChange, initialPresetTab = 'standard' }: SetupWizardProps) {
   const [step, setStep] = useState(0);
+  const [presetTab, setPresetTab] = useState<'standard' | 'asymmetric'>(initialPresetTab);
   const [setup, setSetup] = useState<NationSetup>(createDefaultSetup);
 
   const startNewGame = useGameStore((s) => s.startNewGame);
@@ -92,6 +98,62 @@ export function SetupWizard({ onPreviewThemeChange }: SetupWizardProps) {
 
   const themePreview = resolveThemeFromSetup(setup);
 
+  const RANDOM_FLAG_PALETTE = [
+    '#1e3a5f',
+    '#991b1b',
+    '#0f766e',
+    '#1d4ed8',
+    '#18181b',
+    '#f8fafc',
+    '#fbbf24',
+    '#c8a24b',
+    '#15803d',
+    '#7c2d12',
+    '#be185d',
+    '#4338ca',
+  ];
+
+  const handleRandomize = () => {
+    const nation = NATIONS[Math.floor(Math.random() * NATIONS.length)];
+    const pick = (arr: string[]) => arr[Math.floor(Math.random() * arr.length)];
+    updateSetup({
+      name: nation.name,
+      capital: nation.shortName,
+      flag: {
+        layout: pick([
+          'horizontal',
+          'vertical',
+          'canton',
+          'diagonal',
+        ] as const) as FlagConfig['layout'],
+        colors: [
+          pick(RANDOM_FLAG_PALETTE),
+          pick(RANDOM_FLAG_PALETTE),
+          pick(RANDOM_FLAG_PALETTE),
+        ] as [string, string, string],
+        emblem: pick([
+          'star',
+          'sun',
+          'lotus',
+          'eagle',
+          'none',
+        ] as const) as FlagConfig['emblem'],
+      },
+    });
+    playStampSound(soundEnabled);
+    triggerStamp('QUỐC KỲ NGẪU NHIÊN', 'blue', 700);
+  };
+
+  const regenerateMap = () => {
+    updateSetup({ seed: Math.floor(Math.random() * 0x7fffffff) || 1 });
+  };
+
+  const worldPreviewSeed = setup.seed + 999;
+  const worldPreview = {
+    gdp: 850 + Math.round(((worldPreviewSeed * 1103515245 + 12345) >>> 0) / 0xffffffff * 400),
+    treasury: 110 + Math.round(((worldPreviewSeed * 1664525 + 1013904223) >>> 0) / 0xffffffff * 75),
+  };
+
   return (
     <div className="min-h-screen bg-background px-4 py-6">
       <div className="mx-auto max-w-5xl space-y-5">
@@ -128,47 +190,140 @@ export function SetupWizard({ onPreviewThemeChange }: SetupWizardProps) {
                 Hoặc tự thiết kế từng bước bên dưới
               </span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-              {NATION_PRESETS.map((preset) => (
-                <div
-                  key={preset.id}
-                  className="rounded-md border bg-card p-3 flex flex-col justify-between gap-2.5"
+            <Tabs value={presetTab} onValueChange={(value) => setPresetTab(value as 'standard' | 'asymmetric')} className="w-full mb-2">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger
+                  value="standard"
+                  onClick={() => setPresetTab('standard')}
+                  className="text-[11px] px-2 py-1.5"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="font-serif text-xs font-bold leading-snug">
-                        {preset.name}
-                      </span>
-                      <Badge variant="secondary" className="text-[10px] shrink-0">
+                  Kịch bản Chuẩn (4)
+                </TabsTrigger>
+                <TabsTrigger
+                  value="asymmetric"
+                  onClick={() => setPresetTab('asymmetric')}
+                  className="text-[11px] px-2 py-1.5"
+                >
+                  Thử thách Bất đối xứng (4)
+                </TabsTrigger>
+              </TabsList>
+            <TabsContent value="standard" className="mt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                {NATION_PRESETS.map((preset) => (
+                  <div
+                    key={preset.id}
+                    className="rounded-md border bg-card p-3 flex flex-col justify-between gap-2.5"
+                  >
+                    <div>
+                      <Badge
+                        variant="secondary"
+                        className="text-[10px] shrink-0 mb-1 block"
+                      >
                         {preset.difficultyLabel}
                       </Badge>
+                      <span className="font-serif text-xs font-bold leading-snug block mb-0.5">
+                        {preset.name}
+                      </span>
+                      <div className="text-[11px] text-primary mt-0">{preset.tagline}</div>
+                      <p className="text-[11px] text-muted-foreground mt-1 line-clamp-2">
+                        {preset.description}
+                      </p>
                     </div>
-                    <div className="text-[11px] text-primary mt-0.5">{preset.tagline}</div>
-                    <p className="text-[11px] text-muted-foreground mt-1 line-clamp-2">
-                      {preset.description}
-                    </p>
+                    <div className="flex gap-1.5">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="flex-1 h-7 text-[11px]"
+                        onClick={() => applyPreset(preset, false)}
+                      >
+                        Tùy chỉnh
+                      </Button>
+                      <Button
+                        size="sm"
+                        className="flex-1 h-7 text-[11px] gap-1"
+                        onClick={() => applyPreset(preset, true)}
+                      >
+                        <Zap className="h-3 w-3" />
+                        Vào ngay
+                      </Button>
+                    </div>
                   </div>
-                  <div className="flex gap-1.5">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="flex-1 h-7 text-[11px]"
-                      onClick={() => applyPreset(preset, false)}
+                ))}
+              </div>
+            </TabsContent>
+            <TabsContent value="asymmetric" className="mt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                {ASYMMETRIC_SCENARIOS.map((sc) => {
+                  const preset: NationPreset = {
+                    id: sc.id,
+                    name: sc.name,
+                    tagline: sc.tagline,
+                    difficultyLabel: sc.difficultyLabel,
+                    description: sc.description,
+                    setup: {
+                      name: sc.name,
+                      capital: 'Thủ đô tạm thời',
+                      flag: {
+                        layout: 'horizontal',
+                        colors: ['#1e3a5f', '#f8fafc', '#c8a24b'],
+                        emblem: 'star',
+                      },
+                      stateStructure: 'unitary',
+                      regime: 'presidential',
+                      electoralSystem: 'fptp',
+                      constitutionalReview: 'dependentCourt',
+                      legalSystem: 'civilLaw',
+                      gameMode: 'standard',
+                      scenario: null,
+                      victoryGoal: 'survival',
+                      asymmetricScenario: sc.id as unknown as import('@/types').AsymmetricScenarioId,
+                      multipolarEnabled: sc.id === 'bufferState',
+                    },
+                  };
+                  return (
+                    <div
+                      key={sc.id}
+                      className="rounded-md border bg-card p-3 flex flex-col justify-between gap-2.5"
                     >
-                      Tùy chỉnh
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="flex-1 h-7 text-[11px] gap-1"
-                      onClick={() => applyPreset(preset, true)}
-                    >
-                      <Zap className="h-3 w-3" />
-                      Vào ngay
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
+                      <div>
+                        <Badge
+                          variant="secondary"
+                          className="text-[10px] shrink-0 mb-1 block"
+                        >
+                          {sc.difficultyLabel}
+                        </Badge>
+                        <span className="font-serif text-xs font-bold leading-snug block mb-0.5">
+                          {sc.name}
+                        </span>
+                        <div className="text-[11px] text-primary mt-0">{sc.tagline}</div>
+                        <p className="text-[11px] text-muted-foreground mt-1 line-clamp-2">
+                          {sc.description}
+                        </p>
+                      </div>
+                      <div className="flex gap-1.5">
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="flex-1 h-7 text-[11px]"
+                          onClick={() => applyPreset(preset, false)}
+                        >
+                          Tùy chỉnh
+                        </Button>
+                        <Button
+                          size="sm"
+                          className="flex-1 h-7 text-[11px] gap-1"
+                          onClick={() => applyPreset(preset, true)}
+                        >
+                          <Zap className="h-3 w-3" />
+                          Vào ngay
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </TabsContent>
+            </Tabs>
           </CardContent>
         </Card>
 
@@ -226,7 +381,21 @@ export function SetupWizard({ onPreviewThemeChange }: SetupWizardProps) {
                   />
                 </div>
               </div>
-              <FlagPicker value={setup.flag} onChange={(flag) => updateSetup({ flag })} />
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                <label className="inline-flex items-center gap-2 rounded-md border bg-card px-2.5 py-1.5 text-[11px]">
+                  <input type="checkbox" checked={setup.randomizeWorld !== false} onChange={(event) => updateSetup({ randomizeWorld: event.target.checked })} />
+                  Thế giới &amp; Kinh tế ngẫu nhiên theo Seed
+                </label>
+                <span className="text-[10px] text-muted-foreground">Xem trước: GDP ~{worldPreview.gdp} tỷ • Ngân khố ~{worldPreview.treasury} tỷ</span>
+                <Button type="button" size="sm" variant="outline" onClick={regenerateMap}>
+                  Đổi bản đồ (seed {setup.seed})
+                </Button>
+              </div>
+              <FlagPicker
+                value={setup.flag}
+                onChange={(flag) => updateSetup({ flag })}
+                onRandomize={handleRandomize}
+              />
             </div>
           )}
 
@@ -391,6 +560,64 @@ export function SetupWizard({ onPreviewThemeChange }: SetupWizardProps) {
                     />
                   ))}
                 </div>
+              </div>
+
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <h3 className="font-serif text-base font-bold">
+                    {setup.gameMode === 'newborn'
+                      ? '4. Kịch bản Bất đối xứng (Tùy chọn)'
+                      : '3. Kịch bản Bất đối xứng (Tùy chọn)'}
+                  </h3>
+                  {setup.asymmetricScenario && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-xs h-7"
+                      onClick={() => updateSetup({ asymmetricScenario: null })}
+                    >
+                      Bỏ chọn kịch bản
+                    </Button>
+                  )}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {ASYMMETRIC_SCENARIOS.map((sc) => (
+                    <OptionCard
+                      key={sc.id}
+                      title={sc.name}
+                      tagline={`${sc.difficultyLabel} • ${sc.tagline}`}
+                      description={`${sc.description} Mục tiêu: ${sc.victoryConditionLabel}`}
+                      selected={setup.asymmetricScenario === sc.id}
+                      onSelect={() =>
+                        updateSetup({
+                          asymmetricScenario: setup.asymmetricScenario === sc.id ? null : sc.id,
+                          multipolarEnabled:
+                            sc.id === 'bufferState' ? true : setup.multipolarEnabled,
+                        })
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-lg border p-4 bg-muted/25 flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-1 max-w-2xl">
+                  <div className="font-serif font-bold text-sm">
+                    Thế giới Đa cực & Dịch chuyển Trật tự Toàn cầu
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Bật chế độ này để môi trường quốc tế luân chuyển theo chu kỳ giữa Trật tự Pháp quyền, Chiến tranh Lạnh Mới và Đa cực Vô chính phủ.
+                  </p>
+                </div>
+                <Button
+                  variant={setup.multipolarEnabled ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() =>
+                    updateSetup({ multipolarEnabled: !setup.multipolarEnabled })
+                  }
+                >
+                  {setup.multipolarEnabled ? 'Đang bật Đa cực' : 'Bật Thế giới Đa cực'}
+                </Button>
               </div>
             </div>
           )}

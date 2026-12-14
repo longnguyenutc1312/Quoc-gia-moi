@@ -88,6 +88,16 @@ export function getStatByPath(state: GameState, path: StatPath): number {
       return state.resourcesClimate?.climateRisk ?? 18;
     case 'resourcesClimate.energySupply':
       return state.resourcesClimate?.energySupply ?? 108;
+    case 'exile.exileFund':
+      return state.exile?.exileFund ?? 0;
+    case 'exile.legitimacy':
+      return state.exile?.legitimacy ?? 0;
+    case 'exile.network':
+      return state.exile?.network ?? 0;
+    case 'exile.enemyInstability':
+      return state.exile?.enemyInstability ?? 0;
+    case 'globalOrder.globalTension':
+      return state.globalOrder?.globalTension ?? 25;
   }
 }
 
@@ -144,6 +154,8 @@ export function evaluateCondition(state: GameState, cond: Condition): boolean {
       return Object.values(state.regions).some(
         (r) => r.hasIdentity && r.discontent > cond.anyIdentityDiscontentAbove,
       );
+    case 'worldOrder':
+      return Boolean(state.globalOrder?.enabled && cond.in.includes(state.globalOrder.worldOrder));
   }
 }
 

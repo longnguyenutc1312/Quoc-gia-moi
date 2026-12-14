@@ -31,9 +31,11 @@ import { tickPolice } from '@/engine/security/police';
 import { tickWar } from '@/engine/security/war';
 import { refreshCoreStats } from '@/engine/stats/coreStats';
 import { tickCabinet } from '@/engine/cabinet/cabinetAi';
+import { endExileTurn } from '@/engine/exile/exileTurn';
 import { buildLegacyRecord } from '@/engine/legacy/archetypes';
 import { applyMinistryAndMacroDrift } from '@/engine/stats/drift';
 import { tickMotherState } from '@/engine/newborn/motherState';
+import { tickGlobalOrder } from '@/engine/world/globalOrder';
 import { checkOutcome } from '@/engine/victory';
 
 /**
@@ -50,6 +52,9 @@ import { checkOutcome } from '@/engine/victory';
  */
 export function endTurn(state: GameState): GameState {
   if (state.outcome) return state;
+  if (state.status === 'exile' && state.exile?.active) {
+    return endExileTurn(state);
+  }
 
   const derived = computeDerivedModifiers(state.setup);
 
@@ -144,6 +149,12 @@ export function endTurn(state: GameState): GameState {
 
   next = tickRelations(next);
   next = tickSanctions(next);
+  next = tickGlobalOrder(next);
+
+  if (next.asymmetricScenario === 'sinkingArchipelago') {
+    const climateFactor = (next.resourcesClimate?.climateRisk ?? 75) / 100;
+    next.territory.land = round1(clamp(next.territory.land - 1.1 * climateFactor, 0, 100));
+  }
 
   let reannexed = false;
   if (next.newborn) {

@@ -4,14 +4,23 @@
     "deck": "conflictMemo",
     "title": "Xung đột Song trùng: Đấu thầu Vật tư Y tế Khẩn cấp",
     "dossierPrefix": "TT-YT",
-    "body": "Dịch cúm mùa bùng phát tại địa phương khiến Sở Y tế thiếu sinh phẩm nghiêm trọng. Chính quyền tỉnh đề nghị tự xuất quỹ mua sắm khẩn cấp, nhưng vướng quy chuẩn đấu thầu tập trung của Bộ Y tế theo cơ chế [[song_trung_truc_thuoc|Song trùng trực thuộc]].",
+    "body": "Dịch cúm mùa bùng phát tại địa phương khiến Sở Y tế thiếu sinh phẩm nghiêm trọng. Chính quyền tỉnh đề nghị tự xuất quỹ mua sắm khẩn cấp, nhưng vướng quy chuẩn đấu thầu tập trung của Bộ Y tế theo cơ chế \"[[song_trung_truc_thuoc|Song trùng trực thuộc]]\".",
     "conditions": [],
     "weight": 12,
     "cooldown": 4,
     "once": false,
     "systemNotes": [
       {
-        "when": [{ "kind": "setup", "field": "stateStructure", "in": ["federal", "asymmetricFederal"] }],
+        "when": [
+          {
+            "kind": "setup",
+            "field": "stateStructure",
+            "in": [
+              "federal",
+              "asymmetricFederal"
+            ]
+          }
+        ],
         "text": "Trong mô hình Nhà nước Liên bang, chính quyền bang có xu hướng đòi quyền tự chủ mua sắm mạnh hơn."
       }
     ],
@@ -22,10 +31,26 @@
         "tag": "pragmatic",
         "description": "Cho phép Sở Y tế tự chỉ định thầu khẩn cấp. Dập dịch nhanh, tăng lòng dân nhưng dễ phát sinh thất thoát.",
         "effects": [
-          { "kind": "popGroup", "id": "citizens", "satisfaction": 4 },
-          { "kind": "stat", "path": "macro.corruption", "delta": 2.5 },
-          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 },
-          { "kind": "faction", "id": "bureaucracy", "approval": -4 }
+          {
+            "kind": "popGroup",
+            "id": "citizens",
+            "satisfaction": 4
+          },
+          {
+            "kind": "stat",
+            "path": "macro.corruption",
+            "delta": 2.5
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -2
+          },
+          {
+            "kind": "faction",
+            "id": "bureaucracy",
+            "approval": -4
+          }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
       },
@@ -35,10 +60,25 @@
         "tag": "lawful",
         "description": "Buộc địa phương chờ quy trình đấu thầu chuẩn của Bộ. Giữ vững Pháp quyền và tiết kiệm ngân sách nhưng dân địa phương bất mãn.",
         "effects": [
-          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2.5 },
-          { "kind": "popGroup", "id": "citizens", "satisfaction": -3 },
-          { "kind": "faction", "id": "bureaucracy", "approval": 4 },
-          { "kind": "treasury", "pctAnnualRevenue": 0.01 }
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 2.5
+          },
+          {
+            "kind": "popGroup",
+            "id": "citizens",
+            "satisfaction": -3
+          },
+          {
+            "kind": "faction",
+            "id": "bureaucracy",
+            "approval": 4
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 0.01
+          }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
       }
@@ -49,7 +89,7 @@
     "deck": "conflictMemo",
     "title": "Xung đột Song trùng: Chương trình Giảng dạy Bản sắc",
     "dossierPrefix": "TT-GD",
-    "body": "Sở Giáo dục vùng có bản sắc riêng muốn đưa lịch sử địa phương và song ngữ vào trường công lập, nhưng Bộ Nội vụ yêu cầu thống nhất một bộ giáo trình chuẩn toàn quốc theo quy tắc [[song_trung_truc_thuoc|Song trùng trực thuộc]].",
+    "body": "Sở Giáo dục vùng có bản sắc riêng muốn đưa lịch sử địa phương và song ngữ vào trường công lập, nhưng Bộ Nội vụ yêu cầu thống nhất một bộ giáo trình chuẩn toàn quốc theo quy tắc \"[[song_trung_truc_thuoc|Song trùng trực thuộc]]\".",
     "conditions": [],
     "weight": 10,
     "cooldown": 5,
@@ -61,9 +101,21 @@
         "tag": "concession",
         "description": "Xoa dịu bất mãn vùng miền và tăng điểm Công dân, nhưng làm giảm nhẹ tính thống nhất hành chính.",
         "effects": [
-          { "kind": "region", "target": "highlandWest", "discontent": -8 },
-          { "kind": "popGroup", "id": "citizens", "satisfaction": 3 },
-          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": -2 }
+          {
+            "kind": "region",
+            "target": "highlandWest",
+            "discontent": -8
+          },
+          {
+            "kind": "popGroup",
+            "id": "citizens",
+            "satisfaction": 3
+          },
+          {
+            "kind": "stat",
+            "path": "bureaucracy.efficiency",
+            "delta": -2
+          }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
       },
@@ -73,9 +125,21 @@
         "tag": "hardline",
         "description": "Củng cố bản sắc quốc gia và hiệu suất quản lý Bộ, nhưng tăng bất mãn tại các vùng dân tộc thiểu số.",
         "effects": [
-          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
-          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 2 },
-          { "kind": "region", "target": "highlandWest", "discontent": 7 }
+          {
+            "kind": "stat",
+            "path": "macro.nationalSpirit",
+            "delta": 3
+          },
+          {
+            "kind": "stat",
+            "path": "bureaucracy.efficiency",
+            "delta": 2
+          },
+          {
+            "kind": "region",
+            "target": "highlandWest",
+            "discontent": 7
+          }
         ],
         "stamp": "PHỦ QUYẾT"
       }
@@ -98,10 +162,25 @@
         "tag": "pragmatic",
         "description": "Thúc đẩy tăng trưởng GDP ngắn hạn và được lòng Tài phiệt, nhưng làm tăng rừng thủ tục chồng chéo và ô nhiễm.",
         "effects": [
-          { "kind": "gdpGrowth", "delta": 0.4 },
-          { "kind": "faction", "id": "oligarchs", "approval": 6 },
-          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2.5 },
-          { "kind": "stat", "path": "macro.corruption", "delta": 2 }
+          {
+            "kind": "gdpGrowth",
+            "delta": 0.4
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": 6
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -2.5
+          },
+          {
+            "kind": "stat",
+            "path": "macro.corruption",
+            "delta": 2
+          }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
       },
@@ -111,9 +190,21 @@
         "tag": "lawful",
         "description": "Bảo đảm quy chuẩn kỹ thuật và Pháp quyền, nhưng chậm giải ngân khiến giới đầu tư phàn nàn.",
         "effects": [
-          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
-          { "kind": "stat", "path": "macro.investmentSafety", "delta": 3 },
-          { "kind": "faction", "id": "oligarchs", "approval": -5 }
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 2
+          },
+          {
+            "kind": "stat",
+            "path": "macro.investmentSafety",
+            "delta": 3
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": -5
+          }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
       }
@@ -124,7 +215,7 @@
     "deck": "conflictMemo",
     "title": "Xung đột Ngành dọc: Sức ép Nới lỏng Thanh tra Thuế",
     "dossierPrefix": "TT-TH",
-    "body": "Lãnh đạo vùng công nghiệp và doanh nghiệp sân sau gây sức ép buộc Cục Thuế địa phương (cơ quan [[nganh_doc|Ngành dọc]]) hoãn truy thu nợ thuế để giữ tăng trưởng GDP quý.",
+    "body": "Lãnh đạo vùng công nghiệp và doanh nghiệp sân sau gây sức ép buộc Cục Thuế địa phương (cơ quan \"[[nganh_doc|Ngành dọc]]\") hoãn truy thu nợ thuế để giữ tăng trưởng GDP quý.",
     "conditions": [],
     "weight": 12,
     "cooldown": 4,
@@ -135,11 +226,24 @@
         "label": "Bảo vệ Ngành dọc — Kiên quyết Truy thu",
         "tag": "lawful",
         "description": "Giữ vững Pháp quyền và bảo toàn nguồn thu Ngân sách, nhưng tiêu tốn Vốn chính trị và khiến Tài phiệt bất mãn.",
-        "cost": { "politicalCapital": 4 },
+        "cost": {
+          "politicalCapital": 4
+        },
         "effects": [
-          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
-          { "kind": "treasury", "pctAnnualRevenue": 0.025 },
-          { "kind": "faction", "id": "oligarchs", "approval": -7 }
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 3
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 0.025
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": -7
+          }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
       },
@@ -149,10 +253,25 @@
         "tag": "concession",
         "description": "Giữ đà tăng trưởng ngắn hạn và được lòng giới chủ, nhưng kích hoạt thất thoát thuế và suy giảm Pháp quyền.",
         "effects": [
-          { "kind": "gdpGrowth", "delta": 0.3 },
-          { "kind": "faction", "id": "oligarchs", "approval": 6 },
-          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 },
-          { "kind": "stat", "path": "macro.corruption", "delta": 2.5 }
+          {
+            "kind": "gdpGrowth",
+            "delta": 0.3
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": 6
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -4
+          },
+          {
+            "kind": "stat",
+            "path": "macro.corruption",
+            "delta": 2.5
+          }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
       }
@@ -163,7 +282,7 @@
     "deck": "conflictMemo",
     "title": "Xung đột Ngành dọc: Kiểm soát Thông quan Cửa khẩu",
     "dossierPrefix": "TT-HQ",
-    "body": "Thương lái và chính quyền vùng biên kêu ca lực lượng Hải quan ([[nganh_doc|Ngành dọc]]) kiểm tra quá gắt gây ùn tắc hàng hóa, đề nghị giao bớt quyền kiểm soát cửa khẩu về cho tỉnh.",
+    "body": "Thương lái và chính quyền vùng biên kêu ca lực lượng Hải quan (\"[[nganh_doc|Ngành dọc]]\") kiểm tra quá gắt gây ùn tắc hàng hóa, đề nghị giao bớt quyền kiểm soát cửa khẩu về cho tỉnh.",
     "conditions": [],
     "weight": 10,
     "cooldown": 4,
@@ -175,9 +294,20 @@
         "tag": "lawful",
         "description": "Chống buôn lậu và bảo vệ nguồn thu thuế quan, nhưng tạo ma sát thương mại cục bộ.",
         "effects": [
-          { "kind": "treasury", "pctAnnualRevenue": 0.02 },
-          { "kind": "stat", "path": "territory.land", "delta": 2 },
-          { "kind": "popGroup", "id": "foreigners", "satisfaction": -3 }
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 0.02
+          },
+          {
+            "kind": "stat",
+            "path": "territory.land",
+            "delta": 2
+          },
+          {
+            "kind": "popGroup",
+            "id": "foreigners",
+            "satisfaction": -3
+          }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
       },
@@ -187,10 +317,25 @@
         "tag": "pragmatic",
         "description": "Hàng hóa lưu thông nhanh hơn, tăng hài lòng doanh nghiệp nhưng tăng rủi ro buôn lậu và tham nhũng cửa khẩu.",
         "effects": [
-          { "kind": "gdpGrowth", "delta": 0.25 },
-          { "kind": "popGroup", "id": "foreigners", "satisfaction": 4 },
-          { "kind": "stat", "path": "macro.corruption", "delta": 2 },
-          { "kind": "stat", "path": "territory.land", "delta": -2 }
+          {
+            "kind": "gdpGrowth",
+            "delta": 0.25
+          },
+          {
+            "kind": "popGroup",
+            "id": "foreigners",
+            "satisfaction": 4
+          },
+          {
+            "kind": "stat",
+            "path": "macro.corruption",
+            "delta": 2
+          },
+          {
+            "kind": "stat",
+            "path": "territory.land",
+            "delta": -2
+          }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
       }
@@ -201,7 +346,7 @@
     "deck": "conflictMemo",
     "title": "Xung đột Ngành dọc: Điều động Công an Địa bàn",
     "dossierPrefix": "TT-CA",
-    "body": "Thống đốc/Chủ tịch tỉnh muốn trực tiếp chỉ huy lực lượng Công an địa phương để dẹp các cuộc biểu tình phản đối dự án, trong khi Bộ yêu cầu giữ nguyên cơ chế chỉ huy [[nganh_doc|Ngành dọc]].",
+    "body": "Thống đốc/Chủ tịch tỉnh muốn trực tiếp chỉ huy lực lượng Công an địa phương để dẹp các cuộc biểu tình phản đối dự án, trong khi Bộ yêu cầu giữ nguyên cơ chế chỉ huy \"[[nganh_doc|Ngành dọc]]\".",
     "conditions": [],
     "weight": 10,
     "cooldown": 5,
@@ -213,9 +358,21 @@
         "tag": "lawful",
         "description": "Ngăn ngừa lạm quyền cục bộ của lãnh đạo tỉnh, giữ ổn định hệ thống nhưng làm chậm phản ứng tại chỗ.",
         "effects": [
-          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2.5 },
-          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 1.5 },
-          { "kind": "stat", "path": "macro.stability", "delta": -1.5 }
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 2.5
+          },
+          {
+            "kind": "stat",
+            "path": "bureaucracy.efficiency",
+            "delta": 1.5
+          },
+          {
+            "kind": "stat",
+            "path": "macro.stability",
+            "delta": -1.5
+          }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
       },
@@ -225,9 +382,21 @@
         "tag": "hardline",
         "description": "Dẹp yên trật tự địa bàn nhanh chóng nhưng làm tổn hại Pháp quyền và gia tăng bất mãn dân sự.",
         "effects": [
-          { "kind": "stat", "path": "macro.stability", "delta": 3 },
-          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -3.5 },
-          { "kind": "faction", "id": "middleClass", "approval": -5 }
+          {
+            "kind": "stat",
+            "path": "macro.stability",
+            "delta": 3
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": -3.5
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": -5
+          }
         ],
         "stamp": "KHẨN"
       }

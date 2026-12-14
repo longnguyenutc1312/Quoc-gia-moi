@@ -23,6 +23,8 @@ import { TutorialOverlay } from '@/components/screens/TutorialOverlay';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { FlagSvg } from '@/components/setup/FlagSvg';
+import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+import { CodexText } from '@/components/codex/CodexText';
 
 export function TopBar() {
   const game = useGameStore((s) => s.game);
@@ -64,7 +66,10 @@ export function TopBar() {
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
           <div className="flex items-center gap-1.5 whitespace-nowrap rounded-md border bg-background px-2.5 py-1 text-xs">
             <Zap className="h-3.5 w-3.5 text-amber-600 shrink-0" />
-            <span className="hidden sm:inline text-muted-foreground">Vốn CT:</span>
+            <HoverCard openDelay={120}>
+              <HoverCardTrigger asChild><button type="button" className="text-muted-foreground hover:text-foreground">Vốn Chính trị (PC):</button></HoverCardTrigger>
+              <HoverCardContent className="w-72 text-xs leading-relaxed">Nguồn lực chính trị dùng để vận động các nhóm lợi ích, đàm phán và thông qua quyết sách. <CodexText text="[[von_chinh_tri|Vốn Chính trị]]" /></HoverCardContent>
+            </HoverCard>
             <span className="font-bold">{game.resources.politicalCapital}</span>
           </div>
 

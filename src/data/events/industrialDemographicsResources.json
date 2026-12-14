@@ -4,7 +4,7 @@
     "deck": "dilemma",
     "title": "Chuyển trụ sở Kỳ lân",
     "dossierPrefix": "LN-CN",
-    "body": "Tập đoàn công nghệ kỳ lân lớn nhất quốc gia thông báo sẽ dời trụ sở sang nước ngoài để dễ gọi vốn và né quy định chống độc quyền. Đây là bài toán nan giải giữa giữ chân [[core_tech|Công nghệ lõi]] và kiềm chế [[gini_coefficient|Hệ số Gini]].",
+    "body": "Tập đoàn công nghệ [[cong_ty_ky_lan|Kỳ lân]] lớn nhất quốc gia thông báo sẽ dời trụ sở sang nước ngoài để dễ gọi vốn và né quy định chống độc quyền. Đây là bài toán nan giải giữa giữ chân [[core_tech|Công nghệ lõi]] và kiềm chế [[gini_coefficient|Hệ số Gini]].",
     "conditions": [
       {
         "kind": "stat",
@@ -486,6 +486,278 @@
           }
         ],
         "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "dilemma_unicorn_ipo_abroad",
+    "deck": "dilemma",
+    "title": "Siêu Kỳ lân xin niêm yết IPO tại sàn quốc tế",
+    "dossierPrefix": "LN-IPO",
+    "body": "Một [[sieu_ky_lan|Siêu Kỳ lân]] công nghệ trong nước nộp hồ sơ xin niêm yết IPO tại sàn chứng khoán New York/London để huy động hàng tỷ USD vốn ngoại, nhưng điều này có thể kéo theo [[chay_mau_von|Chảy máu vốn]] và giảm quyền kiểm soát dữ liệu chiến lược.",
+    "conditions": [
+      {
+        "kind": "stat",
+        "path": "industrial.unicorns",
+        "op": ">=",
+        "value": 1
+      }
+    ],
+    "weight": 10,
+    "cooldown": 12,
+    "once": false,
+    "options": [
+      {
+        "id": "ipo_approve_global",
+        "label": "Chấp thuận IPO quốc tế có điều kiện",
+        "tag": "pragmatic",
+        "description": "Cho phép niêm yết ngoại nhưng yêu cầu giữ trụ sở R&D trong nước: tăng Vị thế Quốc tế và vốn FDI, nhưng phe Dân tộc & Công đoàn lo ngại phụ thuộc vốn ngoại.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 4
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.fdiStock",
+            "delta": 10
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.coreTech",
+            "delta": 2.5
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": 7
+          },
+          {
+            "kind": "faction",
+            "id": "labor",
+            "approval": -4
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ipo_domestic_only",
+        "label": "Bắt buộc niêm yết tại sàn nội địa",
+        "tag": "hardline",
+        "description": "Giữ chủ quyền tài chính và ngăn dòng vốn chảy ra ngoài, nhưng làm chậm tốc độ mở rộng của Kỳ lân và giảm sức hút nhà đầu tư ngoại.",
+        "cost": {
+          "politicalCapital": 3
+        },
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "industrial.fdiStock",
+            "delta": -4
+          },
+          {
+            "kind": "stat",
+            "path": "macro.nationalSpirit",
+            "delta": 4
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": -6
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": 3
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "dilemma_unicorn_data_monopoly",
+    "deck": "dilemma",
+    "title": "Vụ bê bối độc quyền dữ liệu của Kỳ lân quốc gia",
+    "dossierPrefix": "LN-ANT",
+    "body": "Báo chí điều tra phanh phui một [[cong_ty_ky_lan|Công ty Kỳ lân]] hàng đầu sử dụng thuật toán chèn ép đối thủ nhỏ và thu thập dữ liệu người dùng trái phép. Công chúng phẫn nộ đòi Chính phủ ra tay.",
+    "conditions": [
+      {
+        "kind": "stat",
+        "path": "industrial.unicorns",
+        "op": ">=",
+        "value": 1
+      }
+    ],
+    "weight": 11,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "monopoly_crackdown",
+        "label": "Phạt nặng & Áp chuẩn chống độc quyền",
+        "tag": "lawful",
+        "description": "Thu khoản tiền phạt lớn, giảm bất bình đẳng Gini và tăng Pháp quyền, nhưng phe Tài phiệt phản ứng mạnh.",
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 0.08
+          },
+          {
+            "kind": "stat",
+            "path": "core.ruleOfLaw",
+            "delta": 4
+          },
+          {
+            "kind": "stat",
+            "path": "macro.gini",
+            "delta": -2
+          },
+          {
+            "kind": "stat",
+            "path": "macro.approval",
+            "delta": 4
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": -8
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": 6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "monopoly_quiet_settlement",
+        "label": "Dàn xếp kín để bảo vệ Tập đoàn mũi nhọn",
+        "tag": "concession",
+        "description": "Yêu cầu Kỳ lân nộp phạt tượng trưng và âm thầm khắc phục: giữ đà tăng trưởng công nghệ nhưng tăng tham nhũng và giảm niềm tin báo chí.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "macro.corruption",
+            "delta": 3
+          },
+          {
+            "kind": "stat",
+            "path": "media.trust",
+            "delta": -5
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.coreTech",
+            "delta": 1.5
+          },
+          {
+            "kind": "faction",
+            "id": "oligarchs",
+            "approval": 5
+          },
+          {
+            "kind": "faction",
+            "id": "middleClass",
+            "approval": -5
+          }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "dilemma_unicorn_semiconductor_buyout",
+    "deck": "dilemma",
+    "title": "Siêu cường mời mua lại Kỳ lân Bán dẫn",
+    "dossierPrefix": "LN-TECH",
+    "body": "Một tập đoàn công nghệ từ siêu cường đề nghị mua lại cổ phần chi phối của [[cong_ty_ky_lan|Công ty Kỳ lân]] bán dẫn chiến lược với giá hời kèm cam kết đầu tư [[von_fdi|vốn FDI]] khổng lồ, nhưng nguy cơ mất [[core_tech|Công nghệ lõi]] và [[silicon_shield|Lá chắn Silicon]].",
+    "conditions": [
+      {
+        "kind": "stat",
+        "path": "industrial.unicorns",
+        "op": ">=",
+        "value": 1
+      }
+    ],
+    "weight": 9,
+    "cooldown": 14,
+    "once": false,
+    "options": [
+      {
+        "id": "buyout_block_strategic",
+        "label": "Phủ quyết thương vụ vì An ninh Công nghệ",
+        "tag": "hardline",
+        "description": "Chi ngân sách hỗ trợ thay thế để giữ Công nghệ lõi và Lá chắn Silicon, chấp nhận mất khoản FDI ngắn hạn.",
+        "cost": {
+          "politicalCapital": 4
+        },
+        "effects": [
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": -0.05
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.coreTech",
+            "delta": 4.5
+          },
+          {
+            "kind": "stat",
+            "path": "core.diplomacy",
+            "delta": 2
+          },
+          {
+            "kind": "faction",
+            "id": "military",
+            "approval": 5
+          },
+          {
+            "kind": "faction",
+            "id": "international",
+            "approval": -4
+          }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "buyout_allow_deal",
+        "label": "Cho phép sáp nhập để thu ngoại tệ & FDI",
+        "tag": "pragmatic",
+        "description": "Thu ngay dòng vốn FDI lớn và ngân khố dồi dào, nhưng mất 1 Kỳ lân nội địa và suy giảm Công nghệ lõi.",
+        "effects": [
+          {
+            "kind": "stat",
+            "path": "industrial.unicorns",
+            "delta": -1
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.fdiStock",
+            "delta": 18
+          },
+          {
+            "kind": "treasury",
+            "pctAnnualRevenue": 0.1
+          },
+          {
+            "kind": "stat",
+            "path": "industrial.coreTech",
+            "delta": -4
+          },
+          {
+            "kind": "faction",
+            "id": "international",
+            "approval": 6
+          },
+          {
+            "kind": "faction",
+            "id": "military",
+            "approval": -6
+          }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
       }
     ]
   }

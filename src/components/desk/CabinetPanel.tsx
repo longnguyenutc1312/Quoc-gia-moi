@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Crown,
   Flame,
+  HelpCircle,
   RefreshCw,
   ShieldAlert,
   UserCheck,
@@ -26,6 +27,12 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 
 const MINISTRY_ORDER: MinistryId[] = ['finance', 'interior', 'defense', 'justice', 'foreign'];
 
@@ -72,7 +79,9 @@ export function CabinetPanel() {
       toast.error(res.error ?? 'Không thể bổ nhiệm Bộ trưởng.');
       return;
     }
-    toast.success(`Đã bổ nhiệm ${candidateName} phụ trách ${MINISTRY_MAP[ministry].shortName}.`);
+    toast.success(
+      `Đã bổ nhiệm ${candidateName} làm Bộ trưởng ${MINISTRY_MAP[ministry].shortName} (-2 PC, cập nhật hiệu suất Bộ).`,
+    );
     setSelectedMinistry(null);
   };
 
@@ -84,39 +93,59 @@ export function CabinetPanel() {
     }
     if (mode === 'scapegoat') {
       toast.warning(
-        `Đã sa thải Vật tế thần ${ministerName}: giảm 50% nhiệt bê bối, nhưng 4 Bộ trưởng còn lại bị trừ -12 Trung thành.`,
+        `Đã sa thải Vật tế thần ${ministerName}: giảm 50% nhiệt bê bối, -12 Trung thành các Bộ trưởng khác.`,
       );
     } else {
-      toast.info(`Đã miễn nhiệm ${ministerName} và bổ nhiệm nhân sự thay thế.`);
+      toast.info(
+        `Đã miễn nhiệm ${ministerName} (-5 PC, -8 Trung thành các Bộ trưởng khác) và bổ nhiệm người thay thế.`,
+      );
     }
   };
 
   const modalCandidates = selectedMinistry ? getAvailableCandidates(game, selectedMinistry) : [];
   const modalCurrent = selectedMinistry ? cabinet.ministers[selectedMinistry] : null;
+  const hasScandal = game.hidden.scandalHeat > 0;
 
   return (
-    <div className="space-y-4">
-      <Card>
-        <CardHeader className="pb-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <CardTitle className="flex items-center gap-2 font-serif text-base">
-                <Users className="h-4 w-4 text-primary" />
-                Nội các 5 Bộ trưởng Có Cái tôi (Cabinet AI)
-              </CardTitle>
-              <p className="text-xs text-muted-foreground mt-1">
-                Hệ số hiệu suất <code>Eff_M = 0.5 + Năng lực/10 - 0.3 × Tham nhũng</code> tác động
-                trực tiếp lên thu thuế, hiệu lực chính sách, sức chiến đấu và cải cách pháp quyền.
-              </p>
+    <TooltipProvider delayDuration={150}>
+      <div className="space-y-4">
+        <Card>
+          <CardHeader className="pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <CardTitle className="flex items-center gap-2 font-serif text-base">
+                    <Users className="h-4 w-4 text-primary" />
+                    Nội các 5 Bộ trưởng Có Cái tôi (Cabinet AI)
+                  </CardTitle>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <button
+                        type="button"
+                        aria-label="Công thức tính hiệu suất Bộ trưởng"
+                        className="inline-flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground focus:outline-none"
+                      >
+                        <HelpCircle className="h-4 w-4" />
+                      </button>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                      Công thức: Hiệu suất = 0,5 + Năng lực / 10 − 0,3 × Tham nhũng
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Hiệu suất điều hành của từng Bộ trưởng tác động trực tiếp lên thu thuế, hiệu lực
+                  chính sách, sức chiến đấu và cải cách pháp quyền.
+                </p>
+              </div>
+              {cabinet.recentScapegoatPenaltyTurns > 0 && (
+                <Badge variant="destructive" className="text-[11px]">
+                  Dư chấn Vật tế thần ({cabinet.recentScapegoatPenaltyTurns} Quý)
+                </Badge>
+              )}
             </div>
-            {cabinet.recentScapegoatPenaltyTurns > 0 && (
-              <Badge variant="destructive" className="text-[11px]">
-                Dư chấn Vật tế thần ({cabinet.recentScapegoatPenaltyTurns} Quý)
-              </Badge>
-            )}
-          </div>
-        </CardHeader>
-      </Card>
+          </CardHeader>
+        </Card>
 
       <div className="grid gap-3 md:grid-cols-2">
         {MINISTRY_ORDER.map((mId) => {
@@ -137,8 +166,8 @@ export function CabinetPanel() {
                     </div>
                     <CardTitle className="font-serif text-base mt-0.5">{minister.name}</CardTitle>
                   </div>
-                  <Badge variant="outline" className={`font-mono text-xs ${getEfficiencyBadgeTone(eff)}`}>
-                    Eff_M: ×{eff.toFixed(2)}
+                  <Badge variant="outline" className={`font-mono text-xs shrink-0 ${getEfficiencyBadgeTone(eff)}`}>
+                    Hiệu suất: ×{eff.toFixed(2).replace('.', ',')}
                   </Badge>
                 </div>
 
@@ -202,35 +231,48 @@ export function CabinetPanel() {
                   </div>
                 )}
 
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-1.5 pt-1">
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-7 gap-1 text-xs"
+                    className="h-7 flex-1 gap-1 px-2 text-[11px] whitespace-nowrap"
+                    title="Thay Bộ trưởng mới (-2 PC, thay đổi hiệu suất & phe phái)"
                     onClick={() => setSelectedMinistry(mId)}
                   >
-                    <RefreshCw className="h-3 w-3" />
-                    Bổ nhiệm thay thế
+                    <RefreshCw className="h-3 w-3 shrink-0" />
+                    <span>Bổ nhiệm</span>
                   </Button>
                   <Button
                     size="sm"
                     variant="outline"
-                    className="h-7 gap-1 text-xs"
+                    className="h-7 flex-1 gap-1 px-2 text-[11px] whitespace-nowrap"
+                    title="Miễn nhiệm Bộ trưởng (-5 PC, -8 Trung thành các Bộ trưởng còn lại)"
                     onClick={() => handleDismiss(mId, 'normal', minister.name)}
                   >
-                    <UserMinus className="h-3 w-3" />
-                    Sa thải
+                    <UserMinus className="h-3 w-3 shrink-0" />
+                    <span>Sa thải</span>
                   </Button>
-                  <Button
-                    size="sm"
-                    variant="destructive"
-                    className="h-7 gap-1 text-xs"
-                    onClick={() => handleDismiss(mId, 'scapegoat', minister.name)}
-                    title="Giảm 50% nhiệt bê bối nhưng trừ -12 Trung thành của 4 Bộ trưởng còn lại"
-                  >
-                    <Flame className="h-3 w-3" />
-                    Vật tế thần
-                  </Button>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <span className="inline-flex flex-1">
+                        <Button
+                          size="sm"
+                          variant="destructive"
+                          disabled={!hasScandal}
+                          className="h-7 w-full gap-1 px-2 text-[11px] whitespace-nowrap"
+                          onClick={() => handleDismiss(mId, 'scapegoat', minister.name)}
+                        >
+                          <Flame className="h-3 w-3 shrink-0" />
+                          <span>Vật tế thần</span>
+                        </Button>
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                      {hasScandal
+                        ? 'Giảm 50% nhiệt bê bối nhưng trừ -12 Trung thành của 4 Bộ trưởng còn lại.'
+                        : 'Hiện chưa có bê bối nào (Nhiệt bê bối = 0) để dùng vật tế thần.'}
+                    </TooltipContent>
+                  </Tooltip>
                 </div>
               </CardContent>
             </Card>
@@ -245,8 +287,8 @@ export function CabinetPanel() {
               Bổ nhiệm {selectedMinistry ? MINISTRY_MAP[selectedMinistry].name : ''}
             </DialogTitle>
             <DialogDescription>
-              Đương nhiệm: <strong>{modalCurrent?.name}</strong> (Eff_M ×
-              {computeMinisterEfficiency(modalCurrent).toFixed(2)}). Chọn ứng viên mới từ danh sách
+              Đương nhiệm: <strong>{modalCurrent?.name}</strong> (Hiệu suất ×
+              {computeMinisterEfficiency(modalCurrent).toFixed(2).replace('.', ',')}). Chọn ứng viên mới từ danh sách
               nhân sự cấp cao:
             </DialogDescription>
           </DialogHeader>
@@ -266,7 +308,7 @@ export function CabinetPanel() {
                         {IDEOLOGY_LABELS[cand.ideology]}
                       </Badge>
                       <Badge variant="outline" className={`font-mono text-[10px] ${getEfficiencyBadgeTone(eff)}`}>
-                        Eff_M: ×{eff.toFixed(2)}
+                        Hiệu suất: ×{eff.toFixed(2).replace('.', ',')}
                       </Badge>
                     </div>
                     <p className="text-xs text-muted-foreground">{cand.bio}</p>
@@ -293,6 +335,7 @@ export function CabinetPanel() {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+      </div>
+    </TooltipProvider>
   );
 }

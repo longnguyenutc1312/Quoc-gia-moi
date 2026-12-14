@@ -109,7 +109,7 @@ export function ParliamentChart() {
       </CardHeader>
       <CardContent className="space-y-2.5">
         <div className="relative rounded-md border bg-muted/25 p-2">
-          <svg viewBox="0 0 220 118" className="w-full h-auto" aria-label="Biểu đồ ghế Quốc hội">
+          <svg viewBox="0 0 220 114" className="w-full h-auto" aria-label="Biểu đồ ghế Quốc hội">
             {seats.map((s, idx) => (
               <circle
                 key={idx}
@@ -126,21 +126,16 @@ export function ParliamentChart() {
             ))}
             <text
               x="110"
-              y="102"
+              y="97"
               textAnchor="middle"
-              className="fill-foreground text-[13px] font-bold font-serif"
+              className="fill-foreground text-[14px] font-bold font-serif"
             >
               {activeBill ? `${activeBill.projectedSupport}/${parliament.majorityThreshold}` : `${coalitionSeats}/${parliament.majorityThreshold}`}
             </text>
-            <text
-              x="110"
-              y="113"
-              textAnchor="middle"
-              className="fill-muted-foreground text-[7px]"
-            >
-              {activeBill ? 'Dự kiến thông qua dự luật' : 'Ghế Liên minh / Quá bán'}
-            </text>
           </svg>
+          <div className="mt-1 text-center text-[11px] font-medium text-muted-foreground">
+            {activeBill ? 'Dự kiến thông qua dự luật' : 'Ghế Liên minh / Quá bán'}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-1 text-[11px]">

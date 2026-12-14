@@ -11,7 +11,8 @@
     "term": "UNCLOS 1982",
     "short": "Công ước Liên Hợp Quốc về Luật Biển quy định lãnh hải 12 hải lý, vùng đặc quyền kinh tế (EEZ) 200 hải lý và thềm lục địa.",
     "source": "Công ước Luật Biển 1982",
-    "category": "quocTe"
+    "category": "quocTe",
+    "inGame": "Quyết định phạm vi Vùng Đặc quyền Kinh tế (EEZ) 200 hải lý, quyền khai thác tài nguyên biển và điểm tựa pháp lý khi có tranh chấp hàng hải."
   },
   {
     "id": "de_jure",
@@ -88,7 +89,8 @@
     "term": "Nhà nước pháp quyền",
     "short": "Mô hình quản trị trong đó Hiến pháp và pháp luật giữ vị trí tối thượng, mọi cơ quan nhà nước đều chịu sự ràng buộc của luật pháp.",
     "source": "Học thuyết Pháp quyền",
-    "category": "hienPhap"
+    "category": "hienPhap",
+    "inGame": "Chỉ số Pháp quyền càng cao càng thu hút vốn FDI, giảm tham nhũng và bảo vệ bạn trước các vụ kiện quốc tế."
   },
   {
     "id": "thong_luat",
@@ -170,23 +172,26 @@
   {
     "id": "song_trung_truc_thuoc",
     "term": "Song trùng trực thuộc",
-    "short": "Cơ quan chuyên môn địa phương (Sở, Phòng) vừa chịu sự lãnh đạo hành chính của UBND cùng cấp, vừa chịu chỉ đạo chuyên môn từ Bộ.",
+    "short": "Cơ quan chuyên môn ở địa phương (như Sở Y tế, Sở Tài nguyên) vừa chịu sự chỉ đạo chuyên môn của Bộ trưởng trung ương, vừa chịu sự quản lý hành chính của Chính quyền tỉnh.",
     "source": "Luật Hành chính",
-    "category": "hanhChinh"
+    "category": "hanhChinh",
+    "inGame": "Gây ra các Tờ trình Xung đột Song trùng: bạn phải chọn đứng về phía Bộ trung ương (giữ chuẩn quốc gia) hay Địa phương (tăng hài lòng vùng)."
   },
   {
     "id": "nganh_doc",
     "term": "Quản lý theo Ngành dọc",
-    "short": "Các lực lượng như Thuế, Hải quan, Công an, Kho bạc trực thuộc thẳng trung ương nhằm bảo đảm thống nhất và tránh cục bộ địa phương.",
+    "short": "Cơ quan ngành dọc (như Thuế, Hải quan, Công an, Thống kê) đặt tại địa phương nhưng chỉ nhận lệnh trực tiếp từ Bộ trưởng ở trung ương, không phụ thuộc chính quyền tỉnh.",
     "source": "Luật Hành chính",
-    "category": "hanhChinh"
+    "category": "hanhChinh",
+    "inGame": "Giúp chống tham nhũng và thực thi chính sách xuyên suốt, nhưng dễ làm tăng bất mãn tại các địa phương đòi quyền tự chủ."
   },
   {
     "id": "duong_cong_laffer",
     "term": "Đường cong Laffer",
     "short": "Quy luật kinh tế chỉ ra rằng tăng thuế suất vượt ngưỡng tối ưu sẽ làm giảm tổng thu ngân sách do trốn thuế và chảy máu vốn.",
     "source": "Arthur Laffer — Kinh tế học vĩ mô",
-    "category": "kinhTe"
+    "category": "kinhTe",
+    "inGame": "Tăng thuế quá ngưỡng tối ưu sẽ khiến doanh nghiệp trốn thuế hoặc rời đi, làm tổng thu ngân sách thực tế giảm xuống."
   },
   {
     "id": "coup_proofing",
@@ -198,9 +203,10 @@
   {
     "id": "chay_mau_von",
     "term": "Chảy máu vốn (Capital Flight)",
-    "short": "Hiện tượng doanh nghiệp và nhà đầu tư rút vốn, chuyển trụ sở ra nước ngoài khi thuế quá cao hoặc môi trường pháp lý bất ổn.",
+    "short": "Hiện tượng doanh nhân, nhà đầu tư và người giàu ồ ạt chuyển tiền, tài sản ra nước ngoài khi mất niềm tin vào pháp quyền, lạm phát cao hoặc bị đánh thuế quá nặng.",
     "source": "Kinh tế học Quốc tế",
-    "category": "kinhTe"
+    "category": "kinhTe",
+    "inGame": "Làm sụt giảm mạnh dự trữ ngoại hối, vốn FDI và tăng trưởng GDP nếu Pháp quyền quá thấp hoặc thuế doanh nghiệp vượt ngưỡng."
   },
   {
     "id": "ngan_hang_trung_uong",
@@ -403,14 +409,16 @@
     "term": "Lá chắn Silicon",
     "short": "Lợi thế răn đe chiến lược khi quốc gia nắm giữ công nghệ lõi bán dẫn/AI không thể thay thế (Core Tech >= 75), giúp giảm mạnh thiệt hại cấm vận.",
     "source": "Chiến lược Công nghiệp",
-    "category": "kinhTe"
+    "category": "kinhTe",
+    "inGame": "Khi Công nghệ lõi >= 75, giảm 60% thiệt hại từ cấm vận quốc tế và cộng +25 Vị thế Quốc tế."
   },
   {
     "id": "core_tech",
     "term": "Công nghệ lõi (Core Tech)",
     "short": "Năng lực tự chủ R&D, thiết kế chip, vật liệu và thuật toán nền tảng giúp nền kinh tế thoát khỏi bẫy gia công giá rẻ.",
     "source": "Chiến lược Công nghiệp",
-    "category": "kinhTe"
+    "category": "kinhTe",
+    "inGame": "Tích lũy từ ngân sách R&D, chuyển giao công nghệ FDI và các Công ty Kỳ lân; đạt 75 điểm sẽ kích hoạt Lá chắn Silicon."
   },
   {
     "id": "demographic_dividend",
@@ -446,5 +454,112 @@
     "short": "Hàng rào thuế quan xanh do các khối kinh tế phát triển áp lên hàng xuất khẩu có hàm lượng phát thải carbon cao.",
     "source": "Khí hậu & Thương mại",
     "category": "quocTe"
+  },
+  {
+    "id": "chinh_phu_luu_vong",
+    "term": "Chính phủ Lưu vong (Government-in-Exile)",
+    "short": "Cơ cấu chính trị tuyên bố là đại diện hợp pháp của quốc gia khi hoạt động từ nước ngoài sau đảo chính, xâm lược hoặc khủng hoảng hiến định.",
+    "source": "Luật Quốc tế",
+    "category": "quocTe"
+  },
+  {
+    "id": "trat_tu_da_cuc",
+    "term": "Trật tự Thế giới Đa cực (Multipolar Order)",
+    "short": "Hệ thống quan hệ quốc tế dịch chuyển giữa Trật tự Pháp quyền, Chiến tranh Lạnh lưỡng cực và Vô chính phủ cường quyền, làm thay đổi trọng số sinh tồn của quốc gia.",
+    "source": "Địa chính trị",
+    "category": "quocTe"
+  },
+  {
+    "id": "cach_mang_nhung",
+    "term": "Cách mạng Nhung (Velvet Revolution)",
+    "short": "Quá trình chuyển giao hoặc lật đổ quyền lực bằng bất tuân dân sự phi bạo lực khi mạng lưới xã hội dân sự đủ mạnh và chính quyền đương nhiệm mất chính danh.",
+    "source": "Khoa học Chính trị",
+    "category": "chinhTri"
+  },
+  {
+    "id": "loi_nguyen_tai_nguyen",
+    "term": "Lời nguyền Tài nguyên (Resource Curse)",
+    "short": "Nghịch lý các quốc gia giàu tài nguyên thô thường tăng trưởng công nghệ chậm, pháp quyền suy yếu và dễ rơi vào xung đột nội bộ.",
+    "source": "Kinh tế Phát triển",
+    "category": "kinhTe"
+  },
+  {
+    "id": "di_san_the_he",
+    "term": "Chuyển giao Thế hệ (Dynasty Chain)",
+    "short": "Cơ chế nối tiếp lịch sử nhiều thập kỷ: lãnh đạo mới kế thừa toàn bộ nền tảng vật chất, nợ công, công nghệ và nhân khẩu học từ người tiền nhiệm.",
+    "source": "Lịch sử Thể chế",
+    "category": "chinhTri"
+  },
+  {
+    "id": "von_fdi",
+    "term": "Vốn đầu tư trực tiếp nước ngoài (FDI)",
+    "short": "Dòng vốn dài hạn từ tập đoàn nước ngoài đổ vào xây dựng nhà máy, khu công nghiệp và trung tâm R&D trong nước, mang theo việc làm, ngoại tệ và công nghệ.",
+    "inGame": "Phụ thuộc vào Pháp quyền, thuế doanh nghiệp, hạ tầng và thủ tục hành chính. FDI cao giúp tăng GDP và tích lũy Công nghệ lõi.",
+    "source": "Kinh tế học Quốc tế (IMF / UNCTAD)",
+    "category": "kinhTe"
+  },
+  {
+    "id": "cong_ty_ky_lan",
+    "term": "Công ty Kỳ lân (Unicorn)",
+    "short": "Công ty khởi nghiệp công nghệ tư nhân đạt mức định giá từ 1 tỷ USD trở lên nhờ tốc độ tăng trưởng đột phá về sản phẩm và thị trường.",
+    "inGame": "Sinh ra từ ngân sách R&D cao và môi trường ít quan liêu. Đóng góp trực tiếp vào thuế, GDP, Công nghệ lõi, Vị thế Quốc tế và giữ chân nhân tài.",
+    "source": "Kinh tế học Đổi mới sáng tạo",
+    "category": "kinhTe"
+  },
+  {
+    "id": "sieu_ky_lan",
+    "term": "Siêu Kỳ lân (Decacorn)",
+    "short": "Tập đoàn công nghệ tư nhân vượt ngưỡng định giá 10 tỷ USD, có sức ảnh hưởng chi phối chuỗi cung ứng và hệ sinh thái số cả quốc gia.",
+    "inGame": "Đóng góp GDP, Công nghệ lõi và Quyền lực mềm rất lớn, nhưng làm tăng quyền lực phe Tài phiệt và đẩy hệ số Gini tăng nếu thiếu chống độc quyền.",
+    "source": "Kinh tế học Đổi mới sáng tạo",
+    "category": "kinhTe"
+  },
+  {
+    "id": "von_chinh_tri",
+    "term": "Vốn chính trị (PC)",
+    "short": "Uy tín, sự ủng hộ và đòn bẩy quyền lực mà nhà lãnh đạo tích lũy được để thúc đẩy các quyết sách khó hoặc gây tranh cãi.",
+    "inGame": "Là tài nguyên tiêu hao khi trình dự luật, ban hành sắc lệnh, vận động hành lang Quốc hội hoặc xử lý các lựa chọn nhạy cảm.",
+    "source": "Khoa học Chính trị",
+    "category": "chinhTri"
+  },
+  {
+    "id": "do_tre_trien_khai",
+    "term": "Độ trễ triển khai",
+    "short": "Khoảng thời gian từ lúc một đạo luật hay chính sách được thông qua cho đến khi bộ máy hành chính triển khai xong và tạo ra tác động thực tế.",
+    "inGame": "Mỗi ô Cây Chính sách cần số Quý tương ứng để hoàn tất độ trễ; bộ máy hiệu quả cao giúp rút ngắn thời gian chờ.",
+    "source": "Hành chính công & Chính sách công",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "khoa_cheo_chinh_sach",
+    "term": "Khóa chéo chính sách",
+    "short": "Nguyên tắc ràng buộc chiến lược: khi Nhà nước đã chọn đi theo một mô hình tư tưởng (ví dụ Tự do hóa hay Nhà nước kiến tạo), các chính sách đối lập sẽ bị đóng lại.",
+    "inGame": "Chọn một nhánh trong Cây Chính sách sẽ khóa vĩnh viễn nhánh đối lập cùng Bộ và các chính sách xung khắc ở Bộ khác.",
+    "source": "Thiết kế Thể chế & Chính sách công",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "cu_nhay",
+    "term": "Cù nhầy hành chính",
+    "short": "Tình trạng bộ máy công chức trì hoãn, đùn đẩy trách nhiệm hoặc thực thi cầm chừng nhằm ngầm phản đối quyết sách của cấp trên.",
+    "inGame": "Xảy ra khi phe Bộ máy Quan liêu bất mãn (< 35 điểm), làm kéo dài độ trễ chính sách và giảm hiệu quả thu ngân sách.",
+    "source": "Hành chính công thực chứng",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "so_sai",
+    "term": "Tâm lý Sợ sai",
+    "short": "Hiện tượng cán bộ, công chức né tránh ký duyệt dự án hoặc giải ngân đầu tư công vì lo sợ rủi ro pháp lý, thanh tra siết chặt.",
+    "inGame": "Làm tăng Chỉ số Quan liêu (Red Tape), đóng băng giải ngân và kìm hãm tốc độ tăng trưởng GDP ngắn hạn.",
+    "source": "Quản trị công hiện đại",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "nhoi_tham_phan",
+    "term": "Nhồi thẩm phán (Court-packing)",
+    "short": "Thủ thuật chính trị tăng thêm số lượng thẩm phán hoặc thay thế nhân sự tại Tòa án Tối cao bằng người thân tín để xoay chuyển các phán quyết hợp hiến.",
+    "inGame": "Giúp chính phủ dễ thông qua các dự luật gây tranh cãi, nhưng làm sụt giảm mạnh Pháp quyền và uy tín quốc tế.",
+    "source": "Luật Hiến pháp so sánh",
+    "category": "hienPhap"
   }
 ]

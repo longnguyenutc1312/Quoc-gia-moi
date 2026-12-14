@@ -1,5 +1,6 @@
-import { AlertOctagon, RotateCcw, Trophy } from 'lucide-react';
+import { AlertOctagon, Flame, RotateCcw, Trophy } from 'lucide-react';
 import { formatBillion } from '@/lib/format';
+import { canEnterExile } from '@/engine/exile/exileInit';
 import { useGameStore } from '@/store/useGameStore';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -11,12 +12,14 @@ import { LegacyScreen } from './LegacyScreen';
 export function GameOverScreen() {
   const game = useGameStore((s) => s.game);
   const enableEndlessMode = useGameStore((s) => s.enableEndlessMode);
+  const enterExile = useGameStore((s) => s.enterExile);
   const openSetup = useGameStore((s) => s.openSetup);
   const returnToTitle = useGameStore((s) => s.returnToTitle);
 
   if (!game || !game.outcome) return null;
 
   const isVictory = game.outcome.kind === 'victory';
+  const exileEligible = canEnterExile(game);
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
@@ -80,7 +83,17 @@ export function GameOverScreen() {
                 Chơi tiếp Chế độ Vô tận
               </Button>
             )}
-            <Button onClick={openSetup} variant={isVictory ? 'outline' : 'default'} className="gap-1.5">
+            {exileEligible && (
+              <Button
+                onClick={() => enterExile()}
+                variant="default"
+                className="gap-1.5 bg-amber-600 hover:bg-amber-700 text-white"
+              >
+                <Flame className="h-4 w-4" />
+                Tiếp tục với tư cách Chính phủ Lưu vong
+              </Button>
+            )}
+            <Button onClick={openSetup} variant={isVictory || exileEligible ? 'outline' : 'default'} className="gap-1.5">
               <RotateCcw className="h-4 w-4" />
               Lập Quốc gia Mới
             </Button>
