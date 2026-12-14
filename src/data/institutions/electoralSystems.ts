@@ -16,8 +16,8 @@ export interface ElectoralSystemOption {
 export const ELECTORAL_SYSTEMS: ElectoralSystemOption[] = [
   {
     id: 'fptp',
-    name: 'Đa số Tương đối (FPTP)',
-    shortName: 'Đa số (FPTP)',
+    name: 'Đa số Tương đối',
+    shortName: 'Đa số',
     tagline: 'Người thắng lấy tất cả tại mỗi đơn vị bầu cử một đại biểu',
     description:
       'Theo [[bau_cu_fptp|Hệ thống FPTP]] và định luật Duverger, cử tri có xu hướng dồn phiếu tạo thành hệ thống 2 đảng lớn.',
@@ -37,8 +37,8 @@ export const ELECTORAL_SYSTEMS: ElectoralSystemOption[] = [
   },
   {
     id: 'pr',
-    name: 'Đại diện Tỷ lệ (PR)',
-    shortName: 'Tỷ lệ (PR)',
+    name: 'Đại diện Tỷ lệ',
+    shortName: 'Tỷ lệ',
     tagline: 'Số ghế Quốc hội chia tỷ lệ thuận theo số phiếu (phương pháp D’Hondt)',
     description:
       'Áp dụng [[dai_dien_ty_le|Đại diện tỷ lệ]] với ngưỡng tối thiểu 5%, phản ánh trung thực mọi tiếng nói xã hội.',
@@ -77,8 +77,8 @@ export const ELECTORAL_SYSTEMS: ElectoralSystemOption[] = [
   },
   {
     id: 'rcv',
-    name: 'Bỏ phiếu Xếp hạng (RCV)',
-    shortName: 'Xếp hạng (RCV)',
+    name: 'Bỏ phiếu Xếp hạng',
+    shortName: 'Xếp hạng',
     tagline: 'Cử tri xếp thứ tự ưu tiên; loại dần ứng viên thấp nhất và chuyển phiếu',
     description:
       'Triệt tiêu hiện tượng "phiếu bầu lãng phí", giúp các ứng viên ôn hòa được nhiều cử tri chấp nhận dễ thắng cử hơn.',
@@ -97,8 +97,8 @@ export const ELECTORAL_SYSTEMS: ElectoralSystemOption[] = [
   },
   {
     id: 'mmp',
-    name: 'Hỗn hợp Tỷ lệ (MMP)',
-    shortName: 'Hỗn hợp (MMP)',
+    name: 'Hỗn hợp Tỷ lệ',
+    shortName: 'Hỗn hợp',
     tagline: 'Mỗi cử tri có 2 lá phiếu: chọn đại biểu địa phương và chọn đảng toàn quốc',
     description:
       'Kết hợp ưu điểm gắn kết địa phương của FPTP với tính công bằng ghế của Đại diện tỷ lệ.',

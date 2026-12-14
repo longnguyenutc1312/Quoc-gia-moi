@@ -24,10 +24,10 @@ import { Progress } from '@/components/ui/progress';
 import { SuccessionDialog } from './SuccessionDialog';
 
 const TIER_LABELS: Record<string, string> = {
-  unrecognized: 'Chưa công nhận (Unrecognized)',
-  adHoc: 'Tiếp xúc Ad hoc',
-  deFacto: 'Công nhận De facto',
-  deJure: 'Công nhận De jure',
+  unrecognized: 'Chưa công nhận',
+  adHoc: 'Tạm thời',
+  deFacto: 'Thực tế',
+  deJure: 'Chính thức',
 };
 
 export function NewbornPanel() {

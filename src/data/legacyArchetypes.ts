@@ -4,7 +4,7 @@ export const LEGACY_ARCHETYPES: LegacyArchetype[] = [
   {
     id: 'father_of_nation',
     name: 'Cha Đẻ Lập Quốc',
-    subtitle: 'Từ cô lập đến chủ quyền De Jure',
+    subtitle: 'Từ cô lập đến chủ quyền Chính thức',
     category: 'triumph',
     badgeTone: 'emerald',
     criteriaHint: 'Đưa quốc gia mới nổi gia nhập Liên Hợp Quốc và giữ vững toàn vẹn lãnh thổ.',

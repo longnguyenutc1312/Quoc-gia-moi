@@ -10,9 +10,9 @@ import { Badge } from '@/components/ui/badge';
 import { StatBar } from './StatBar';
 
 const RECOGNITION_LABELS: Record<RecognitionLevel, string> = {
-  deJure: 'Chính thức (De jure)',
-  deFacto: 'Thực tế (De facto)',
-  adHoc: 'Tạm thời (Ad hoc)',
+  deJure: 'Chính thức',
+  deFacto: 'Thực tế',
+  adHoc: 'Tạm thời',
   unrecognized: 'Chưa công nhận',
 };
 

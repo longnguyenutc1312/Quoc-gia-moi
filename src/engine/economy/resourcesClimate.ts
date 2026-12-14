@@ -82,7 +82,11 @@ export function tickResourcesClimate(state: GameState): ResourcesClimateTickResu
   }
 
   // 2. An ninh Năng lượng (3 nguồn: fossil / renewable / nuclear)
-  rc.energyDemand = round1(next.macro.gdp * 0.1);
+  // Compute clusters create real near-term power demand before productivity matures.
+  const aiComputeDemand = ind.coreTech >= 35
+    ? next.macro.gdp * (ind.aiRegulation === 'laissezFaire' ? 0.006 : 0.003) * (ind.coreTech / 100)
+    : 0;
+  rc.energyDemand = round1(next.macro.gdp * 0.1 + aiComputeDemand);
   const baseSupply = next.macro.gdp * 0.095;
   const importMultiplier = 1 + clamp(rc.energyImport, 0, 1) * 0.25;
 

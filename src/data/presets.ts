@@ -79,7 +79,7 @@ export const NATION_PRESETS: NationPreset[] = [
   {
     id: 'newbornVelvet',
     name: 'Quốc gia Mới nổi — Ly Hôn Nhung',
-    tagline: 'Newborn State • Đại nghị • MMP • Tòa độc lập',
+    tagline: 'Quốc gia Mới nổi • Đại nghị • Hỗn hợp • Tòa độc lập',
     difficultyLabel: 'Thử thách sinh tồn',
     description:
       'Tách ra từ Cộng hòa Liên hiệp Austrava trong hòa bình; bắt đầu De facto để đàm phán nợ công và gia nhập Liên Hợp Quốc.',

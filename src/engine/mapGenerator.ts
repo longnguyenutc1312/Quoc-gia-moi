@@ -15,6 +15,12 @@ function parsePoints(path: string): Array<[number, number]> {
   ]);
 }
 
+function edgeKey(a: [number, number], b: [number, number]): string {
+  const sa = `${a[0]},${a[1]}`;
+  const sb = `${b[0]},${b[1]}`;
+  return sa < sb ? `${sa}|${sb}` : `${sb}|${sa}`;
+}
+
 /** Sinh sáu vùng liền kề bằng cách dịch chuyển nhất quán các đỉnh chung rồi làm mềm biên. */
 export function generateMap(seed: number): GeneratedMap {
   const random = createRng(seed || 1);
@@ -30,29 +36,78 @@ export function generateMap(seed: number): GeneratedMap {
     return offset;
   };
 
-  const regions = REGIONS.map((region) => {
-    const raw = parsePoints(region.svgPath);
-    const points = raw.map(([x, y], index) => {
+  // Đếm số lần xuất hiện của mỗi cạnh để phân biệt biên giới nội địa (chia sẻ) và bờ biển ngoài
+  const parsedRegions = REGIONS.map((region) => ({
+    region,
+    raw: parsePoints(region.svgPath),
+  }));
+  const edgeCounts = new Map<string, number>();
+  for (const { raw } of parsedRegions) {
+    for (let i = 0; i < raw.length; i++) {
+      const key = edgeKey(raw[i], raw[(i + 1) % raw.length]);
+      edgeCounts.set(key, (edgeCounts.get(key) ?? 0) + 1);
+    }
+  }
+
+  // Lưu điểm điều khiển cho biên giới nội địa để hai vùng kề nhau khớp khít
+  const sharedControls = new Map<string, [number, number]>();
+
+  const regions = parsedRegions.map(({ region, raw }) => {
+    const transformedVertices: Array<[number, number]> = raw.map(([x, y]) => {
       const [dx, dy] = offsetFor(x, y);
-      const next = raw[(index + 1) % raw.length];
-      const [nextDx, nextDy] = offsetFor(next[0], next[1]);
-      const transform = (px: number, py: number, ox: number, oy: number): [number, number] => [
-        (px - 150) * 1.25 + 150 + ox,
-        (py - 125) * 1.18 + 125 + oy,
-      ];
-      const start = transform(x, y, dx, dy);
-      const end = transform(next[0], next[1], nextDx, nextDy);
-      const control: [number, number] = [
-        (start[0] + end[0]) / 2 + (random() - 0.5) * 5,
-        (start[1] + end[1]) / 2 + (random() - 0.5) * 5,
-      ];
-      return { start, end, control };
+      return [(x - 150) * 1.25 + 150 + dx, (y - 125) * 1.18 + 125 + dy];
     });
+
+    const segments: Array<{ start: [number, number]; end: [number, number]; control: [number, number] }> = [];
+    for (let index = 0; index < raw.length; index++) {
+      const nextIndex = (index + 1) % raw.length;
+      const start = transformedVertices[index];
+      const end = transformedVertices[nextIndex];
+      const key = edgeKey(raw[index], raw[nextIndex]);
+      const isOuterEdge = (edgeCounts.get(key) ?? 1) === 1;
+
+      if (isOuterEdge) {
+        // Uốn cong mềm các cạnh bờ biển / biên ngoài bằng điểm trung gian + đường cong Q có seed
+        const dx = end[0] - start[0];
+        const dy = end[1] - start[1];
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len;
+        const ny = dx / len;
+        const scale = Math.min(1, len / 45);
+        const amp1 = (random() - 0.5) * 14 * scale;
+        const amp2 = (random() - 0.5) * 14 * scale;
+        const p1: [number, number] = [start[0] + dx / 3 + nx * amp1, start[1] + dy / 3 + ny * amp1];
+        const p2: [number, number] = [start[0] + (2 * dx) / 3 + nx * amp2, start[1] + (2 * dy) / 3 + ny * amp2];
+
+        const subPoints: Array<[number, number]> = [start, p1, p2, end];
+        for (let s = 0; s < subPoints.length - 1; s++) {
+          const a = subPoints[s];
+          const b = subPoints[s + 1];
+          const cOffset = (random() - 0.5) * 7 * scale;
+          const control: [number, number] = [
+            (a[0] + b[0]) / 2 + nx * cOffset,
+            (a[1] + b[1]) / 2 + ny * cOffset,
+          ];
+          segments.push({ start: a, end: b, control });
+        }
+      } else {
+        let control = sharedControls.get(key);
+        if (!control) {
+          control = [
+            (start[0] + end[0]) / 2 + (random() - 0.5) * 5,
+            (start[1] + end[1]) / 2 + (random() - 0.5) * 5,
+          ];
+          sharedControls.set(key, control);
+        }
+        segments.push({ start, end, control });
+      }
+    }
+
     const labelPos: [number, number] = [
-      points.reduce((sum, point) => sum + point.start[0], 0) / points.length,
-      points.reduce((sum, point) => sum + point.start[1], 0) / points.length,
+      transformedVertices.reduce((sum, pt) => sum + pt[0], 0) / transformedVertices.length,
+      transformedVertices.reduce((sum, pt) => sum + pt[1], 0) / transformedVertices.length,
     ];
-    const svgPath = points.map((segment, index) =>
+    const svgPath = segments.map((segment, index) =>
       `${index === 0 ? `M ${segment.start[0].toFixed(1)},${segment.start[1].toFixed(1)}` : ''} Q ${segment.control[0].toFixed(1)},${segment.control[1].toFixed(1)} ${segment.end[0].toFixed(1)},${segment.end[1].toFixed(1)}`,
     ).join('') + ' Z';
     return { ...region, svgPath, labelPos };

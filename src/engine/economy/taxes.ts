@@ -37,10 +37,11 @@ export function calculateTaxRevenue(
   const minimumRate = state.economy.globalMinTax === 'none' ? 0 : 0.15;
   const effectiveCorpRate = taxes.corporate;
   const quarterlyGdp = state.macro.gdp / BALANCE.QUARTERS_PER_YEAR;
+  const digitalTaxBoost = state.economy.digitalCurrency === 'surveillanceCbdc' ? 1.05 : 1;
   const collectionEff = clamp(
     derived.values.taxCollectionEff *
       (0.85 + (state.bureaucracy.efficiency / 100) * 0.25) *
-      (state.bureaucracy.eGov ? 1.08 : 1),
+      (state.bureaucracy.eGov ? 1.08 : 1) * digitalTaxBoost,
     0.5,
     1.5,
   );

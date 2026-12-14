@@ -75,7 +75,7 @@ export function SecurityPanel() {
         </Card>
       )}
 
-      {/* Quân đội & Học thuyết Coup-proofing */}
+      {/* Quân đội & Học thuyết Phòng chống Đảo chính */}
       <Card>
         <CardHeader className="pb-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -85,7 +85,7 @@ export function SecurityPanel() {
             </CardTitle>
             {coupProofing && (
               <Badge variant="warning" className="text-[10px]">
-                <CodexText text="[[coup_proofing|Nghịch lý Coup-proofing]]" /> (-40% sức chiến đấu, ×2 chi phí)
+                <CodexText text="[[coup_proofing|Nghịch lý Phòng chống Đảo chính]]" /> (-40% sức chiến đấu, ×2 chi phí)
               </Badge>
             )}
           </div>

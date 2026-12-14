@@ -58,7 +58,6 @@ export function TaxPanel() {
   const game = useGameStore((s) => s.game);
   const setTaxRate = useGameStore((s) => s.setTaxRate);
   const setGlobalMinTax = useGameStore((s) => s.setGlobalMinTax);
-  const setShadowEconomy = useGameStore((s) => s.setShadowEconomy);
   const printMoney = useGameStore((s) => s.printMoney);
   const soundEnabled = useUiStore((s) => s.soundEnabled);
   const triggerStamp = useUiStore((s) => s.triggerStamp);
@@ -74,6 +73,24 @@ export function TaxPanel() {
   const financeAdjustment = Math.round((totalRevenue - baseTaxTotal) * 10) / 10;
   const shadowEconomy = Math.max(0, Math.min(100, game.economy.shadowEconomy ?? 0));
   const globalMinTax = game.economy.globalMinTax ?? 'none';
+  const shadowStatus =
+    shadowEconomy < 30
+      ? {
+          label: 'An toàn',
+          textClass: 'text-emerald-600 dark:text-emerald-400',
+          barClass: 'bg-emerald-500',
+        }
+      : shadowEconomy <= 50
+        ? {
+            label: 'Trung bình',
+            textClass: 'text-amber-600 dark:text-amber-400',
+            barClass: 'bg-amber-500',
+          }
+        : {
+            label: 'Cao — Đang xói mòn thu thuế',
+            textClass: 'text-rose-600 dark:text-rose-400',
+            barClass: 'bg-rose-500',
+          };
 
   const handlePrintMoney = () => {
     const res = printMoney();
@@ -125,7 +142,8 @@ export function TaxPanel() {
             </span>
           </div>
           <div className="font-semibold">
-            = Tổng thu dự kiến: <span className="text-primary">{formatBillion(totalRevenue)}/Quý</span>
+            = Tổng thu dự kiến:{' '}
+            <span className="text-emerald-600 dark:text-emerald-400">{formatBillion(totalRevenue)}/Quý</span>
           </div>
         </div>
 
@@ -158,10 +176,22 @@ export function TaxPanel() {
               <h3 id="shadow-economy-title" className="text-xs font-semibold">Kinh tế ngầm</h3>
               <p className="text-[10px] text-muted-foreground">Tỷ trọng hoạt động kinh tế nằm ngoài hệ thống kê khai và thu thuế.</p>
             </div>
-            <span className="font-mono text-sm font-bold tabular-nums">{Math.round(shadowEconomy)}%</span>
+            <div className="flex items-center gap-2">
+              <span className={`text-[11px] font-semibold ${shadowStatus.textClass}`}>
+                {shadowStatus.label}
+              </span>
+              <span className="font-mono text-sm font-bold tabular-nums">{Math.round(shadowEconomy)}%</span>
+            </div>
           </div>
-          <Progress value={shadowEconomy} aria-label="Tỷ trọng kinh tế ngầm" className="h-2" />
-          <Slider value={[shadowEconomy]} min={0} max={100} step={1} aria-label="Điều chỉnh tỷ trọng kinh tế ngầm" onValueChange={([value]) => setShadowEconomy(value)} />
+          <Progress
+            value={shadowEconomy}
+            aria-label="Tỷ trọng kinh tế ngầm"
+            className="h-2"
+            indicatorClassName={shadowStatus.barClass}
+          />
+          <p className="text-[10px] leading-snug text-muted-foreground">
+            Tự tăng khi thuế/thủ tục nặng hoặc thắt lưng buộc bụng; giảm qua thanh toán số, Tiền kỹ thuật số Quốc gia và hỗ trợ doanh nghiệp nhỏ. Vượt 50% sẽ làm thất thoát thu thuế.
+          </p>
           {shadowEconomy > 50 && (
             <div role="alert" className="flex items-start gap-2 rounded border border-amber-500/40 bg-amber-500/10 px-2.5 py-2 text-[11px] text-amber-800 dark:text-amber-300">
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -170,22 +200,53 @@ export function TaxPanel() {
           )}
         </section>
 
-        <section aria-labelledby="global-min-tax-title" className="space-y-2 rounded-md border bg-muted/30 p-3">
+        <section aria-labelledby="global-min-tax-title" className="space-y-2.5 rounded-md border bg-muted/30 p-3">
           <div>
-            <h3 id="global-min-tax-title" className="text-xs font-semibold">Thuế suất tối thiểu toàn cầu</h3>
-            <p className="text-[10px] text-muted-foreground">Mức thuế tối thiểu toàn cầu là 15% ở cả hai lựa chọn. Safe Harbour theo SbS và ưu đãi QTI/QRTC hỗ trợ duy trì đầu tư, không nâng mức thuế suất.</p>
+            <h3 id="global-min-tax-title" className="text-xs font-semibold">Thuế suất tối thiểu toàn cầu (15%)</h3>
+            <p className="text-[10px] leading-snug text-muted-foreground">
+              <CodexText text="Theo quy định [[qdmtt|Thuế tối thiểu toàn cầu 15%]], nếu nước bạn thu thuế doanh nghiệp ngoại dưới 15%, phần chênh lệch sẽ bị nước đặt trụ sở công ty mẹ thu mất." />
+            </p>
           </div>
-          <div role="group" aria-label="Mức thuế tối thiểu toàn cầu" className="grid grid-cols-3 gap-2">
+          <div role="group" aria-label="Mức thuế tối thiểu toàn cầu" className="grid grid-cols-1 md:grid-cols-3 gap-2">
             {([
-              { id: 'none', label: 'Không áp dụng' },
-              { id: 'qdmttOnly', label: 'QDMTT (15%)' },
-              { id: 'qdmttSbsQti', label: 'QDMTT 15% + SbS/QTI/QRTC' },
-            ] as const).map((option) => (
-              <Button key={option.id} type="button" size="sm" variant={globalMinTax === option.id ? 'default' : 'outline'} aria-pressed={globalMinTax === option.id} onClick={() => setGlobalMinTax(option.id)}>
-                {option.label}
-              </Button>
-            ))}
+              {
+                id: 'none',
+                title: 'Chưa áp dụng',
+                subtitle: 'Giữ luật cũ; dễ mất phần thuế chênh lệch về nước ngoài nếu thuế DN thấp.',
+              },
+              {
+                id: 'qdmttOnly',
+                title: 'Thu tối thiểu nội địa (15%)',
+                subtitle: 'Giữ phần thuế bổ sung cho ngân sách, nhưng giảm nhẹ sức hút FDI.',
+              },
+              {
+                id: 'qdmttSbsQti',
+                title: 'Thu 15% + Ưu đãi R&D thực chất',
+                subtitle: 'Vừa thu đủ 15% vừa hoàn tín dụng R&D (kiểu Singapore) để giữ chân FDI & tránh thuế trả đũa.',
+              },
+            ] as const).map((option) => {
+              const selected = globalMinTax === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setGlobalMinTax(option.id)}
+                  className={`flex flex-col items-start gap-1 rounded-md border p-2.5 text-left transition-colors ${
+                    selected
+                      ? 'border-emerald-500/70 bg-emerald-500/10 ring-1 ring-emerald-500/40'
+                      : 'border-border bg-card/70 hover:bg-accent/50'
+                  }`}
+                >
+                  <span className="text-xs font-semibold text-foreground">{option.title}</span>
+                  <span className="text-[10px] leading-snug text-muted-foreground">{option.subtitle}</span>
+                </button>
+              );
+            })}
           </div>
+          <p className="text-[10px] leading-snug text-muted-foreground">
+            <CodexText text="Giải thích thuật ngữ: [[qdmtt|QDMTT]] (thu tối thiểu nội địa 15%), [[goi_thoa_thuan_song_hanh_2026|SbS]] (cơ chế song hành tránh thuế trả đũa) và [[uu_dai_thue_dua_tren_thuc_chat|QTI & QRTC]] (ưu đãi R&D thực chất)." />
+          </p>
         </section>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -3,6 +3,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ALL_EVENTS,
+  AI_DIGITAL_ERA_EVENTS,
   ASYMMETRIC_SCENARIOS,
   CABINET_EVENTS,
   CODEX_LIST,
@@ -52,6 +53,7 @@ import {
   PolicyListSchema,
   UrbanHousingWelfarePackSchema,
   ShadowStateCapturePackSchema,
+  AiDigitalEraPackSchema,
 } from '@/data/schemas';
 import { validateSetup } from '@/engine/setup/validateSetup';
 
@@ -220,6 +222,37 @@ describe('data integrity', () => {
     expect(new Set(linkedIds).size).toBe(8);
     expect([...new Set(linkedIds)].sort()).toEqual([...requiredIds].sort());
     for (const id of linkedIds) expect(CODEX_MAP[id], `Thiếu Codex ${id}`).toBeDefined();
+  });
+
+  it('6 thẻ Quản trị Kỷ nguyên AI hợp lệ, đủ ba lựa chọn và tám Codex bắt buộc duy nhất', () => {
+    expect(AiDigitalEraPackSchema.safeParse(AI_DIGITAL_ERA_EVENTS).success).toBe(true);
+    expect(AI_DIGITAL_ERA_EVENTS).toHaveLength(6);
+    expect(AI_DIGITAL_ERA_EVENTS.every((card) => card.options.length === 3)).toBe(true);
+    expect(AI_DIGITAL_ERA_EVENTS.every((card) => card.conditions.length > 0)).toBe(true);
+    expect(AI_DIGITAL_ERA_EVENTS.every((card) => (card.systemNotes?.length ?? 0) > 0)).toBe(true);
+    const requiredIds = [
+      'junior_pipeline_freeze',
+      'generative_solow_paradox',
+      'ai_capex_import_leakage',
+      'bank_disintermediation',
+      'quasi_robot_tax',
+      'reskilling_lag',
+      'unicorn_flight',
+      'data_sovereignty_gatekeeper_monopoly',
+    ];
+    expect(new Set(requiredIds).size).toBe(8);
+    for (const id of requiredIds) expect(CODEX_MAP[id], `Thiếu Codex bắt buộc ${id}`).toBeDefined();
+    const linked = AI_DIGITAL_ERA_EVENTS.flatMap((card) => [
+      card.body,
+      ...card.options.map((option) => option.description),
+      ...(card.systemNotes ?? []).map((note) => note.text),
+    ]);
+    const linkedIds = linked.flatMap((text) => extractCodexLinks(text).map(({ id }) => id));
+    expect(new Set(linkedIds).size).toBe(8);
+    expect([...new Set(linkedIds)].sort()).toEqual([...requiredIds].sort());
+    for (const id of linkedIds) expect(CODEX_MAP[id], `Thiếu Codex ${id}`).toBeDefined();
+    const ids = ALL_EVENTS.map((card) => card.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('mọi thẻ sự kiện có ID duy nhất trên toàn bộ ALL_EVENTS', () => {

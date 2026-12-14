@@ -41,6 +41,8 @@ export function tickIndustrial(
   const pi = next.macro.inflation / 100;
   const tCorp = next.economy.taxes.corporate;
   const interestRate = levers.interestRate;
+  const aiRegulation = ind.aiRegulation ?? 'balanced';
+  const laborPolicy = ind.aiLaborPolicy ?? 'none';
   const gdpQ = Math.max(25, next.macro.gdp / BALANCE.QUARTERS_PER_YEAR);
 
   // G_rd từ programSpending.rd (% GDP/năm -> quy đổi theo quý), G_infra = 65% ngân sách Bộ Tài chính
@@ -54,7 +56,9 @@ export function tickIndustrial(
     clamp(
          0.4 * (rol - 0.5) * worldMods.fdiRuleOfLawMult - 0.12 * ((next.bureaucracy.stateCapture ?? 20) / 100) +
         0.3 * (0.25 - tCorp) +
-        0.2 * (gInfra / gdpQ) -
+         0.2 * (gInfra / gdpQ) +
+         (aiRegulation === 'laissezFaire' ? 0.12 : aiRegulation === 'strictEu' ? -0.1 : 0) +
+         (laborPolicy === 'robotTax' ? -0.08 : laborPolicy === 'reskilling' ? 0.03 : 0) -
         0.25 * redTape -
         0.15 * ind.techTransfer,
       -1,
@@ -85,7 +89,9 @@ export function tickIndustrial(
   const growthBase =
     0.04 +
     1.2 * (gRd / gdpQ) +
-    0.08 * (1 - ind.antitrust) -
+    0.08 * (1 - ind.antitrust) +
+    (aiRegulation === 'laissezFaire' ? 0.035 : aiRegulation === 'strictEu' ? -0.04 : 0) +
+    (laborPolicy === 'robotTax' ? -0.035 : laborPolicy === 'reskilling' ? 0.015 : 0) +
     0.15 * Math.max(0, tCorp - 0.28) -
     0.15 * Math.max(0, interestRate - 0.06);
 
@@ -120,6 +126,8 @@ export function tickIndustrial(
       ].slice(0, 50);
     }
 
+    if (aiRegulation === 'strictEu') satDelta -= 1.2;
+    if (aiRegulation === 'laissezFaire') satDelta += 0.35;
     if (c.satisfaction < 15 && companies.length > 1) {
       next.log = [
         {
@@ -167,6 +175,23 @@ export function tickIndustrial(
       clamp(next.macro.corruption + 0.5 * ind.unicorns, 0, 100),
     );
   }
+  // AI adoption gains are delayed (Solow paradox): only mature technology after
+  // several years delivers TFP, while early capex favors owners and task exposure.
+  const aiMaturity = ind.coreTech >= 60 && next.calendar.turn >= 12;
+  const aiAdoption = ind.coreTech / 100;
+  if (aiAdoption > 0.35) {
+    const displacement = (aiAdoption - 0.35) * 0.018;
+    if (typeof next.macro.unemployment === 'number') {
+      const protection = laborPolicy === 'reskilling' ? 0.65 : laborPolicy === 'ubi' ? 0.8 : laborPolicy === 'robotTax' ? 0.55 : 1;
+      next.macro.unemployment = round2(clamp(next.macro.unemployment + displacement * protection, 0.015, 0.45));
+    }
+    next.macro.gini = round1(clamp((next.macro.gini ?? 35) + (laborPolicy === 'ubi' ? -0.45 : laborPolicy === 'reskilling' ? -0.2 : 0.5) * aiAdoption, 20, 80));
+  }
+  if (aiMaturity) next.bureaucracy.efficiency = round1(clamp(next.bureaucracy.efficiency + 0.25 * aiAdoption, 0, 100));
+  if (aiRegulation === 'strictEu') next.core.ruleOfLaw = round1(clamp(next.core.ruleOfLaw + 0.15, 0, 100));
+  if (next.economy.digitalCurrency === 'surveillanceCbdc') {
+    next.core.ruleOfLaw = round1(clamp(next.core.ruleOfLaw - 0.15, 0, 100));
+  }
 
   // Siêu Kỳ lân tăng quyền lực phe Tài phiệt & Doanh nghiệp; Kỳ lân giảm thất nghiệp & tăng Quyền lực mềm
   if (unicornImpact.oligarchPowerDelta > 0) {
@@ -189,7 +214,11 @@ export function tickIndustrial(
     25.0 * (gRd / gdpQ) +
       0.02 * ind.fdiStock * (0.2 + 0.8 * ind.techTransfer) +
       Math.max(0.4 * ind.unicorns, unicornImpact.coreTechBonus) +
-      0.8 * edu01 -
+      0.8 * edu01 +
+      (aiMaturity ? 0.35 * aiAdoption : 0) -
+      (aiRegulation === 'strictEu' ? 0.18 : 0) -
+      (laborPolicy === 'robotTax' ? 0.25 : 0) +
+      (laborPolicy === 'reskilling' ? 0.1 : 0) -
       0.5 +
       dutchDiseaseTechPenalty,
   );

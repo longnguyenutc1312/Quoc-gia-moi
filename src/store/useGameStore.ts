@@ -3,6 +3,9 @@ import { persist } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
 import type {
   DynastyTransitionMode,
+  AiLaborPolicy,
+  AiRegulation,
+  DigitalCurrency,
   EnergyMixId,
   ExileAllocations,
   ExileRestorationPath,
@@ -180,6 +183,9 @@ interface GameStoreState {
   ) => void;
   setTechTransfer: (val: 0 | 1) => void;
   setAntitrust: (val: number) => void;
+  setAiRegulation: (value: AiRegulation) => void;
+  setAiLaborPolicy: (value: AiLaborPolicy) => void;
+  setDigitalCurrency: (value: DigitalCurrency) => void;
   setRetireAge: (age: number) => void;
   setImmigrationPolicy: (val: number) => void;
   setHousingPolicy: (policy: HousingPolicy) => void;
@@ -922,6 +928,30 @@ export const useGameStore = create<GameStoreState>()(
         set((draft) => {
           draft.game = hydrated;
         });
+      },
+
+      setAiRegulation: (value) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.industrial!.aiRegulation = value;
+        set((draft) => { draft.game = hydrated; });
+      },
+
+      setAiLaborPolicy: (value) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.industrial!.aiLaborPolicy = value;
+        set((draft) => { draft.game = hydrated; });
+      },
+
+      setDigitalCurrency: (value) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.economy.digitalCurrency = value;
+        set((draft) => { draft.game = hydrated; });
       },
 
       interactUnicorn: (companyId, action) => {

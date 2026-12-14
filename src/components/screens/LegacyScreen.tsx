@@ -79,7 +79,7 @@ export function LegacyScreen({ game }: LegacyScreenProps) {
           <div className="rounded-md border bg-background/70 p-3 text-xs space-y-1">
             <div className="flex items-center gap-1.5 font-semibold text-foreground">
               <History className="h-3.5 w-3.5 text-primary" />
-              Hiệu ứng Viết lại Lịch sử (Historian Bias:{' '}
+              Hiệu ứng Lăng kính Sử học (Độ lệch:{' '}
               <span className="font-mono">
                 {record.historianBias >= 0 ? `+${record.historianBias}` : record.historianBias}
               </span>

@@ -4,6 +4,26 @@ import { createInitialState } from '@/engine/setup/createInitialState';
 import { CURRENT_SAVE_VERSION, migrateSaveData } from './migrations';
 
 describe('save/migrations', () => {
+  it('fills v3.0 AI and digital currency defaults on older saves and preserves valid choices', () => {
+    const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 312 });
+    const oldSave = structuredClone(state) as any;
+    delete oldSave.industrial.aiRegulation;
+    delete oldSave.industrial.aiLaborPolicy;
+    delete oldSave.economy.digitalCurrency;
+    const migrated = migrateSaveData(oldSave);
+    expect(migrated.ok).toBe(true);
+    expect(migrated.state?.industrial?.aiRegulation).toBe('balanced');
+    expect(migrated.state?.industrial?.aiLaborPolicy).toBe('none');
+    expect(migrated.state?.economy.digitalCurrency).toBe('none');
+
+    state.industrial!.aiRegulation = 'strictEu';
+    state.industrial!.aiLaborPolicy = 'ubi';
+    state.economy.digitalCurrency = 'cappedCbdc';
+    const preserved = migrateSaveData(state);
+    expect(preserved.state?.industrial?.aiRegulation).toBe('strictEu');
+    expect(preserved.state?.industrial?.aiLaborPolicy).toBe('ubi');
+    expect(preserved.state?.economy.digitalCurrency).toBe('cappedCbdc');
+  });
   it('nâng cấp an toàn file save v1 thiếu trường mới lên v2', () => {
     const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 321 });
     const legacy = structuredClone(state) as unknown as Record<string, unknown>;

@@ -107,6 +107,8 @@ export function createDefaultPhase6State(
       siliconShieldActive: coreTech >= 75,
       techTransfer: 0,
       antitrust: 0.35,
+      aiRegulation: 'balanced',
+      aiLaborPolicy: 'none',
     },
     demographics: {
       ...demographicsBase,
@@ -179,6 +181,18 @@ export function ensurePhase6State(state: GameState): GameState {
   } else if (!Array.isArray(next.industrial.unicornCompanies)) {
     next.industrial.unicornCompanies = ensureUnicornCompanies(next.industrial);
   }
+  if (!['laissezFaire', 'balanced', 'strictEu'].includes(next.industrial.aiRegulation ?? 'balanced')) {
+    next.industrial.aiRegulation = 'balanced';
+  }
+  next.industrial.aiRegulation ??= 'balanced';
+  if (!['none', 'reskilling', 'robotTax', 'ubi'].includes(next.industrial.aiLaborPolicy ?? 'none')) {
+    next.industrial.aiLaborPolicy = 'none';
+  }
+  next.industrial.aiLaborPolicy ??= 'none';
+  if (!['none', 'cappedCbdc', 'surveillanceCbdc', 'cryptoFriendly'].includes(next.economy.digitalCurrency ?? 'none')) {
+    next.economy.digitalCurrency = 'none';
+  }
+  next.economy.digitalCurrency ??= 'none';
   if (!next.demographics) {
     next.demographics = defaults.demographics;
   } else {

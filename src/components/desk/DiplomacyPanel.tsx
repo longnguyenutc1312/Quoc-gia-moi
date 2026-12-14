@@ -10,9 +10,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 const RECOGNITION_LABELS = {
   unrecognized: 'Chưa công nhận',
-  adHoc: 'Ad hoc',
-  deFacto: 'De facto',
-  deJure: 'De jure',
+  adHoc: 'Tạm thời',
+  deFacto: 'Thực tế',
+  deJure: 'Chính thức',
 };
 
 const SANCTION_LABELS = {
@@ -58,7 +58,7 @@ export function DiplomacyPanel() {
         <CardContent className="flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="space-y-0.5">
             <div className="font-semibold">
-              Chiến lược <CodexText text="[[hedging|Đi dây cân bằng (Hedging)]]" />
+              Chiến lược <CodexText text="[[hedging|Ngoại giao Cân bằng]]" />
             </div>
             <div className="text-muted-foreground">
               {diplomacy.hedging
@@ -93,10 +93,10 @@ export function DiplomacyPanel() {
           <Button size="sm" variant={diplomacy.softPowerProgram === 'coolJapan' ? 'default' : 'outline'} onClick={() => { const res = setSoftPowerProgram(diplomacy.softPowerProgram === 'coolJapan' ? null : 'coolJapan'); if (!res.ok) toast.error(res.error); else toast.success('Đã cập nhật Quỹ Cool Japan.'); }}>
             Cool Japan (+4 vị thế; duy trì 0,4% thu ngân sách/quý)
           </Button>
-          <Button size="sm" variant={diplomacy.antiCoercionInstrument ? 'default' : 'outline'} onClick={() => { const res = toggleAntiCoercionInstrument(); if (!res.ok) toast.error(res.error); else toast.success(diplomacy.antiCoercionInstrument ? 'Đã tắt ACI.' : 'Đã kích hoạt ACI; giảm 30% thiệt hại cấm vận kinh tế, công nghệ và SWIFT.'); }}>
-            {diplomacy.antiCoercionInstrument ? 'Tắt ACI' : 'Kích hoạt ACI (-8 PC)'}
+          <Button size="sm" variant={diplomacy.antiCoercionInstrument ? 'default' : 'outline'} onClick={() => { const res = toggleAntiCoercionInstrument(); if (!res.ok) toast.error(res.error); else toast.success(diplomacy.antiCoercionInstrument ? 'Đã tắt Công cụ Chống Cưỡng ép.' : 'Đã kích hoạt Công cụ Chống Cưỡng ép; giảm 30% thiệt hại cấm vận kinh tế, công nghệ và SWIFT.'); }}>
+            {diplomacy.antiCoercionInstrument ? 'Tắt Công cụ Chống Cưỡng ép' : 'Kích hoạt Công cụ Chống Cưỡng ép (-8 PC)'}
           </Button>
-          <p className="w-full text-muted-foreground">Hallyu hiện {diplomacy.softPowerProgram === 'hallyu' ? 'đang hoạt động' : 'chưa hoạt động'}; ACI {diplomacy.antiCoercionInstrument ? 'đang có hiệu lực' : 'đang tắt'}.</p>
+          <p className="w-full text-muted-foreground">Hallyu hiện {diplomacy.softPowerProgram === 'hallyu' ? 'đang hoạt động' : 'chưa hoạt động'}; Công cụ Chống Cưỡng ép {diplomacy.antiCoercionInstrument ? 'đang có hiệu lực' : 'đang tắt'}.</p>
         </CardContent>
       </Card>
 

@@ -26,5 +26,9 @@ describe('generateMap', () => {
     expect(map.islands).toHaveLength(3);
     expect(map.eezPath).toContain('C');
     expect(map.regions.map((region) => region.svgPath).join(' ')).toContain(' Q ');
+    // Các vùng có bờ biển ngoài (như eastCoast) được chia nhiều đoạn Q để uốn cong mềm hơn
+    const eastCoast = map.regions.find((region) => region.id === 'eastCoast');
+    expect(eastCoast).toBeDefined();
+    expect(eastCoast!.svgPath.match(/ Q /g)!.length).toBeGreaterThan(5);
   });
 });

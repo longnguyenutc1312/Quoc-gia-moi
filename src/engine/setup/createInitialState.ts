@@ -260,6 +260,7 @@ export function createInitialState(setup: NationSetup): GameState {
       imfProgram: null,
       shadowEconomy: 18,
       globalMinTax: 'none',
+      digitalCurrency: 'none',
     },
     macroLevers: phase6.macroLevers,
     industrial: phase6.industrial,

@@ -14,6 +14,7 @@ import constitutionalCrisesRaw from './events/constitutionalCrises.json';
 import hybridGeopoliticsRaw from './events/hybridGeopolitics.json';
 import urbanHousingWelfareRaw from './events/urbanHousingWelfare.json';
 import shadowStateCaptureRaw from './events/shadowStateCapture.json';
+import aiDigitalEraRaw from './events/aiDigitalEra.json';
 import headlinesRaw from './headlines.json';
 import {
   CabinetEventListSchema,
@@ -29,6 +30,7 @@ import {
   HybridGeopoliticsEventListSchema,
   UrbanHousingWelfarePackSchema,
   ShadowStateCapturePackSchema,
+  AiDigitalEraPackSchema,
   MultipolarEventListSchema,
   NewbornEventListSchema,
   Phase6EventListSchema,
@@ -121,6 +123,10 @@ export const SHADOW_STATE_CAPTURE_EVENTS: EventCard[] = ShadowStateCapturePackSc
   shadowStateCaptureRaw,
 ) as EventCard[];
 
+export const AI_DIGITAL_ERA_EVENTS: EventCard[] = AiDigitalEraPackSchema.parse(
+  aiDigitalEraRaw,
+) as EventCard[];
+
 export const ALL_EVENTS: EventCard[] = [
   ...CONFLICT_MEMOS,
   ...DILEMMAS,
@@ -136,6 +142,7 @@ export const ALL_EVENTS: EventCard[] = [
   ...HYBRID_GEOPOLITICS_EVENTS,
   ...URBAN_HOUSING_WELFARE_EVENTS,
   ...SHADOW_STATE_CAPTURE_EVENTS,
+  ...AI_DIGITAL_ERA_EVENTS,
 ];
 
 export const EVENT_MAP: Record<string, EventCard> = Object.fromEntries(

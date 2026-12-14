@@ -74,7 +74,7 @@ export function VictoryScreen() {
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Button onClick={enableEndlessMode} className="gap-1.5">
               <InfinityIcon className="h-4 w-4" />
-              Tiếp tục cầm quyền (Endless Mode)
+              Tiếp tục cầm quyền
             </Button>
             <Button variant="outline" onClick={returnToTitle} className="gap-1.5">
               <RotateCcw className="h-4 w-4" />

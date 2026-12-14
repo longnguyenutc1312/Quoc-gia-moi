@@ -3,7 +3,7 @@ import { BALANCE } from '@/data/balance';
 import { ensureCabinetState } from '@/engine/cabinet/appoint';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
 
-export const CURRENT_SAVE_VERSION = 5;
+export const CURRENT_SAVE_VERSION = 6;
 
 export interface MigrationResult {
   ok: boolean;

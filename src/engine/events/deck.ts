@@ -1,6 +1,7 @@
 import type { EventCard, GameState, PendingEvent } from '@/types';
 import {
   ALL_EVENTS,
+  AI_DIGITAL_ERA_EVENTS,
   CONFLICT_MEMOS,
   CONSTITUTIONAL_CRISIS_EVENTS,
   DILEMMAS,
@@ -96,6 +97,7 @@ export function drawTurnEvents(
     ...CONSTITUTIONAL_CRISIS_EVENTS,
     ...HYBRID_GEOPOLITICS_EVENTS,
     ...SHADOW_STATE_CAPTURE_EVENTS,
+    ...AI_DIGITAL_ERA_EVENTS,
     ...DIPLOMACY_EVENTS,
     ...CONFLICT_MEMOS,
     ...NEWBORN_EVENTS,

@@ -44,7 +44,8 @@ export function tickSanctions(state: GameState): GameState {
   const shieldScale = next.industrial?.siliconShieldActive ? 0.4 : 1.0;
   const unicornResilience = Math.min(0.25, (next.industrial?.unicorns ?? 0) * 0.05);
   const aciScale = next.diplomacy.antiCoercionInstrument ? 0.7 : 1;
-  const dmgScale = Math.max(0.25, shieldScale * (1 - unicornResilience));
+  const currencyScale = next.economy.digitalCurrency === 'surveillanceCbdc' ? 0.75 : 1;
+  const dmgScale = Math.max(0.25, shieldScale * (1 - unicornResilience) * currencyScale);
 
   for (const s of next.diplomacy.sanctions) {
     switch (s.type) {

@@ -877,5 +877,61 @@
     "short": "Cá nhân thực sự kiểm soát hoặc hưởng lợi cuối cùng từ pháp nhân qua các lớp sở hữu, có thể bị che khuất bởi công ty vỏ bọc; minh bạch cần cân bằng với quyền riêng tư bằng cơ chế truy cập theo lợi ích hợp pháp.",
     "source": "Kinh Tế Ngầm, Tham Nhũng – mục 5.3",
     "category": "kinhTe"
+  },
+  {
+    "id": "junior_pipeline_freeze",
+    "term": "Bẫy Đóng băng Nhân sự Sơ cấp (Junior Pipeline Freeze)",
+    "short": "Doanh nghiệp không sa thải ồ ạt nhân sự hiện có mà ngừng tuyển sinh viên mới tốt nghiệp hoặc nhân viên cấp thấp vì AI đảm nhiệm tác vụ đầu vào; lâu dài làm đứt nguồn cung chuyên gia cấp cao.",
+    "source": "Tư liệu Quản trị Kỷ nguyên AI, mục 7.1",
+    "category": "kinhTe"
+  },
+  {
+    "id": "generative_solow_paradox",
+    "term": "Nghịch lý Solow Kỷ nguyên Tạo sinh",
+    "short": "Đầu tư hạ tầng AI tăng vọt nhưng năng suất tổng hợp quốc gia tăng chậm, hoặc chỉ phản ánh tăng cường vốn; lợi ích thực cần độ trễ và mức ứng dụng đủ lớn.",
+    "source": "Tư liệu Quản trị Kỷ nguyên AI, mục 7.2",
+    "category": "kinhTe"
+  },
+  {
+    "id": "ai_capex_import_leakage",
+    "term": "Rò rỉ Nhập khẩu Hạ tầng AI",
+    "short": "Phần vốn xây trung tâm dữ liệu chảy ra nước ngoài để mua GPU, chip nhớ và máy chủ; làm giảm hệ số nhân GDP nội địa, tăng nhập siêu công nghệ và lạm phát phần cứng.",
+    "source": "Tư liệu Quản trị Kỷ nguyên AI, mục 7.3",
+    "category": "kinhTe"
+  },
+  {
+    "id": "bank_disintermediation",
+    "term": "Phi trung gian hóa Ngân hàng",
+    "short": "Người dân chuyển tiền gửi từ ngân hàng thương mại sang ví CBDC an toàn của Ngân hàng Trung ương, làm thu hẹp nguồn vốn cho vay của hệ thống ngân hàng.",
+    "source": "Tư liệu Quản trị Kỷ nguyên AI, mục 7.4",
+    "category": "kinhTe"
+  },
+  {
+    "id": "quasi_robot_tax",
+    "term": "Thuế Gián tiếp Tự động hóa (Quasi-Robot Tax)",
+    "short": "Cắt giảm ưu đãi thuế đầu tư robot thay vì đánh thuế trực tiếp từng máy móc; có thể bảo vệ lao động trong giai đoạn chuyển tiếp nhưng làm chậm tích lũy công nghệ tại doanh nghiệp thiếu vốn.",
+    "source": "Tư liệu Quản trị Kỷ nguyên AI, mục 7.5",
+    "category": "kinhTe"
+  },
+  {
+    "id": "reskilling_lag",
+    "term": "Độ trễ Đào tạo lại",
+    "short": "Khoảng cách thời gian và tỷ lệ rơi rụng khi đào tạo lại lao động bị thay thế; khiến chính sách tái đào tạo không thể thay thế hoàn toàn lưới an sinh trong ngắn hạn.",
+    "source": "Tư liệu Quản trị Kỷ nguyên AI, mục 7.6",
+    "category": "kinhTe"
+  },
+  {
+    "id": "unicorn_flight",
+    "term": "Di cư Kỳ lân (Unicorn Flight)",
+    "short": "Startup tỷ USD chuyển trụ sở từ nơi quy định chặt và thị trường vốn phân mảnh sang trung tâm tài chính – công nghệ thông thoáng hơn, kéo theo thất thoát thuế, công nghệ và hệ sinh thái khởi nghiệp.",
+    "source": "Tư liệu Quản trị Kỷ nguyên AI, mục 7.7",
+    "category": "kinhTe"
+  },
+  {
+    "id": "data_sovereignty_gatekeeper_monopoly",
+    "term": "Chủ quyền Dữ liệu và Độc quyền Cổng gác",
+    "short": "Thế lưỡng nan giữa kiểm soát dữ liệu công dân với quyền lực chi phối thị trường của siêu tập đoàn công nghệ: siết quá mức có thể đẩy startup ra nước ngoài, còn thả lỏng trao quyền định hình dư luận cho doanh nghiệp tư nhân.",
+    "source": "Tư liệu Quản trị Kỷ nguyên AI, mục 7.8",
+    "category": "kinhTe"
   }
 ]

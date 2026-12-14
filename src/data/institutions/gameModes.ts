@@ -24,7 +24,7 @@ export const GAME_MODES: GameModeOption[] = [
   },
   {
     id: 'newborn',
-    name: 'Quốc gia Mới nổi (Newborn State)',
+    name: 'Quốc gia Mới nổi',
     tagline: 'Sinh tồn từ vùng ly khai non trẻ đến khi được công nhận chính thức',
     description:
       'Vừa tuyên bố độc lập, phải đáp ứng 4 tiêu chí [[montevideo_1933|Công ước Montevideo 1933]], xử lý [[ke_thua_quoc_gia|Kế thừa quốc gia]] và vượt qua [[hoc_thuyet_hallstein|Học thuyết Hallstein]] để gia nhập Liên Hợp Quốc.',
@@ -47,7 +47,7 @@ export const VICTORY_GOALS: VictoryGoalOption[] = [
   },
   {
     id: 'survival',
-    name: 'Sinh tồn & Công nhận (Newborn)',
+    name: 'Sinh tồn & Công nhận',
     tagline: 'Đưa quốc gia non trẻ bước vào hàng ngũ cộng đồng quốc tế',
     requirementText: 'Đạt mức công nhận De jure và gia nhập thành công Liên Hợp Quốc.',
   },

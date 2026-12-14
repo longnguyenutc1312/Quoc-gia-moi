@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   AlertTriangle,
-  Cpu,
   Factory,
   Flame,
   Leaf,
@@ -49,26 +48,82 @@ import { Slider } from '@/components/ui/slider';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 
-function KpiCard({ label, value, status, variant, threshold, explanation, codexId }: {
-  label: string; value: string; status: string; variant: 'success' | 'warning' | 'destructive' | 'secondary';
-  threshold: string; explanation: string; codexId: string;
+function MacroKpiCard({
+  label,
+  value,
+  status,
+  variant,
+  threshold,
+  explanation,
+  codexId,
+}: {
+  label: string;
+  value: string;
+  status: string;
+  variant: 'success' | 'warning' | 'destructive' | 'secondary';
+  threshold: string;
+  explanation: string;
+  codexId: string;
 }) {
   const codexLink = '[' + '[' + codexId + '|' + label + ']' + ']';
-  return <Card><CardContent className="p-3 space-y-1.5">
-    <div className="flex items-center justify-between gap-1 text-[11px] text-muted-foreground">
-      <span>{label}</span>
-      <HoverCard openDelay={150}><HoverCardTrigger asChild><button type="button" aria-label={`Giải thích ${label}`} className="rounded-full border px-1 text-[9px] font-bold text-primary hover:bg-primary/10">?</button></HoverCardTrigger>
-        <HoverCardContent className="space-y-1.5 text-xs"><div className="font-semibold text-foreground">{label}</div><p>{explanation}</p><p><strong>Ngưỡng:</strong> {threshold}</p><p><strong>Công cụ:</strong> Điều chỉnh chính sách tại các thanh trượt liên quan.</p><CodexText text={'Tra cứu: ' + codexLink} /></HoverCardContent>
-      </HoverCard>
-    </div>
-    <div className="text-sm font-bold">{value}</div>
-    <div className="flex flex-wrap items-center gap-1"><Badge variant={variant} className="text-[9px]">{status}</Badge><span className="text-[9px] text-muted-foreground">{threshold}</span></div>
-  </CardContent></Card>;
+  return (
+    <Card className="h-full">
+      <CardContent className="flex h-full flex-col p-3">
+        <div className="min-h-[2.25rem] flex items-start justify-between gap-1 text-[11px] leading-tight text-muted-foreground">
+          <span>{label}</span>
+          <HoverCard openDelay={150}>
+            <HoverCardTrigger asChild>
+              <button
+                type="button"
+                aria-label={`Giải thích ${label}`}
+                className="shrink-0 rounded-full border border-border/80 px-1.5 text-[9px] font-bold text-muted-foreground transition-colors hover:text-foreground hover:border-foreground/40"
+              >
+                ?
+              </button>
+            </HoverCardTrigger>
+            <HoverCardContent className="space-y-1.5 text-xs">
+              <div className="font-semibold text-foreground">{label}</div>
+              <p>{explanation}</p>
+              <p><strong>Ngưỡng:</strong> {threshold}</p>
+              <p><strong>Công cụ:</strong> Điều chỉnh chính sách tại các thanh trượt liên quan.</p>
+              <CodexText text={'Tra cứu: ' + codexLink} />
+            </HoverCardContent>
+          </HoverCard>
+        </div>
+        <div className="text-lg font-bold tabular-nums leading-tight">{value}</div>
+        <div className="mt-1.5">
+          <Badge variant={variant} className="whitespace-nowrap text-[10px]">
+            {status}
+          </Badge>
+        </div>
+        <div className="mt-auto pt-1.5 text-[11px] leading-snug text-muted-foreground">
+          {threshold}
+        </div>
+      </CardContent>
+    </Card>
+  );
 }
 
 function KpiInfo({ label, text, codexId }: { label: string; text: string; codexId: string }) {
   const codexLink = '[' + '[' + codexId + '|' + label + ']' + ']';
-  return <HoverCard openDelay={150}><HoverCardTrigger asChild><button type="button" aria-label={`Giải thích ${label}`} className="rounded-full border px-1 text-[9px] font-bold text-primary hover:bg-primary/10">?</button></HoverCardTrigger><HoverCardContent className="space-y-1.5 text-xs"><p>{text}</p><p><strong>Công cụ:</strong> điều chỉnh ngân sách, đào tạo và chính sách liên quan.</p><CodexText text={'Tra cứu: ' + codexLink} /></HoverCardContent></HoverCard>;
+  return (
+    <HoverCard openDelay={150}>
+      <HoverCardTrigger asChild>
+        <button
+          type="button"
+          aria-label={`Giải thích ${label}`}
+          className="shrink-0 rounded-full border border-border/80 px-1.5 text-[9px] font-bold text-muted-foreground transition-colors hover:text-foreground hover:border-foreground/40"
+        >
+          ?
+        </button>
+      </HoverCardTrigger>
+      <HoverCardContent className="space-y-1.5 text-xs">
+        <p>{text}</p>
+        <p><strong>Công cụ:</strong> điều chỉnh ngân sách, đào tạo và chính sách liên quan.</p>
+        <CodexText text={'Tra cứu: ' + codexLink} />
+      </HoverCardContent>
+    </HoverCard>
+  );
 }
 
 function Tradeoff({ up, down, warning }: { up: string; down: string; warning?: string }) {
@@ -104,6 +159,9 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
   const setProgramSpending = useGameStore((s) => s.setProgramSpending);
   const setTechTransfer = useGameStore((s) => s.setTechTransfer);
   const setAntitrust = useGameStore((s) => s.setAntitrust);
+  const setAiRegulation = useGameStore((s) => s.setAiRegulation);
+  const setAiLaborPolicy = useGameStore((s) => s.setAiLaborPolicy);
+  const setDigitalCurrency = useGameStore((s) => s.setDigitalCurrency);
   const interactUnicorn = useGameStore((s) => s.interactUnicorn);
   const setRetireAge = useGameStore((s) => s.setRetireAge);
   const setImmigrationPolicy = useGameStore((s) => s.setImmigrationPolicy);
@@ -142,9 +200,9 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
   const cbamWarning = rc.greenRatio < 30 && hasFta;
   const gdpGap = ((gdpPpp - game.macro.gdp) / Math.max(1, game.macro.gdp)) * 100;
   const inflationStatus = game.macro.inflation < 5 ? ['Ổn định', 'success'] : game.macro.inflation < 10 ? ['Cảnh báo', 'warning'] : ['Nguy hiểm', 'destructive'];
-  const unemploymentStatus = unemployment < 0.06 ? ['Khỏe mạnh', 'success'] : unemployment < 0.1 ? ['Cảnh báo', 'warning'] : ['Nguy hiểm', 'destructive'];
-  const giniStatus = gini < 35 ? ['Công bằng', 'success'] : gini <= 50 ? ['Cảnh báo', 'warning'] : ['Nguy hiểm', 'destructive'];
-  const dependencyStatus = depRatio < 0.6 ? ['Dân số vàng', 'success'] : depRatio < 0.8 ? ['Cần theo dõi', 'warning'] : ['Gánh nặng cao', 'destructive'];
+  const unemploymentStatus = unemployment < 0.06 ? ['Ổn định', 'success'] : unemployment < 0.1 ? ['Cảnh báo', 'warning'] : ['Nguy hiểm', 'destructive'];
+  const giniStatus = gini < 35 ? ['Công bằng', 'success'] : gini <= 45 ? ['Trung bình', 'secondary'] : gini <= 50 ? ['Cảnh báo', 'warning'] : ['Nguy hiểm', 'destructive'];
+  const dependencyStatus = depRatio < 0.6 ? ['Dân số vàng', 'success'] : depRatio < 0.8 ? ['Theo dõi', 'warning'] : ['Gánh nặng cao', 'destructive'];
   const sliderWarningClass = 'text-amber-700 dark:text-amber-400 font-semibold';
 
   const chartData = game.history.slice(-16).map((h) => ({
@@ -214,21 +272,21 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
       </div>
 
       <Tabs value={subTab} onValueChange={(v) => setSubTab(v as typeof subTab)}>
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto">
-          <TabsTrigger value="macro" className="gap-1.5 py-1.5 text-xs">
-            <TrendingUp className="h-3.5 w-3.5" />
-            <span>Vĩ mô & Tiền tệ</span>
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-1 h-auto p-1">
+          <TabsTrigger value="macro" className="gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
+            <TrendingUp className="h-3.5 w-3.5 shrink-0" />
+            <span>Vĩ mô &amp; Tiền tệ</span>
           </TabsTrigger>
-          <TabsTrigger value="industrial" className="gap-1.5 py-1.5 text-xs">
-            <Factory className="h-3.5 w-3.5" />
+          <TabsTrigger value="industrial" className="gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
+            <Factory className="h-3.5 w-3.5 shrink-0" />
             <span>Công nghiệp &amp; Công nghệ</span>
           </TabsTrigger>
-          <TabsTrigger value="demographics" className="gap-1.5 py-1.5 text-xs">
-            <Users className="h-3.5 w-3.5" />
+          <TabsTrigger value="demographics" className="gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
+            <Users className="h-3.5 w-3.5 shrink-0" />
             <span>Tháp Dân số</span>
           </TabsTrigger>
-          <TabsTrigger value="resources" className="gap-1.5 py-1.5 text-xs">
-            <Leaf className="h-3.5 w-3.5" />
+          <TabsTrigger value="resources" className="gap-1.5 px-2.5 py-1.5 text-xs whitespace-nowrap">
+            <Leaf className="h-3.5 w-3.5 shrink-0" />
             <span>Tài nguyên &amp; Khí hậu</span>
           </TabsTrigger>
         </TabsList>
@@ -236,11 +294,11 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
         {/* SUB-TAB 1: VĨ MÔ & TIỀN TỆ */}
         <TabsContent value="macro" className="space-y-4 mt-3">
           <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2">
-            <KpiCard label="GDP Danh nghĩa" value={formatBillion(game.macro.gdp)} status="Quy mô nền kinh tế" variant="secondary" threshold="Đọc cùng GDP PPP" explanation="Tổng giá trị hàng hóa và dịch vụ theo giá thị trường hiện hành." codexId="gdp_ppp" />
-            <KpiCard label="GDP PPP" value={formatBillion(gdpPpp)} status={gdpGap > 25 ? 'Sức mua cao' : 'Gần GDP danh nghĩa'} variant={gdpGap > 25 ? 'success' : 'secondary'} threshold={`Chênh lệch ${gdpGap.toFixed(0)}%`} explanation="GDP theo sức mua tương đương, giúp so sánh lượng hàng hóa người dân mua được." codexId="gdp_ppp" />
-            <KpiCard label="Lạm phát (CPI)" value={`${game.macro.inflation.toFixed(1)}%`} status={inflationStatus[0]} variant={inflationStatus[1] as any} threshold="Mục tiêu <5%; >10% nguy hiểm" explanation="Mức tăng mặt bằng giá. Lãi suất cao hơn giúp hạ giá nhưng làm tín dụng và đầu tư chậm lại." codexId="sieu_lam_phat" />
-            <KpiCard label="Thất nghiệp" value={`${(unemployment * 100).toFixed(1)}%`} status={unemploymentStatus[0]} variant={unemploymentStatus[1] as any} threshold="Khỏe mạnh <6%; >10% nguy hiểm" explanation="Tỷ lệ người muốn làm việc nhưng chưa có việc. Đầu tư và đào tạo có thể cải thiện, song cần ngân sách." codexId="okun_law" />
-            <KpiCard label="Hệ số Gini" value={`${gini.toFixed(1)}/100`} status={giniStatus[0]} variant={giniStatus[1] as any} threshold=">50 có nguy cơ đình công" explanation="Đo bất bình đẳng thu nhập; càng cao thì phân phối thu nhập càng lệch." codexId="gini_coefficient" />
+            <MacroKpiCard label="GDP Danh nghĩa" value={formatBillion(game.macro.gdp)} status="Quy mô" variant="secondary" threshold="Đọc cùng GDP PPP" explanation="Tổng giá trị hàng hóa và dịch vụ theo giá thị trường hiện hành." codexId="gdp_ppp" />
+            <MacroKpiCard label="GDP PPP" value={formatBillion(gdpPpp)} status={`Sức mua ${gdpGap >= 0 ? '+' : ''}${gdpGap.toFixed(0)}%`} variant={gdpGap > 25 ? 'success' : 'secondary'} threshold="So với GDP danh nghĩa" explanation="GDP theo sức mua tương đương, giúp so sánh lượng hàng hóa người dân mua được." codexId="gdp_ppp" />
+            <MacroKpiCard label="Lạm phát" value={`${game.macro.inflation.toFixed(1)}%`} status={inflationStatus[0]} variant={inflationStatus[1] as any} threshold="Mục tiêu <5%; >10% nguy hiểm" explanation="Mức tăng mặt bằng giá. Lãi suất cao hơn giúp hạ giá nhưng làm tín dụng và đầu tư chậm lại." codexId="sieu_lam_phat" />
+            <MacroKpiCard label="Thất nghiệp" value={`${(unemployment * 100).toFixed(1)}%`} status={unemploymentStatus[0]} variant={unemploymentStatus[1] as any} threshold="Tốt <6%; >10% nguy hiểm" explanation="Tỷ lệ người muốn làm việc nhưng chưa có việc. Đầu tư và đào tạo có thể cải thiện, song cần ngân sách." codexId="okun_law" />
+            <MacroKpiCard label="Bất bình đẳng (Gini)" value={`${gini.toFixed(1)}/100`} status={giniStatus[0]} variant={giniStatus[1] as any} threshold=">50 có nguy cơ đình công" explanation="Đo bất bình đẳng thu nhập; càng cao thì phân phối thu nhập càng lệch." codexId="gini_coefficient" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
@@ -394,32 +452,59 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
               </div>
             </CardContent>
           </Card>
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-xs font-semibold">Tiền tệ số &amp; hạ tầng thanh toán</CardTitle>
+              <p className="text-[11px] leading-snug text-muted-foreground">Lựa chọn chế độ ảnh hưởng đến chủ quyền tiền tệ, tính bao trùm và quyền riêng tư. CBDC có thể tăng hiệu quả thanh toán và khả năng thực thi chính sách, nhưng đặt ra rủi ro giám sát, an ninh mạng và rút tiền hàng loạt; môi trường thân thiện tiền mã hóa hỗ trợ đổi mới nhưng làm tăng yêu cầu quản lý biến động, gian lận và rửa tiền.</p>
+            </CardHeader>
+            <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {[
+                { id: 'none', label: 'Không triển khai tiền tệ số', desc: 'Giữ hạ tầng hiện hữu, tránh chi phí chuyển đổi và rủi ro hệ thống mới; đổi lại thanh toán có thể kém hiệu quả, khó mở rộng tiếp cận và ít công cụ tiền tệ số.' },
+                { id: 'cappedCbdc', label: 'Tiền kỹ thuật số Quốc gia (giới hạn)', desc: 'Tiền kỹ thuật số do ngân hàng trung ương phát hành, có giới hạn số dư hoặc giao dịch. Cân bằng khả năng thanh toán nhanh với hạn chế rút tiền khỏi ngân hàng; cần thiết kế bảo mật, khả năng hoạt động ngoại tuyến và cơ chế giám sát độc lập.' },
+                { id: 'surveillanceCbdc', label: 'Tiền kỹ thuật số Quốc gia (giám sát)', desc: 'Cho phép theo dõi và kiểm soát giao dịch sâu hơn, tăng năng lực chống gian lận và thực thi lệnh; đánh đổi bằng nguy cơ xâm phạm riêng tư, tập trung quyền lực và suy giảm niềm tin nếu thiếu bảo đảm pháp lý.' },
+                { id: 'cryptoFriendly', label: 'Thân thiện tiền mã hóa', desc: 'Khuyến khích đổi mới tài sản số và dịch vụ thanh toán tư nhân, có thể thu hút vốn và công nghệ; đồng thời làm tăng biến động, rủi ro bảo vệ người tiêu dùng, thất thu thuế và khó khăn chống rửa tiền.' },
+              ].map((option) => <button key={option.id} type="button" aria-pressed={(game.economy.digitalCurrency ?? 'none') === option.id} onClick={() => setDigitalCurrency(option.id as 'none' | 'cappedCbdc' | 'surveillanceCbdc' | 'cryptoFriendly')} className={`rounded border p-2 text-left transition ${(game.economy.digitalCurrency ?? 'none') === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}><div className="text-[11px] font-semibold">{option.label}</div><p className="mt-1 text-[10px] leading-snug text-muted-foreground">{option.desc}</p></button>)}
+            </CardContent>
+          </Card>
         </TabsContent>
 
         {/* SUB-TAB 2: CÔNG NGHIỆP & CÔNG NGHỆ */}
         <TabsContent value="industrial" className="space-y-4 mt-3">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <KpiCard label="FDI tích lũy" value={formatBillion(ind.fdiStock)} status={ind.fdiStock > 100 ? 'Dòng vốn tốt' : 'Cần thu hút thêm'} variant={ind.fdiStock > 100 ? 'success' : 'warning'} threshold="Ổn định thể chế giúp hút vốn" explanation="Vốn đầu tư trực tiếp nước ngoài tạo việc làm và năng lực sản xuất, nhưng dễ biến động nếu môi trường kinh doanh thiếu ổn định." codexId="von_fdi" />
-            <Card>
-              <CardContent className="p-3">
-                <div className="text-[11px] text-muted-foreground">Công ty Kỳ lân</div>
-                <div className="text-sm font-bold">{ind.unicorns} Kỳ lân</div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-3 space-y-1.5">
-                <div className="flex items-center justify-between gap-1 text-[11px] text-muted-foreground">
-                  <span>Công nghệ lõi (Core Tech)</span>
-                  <KpiInfo label="Công nghệ lõi" text="Năng lực tự thiết kế, chế tạo và duy trì công nghệ chiến lược. Ngưỡng 75 mở Lá chắn Silicon; R&D và đào tạo giúp cải thiện." codexId="core_tech" />
-                </div>
-                <div className="text-sm font-bold flex items-center gap-1.5">
-                  <Cpu className="h-3.5 w-3.5 text-primary" />
-                  {ind.coreTech.toFixed(1)} / 100
-                </div>
-                <div className="flex flex-wrap items-center gap-1"><Badge variant={ind.coreTech >= 75 ? 'success' : ind.coreTech >= 50 ? 'warning' : 'secondary'} className="text-[9px]">{ind.coreTech >= 75 ? 'Lá chắn Silicon' : ind.coreTech >= 50 ? 'Đang tiến bộ' : 'Phụ thuộc công nghệ'}</Badge><span className="text-[9px] text-muted-foreground">≥ 75 mở Lá chắn Silicon</span></div>
-              </CardContent>
-            </Card>
+            <MacroKpiCard label="FDI tích lũy" value={formatBillion(ind.fdiStock)} status={ind.fdiStock > 100 ? 'Dòng vốn tốt' : 'Cần thu hút'} variant={ind.fdiStock > 100 ? 'success' : 'warning'} threshold="Ổn định thể chế giúp hút vốn" explanation="Vốn đầu tư trực tiếp nước ngoài tạo việc làm và năng lực sản xuất, nhưng dễ biến động nếu môi trường kinh doanh thiếu ổn định." codexId="von_fdi" />
+            <MacroKpiCard label="Công ty Kỳ lân" value={`${ind.unicorns} Kỳ lân`} status={ind.unicorns > 0 ? 'Đang tăng trưởng' : 'Chưa có'} variant={ind.unicorns > 0 ? 'success' : 'secondary'} threshold="R&D cao giúp ươm mầm" explanation="Doanh nghiệp công nghệ định giá từ 1 tỷ USD trở lên, đóng góp thuế, GDP và Công nghệ lõi." codexId="cong_ty_ky_lan" />
+            <MacroKpiCard label="Công nghệ lõi" value={`${ind.coreTech.toFixed(1)} / 100`} status={ind.coreTech >= 75 ? 'Lá chắn Silicon' : ind.coreTech >= 50 ? 'Đang tiến bộ' : 'Phụ thuộc'} variant={ind.coreTech >= 75 ? 'success' : ind.coreTech >= 50 ? 'warning' : 'secondary'} threshold="≥ 75 mở Lá chắn Silicon" explanation="Năng lực tự thiết kế, chế tạo và duy trì công nghệ chiến lược. Ngưỡng 75 mở Lá chắn Silicon; R&D và đào tạo giúp cải thiện." codexId="core_tech" />
           </div>
+
+          <Card>
+            <CardHeader className="pb-2">
+              <CardTitle className="text-xs font-semibold">Quản trị trí tuệ nhân tạo &amp; chuyển dịch việc làm</CardTitle>
+              <p className="text-[11px] leading-snug text-muted-foreground">Chọn mức bảo vệ quyền, an toàn và năng lực thích ứng. Quy định chặt có thể tăng niềm tin và giảm rủi ro lạm dụng, nhưng làm tăng chi phí tuân thủ, giảm tốc độ thử nghiệm; chính sách lao động hỗ trợ người bị thay thế nhưng cần ngân sách và thời gian.</p>
+            </CardHeader>
+            <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <div className="text-xs font-semibold">Khung quản lý AI</div>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {[
+                    { id: 'laissezFaire', label: 'Laissez-faire', desc: 'Ưu tiên tự do đổi mới và chi phí tuân thủ thấp; đổi lại rủi ro về thiên lệch, quyền riêng tư và trách nhiệm giải trình cao hơn.' },
+                    { id: 'balanced', label: 'Cân bằng', desc: 'Đặt nghĩa vụ tương xứng với rủi ro, giữ không gian thử nghiệm; cần năng lực giám sát và thực thi ổn định.' },
+                    { id: 'strictEu', label: 'Nghiêm ngặt kiểu EU', desc: 'Kiểm soát chặt hệ thống rủi ro cao, tăng minh bạch và bảo vệ quyền; đổi lại chi phí tuân thủ lớn, có thể làm chậm triển khai và gây bất lợi cho doanh nghiệp nhỏ.' },
+                  ].map((option) => <button key={option.id} type="button" aria-pressed={(ind.aiRegulation ?? 'balanced') === option.id} onClick={() => setAiRegulation(option.id as 'laissezFaire' | 'balanced' | 'strictEu')} className={`rounded border p-2 text-left transition ${(ind.aiRegulation ?? 'balanced') === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}><div className="text-[11px] font-semibold">{option.label}</div><p className="mt-1 text-[10px] leading-snug text-muted-foreground">{option.desc}</p></button>)}
+                </div>
+              </div>
+              <div className="space-y-1.5">
+                <div className="text-xs font-semibold">Chính sách chuyển dịch lao động</div>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {[
+                    { id: 'none', label: 'Không hỗ trợ riêng', desc: 'Không phát sinh chương trình mới; ngân sách được dành cho ưu tiên khác, nhưng người lao động bị tự động hóa thay thế dễ chịu tổn thất kéo dài.' },
+                    { id: 'reskilling', label: 'Đào tạo lại', desc: 'Đầu tư kỹ năng giúp người lao động dịch chuyển sang việc làm mới; hiệu quả đến chậm và phụ thuộc chất lượng đào tạo, nhu cầu tuyển dụng.' },
+                    { id: 'robotTax', label: 'Thuế robot', desc: 'Thu một phần lợi ích tự động hóa để tài trợ chuyển đổi; có thể làm chậm đầu tư năng suất và khó xác định chính xác cơ sở chịu thuế.' },
+                    { id: 'ubi', label: 'Thu nhập cơ bản phổ quát', desc: 'Tạo sàn thu nhập và khả năng chống chịu rộng; chi phí ngân sách thường xuyên lớn, cần nguồn thu bền vững và thiết kế phù hợp với trợ cấp hiện hữu.' },
+                  ].map((option) => <button key={option.id} type="button" aria-pressed={(ind.aiLaborPolicy ?? 'none') === option.id} onClick={() => setAiLaborPolicy(option.id as 'none' | 'reskilling' | 'robotTax' | 'ubi')} className={`rounded border p-2 text-left transition ${(ind.aiLaborPolicy ?? 'none') === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}><div className="text-[11px] font-semibold">{option.label}</div><p className="mt-1 text-[10px] leading-snug text-muted-foreground">{option.desc}</p></button>)}
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
           <Card>
             <CardHeader className="pb-2">
@@ -641,41 +726,15 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
         {/* SUB-TAB 3: THÁP DÂN SỐ */}
         <TabsContent value="demographics" className="space-y-4 mt-3">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <Card>
-              <CardContent className="p-3">
-                <div className="text-[11px] text-muted-foreground">Giai đoạn Dân số</div>
-                <div className="mt-1">
-                  <Badge variant={stageMeta.variant}>{stageMeta.label}</Badge>
-                </div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-3">
-                <div className="flex justify-between gap-1 text-[11px] text-muted-foreground"><span>Tổng dân & TFR</span><KpiInfo label="TFR" text="Tổng suất sinh: số con trung bình một phụ nữ sinh trong đời. Mức khoảng 2,1 duy trì quy mô thế hệ; trợ cấp khuyến sinh và dịch vụ chăm sóc trẻ có thể hỗ trợ." codexId="di_san_the_he" /></div>
-                <div className="text-sm font-bold">
-                  {popTotal.toFixed(1)}tr · {demo.tfr.toFixed(2)} con
-                </div>
-                <Badge variant={demo.tfr >= 2.1 ? 'success' : demo.tfr >= 1.5 ? 'warning' : 'destructive'} className="mt-1 text-[9px]">{demo.tfr >= 2.1 ? 'Thay thế thế hệ' : demo.tfr >= 1.5 ? 'Sinh suất thấp' : 'Sinh suất rất thấp'}</Badge>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-3">
-                <div className="flex justify-between gap-1 text-[11px] text-muted-foreground"><span>Tỷ lệ phụ thuộc</span><KpiInfo label="Tỷ lệ phụ thuộc" text="Tỷ lệ trẻ em và người cao tuổi so với dân số trong độ tuổi lao động. Tỷ lệ cao gây áp lực lên ngân sách, hưu trí và y tế." codexId="demographic_dividend" /></div>
-                <div className="text-sm font-bold">{depRatio.toFixed(2)}</div>
-                <Badge variant={dependencyStatus[1] as any} className="mt-1 text-[9px]">{dependencyStatus[0]}</Badge>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardContent className="p-3">
-                <div className="text-[11px] text-muted-foreground">Chất lượng nhân lực</div>
-                <div className="text-sm font-bold">{demo.eduQuality.toFixed(0)}/100</div>
-              </CardContent>
-            </Card>
+            <MacroKpiCard label="Giai đoạn Dân số" value={`${Math.round((demo.working / popTotal) * 100)}% lao động`} status={stageMeta.label} variant={stageMeta.variant} threshold="Phụ thuộc cơ cấu tuổi" explanation="Phân loại giai đoạn chuyển dịch nhân khẩu học dựa trên tỷ lệ lao động và người cao tuổi." codexId="demographic_dividend" />
+            <MacroKpiCard label="Tổng dân & TFR" value={`${popTotal.toFixed(1)}tr · ${demo.tfr.toFixed(2)}`} status={demo.tfr >= 2.1 ? 'Thay thế' : demo.tfr >= 1.5 ? 'Sinh thấp' : 'Rất thấp'} variant={demo.tfr >= 2.1 ? 'success' : demo.tfr >= 1.5 ? 'warning' : 'destructive'} threshold="Mức thay thế ≥ 2,1 con" explanation="Tổng suất sinh: số con trung bình một phụ nữ sinh trong đời. Mức khoảng 2,1 duy trì quy mô thế hệ; trợ cấp khuyến sinh và dịch vụ chăm sóc trẻ có thể hỗ trợ." codexId="di_san_the_he" />
+            <MacroKpiCard label="Tỷ lệ phụ thuộc" value={depRatio.toFixed(2)} status={dependencyStatus[0]} variant={dependencyStatus[1] as any} threshold="Tốt < 0,60; cao ≥ 0,80" explanation="Tỷ lệ trẻ em và người cao tuổi so với dân số trong độ tuổi lao động. Tỷ lệ cao gây áp lực lên ngân sách, hưu trí và y tế." codexId="demographic_dividend" />
+            <MacroKpiCard label="Chất lượng nhân lực" value={`${demo.eduQuality.toFixed(0)}/100`} status={demo.eduQuality >= 70 ? 'Cao' : demo.eduQuality >= 45 ? 'Trung bình' : 'Thấp'} variant={demo.eduQuality >= 70 ? 'success' : demo.eduQuality >= 45 ? 'warning' : 'destructive'} threshold="Tăng qua ngân sách Giáo dục" explanation="Trình độ học vấn và kỹ năng của lực lượng lao động, tác động trực tiếp đến năng suất và Công nghệ lõi." codexId="core_tech" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             <Card>
-              <CardHeader className="pb-2"><div className="flex items-center justify-between gap-2"><CardTitle className="text-xs font-semibold">Khả năng chi trả nhà ở · Median Multiple</CardTitle><KpiInfo label="Median Multiple" text="Tỷ số giá nhà trung vị trên thu nhập hộ gia đình hằng năm trung vị. Theo Demographia, ≤3,0 được xem là dễ chi trả; 3,1–4,0 tương đối đắt; 4,1–5,0 nghiêm trọng; 5,1–8,9 nặng; ≥9,0 cực kỳ không thể chi trả." codexId="housing_affordability" /></div></CardHeader>
+              <CardHeader className="pb-2"><div className="flex items-center justify-between gap-2"><CardTitle className="text-xs font-semibold">Chỉ số Giá nhà / Thu nhập</CardTitle><KpiInfo label="Chỉ số Giá nhà / Thu nhập" text="Tỷ số giá nhà trung vị trên thu nhập hộ gia đình hằng năm trung vị. Theo chuẩn quốc tế, ≤3,0 được xem là dễ chi trả; 3,1–4,0 tương đối đắt; 4,1–5,0 nghiêm trọng; 5,1–8,9 nặng; ≥9,0 cực kỳ không thể chi trả." codexId="housing_affordability" /></div></CardHeader>
               <CardContent className="space-y-2">
                 <div className="flex items-baseline gap-2"><span className="text-2xl font-bold">{medianMultiple.toFixed(1)}×</span><Badge variant={medianMultiple <= 3 ? 'success' : medianMultiple <= 4 ? 'warning' : 'destructive'}>{medianMultiple <= 3 ? 'Dễ chi trả' : medianMultiple <= 4 ? 'Tương đối đắt' : medianMultiple <= 5 ? 'Nghiêm trọng' : medianMultiple < 9 ? 'Nặng' : 'Cực kỳ không thể chi trả'}</Badge></div>
                 <p className="text-[10px] leading-snug text-muted-foreground">Chuẩn Demographia: giá nhà trung vị ÷ thu nhập hộ gia đình trung vị năm. Chỉ số càng cao, gánh nặng mua nhà càng lớn.</p>
@@ -685,9 +744,9 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
               </CardContent>
             </Card>
             <Card>
-              <CardHeader className="pb-2"><CardTitle className="text-xs font-semibold">Mô hình An sinh & Cân đối PAYG</CardTitle></CardHeader>
+              <CardHeader className="pb-2"><CardTitle className="text-xs font-semibold">Mô hình An sinh &amp; Quỹ Hưu trí Hiện hành</CardTitle></CardHeader>
               <CardContent className="space-y-2">
-                <div className={`rounded border p-2 ${paygBalance >= 0 ? 'border-emerald-600/30 bg-emerald-600/10 text-emerald-700 dark:text-emerald-400' : 'border-rose-600/30 bg-rose-600/10 text-rose-700 dark:text-rose-400'}`}><div className="text-[10px] font-medium">Cán cân quỹ PAYG / quý</div><div className="text-lg font-bold">{paygBalance >= 0 ? '+' : ''}{formatBillion(paygBalance)}</div><div className="text-[10px]">{paygBalance >= 0 ? 'Thặng dư: nguồn đóng góp hiện vượt chi trả' : 'Thâm hụt: cần điều chỉnh đóng góp, quyền lợi hoặc ngân sách'}</div></div>
+                <div className={`rounded border p-2 ${paygBalance >= 0 ? 'border-emerald-600/30 bg-emerald-600/10 text-emerald-700 dark:text-emerald-400' : 'border-rose-600/30 bg-rose-600/10 text-rose-700 dark:text-rose-400'}`}><div className="text-[10px] font-medium">Cán cân Quỹ Hưu trí Hiện hành / quý</div><div className="text-lg font-bold">{paygBalance >= 0 ? '+' : ''}{formatBillion(paygBalance)}</div><div className="text-[10px]">{paygBalance >= 0 ? 'Thặng dư: nguồn đóng góp hiện vượt chi trả' : 'Thâm hụt: cần điều chỉnh đóng góp, quyền lợi hoặc ngân sách'}</div></div>
                 <div className="grid grid-cols-2 gap-1.5">
                   {welfareModels.map((option) => <button key={option.id} type="button" aria-pressed={(demo.welfareModel ?? 'continental') === option.id} onClick={() => setWelfareModel(option.id)} className={`rounded border p-2 text-left transition ${(demo.welfareModel ?? 'continental') === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}><div className="text-[11px] font-semibold">{option.label}</div><p className="mt-1 text-[10px] leading-snug text-muted-foreground">{option.desc}</p></button>)}
                 </div>
@@ -776,7 +835,7 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
             )}
             {cbamWarning && (
               <Badge variant="warning" className="gap-1">
-                Chịu thuế Carbon CBAM (Xanh &lt; 30% & có FTA)
+                Chịu Thuế các-bon biên giới (Xanh &lt; 30% &amp; có FTA)
               </Badge>
             )}
             {rc.energySupply < rc.energyDemand && (
@@ -788,9 +847,9 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <KpiCard label="Trữ lượng tài nguyên" value={`${rc.resStock.toFixed(1)} / 100`} status={rc.resStock > 60 ? 'Dồi dào' : rc.resStock > 25 ? 'Đang suy giảm' : 'Khan hiếm'} variant={rc.resStock > 60 ? 'success' : rc.resStock > 25 ? 'warning' : 'destructive'} threshold="Khai thác >70% làm cạn nhanh" explanation="Nguồn tài nguyên hữu hạn tạo thu xuất khẩu nhưng khai thác quá mạnh làm giảm dự trữ và có thể gây Bệnh Hà Lan." codexId="loi_nguyen_tai_nguyen" />
-            <KpiCard label="Năng lượng xanh" value={`${rc.greenRatio.toFixed(1)}%`} status={rc.greenRatio >= 30 ? 'Đạt ngưỡng CBAM' : 'Có nguy cơ CBAM'} variant={rc.greenRatio >= 30 ? 'success' : 'warning'} threshold="Cần ≥30% né CBAM" explanation="Tỷ lệ năng lượng sạch trong cơ cấu cung ứng. Tăng tỷ lệ giúp giảm phát thải và nguy cơ thuế carbon." codexId="cbam" />
-            <KpiCard label="Rủi ro khí hậu" value={`${rc.climateRisk.toFixed(1)} / 100`} status={rc.climateRisk < 25 ? 'An toàn' : rc.climateRisk < 50 ? 'Cảnh báo' : 'Nguy hiểm'} variant={rc.climateRisk < 25 ? 'success' : rc.climateRisk < 50 ? 'warning' : 'destructive'} threshold=">50 cần thích ứng khẩn cấp" explanation="Mức độ dễ tổn thương của nền kinh tế trước thiên tai và biến đổi khí hậu." codexId="cbam" />
+            <MacroKpiCard label="Trữ lượng tài nguyên" value={`${rc.resStock.toFixed(1)} / 100`} status={rc.resStock > 60 ? 'Dồi dào' : rc.resStock > 25 ? 'Suy giảm' : 'Khan hiếm'} variant={rc.resStock > 60 ? 'success' : rc.resStock > 25 ? 'warning' : 'destructive'} threshold="Khai thác >70% làm cạn nhanh" explanation="Nguồn tài nguyên hữu hạn tạo thu xuất khẩu nhưng khai thác quá mạnh làm giảm dự trữ và có thể gây Bệnh Hà Lan." codexId="loi_nguyen_tai_nguyen" />
+            <MacroKpiCard label="Năng lượng xanh" value={`${rc.greenRatio.toFixed(1)}%`} status={rc.greenRatio >= 30 ? 'Đạt chuẩn Xanh' : 'Nguy cơ thuế các-bon'} variant={rc.greenRatio >= 30 ? 'success' : 'warning'} threshold="Cần ≥30% né thuế các-bon" explanation="Tỷ lệ năng lượng sạch trong cơ cấu cung ứng. Tăng tỷ lệ giúp giảm phát thải và nguy cơ thuế các-bon biên giới." codexId="cbam" />
+            <MacroKpiCard label="Rủi ro khí hậu" value={`${rc.climateRisk.toFixed(1)} / 100`} status={rc.climateRisk < 25 ? 'An toàn' : rc.climateRisk < 50 ? 'Cảnh báo' : 'Nguy hiểm'} variant={rc.climateRisk < 25 ? 'success' : rc.climateRisk < 50 ? 'warning' : 'destructive'} threshold=">50 cần thích ứng khẩn cấp" explanation="Mức độ dễ tổn thương của nền kinh tế trước thiên tai và biến đổi khí hậu." codexId="cbam" />
           </div>
 
           <Card className="border-emerald-600/30 bg-emerald-600/5">

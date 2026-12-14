@@ -92,4 +92,28 @@ describe('economy/resourcesClimate — Bệnh Hà Lan, Năng lượng, CBAM & Th
     expect(migrated.state?.resourcesClimate?.swfBalance).toBe(0);
     expect(migrated.state?.events.scheduledEvents).toEqual([]);
   });
+
+  it('tăng cầu điện khi quy mô tính toán AI cao nhưng không áp dụng cho công nghệ thấp', () => {
+    const base = createInitialState(setup);
+    base.industrial!.coreTech = 70;
+    const compute = tickResourcesClimate(base);
+    const baseline = createInitialState(setup);
+    baseline.industrial!.coreTech = 20;
+    const ordinary = tickResourcesClimate(baseline);
+    expect(compute.state.resourcesClimate!.energyDemand).toBeGreaterThan(ordinary.state.resourcesClimate!.energyDemand);
+  });
+
+  it('tiền mã hóa làm tăng lạm phát biến động khi nợ công vượt 80% GDP', async () => {
+    const { computeNextInflation } = await import('@/engine/economy/inflation');
+    const stable = createInitialState(setup);
+    stable.macro.publicDebt = stable.macro.gdp * 0.9;
+    const crypto = structuredClone(stable);
+    crypto.economy.digitalCurrency = 'cryptoFriendly';
+    expect(computeNextInflation(crypto).inflation).toBeGreaterThan(computeNextInflation(stable).inflation);
+    crypto.macro.publicDebt = crypto.macro.gdp * 0.5;
+    const lowerDebt = computeNextInflation(crypto).inflation;
+    const stableLowerDebt = structuredClone(crypto);
+    stableLowerDebt.economy.digitalCurrency = 'none';
+    expect(lowerDebt).toBe(computeNextInflation(stableLowerDebt).inflation);
+  });
 });

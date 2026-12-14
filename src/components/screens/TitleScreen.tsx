@@ -187,7 +187,7 @@ export function TitleScreen() {
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-dossier-border/60">
               <div className="flex items-center gap-1 text-xs text-muted-foreground font-serif">
-                <span className="font-semibold text-foreground">Phiên bản v2.1</span>
+                <span className="font-semibold text-foreground">Phiên bản v3.0</span>
                 &bull;
                 <span>{legacyUnlocked}/14 Danh hiệu</span>
                 &bull;

@@ -87,4 +87,31 @@ describe('economy/industrial — FDI, Kỳ lân, Công nghệ lõi & Lá chắn 
     expect(impact.diplomacyDelta).toBeGreaterThan(0);
     expect(impact.brainDrainMult).toBeLessThan(1);
   });
+
+  it('chính sách AI tác động lên năng suất, lao động và FDI; Solow chỉ mở sau Core Tech 60 và đủ độ trễ', () => {
+    const laissez = createInitialState(setup);
+    laissez.industrial!.aiRegulation = 'laissezFaire';
+    laissez.industrial!.aiLaborPolicy = 'none';
+    laissez.industrial!.coreTech = 65;
+    laissez.macro.unemployment = 0.16;
+    laissez.calendar.turn = 16;
+    const laissezTick = tickIndustrial(laissez);
+
+    const strict = createInitialState(setup);
+    strict.industrial!.aiRegulation = 'strictEu';
+    strict.industrial!.aiLaborPolicy = 'reskilling';
+    strict.industrial!.coreTech = 65;
+    strict.macro.unemployment = 0.16;
+    strict.calendar.turn = 16;
+    const strictTick = tickIndustrial(strict);
+    expect(laissezTick.fdiAttract).toBeGreaterThan(strictTick.fdiAttract);
+    expect(laissezTick.state.macro.unemployment).toBeGreaterThan(strictTick.state.macro.unemployment!);
+    expect(laissezTick.state.bureaucracy.efficiency).toBeGreaterThan(laissez.bureaucracy.efficiency);
+
+    const early = createInitialState(setup);
+    early.industrial!.coreTech = 65;
+    early.calendar.turn = 2;
+    const earlyTick = tickIndustrial(early);
+    expect(earlyTick.state.bureaucracy.efficiency).toBe(early.bureaucracy.efficiency);
+  });
 });

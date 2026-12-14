@@ -107,7 +107,7 @@ export interface EventOption {
 
 export interface EventCard {
   id: string;
-  deck: 'conflictMemo' | 'dilemma' | 'crisis' | 'diplomacy' | 'newborn' | 'exile' | 'multipolar' | 'constitutional';
+  deck: 'conflictMemo' | 'dilemma' | 'crisis' | 'diplomacy' | 'newborn' | 'exile' | 'multipolar' | 'constitutional' | 'aiDigitalEra';
   title: string;
   dossierPrefix: string;
   body: string;

@@ -21,4 +21,14 @@ describe('sanctions engine', () => {
     expect(relief.ok).toBe(true);
     expect(relief.state.diplomacy.sanctions.length).toBe(0);
   });
+
+  it('CBDC giám sát giảm 25% tác động tài chính của cấm vận SWIFT', () => {
+    const standard = imposeSanction(createInitialState({ ...NATION_PRESETS[0].setup, seed: 56 }), 'valeria', 'swiftCutoff', 3);
+    const protectedState = structuredClone(standard);
+    protectedState.economy.digitalCurrency = 'surveillanceCbdc';
+    const baselineGrowth = standard.macro.gdpGrowth;
+    const standardTick = tickSanctions(standard);
+    const protectedTick = tickSanctions(protectedState);
+    expect(baselineGrowth - protectedTick.macro.gdpGrowth).toBeCloseTo((baselineGrowth - standardTick.macro.gdpGrowth) * 0.75, 0);
+  });
 });

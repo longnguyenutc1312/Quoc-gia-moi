@@ -53,6 +53,8 @@ describe('render màn hình khởi tạo quốc gia trên server', () => {
     const html = renderToStaticMarkup(<TitleScreen />);
     expect(html).toContain('QUỐC GIA MỚI');
     expect(html).toContain('Kiến tạo Quốc gia mới');
+    expect(html).toContain('Phiên bản v3.0');
+    expect(html).toContain('mục Codex');
   });
 
   it('render đầu mối MacroHub, TopBar và ngoại giao: giữ thuật ngữ chuẩn, không có lặp nhãn takeaways', async () => {

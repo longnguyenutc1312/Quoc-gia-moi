@@ -72,8 +72,9 @@ export function NationMap() {
               </pattern>
             </defs>
             <rect width="370" height="255" fill="url(#map-grid)" />
-            {/* Vùng biển & EEZ */}
+            {/* Vùng biển & EEZ (nằm dưới lớp đất liền để bờ biển che phủ gọn mép EEZ) */}
             <path
+              data-layer="eez"
               d={map.eezPath || EEZ_SVG_PATH}
               fill="url(#sea-gradient)"
               stroke="#0284c7"
@@ -81,14 +82,6 @@ export function NationMap() {
               strokeDasharray="5 4"
             />
             {map.islands.map((path, i) => <path key={`island-${i}`} d={path} fill="#94a3b8" stroke="#64748b" strokeWidth=".8" />)}
-            <text
-              x="306"
-              y="148"
-              textAnchor="middle"
-              className="fill-sky-700 dark:fill-sky-300 text-[9px] font-semibold"
-            >
-              EEZ ({game.territory.waters}%)
-            </text>
 
             {/* 6 vùng lãnh thổ (vẽ vùng đang chọn sau cùng để viền nổi bật không bị che) */}
             {[...map.regions]
@@ -112,7 +105,9 @@ export function NationMap() {
                     onMouseLeave={() => setHoveredId(null)}
                     onClick={() => setSelectedRegionId(def.id)}
                   >
+                    <path d={def.svgPath} fill="hsl(var(--card))" />
                     <path
+                      data-region-id={def.id}
                       d={def.svgPath}
                       fill={fill}
                       fillOpacity={isSelected ? 0.85 : 0.56}
@@ -132,13 +127,41 @@ export function NationMap() {
             </g>
             {/* Nhãn luôn nằm trên cùng để đường viền vùng không che chữ */}
             <g className="pointer-events-none">
+              <text
+                x="332"
+                y="144"
+                textAnchor="middle"
+                fill="#e0f2fe"
+                stroke="rgba(15, 23, 42, 0.88)"
+                strokeWidth={2.4}
+                strokeLinejoin="round"
+                paintOrder="stroke"
+                className="text-[9px] font-semibold"
+              >
+                EEZ ({game.territory.waters}%)
+              </text>
               {map.regions.map((def) => {
                 const lines = getRegionLabelLines(def.name);
                 const icon = def.id === 'capitalRegion' ? '★' : def.id === 'northMountain' || def.id === 'westHighland' ? '▲' : def.id === 'eastCoast' ? '⚓' : def.id === 'goldValley' ? '◆' : '●';
-                return <text key={`label-${def.id}`} x={def.labelPos[0]} y={def.labelPos[1]} textAnchor="middle" dominantBaseline="central" stroke="#f8fafc" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" className="fill-slate-950 dark:fill-white text-[8px] font-bold">
-                  <tspan x={def.labelPos[0]} dy={lines.length === 1 ? '0' : '-0.35em'}>{icon} {lines[0]}</tspan>
-                  {lines[1] && <tspan x={def.labelPos[0]} dy="1.05em">{lines[1]}</tspan>}
-                </text>;
+                return (
+                  <text
+                    key={`label-${def.id}`}
+                    data-region-label={def.id}
+                    x={def.labelPos[0]}
+                    y={def.labelPos[1]}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fill="#ffffff"
+                    stroke="rgba(15, 23, 42, 0.92)"
+                    strokeWidth={2.8}
+                    strokeLinejoin="round"
+                    paintOrder="stroke"
+                    className="text-[8px] font-bold"
+                  >
+                    <tspan x={def.labelPos[0]} dy={lines.length === 1 ? '0' : '-0.35em'}>{icon} {lines[0]}</tspan>
+                    {lines[1] && <tspan x={def.labelPos[0]} dy="1.05em">{lines[1]}</tspan>}
+                  </text>
+                );
               })}
             </g>
           </svg>

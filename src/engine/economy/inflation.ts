@@ -17,6 +17,10 @@ export function computeNextInflation(state: GameState): {
   const phillipsPush = (0.05 - u) * 15;
   const interestRate = state.macroLevers?.interestRate ?? 0.05;
   const interestCool = (interestRate - 0.05) * 28;
+  const cryptoExposure = state.economy.digitalCurrency === 'cryptoFriendly' ? 1 : 0;
+  const debtRatio = state.macro.publicDebt / Math.max(1, state.macro.gdp);
+  // Crypto-heavy systems transmit asset volatility to prices when public debt is high.
+  const cryptoVolatilityPush = cryptoExposure && debtRatio > 0.8 ? 0.8 + (debtRatio - 0.8) * 2 : 0;
   // Ngân hàng trung ương độc lập kéo lạm phát về neo nhanh hơn
   const revertSpeed = state.economy.centralBankIndependent ? 0.35 : 0.15;
   const next =
@@ -25,7 +29,8 @@ export function computeNextInflation(state: GameState): {
     overheat +
     vatPush +
     phillipsPush -
-    interestCool;
+    interestCool +
+    cryptoVolatilityPush;
 
   const inflation = round2(clamp(next, -2, 150));
   const highInflationStreak =

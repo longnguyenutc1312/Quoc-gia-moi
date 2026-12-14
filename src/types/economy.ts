@@ -47,6 +47,9 @@ export type UnicornSector =
   | 'cleanEnergy';
 
 export type UnicornTier = 'startup' | 'unicorn' | 'decacorn';
+export type AiRegulation = 'laissezFaire' | 'balanced' | 'strictEu';
+export type AiLaborPolicy = 'none' | 'reskilling' | 'robotTax' | 'ubi';
+export type DigitalCurrency = 'none' | 'cappedCbdc' | 'surveillanceCbdc' | 'cryptoFriendly';
 
 export interface UnicornCompany {
   id: string;
@@ -67,6 +70,8 @@ export interface IndustrialState {
   siliconShieldActive: boolean;
   techTransfer: 0 | 1; // ép FDI chuyển giao công nghệ
   antitrust: number; // 0–1 siết chống độc quyền
+  aiRegulation?: AiRegulation;
+  aiLaborPolicy?: AiLaborPolicy;
 }
 
 export type DemographicStage =
@@ -127,6 +132,7 @@ export interface Economy {
   shadowEconomy?: number;
   /** OECD-style corporate minimum: no global floor, 15%, or 18%. */
   globalMinTax?: 'none' | 'qdmttOnly' | 'qdmttSbsQti';
+  digitalCurrency?: DigitalCurrency;
 }
 
 export interface EnactedPolicy {

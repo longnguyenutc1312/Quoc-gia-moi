@@ -35,9 +35,14 @@ describe('v2.8 desk panels server rendering', () => {
     const html = renderToStaticMarkup(<TaxPanel />);
 
     expect(html).toContain('Kinh tế ngầm');
+    expect(html).toContain('Cao — Đang xói mòn thu thuế');
     expect(html).toContain('Cảnh báo kinh tế ngầm cao');
-    expect(html).toContain('Không áp dụng');
-    expect(html).toContain('QDMTT 15% + SbS/QTI/QRTC');
+    expect(html).not.toContain('Điều chỉnh tỷ trọng kinh tế ngầm');
+    expect(html).toContain('Chưa áp dụng');
+    expect(html).toContain('Thu tối thiểu nội địa (15%)');
+    expect(html).toContain('Thu 15% + Ưu đãi R&amp;D thực chất');
+    expect(html).not.toContain('SbS/QTI/QRTC');
+    expect(html).toContain('text-emerald-600 dark:text-emerald-400');
   });
 
   it('CabinetPanel renders state capture gauge and governance controls', async () => {
@@ -47,9 +52,12 @@ describe('v2.8 desk panels server rendering', () => {
     const { CabinetPanel } = await import('./CabinetPanel');
     const html = renderToStaticMarkup(<CabinetPanel />);
 
-    expect(html).toContain('Mức độ chiếm đoạt nhà nước');
+    expect(html).toContain('Mức độ Thâu tóm Nhà nước');
+    expect(html).toContain('An toàn');
+    expect(html).not.toContain('role="slider"');
+    expect(html).not.toContain('Điều chỉnh mức độ chiếm đoạt nhà nước');
     expect(html).toContain('Mô hình chống tham nhũng');
-    expect(html).toContain('Ủy ban độc lập');
+    expect(html).toContain('Cơ quan Chống tham nhũng Độc lập');
     expect(html).toContain('Lương công chức cạnh tranh');
   });
 });

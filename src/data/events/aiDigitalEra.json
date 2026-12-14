@@ -1,0 +1,104 @@
+[
+  {
+    "id": "ai_junior_pipeline_freeze",
+    "deck": "aiDigitalEra",
+    "title": "Tác nhân Tự chủ và Cầu thang Nghề nghiệp Đứt gãy",
+    "dossierPrefix": "AI-LĐ",
+    "body": "AuraCore Labs, kỳ lân mô hình AI nền tảng định giá 5 tỷ USD, ra mắt tác nhân có thể lập trình và xử lý hồ sơ liên tục. Doanh nghiệp tài chính đóng băng tuyển dụng sơ cấp; sinh viên mới tốt nghiệp biểu tình trước nguy cơ [[junior_pipeline_freeze|Bẫy Đóng băng Nhân sự Sơ cấp]].",
+    "conditions": [{ "kind": "minYear", "value": 1 }],
+    "weight": 9,
+    "cooldown": 10,
+    "once": true,
+    "systemNotes": [{ "when": [{ "kind": "minYear", "value": 1 }], "text": "Phơi nhiễm nhiệm vụ không đồng nghĩa mất việc ngay; nguy cơ trước mắt là tuyển dụng đầu vào co lại. [[junior_pipeline_freeze|Bẫy Đóng băng Nhân sự Sơ cấp]] cần được xử lý bằng học việc và đào tạo." }],
+    "options": [
+      { "id": "ai_junior_apprenticeships", "label": "Buộc doanh nghiệp đồng tài trợ học việc", "tag": "lawful", "description": "Lập quỹ học việc và đào tạo kỹ năng dữ liệu; giảm áp lực thất nghiệp trẻ nhưng làm tăng chi phí của AuraCore.", "effects": [{ "kind": "stat", "path": "macro.unemployment", "delta": -1.5 }, { "kind": "stat", "path": "macro.gini", "delta": -1 }, { "kind": "stat", "path": "industrial.unicorns", "delta": -1 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 1 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_junior_token_levy", "label": "Đánh thuế chuyển tiếp lên token tự động hóa", "tag": "pragmatic", "description": "Thuế gián tiếp kiểu [[quasi_robot_tax|Thuế Gián tiếp Tự động hóa]] có thời hạn để trợ giúp lao động bị gạt khỏi lộ trình nghề nghiệp; nguy cơ vốn và R&D chuyển ra nước ngoài.", "effects": [{ "kind": "stat", "path": "macro.gini", "delta": -2 }, { "kind": "stat", "path": "industrial.coreTech", "delta": -2 }, { "kind": "stat", "path": "industrial.unicorns", "delta": -3 }, { "kind": "gdpGrowth", "delta": -0.4 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_junior_laissez_faire", "label": "Tự do đổi mới và giảm rào cản khởi nghiệp", "tag": "concession", "description": "Cho phép triển khai nhanh và hỗ trợ sinh viên tự lập nghiệp; tăng năng suất tiềm năng nhưng thất nghiệp trẻ và bất bình đẳng tăng.", "effects": [{ "kind": "gdpGrowth", "delta": 1.2 }, { "kind": "stat", "path": "industrial.coreTech", "delta": 3 }, { "kind": "stat", "path": "industrial.unicorns", "delta": 3 }, { "kind": "stat", "path": "macro.unemployment", "delta": 3 }, { "kind": "stat", "path": "macro.gini", "delta": 3 }], "stamp": "ĐÃ PHÊ DUYỆT" }
+    ]
+  },
+  {
+    "id": "ai_data_center_power",
+    "deck": "aiDigitalEra",
+    "title": "Cơn khát Điện của Siêu Cụm Dữ liệu",
+    "dossierPrefix": "AI-HT",
+    "body": "HyperGrid Cloud, siêu kỳ lân hạ tầng định giá 12 tỷ USD, đề xuất cụm trung tâm dữ liệu quy mô lớn. Khoảng một nửa GPU và máy chủ phải nhập khẩu, trong khi nhu cầu điện có thể đẩy giá sinh hoạt tăng. Đây là nghịch lý giữa đầu tư và năng suất: [[generative_solow_paradox|Nghịch lý Solow Kỷ nguyên Tạo sinh]] đi cùng [[ai_capex_import_leakage|Rò rỉ Nhập khẩu Hạ tầng AI]].",
+    "conditions": [{ "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 20 }],
+    "weight": 8,
+    "cooldown": 12,
+    "once": true,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 20 }], "text": "Capex tạo nhu cầu đầu vào trước khi năng suất lan tỏa; tỷ lệ nhập khẩu thiết bị và độ trễ ứng dụng quyết định hệ số nhân trong nước. [[ai_capex_import_leakage|Rò rỉ Nhập khẩu Hạ tầng AI]]" }],
+    "options": [
+      { "id": "ai_power_fast_build", "label": "Ưu tiên cấp phép và trợ giá lưới điện", "tag": "hardline", "description": "Đẩy nhanh đất, điện và đấu nối cho HyperGrid; tăng năng lực tính toán nhưng gây áp lực giá và bỏ qua chuẩn môi trường.", "effects": [{ "kind": "stat", "path": "industrial.coreTech", "delta": 3 }, { "kind": "stat", "path": "industrial.unicorns", "delta": 2 }, { "kind": "gdpGrowth", "delta": 0.8 }, { "kind": "stat", "path": "macro.inflation", "delta": 0.8 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -1 }], "stamp": "KHẨN" },
+      { "id": "ai_power_green_quota", "label": "Đặt điều kiện điện sạch trước khi đấu nối", "tag": "lawful", "description": "Yêu cầu nguồn điện tái tạo bổ sung và rà soát tác động; hạn chế lạm phát năng lượng nhưng có thể khiến dự án chuyển đi.", "effects": [{ "kind": "stat", "path": "macro.inflation", "delta": -0.3 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 1 }, { "kind": "stat", "path": "industrial.coreTech", "delta": -2 }, { "kind": "stat", "path": "industrial.unicorns", "delta": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_power_mixed_bonds", "label": "Đồng tài trợ trái phiếu hạ tầng hỗn hợp", "tag": "pragmatic", "description": "Nâng cấp lưới điện công-tư, đổi lấy năng lực tính toán cho nghiên cứu công và doanh nghiệp nhỏ; hiệu quả năng suất cần thời gian.", "effects": [{ "kind": "debt", "pctGdp": 1.5 }, { "kind": "stat", "path": "industrial.coreTech", "delta": 2 }, { "kind": "stat", "path": "industrial.unicorns", "delta": 1 }, { "kind": "stat", "path": "macro.inflation", "delta": 0.3 }], "stamp": "ĐÃ PHÊ DUYỆT" }
+    ]
+  },
+  {
+    "id": "ai_cbdc_payments",
+    "deck": "aiDigitalEra",
+    "title": "Siêu Ứng dụng Thanh toán và Tiền gửi Số",
+    "dossierPrefix": "AI-TT",
+    "body": "PaySphere, kỳ lân ví điện tử đang chiếm phần lớn thị trường bán lẻ, đối mặt với CBDC do Ngân hàng Trung ương phát hành. Ví CBDC không giới hạn số dư có thể gây [[bank_disintermediation|Phi trung gian hóa Ngân hàng]], nhưng phụ thuộc thanh toán vào nền tảng riêng cũng tạo rủi ro chủ quyền.",
+    "conditions": [{ "kind": "minYear", "value": 2 }],
+    "weight": 8,
+    "cooldown": 12,
+    "once": true,
+    "systemNotes": [{ "when": [{ "kind": "minYear", "value": 2 }], "text": "Thiết kế CBDC cần cân bằng khả năng truy vết, quyền riêng tư và nguồn vốn cho vay ngân hàng. Trần nắm giữ hoặc tiền gửi số có lãi là các cách giảm [[bank_disintermediation|Phi trung gian hóa Ngân hàng]]." }],
+    "options": [
+      { "id": "ai_cbdc_integrate", "label": "Tích hợp tiền gửi số có lãi, buộc kết nối dữ liệu", "tag": "hardline", "description": "Biến CBDC thành tiền gửi số có bảo hiểm và yêu cầu PaySphere kết nối; kiểm soát thanh toán tốt hơn nhưng lo ngại giám sát tăng.", "effects": [{ "kind": "stat", "path": "macro.inflation", "delta": -2 }, { "kind": "stat", "path": "industrial.unicorns", "delta": -2 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_cbdc_cap_privacy", "label": "Đặt trần số dư và cho phép thanh toán ngoại tuyến", "tag": "lawful", "description": "Bảo vệ thanh khoản ngân hàng, giới hạn thu thập dữ liệu giao dịch nhỏ và duy trì cạnh tranh dịch vụ tư nhân.", "effects": [{ "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }, { "kind": "stat", "path": "industrial.unicorns", "delta": 1 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_cbdc_stablecoin", "label": "Đình chỉ CBDC bán lẻ, cấp phép stablecoin tư nhân", "tag": "concession", "description": "Để PaySphere phát hành stablecoin bảo chứng đầy đủ; giữ sức hút đổi mới nhưng chính sách tiền tệ dễ chịu rủi ro thanh khoản.", "effects": [{ "kind": "stat", "path": "industrial.unicorns", "delta": 3 }, { "kind": "stat", "path": "industrial.coreTech", "delta": 1 }, { "kind": "stat", "path": "macro.inflation", "delta": 2 }], "stamp": "ĐÃ PHÊ DUYỆT" }
+    ]
+  },
+  {
+    "id": "ai_unicorn_relocation",
+    "deck": "aiDigitalEra",
+    "title": "Tối hậu thư Di cư Trụ sở của Kỳ lân Công nghệ Sâu",
+    "dossierPrefix": "AI-VỐN",
+    "body": "QuantumLeap, kỳ lân công nghệ sinh học và AI, cảnh báo chuyển trụ sở nếu không tiếp cận được vốn Series D và dữ liệu huấn luyện. Chính phủ phải cân nhắc [[unicorn_flight|Di cư Kỳ lân]] với bảo vệ dữ liệu và pháp quyền.",
+    "conditions": [{ "kind": "stat", "path": "industrial.unicorns", "op": ">=", "value": 1 }],
+    "weight": 8,
+    "cooldown": 14,
+    "once": true,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "industrial.unicorns", "op": ">=", "value": 1 }], "text": "Mở vốn dài hạn và dữ liệu ẩn danh có thể giữ doanh nghiệp, song nhượng bộ thiếu giới hạn gây tổn hại quyền riêng tư. [[unicorn_flight|Di cư Kỳ lân]]" }],
+    "options": [
+      { "id": "ai_unicorn_omnibus", "label": "Nới điều kiện dữ liệu, mở quỹ hưu trí đầu tư mạo hiểm", "tag": "pragmatic", "description": "Cho phép dùng dữ liệu ẩn danh có kiểm soát và mở thêm nguồn vốn; giữ đà tăng trưởng nhưng làm dấy lên lo ngại quyền riêng tư.", "effects": [{ "kind": "stat", "path": "industrial.unicorns", "delta": 3 }, { "kind": "stat", "path": "industrial.coreTech", "delta": 2 }, { "kind": "gdpGrowth", "delta": 0.6 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_unicorn_public_fund", "label": "Giữ chuẩn dữ liệu, lập quỹ công đối ứng vốn", "tag": "lawful", "description": "Duy trì chuẩn quyền riêng tư và dùng quỹ công để đối ứng đầu tư; phối hợp [[reskilling_lag|Độ trễ Đào tạo lại]] với hỗ trợ chuyển nghề, nhưng tốn ngân sách và không thể thay thế an sinh ngắn hạn.", "effects": [{ "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }, { "kind": "debt", "pctGdp": 0.8 }, { "kind": "stat", "path": "industrial.unicorns", "delta": -1 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_unicorn_strict_privacy", "label": "Bảo lưu nghiêm ngặt chuẩn dữ liệu", "tag": "hardline", "description": "Không hạ chuẩn bảo vệ dữ liệu; củng cố pháp quyền nhưng QuantumLeap có thể rời đi, kéo theo nhân tài và nguồn thu tương lai.", "effects": [{ "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }, { "kind": "stat", "path": "industrial.unicorns", "delta": -3 }, { "kind": "stat", "path": "industrial.coreTech", "delta": -2 }], "stamp": "PHỦ QUYẾT" }
+    ]
+  },
+  {
+    "id": "ai_cross_border_payments",
+    "deck": "aiDigitalEra",
+    "title": "Liên minh Thanh toán Xuyên biên giới",
+    "dossierPrefix": "AI-TC",
+    "body": "CrossBorderX xin kết nối mạng lưới thanh toán đa CBDC để doanh nghiệp xuất khẩu giao dịch trực tiếp bằng bản tệ thay vì qua ngân hàng đại lý. Kết nối có thể tăng tự chủ thanh toán nhưng đối tác lớn cảnh báo rủi ro né cấm vận.",
+    "conditions": [{ "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 15 }],
+    "weight": 7,
+    "cooldown": 14,
+    "once": true,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 15 }], "text": "Phân định hàng hóa thiết yếu phi trừng phạt, lưu vết giao dịch và nghĩa vụ AML/CFT trước khi cấp phép hạ tầng xuyên biên giới." }],
+    "options": [
+      { "id": "ai_cross_border_full", "label": "Phê duyệt kết nối đa CBDC toàn phần", "tag": "hardline", "description": "Hỗ trợ CrossBorderX trở thành nút thanh toán khu vực; tăng năng lực công nghệ nhưng chấp nhận nguy cơ trả đũa.", "effects": [{ "kind": "stat", "path": "industrial.coreTech", "delta": 2 }, { "kind": "gdpGrowth", "delta": 0.2 }, { "kind": "stat", "path": "core.diplomacy", "delta": -3 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_cross_border_limited", "label": "Cho phép kết nối song phương có kiểm soát", "tag": "lawful", "description": "Giới hạn thanh toán ở hàng hóa thiết yếu phi trừng phạt với kiểm toán minh bạch; cân bằng lợi ích và rủi ro đối ngoại.", "effects": [{ "kind": "gdpGrowth", "delta": 0.4 }, { "kind": "stat", "path": "industrial.unicorns", "delta": 1 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 1 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_cross_border_swift", "label": "Từ chối kết nối, tuân thủ chuẩn ngân hàng đại lý", "tag": "concession", "description": "Giữ quan hệ thương mại hiện hữu nhưng làm giảm sức cạnh tranh của CrossBorderX và bộc lộ phụ thuộc vào mạng lưới thanh toán tập trung.", "effects": [{ "kind": "stat", "path": "core.diplomacy", "delta": 2 }, { "kind": "stat", "path": "industrial.unicorns", "delta": -2 }, { "kind": "stat", "path": "industrial.coreTech", "delta": -1 }], "stamp": "ĐÃ PHÊ DUYỆT" }
+    ]
+  },
+  {
+    "id": "ai_socialnexus_data_market",
+    "deck": "aiDigitalEra",
+    "title": "Thị trường Xám Dữ liệu và Án phạt Cổng gác",
+    "dossierPrefix": "AI-DL",
+    "body": "SocialNexus, siêu kỳ lân mạng xã hội và tìm kiếm chi phối luồng thông tin, bị cáo buộc thu thập dữ liệu trái phép, bóp nghẹt đối thủ và bán huy hiệu xác minh gây hiểu lầm. Vụ việc phơi bày thế lưỡng nan [[data_sovereignty_gatekeeper_monopoly|Chủ quyền Dữ liệu và Độc quyền Cổng gác]].",
+    "conditions": [{ "kind": "stat", "path": "industrial.unicorns", "op": ">=", "value": 1 }],
+    "weight": 8,
+    "cooldown": 14,
+    "once": true,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "industrial.unicorns", "op": ">=", "value": 1 }], "text": "Thực thi cần chứng cứ, quy trình khiếu nại và quyền tiếp cận dữ liệu tương xứng; lựa chọn tùy tiện có thể tạo tiền lệ xấu. [[data_sovereignty_gatekeeper_monopoly|Chủ quyền Dữ liệu và Độc quyền Cổng gác]]" }],
+    "options": [
+      { "id": "ai_socialnexus_fine", "label": "Phạt theo doanh thu và buộc chia sẻ dữ liệu xếp hạng", "tag": "lawful", "description": "Thực thi luật cạnh tranh, bảo vệ startup nhỏ và minh bạch thuật toán; nguy cơ căng thẳng thương mại tăng.", "effects": [{ "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }, { "kind": "stat", "path": "macro.gini", "delta": -1 }, { "kind": "stat", "path": "industrial.unicorns", "delta": -1 }, { "kind": "stat", "path": "core.diplomacy", "delta": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_socialnexus_settlement", "label": "Đổi giảm án phạt lấy đầu tư R&D và kiểm toán", "tag": "pragmatic", "description": "Hủy phần lớn tiền phạt để đổi lấy đầu tư nghiên cứu trong nước và kiểm toán nội dung bầu cử; dễ bị xem là thỏa hiệp với độc quyền.", "effects": [{ "kind": "stat", "path": "industrial.unicorns", "delta": 2 }, { "kind": "gdpGrowth", "delta": 0.3 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ai_socialnexus_public_platform", "label": "Đầu tư nền tảng công cộng mã nguồn mở", "tag": "concession", "description": "Dùng ngân sách phát triển lựa chọn công cộng cạnh tranh với SocialNexus; giảm quyền lực độc quyền, hiệu quả tùy mức người dùng tham gia.", "effects": [{ "kind": "debt", "pctGdp": 0.5 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 1 }, { "kind": "stat", "path": "industrial.coreTech", "delta": 1 }, { "kind": "stat", "path": "industrial.unicorns", "delta": -1 }], "stamp": "ĐÃ PHÊ DUYỆT" }
+    ]
+  }
+]

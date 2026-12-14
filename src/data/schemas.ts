@@ -232,7 +232,7 @@ export const EventOptionSchema = z.object({
 
 export const EventCardSchema = z.object({
   id: z.string().min(1),
-  deck: z.enum(['conflictMemo', 'dilemma', 'crisis', 'diplomacy', 'newborn', 'exile', 'multipolar', 'constitutional']),
+  deck: z.enum(['conflictMemo', 'dilemma', 'crisis', 'diplomacy', 'newborn', 'exile', 'multipolar', 'constitutional', 'aiDigitalEra']),
   title: z.string().min(1),
   dossierPrefix: z.string().min(1),
   body: z.string().min(1),
@@ -265,6 +265,7 @@ export const EconomicMiraclesTrapsEventListSchema = z.array(EventCardSchema).len
 export const ConstitutionalCrisisPackSchema = z.array(EventCardSchema).length(8);
 export const UrbanHousingWelfarePackSchema = z.array(EventCardSchema).length(8);
 export const ShadowStateCapturePackSchema = z.array(EventCardSchema).length(6);
+export const AiDigitalEraPackSchema = z.array(EventCardSchema).length(6);
 
 export const HeadlineTemplateSchema = z.object({
   id: z.string().min(1),

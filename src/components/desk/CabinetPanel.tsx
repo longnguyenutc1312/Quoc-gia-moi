@@ -16,6 +16,7 @@ import { IDEOLOGY_LABELS, MINISTRY_MAP } from '@/data';
 import { ensureCabinetState, getAvailableCandidates } from '@/engine/cabinet/appoint';
 import { computeMinisterEfficiency } from '@/engine/cabinet/efficiency';
 import { useGameStore } from '@/store/useGameStore';
+import { CodexText } from '@/components/codex/CodexText';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -27,7 +28,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Progress } from '@/components/ui/progress';
-import { Slider } from '@/components/ui/slider';
 import {
   Tooltip,
   TooltipContent,
@@ -64,7 +64,6 @@ export function CabinetPanel() {
   const game = useGameStore((s) => s.game);
   const appointCabinetMinister = useGameStore((s) => s.appointCabinetMinister);
   const dismissCabinetMinister = useGameStore((s) => s.dismissCabinetMinister);
-  const setStateCapture = useGameStore((s) => s.setStateCapture);
   const setAntiCorruptionModel = useGameStore((s) => s.setAntiCorruptionModel);
   const toggleCompetitiveCivilPay = useGameStore((s) => s.toggleCompetitiveCivilPay);
   const [selectedMinistry, setSelectedMinistry] = useState<MinistryId | null>(null);
@@ -110,11 +109,29 @@ export function CabinetPanel() {
   const modalCurrent = selectedMinistry ? cabinet.ministers[selectedMinistry] : null;
   const hasScandal = game.hidden.scandalHeat > 0;
   const stateCapture = Math.max(0, Math.min(100, game.bureaucracy.stateCapture ?? 20));
+  const stateCaptureStatus =
+    stateCapture < 35
+      ? {
+          label: 'An toàn',
+          textClass: 'text-emerald-600 dark:text-emerald-400',
+          barClass: 'bg-emerald-500',
+        }
+      : stateCapture <= 65
+        ? {
+            label: 'Đáng ngại',
+            textClass: 'text-amber-600 dark:text-amber-400',
+            barClass: 'bg-amber-500',
+          }
+        : {
+            label: 'Tham nhũng hợp pháp hóa — Giảm 50% hiệu quả thanh tra',
+            textClass: 'text-rose-600 dark:text-rose-400',
+            barClass: 'bg-rose-500',
+          };
   const antiCorruptionModel = game.bureaucracy.antiCorruptionModel ?? 'none';
   const antiCorruptionOptions = [
     { id: 'none', label: 'Không có', description: 'Không thiết lập mô hình kiểm soát tham nhũng độc lập.' },
     { id: 'topDown', label: 'Từ trên xuống', description: 'Lãnh đạo hành pháp chỉ đạo thanh tra và xử lý tham nhũng.' },
-    { id: 'independentAca', label: 'Ủy ban độc lập', description: 'Cơ quan chống tham nhũng độc lập điều tra và giám sát.' },
+    { id: 'independentAca', label: 'Cơ quan Chống tham nhũng Độc lập', description: 'Cơ quan chống tham nhũng độc lập điều tra và giám sát.' },
     { id: 'capturedAca', label: 'Ủy ban bị thao túng', description: 'Cơ quan chống tham nhũng bị nhóm lợi ích chi phối.' },
   ] as const;
 
@@ -128,7 +145,7 @@ export function CabinetPanel() {
                 <div className="flex items-center gap-1.5">
                   <CardTitle className="flex items-center gap-2 font-serif text-base">
                     <Users className="h-4 w-4 text-primary" />
-                    Nội các 5 Bộ trưởng Có Cái tôi (Cabinet AI)
+                    Hội đồng Bộ trưởng
                   </CardTitle>
                   <Tooltip>
                     <TooltipTrigger asChild>
@@ -166,15 +183,29 @@ export function CabinetPanel() {
           </CardHeader>
           <CardContent className="space-y-4 text-xs">
             <section aria-labelledby="state-capture-title" className="space-y-2 rounded-md border bg-muted/30 p-3">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 id="state-capture-title" className="font-semibold">Mức độ chiếm đoạt nhà nước</h3>
+                  <h3 id="state-capture-title" className="font-semibold">
+                    <CodexText text="[[thau_tom_nha_nuoc|Mức độ Thâu tóm Nhà nước]]" />
+                  </h3>
                   <p className="text-[10px] text-muted-foreground">Tỷ lệ bộ máy công quyền bị lợi ích chính trị hoặc tư nhân chi phối.</p>
                 </div>
-                <span className="font-mono font-bold tabular-nums">{Math.round(stateCapture)}%</span>
+                <div className="flex items-center gap-2">
+                  <span className={`text-[11px] font-semibold ${stateCaptureStatus.textClass}`}>
+                    {stateCaptureStatus.label}
+                  </span>
+                  <span className="font-mono font-bold tabular-nums">{Math.round(stateCapture)}%</span>
+                </div>
               </div>
-              <Progress value={stateCapture} aria-label="Mức độ chiếm đoạt nhà nước" className="h-2" />
-              <Slider value={[stateCapture]} min={0} max={100} step={1} aria-label="Điều chỉnh mức độ chiếm đoạt nhà nước" onValueChange={([value]) => setStateCapture(value)} />
+              <Progress
+                value={stateCapture}
+                aria-label="Mức độ Thâu tóm Nhà nước"
+                className="h-2"
+                indicatorClassName={stateCaptureStatus.barClass}
+              />
+              <p className="text-[10px] leading-snug text-muted-foreground">
+                Tự tăng khi chỉ định thầu độc quyền hoặc để tài phiệt chi phối; giảm bền vững bằng Cơ quan Chống Tham nhũng Độc lập và minh bạch hóa.
+              </p>
             </section>
 
             <section aria-labelledby="anti-corruption-title" className="space-y-2">
