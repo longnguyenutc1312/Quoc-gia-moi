@@ -72,6 +72,13 @@ export function createDefaultPhase6State(
     eduQuality: round1(clamp(55 + (ruleOfLaw - 50) * 0.15, 25, 85)),
     retireAge: 60,
     immigrationPolicy: 0.1,
+    housingMultiple: 4.5,
+    householdDebtToGdp: 45,
+    housingSupply: 55,
+    housingPolicy: 'market',
+    welfareModel: 'continental',
+    pensionBalance: 0,
+    longTermCareCost: 0,
   };
 
   return {
@@ -163,6 +170,8 @@ export function ensurePhase6State(state: GameState): GameState {
   }
   if (!next.demographics) {
     next.demographics = defaults.demographics;
+  } else {
+    next.demographics = { ...defaults.demographics, ...next.demographics };
   }
   if (!next.resourcesClimate) {
     next.resourcesClimate = defaults.resourcesClimate;

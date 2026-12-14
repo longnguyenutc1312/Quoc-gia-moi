@@ -12,6 +12,7 @@ import multipolarEventsRaw from './events/multipolarEvents.json';
 import economicMiraclesTrapsRaw from './events/economicMiraclesTraps.json';
 import constitutionalCrisesRaw from './events/constitutionalCrises.json';
 import hybridGeopoliticsRaw from './events/hybridGeopolitics.json';
+import urbanHousingWelfareRaw from './events/urbanHousingWelfare.json';
 import headlinesRaw from './headlines.json';
 import {
   CabinetEventListSchema,
@@ -25,6 +26,7 @@ import {
   ConstitutionalCrisisPackSchema,
   HeadlinesDataSchema,
   HybridGeopoliticsEventListSchema,
+  UrbanHousingWelfarePackSchema,
   MultipolarEventListSchema,
   NewbornEventListSchema,
   Phase6EventListSchema,
@@ -109,6 +111,10 @@ export const HYBRID_GEOPOLITICS_EVENTS: EventCard[] = HybridGeopoliticsEventList
   hybridGeopoliticsRaw,
 ) as EventCard[];
 
+export const URBAN_HOUSING_WELFARE_EVENTS: EventCard[] = UrbanHousingWelfarePackSchema.parse(
+  urbanHousingWelfareRaw,
+) as EventCard[];
+
 export const ALL_EVENTS: EventCard[] = [
   ...CONFLICT_MEMOS,
   ...DILEMMAS,
@@ -122,6 +128,7 @@ export const ALL_EVENTS: EventCard[] = [
   ...ECONOMIC_MIRACLES_TRAPS_EVENTS,
   ...CONSTITUTIONAL_CRISIS_EVENTS,
   ...HYBRID_GEOPOLITICS_EVENTS,
+  ...URBAN_HOUSING_WELFARE_EVENTS,
 ];
 
 export const EVENT_MAP: Record<string, EventCard> = Object.fromEntries(

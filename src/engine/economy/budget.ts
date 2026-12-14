@@ -11,6 +11,7 @@ import { clamp, round1, round2 } from '@/engine/core/math';
 import { getMinistryEfficiency } from '@/engine/cabinet/efficiency';
 import { getWorldOrderModifiers } from '@/engine/world/globalOrder';
 import { getAnnualInterestRate } from './debt';
+import { calculatePensionBalance } from './demographics';
 import { calculateTaxRevenue, type TaxRevenueResult } from './taxes';
 
 export type FundingTier = 'cut' | 'maintain' | 'invest';
@@ -88,7 +89,12 @@ export function calculateBudgetSummary(
     (state.macro.gdp * programRate) / BALANCE.QUARTERS_PER_YEAR,
   );
 
-  const rawSpending = ministryTotal + payrollCost + quarterlyInterest + programsCost;
+  // Ngân sách chung tự bù phần thiếu hụt PAYG (kiểu Bundeszuschuss).
+  // Phần này được tách trong báo cáo thay vì buộc người chơi chọn phương án ở UI.
+  const demo = state.demographics;
+  const pensionTaxSubsidy = demo ? round2(Math.max(0, -calculatePensionBalance(state))) : 0;
+
+  const rawSpending = ministryTotal + payrollCost + quarterlyInterest + programsCost + pensionTaxSubsidy;
   const corruptionLeak = round2(
     rawSpending * (state.macro.corruption * BALANCE.CORRUPTION_LEAK_PER_POINT),
   );
@@ -110,6 +116,7 @@ export function calculateBudgetSummary(
       payroll: payrollCost,
       interest: quarterlyInterest,
       ...(prog ? { programs: programsCost } : {}),
+      ...(demo ? { pension: pensionTaxSubsidy } : {}),
     },
     balance,
     borrowed,

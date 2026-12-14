@@ -107,6 +107,8 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
   const interactUnicorn = useGameStore((s) => s.interactUnicorn);
   const setRetireAge = useGameStore((s) => s.setRetireAge);
   const setImmigrationPolicy = useGameStore((s) => s.setImmigrationPolicy);
+  const setHousingPolicy = useGameStore((s) => s.setHousingPolicy);
+  const setWelfareModel = useGameStore((s) => s.setWelfareModel);
   const setResExploit = useGameStore((s) => s.setResExploit);
   const setEnergyMix = useGameStore((s) => s.setEnergyMix);
   const setEnergyImport = useGameStore((s) => s.setEnergyImport);
@@ -163,6 +165,20 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
   }));
 
   const stageMeta = STAGE_LABEL[demo.stage];
+  const medianMultiple = demo.housingMultiple ?? 4.5;
+  const paygBalance = demo.pensionBalance ?? 0;
+  const housingPolicies = [
+    { id: 'market' as const, label: 'Thị trường', desc: 'Dựa vào cung cầu và đầu tư tư nhân; linh hoạt nhưng khả năng chi trả phụ thuộc nguồn cung.' },
+    { id: 'tokyoZoning' as const, label: 'Quy hoạch kiểu Tokyo', desc: 'Quy hoạch linh hoạt và cho phép mật độ cao; khuyến khích xây dựng, mở rộng nguồn cung.' },
+    { id: 'viennaSocial' as const, label: 'Nhà ở xã hội kiểu Vienna', desc: 'Đầu tư nhà ở xã hội và nhà thuê phi lợi nhuận quy mô lớn; tăng khả năng chi trả với chi phí công.' },
+    { id: 'singaporeHdb' as const, label: 'Nhà ở công kiểu Singapore', desc: 'Nhà nước quy hoạch và phát triển nhà ở công quy mô lớn; mở rộng sở hữu nhà nhưng cần năng lực triển khai.' },
+  ];
+  const welfareModels = [
+    { id: 'nordic' as const, label: 'Bắc Âu', desc: 'Phúc lợi phổ quát, dịch vụ công rộng và thuế cao; giảm bất bình đẳng nhưng đòi hỏi nguồn thu lớn.' },
+    { id: 'continental' as const, label: 'Lục địa', desc: 'An sinh gắn với việc làm và đóng góp bảo hiểm xã hội; bảo vệ tốt người lao động chính thức.' },
+    { id: 'liberal' as const, label: 'Tự do', desc: 'Nhà nước bảo đảm lưới an sinh cơ bản, khu vực tư nhân giữ vai trò lớn; thuế thấp hơn nhưng bất bình đẳng có thể cao.' },
+    { id: 'eastAsian' as const, label: 'Đông Á', desc: 'Kết hợp bảo hiểm xã hội, trách nhiệm gia đình và tích lũy; chú trọng ổn định tài khóa và việc làm.' },
+  ];
 
   return (
     <div className="space-y-4">
@@ -653,6 +669,28 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
               <CardContent className="p-3">
                 <div className="text-[11px] text-muted-foreground">Chất lượng nhân lực</div>
                 <div className="text-sm font-bold">{demo.eduQuality.toFixed(0)}/100</div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <Card>
+              <CardHeader className="pb-2"><div className="flex items-center justify-between gap-2"><CardTitle className="text-xs font-semibold">Khả năng chi trả nhà ở · Median Multiple</CardTitle><KpiInfo label="Median Multiple" text="Tỷ số giá nhà trung vị trên thu nhập hộ gia đình hằng năm trung vị. Theo Demographia, ≤3,0 được xem là dễ chi trả; 3,1–4,0 tương đối đắt; 4,1–5,0 nghiêm trọng; 5,1–8,9 nặng; ≥9,0 cực kỳ không thể chi trả." codexId="housing_affordability" /></div></CardHeader>
+              <CardContent className="space-y-2">
+                <div className="flex items-baseline gap-2"><span className="text-2xl font-bold">{medianMultiple.toFixed(1)}×</span><Badge variant={medianMultiple <= 3 ? 'success' : medianMultiple <= 4 ? 'warning' : 'destructive'}>{medianMultiple <= 3 ? 'Dễ chi trả' : medianMultiple <= 4 ? 'Tương đối đắt' : medianMultiple <= 5 ? 'Nghiêm trọng' : medianMultiple < 9 ? 'Nặng' : 'Cực kỳ không thể chi trả'}</Badge></div>
+                <p className="text-[10px] leading-snug text-muted-foreground">Chuẩn Demographia: giá nhà trung vị ÷ thu nhập hộ gia đình trung vị năm. Chỉ số càng cao, gánh nặng mua nhà càng lớn.</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {housingPolicies.map((option) => <button key={option.id} type="button" aria-pressed={(demo.housingPolicy ?? 'market') === option.id} onClick={() => setHousingPolicy(option.id)} className={`rounded border p-2 text-left transition ${(demo.housingPolicy ?? 'market') === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}><div className="text-[11px] font-semibold">{option.label}</div><p className="mt-1 text-[10px] leading-snug text-muted-foreground">{option.desc}</p></button>)}
+                </div>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardHeader className="pb-2"><CardTitle className="text-xs font-semibold">Mô hình An sinh & Cân đối PAYG</CardTitle></CardHeader>
+              <CardContent className="space-y-2">
+                <div className={`rounded border p-2 ${paygBalance >= 0 ? 'border-emerald-600/30 bg-emerald-600/10 text-emerald-700 dark:text-emerald-400' : 'border-rose-600/30 bg-rose-600/10 text-rose-700 dark:text-rose-400'}`}><div className="text-[10px] font-medium">Cán cân quỹ PAYG / quý</div><div className="text-lg font-bold">{paygBalance >= 0 ? '+' : ''}{formatBillion(paygBalance)}</div><div className="text-[10px]">{paygBalance >= 0 ? 'Thặng dư: nguồn đóng góp hiện vượt chi trả' : 'Thâm hụt: cần điều chỉnh đóng góp, quyền lợi hoặc ngân sách'}</div></div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {welfareModels.map((option) => <button key={option.id} type="button" aria-pressed={(demo.welfareModel ?? 'continental') === option.id} onClick={() => setWelfareModel(option.id)} className={`rounded border p-2 text-left transition ${(demo.welfareModel ?? 'continental') === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}><div className="text-[11px] font-semibold">{option.label}</div><p className="mt-1 text-[10px] leading-snug text-muted-foreground">{option.desc}</p></button>)}
+                </div>
               </CardContent>
             </Card>
           </div>

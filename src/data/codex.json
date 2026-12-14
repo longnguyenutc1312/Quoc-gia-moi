@@ -765,6 +765,62 @@
     "category": "quocTe"
   },
   {
+    "id": "boi_so_gia_nha",
+    "term": "Bội số giá nhà trên thu nhập",
+    "short": "Tỷ lệ giá nhà trung vị so với thu nhập hộ gia đình gộp trung vị; mức từ 9 lần trở lên thuộc nhóm bất khả thi để chi trả theo thang Demographia.",
+    "source": "Tư Liệu Game Quản Trị – Khủng hoảng nhà ở, mục 2.1",
+    "category": "kinhTe"
+  },
+  {
+    "id": "tai_chinh_dat_dai",
+    "term": "Tài chính đất đai và quy chế hộ khẩu",
+    "short": "Cơ chế chính quyền địa phương dựa vào phí chuyển nhượng đất một lần để tài trợ phát triển, trong khi quy chế hộ khẩu có thể hạn chế lao động nhập cư tiếp cận phúc lợi đô thị.",
+    "source": "Tư Liệu Game Quản Trị – Đô thị hóa, mục 1.2",
+    "category": "kinhTe"
+  },
+  {
+    "id": "do_thi_nen_tod",
+    "term": "Đô thị nén và phát triển định hướng giao thông công cộng",
+    "short": "Quy hoạch mật độ cao, đa chức năng quanh nhà ga, kết hợp nhà ở và dịch vụ trong khoảng cách đi bộ nhằm giảm lệ thuộc ô tô và chi phí hạ tầng bình quân.",
+    "source": "Tư Liệu Game Quản Trị – Đô thị hóa, mục 1.3",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "phan_khu_mac_dinh",
+    "term": "Phân khu quốc gia và cấp phép mặc định",
+    "short": "Quy tắc quy hoạch thống nhất cho phép cấp phép theo chuẩn kỹ thuật tại các phân khu phù hợp, giảm quyền phủ quyết tùy nghi và độ trễ cung ứng nhà ở.",
+    "source": "Tư Liệu Game Quản Trị – Khủng hoảng nhà ở, mục 2.3",
+    "category": "kinhTe"
+  },
+  {
+    "id": "ba_lan_ranh_do",
+    "term": "Ba lằn ranh đỏ trong quản lý nợ bất động sản",
+    "short": "Các ngưỡng kiểm soát đòn bẩy nhà phát triển bất động sản, gồm tỷ lệ nợ trên tài sản, nợ ròng trên vốn chủ sở hữu và tiền mặt trên nợ ngắn hạn; siết nhanh có thể làm đình trệ dự án.",
+    "source": "Tư Liệu Game Quản Trị – Khủng hoảng nhà ở, mục 2.2",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "quy_luat_sat_sieu_du_an",
+    "term": "Quy luật sắt của siêu dự án",
+    "short": "Quy luật thực nghiệm cho thấy siêu dự án thường xuyên vượt dự toán, trễ tiến độ và hụt lợi ích; dự báo lạc quan và bóp méo số liệu có thể làm rủi ro nặng thêm.",
+    "source": "Tư Liệu Game Quản Trị – Siêu dự án hạ tầng, mục 3.1",
+    "category": "hanhChinh"
+  },
+  {
+    "id": "quy_huu_tri_payg",
+    "term": "Quỹ hưu trí trả lương trực tiếp PAYG",
+    "short": "Cơ chế dùng đóng góp của lực lượng lao động hiện tại chi trả cho người đang hưởng hưu; mất cân đối khi tỷ lệ người đóng góp trên người nghỉ hưu suy giảm, cần cân nhắc tuổi nghỉ hưu, mức đóng và bù từ thuế.",
+    "source": "Tư Liệu Game Quản Trị – Phúc lợi và hưu trí, mục 4.2",
+    "category": "kinhTe"
+  },
+  {
+    "id": "bao_hiem_cham_soc_dai_han",
+    "term": "Bảo hiểm chăm sóc dài hạn",
+    "short": "Cơ chế chia sẻ chi phí dịch vụ chăm sóc dài hạn giữa cá nhân, gia đình và ngân sách; chịu áp lực khi dân số siêu già hóa, cơ sở cung cấp thiếu nhân lực hoặc thua lỗ.",
+    "source": "Tư Liệu Game Quản Trị – Phúc lợi và hưu trí, mục 4.2",
+    "category": "chinhTri"
+  },
+  {
     "id": "strategic_communications",
     "term": "Truyền thông chiến lược",
     "short": "Quá trình phối hợp thông tin, hành động và chính sách của nhà nước để giải thích mục tiêu, củng cố lòng tin và hạn chế tác động của tuyên truyền đối địch.",

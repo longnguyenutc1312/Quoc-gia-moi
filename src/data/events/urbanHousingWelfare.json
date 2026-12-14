@@ -1,0 +1,130 @@
+[
+  {
+    "id": "urban_housing_land_bubble_three_red_lines",
+    "deck": "dilemma",
+    "title": "Bong bóng đất và Ba lằn ranh đỏ",
+    "dossierPrefix": "ĐÔ THỊ & PHÚC LỢI #01",
+    "body": "Thu ngân sách địa phương lệ thuộc vào phí chuyển nhượng đất, còn các nhà phát triển tích lũy đòn bẩy để mở rộng dự án. Khi giá đất chững lại, chính quyền phải lựa chọn giữa tiếp tục bơm tín dụng hay áp dụng các giới hạn nợ kiểu Ba lằn ranh đỏ; siết quá nhanh có thể khiến dự án trả tiền trước đình trệ, tài sản hộ gia đình giảm giá và tiêu dùng suy yếu. [[ba_lan_ranh_do|Ba lằn ranh đỏ]]",
+    "conditions": [{ "kind": "stat", "path": "macro.gdpGrowth", "op": ">=", "value": 0 }],
+    "weight": 8,
+    "cooldown": 10,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "macro.corruption", "op": ">=", "value": 40 }], "text": "Phụ thuộc vào bán đất và tín dụng thân hữu khiến việc nhận diện nghĩa vụ nợ ngoài ngân sách khó hơn." }],
+    "options": [
+      { "id": "land_bubble_gradual_audit", "label": "Kiểm toán nợ, siết đòn bẩy theo lộ trình", "tag": "lawful", "description": "Công khai nghĩa vụ của địa phương và nhà phát triển, đặt giới hạn tài chính theo giai đoạn để giảm rủi ro hệ thống; chấp nhận tăng trưởng xây dựng chậm lại.", "effects": [{ "kind": "debt", "pctGdp": -0.02 }, { "kind": "stat", "path": "macro.corruption", "delta": -2 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }, { "kind": "stat", "path": "macro.gdpGrowth", "delta": -1 }, { "kind": "faction", "id": "oligarchs", "approval": -4 }, { "kind": "faction", "id": "bureaucracy", "approval": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "land_bubble_refinance", "label": "Gia hạn tín dụng và tiếp tục bán đất", "tag": "pragmatic", "description": "Giữ công trường hoạt động và nguồn thu địa phương trước mắt, nhưng trì hoãn xử lý nợ và tiếp tục gắn ngân sách với giá đất.", "effects": [{ "kind": "debt", "pctGdp": 0.05 }, { "kind": "stat", "path": "macro.gdpGrowth", "delta": 1 }, { "kind": "stat", "path": "macro.corruption", "delta": 2 }, { "kind": "faction", "id": "oligarchs", "approval": 4 }, { "kind": "faction", "id": "labor", "approval": 2 }], "stamp": "ĐÃ PHÊ DUYỆT" }
+    ]
+  },
+  {
+    "id": "urban_housing_tenfold_price_fertility",
+    "deck": "dilemma",
+    "title": "Bội số giá nhà chạm 10, người trẻ hoãn lập gia đình",
+    "dossierPrefix": "ĐÔ THỊ & PHÚC LỢI #02",
+    "body": "Tại các đô thị lớn, giá nhà đã xấp xỉ mười lần thu nhập hộ gia đình trung vị. Người trẻ kéo dài thời gian sống cùng cha mẹ, trì hoãn kết hôn và sinh con; nợ thế chấp cùng bất bình đẳng tài sản tăng. Mối liên hệ giữa chi phí nhà ở và mức sinh là tương quan chịu tác động của nhiều yếu tố, nhưng cú sốc nhân khẩu học có thể làm co hẹp lực lượng lao động sau nhiều năm. [[boi_so_gia_nha|Bội số giá nhà trên thu nhập]]; nút thắt cấp phép và quyền phủ quyết quy hoạch có thể giữ nguồn cung thấp như cơ chế [[phan_khu_mac_dinh|phân khu và cấp phép mặc định]]",
+    "conditions": [{ "kind": "stat", "path": "macro.gini", "op": ">=", "value": 35 }],
+    "weight": 9,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "demographics.tfr", "op": "<", "value": 1.3 }], "text": "Mức sinh thấp sẵn có khiến việc trì hoãn lập gia đình kéo dài làm tăng rủi ro thiếu hụt lao động trong tương lai." }],
+    "options": [
+      { "id": "housing_supply_and_childcare", "label": "Mở rộng nguồn cung và hỗ trợ hộ gia đình trẻ", "tag": "lawful", "description": "Gỡ nút thắt cấp phép, đầu tư nhà ở vừa túi tiền gần việc làm và kết hợp dịch vụ chăm sóc trẻ; nguồn cung cần thời gian mới phản ứng.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.04 }, { "kind": "stat", "path": "macro.gini", "delta": -2 }, { "kind": "stat", "path": "demographics.tfr", "delta": 0.03 }, { "kind": "faction", "id": "labor", "approval": 4 }, { "kind": "faction", "id": "middleClass", "approval": 2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "housing_asset_owner_protection", "label": "Giữ hạn chế xây dựng để bảo vệ giá tài sản", "tag": "concession", "description": "Trấn an cử tri sở hữu nhà trong ngắn hạn, nhưng duy trì nguồn cung khan hiếm, đẩy người trẻ vào nợ cao và làm sâu thêm chênh lệch liên thế hệ.", "effects": [{ "kind": "stat", "path": "macro.approval", "delta": 2 }, { "kind": "stat", "path": "macro.gini", "delta": 3 }, { "kind": "debt", "pctGdp": 0.02 }, { "kind": "stat", "path": "demographics.tfr", "delta": -0.03 }, { "kind": "faction", "id": "middleClass", "approval": 3 }, { "kind": "faction", "id": "labor", "approval": -4 }], "stamp": "ĐÃ PHÊ DUYỆT" }
+    ]
+  },
+  {
+    "id": "urban_housing_shinkansen_whoosh_rail",
+    "deck": "dilemma",
+    "title": "Đường sắt cao tốc: hành lang đông khách hay gánh nợ Whoosh",
+    "dossierPrefix": "ĐÔ THỊ & PHÚC LỢI #03",
+    "body": "Đề án đường sắt cao tốc hứa hẹn rút ngắn thời gian đi lại nhưng dự toán đã tăng mạnh. Tokaido Shinkansen cho thấy tuyến phục vụ hành lang đô thị đông đúc có thể đạt hiệu quả kinh tế dù đội vốn; trái lại, tuyến Jakarta–Bandung (Whoosh) đối mặt chênh lệch lớn giữa doanh thu và nghĩa vụ trả nợ. Quy luật sắt của siêu dự án cảnh báo đội vốn và hụt lợi ích là rủi ro phổ biến, không phải ngoại lệ. [[quy_luat_sat_sieu_du_an|Quy luật sắt của siêu dự án]]",
+    "conditions": [{ "kind": "stat", "path": "macro.gdpGrowth", "op": ">=", "value": 0 }],
+    "weight": 8,
+    "cooldown": 9,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "macro.investmentSafety", "op": "<", "value": 45 }], "text": "Rủi ro tài chính và bất định nhu cầu làm chi phí vốn vay tăng, đặc biệt với dự án dựa vào nợ ngoại tệ." }],
+    "options": [
+      { "id": "rail_demand_gate", "label": "Chỉ khởi công sau thẩm định nhu cầu độc lập", "tag": "lawful", "description": "Công bố dự báo hành khách, kiểm toán chi phí vòng đời và kiểm tra sức chịu nợ; có thể hoãn dự án nhưng giảm nguy cơ xây tuyến thiếu khách.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.02 }, { "kind": "debt", "pctGdp": -0.01 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }, { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.5 }, { "kind": "faction", "id": "bureaucracy", "approval": 2 }, { "kind": "faction", "id": "oligarchs", "approval": -3 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "rail_political_deadline", "label": "Ký hợp đồng trọn gói, giữ hạn chót chính trị", "tag": "hardline", "description": "Tăng tốc thi công và tạo hiệu ứng việc làm ngay, nhưng hạn chót cứng làm giảm khả năng đổi tiến độ lấy chi phí và chuyển rủi ro vượt vốn sang ngân sách.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.05 }, { "kind": "debt", "pctGdp": 0.06 }, { "kind": "stat", "path": "macro.approval", "delta": 2 }, { "kind": "stat", "path": "macro.corruption", "delta": 3 }, { "kind": "faction", "id": "oligarchs", "approval": 4 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "urban_housing_white_elephant_airport",
+    "deck": "dilemma",
+    "title": "Sân bay biểu tượng bên ngoài hành lang nhu cầu",
+    "dossierPrefix": "ĐÔ THỊ & PHÚC LỢI #04",
+    "body": "Một sân bay quốc tế mới được đề xuất ở vùng thưa dân, cách xa trung tâm kinh tế. Trường hợp Ciudad Real tại Tây Ban Nha cho thấy công trình tiêu tốn hàng tỷ euro có thể phá sản chỉ vài năm sau khai trương vì thiếu nhu cầu và kết nối. Sân bay voi trắng không chỉ mất vốn xây dựng mà còn kéo theo chi phí vận hành, bảo trì và nghĩa vụ bảo lãnh công kéo dài. [[quy_luat_sat_sieu_du_an|Quy luật sắt của siêu dự án]]",
+    "conditions": [{ "kind": "stat", "path": "macro.investmentSafety", "op": "<", "value": 60 }],
+    "weight": 7,
+    "cooldown": 10,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "macro.corruption", "op": ">=", "value": 40 }], "text": "Lợi ích nhóm và dự báo hành khách lạc quan làm tăng nguy cơ dự án được chọn vì giá trị biểu tượng hơn là hiệu quả xã hội." }],
+    "options": [
+      { "id": "airport_cancel_repurpose", "label": "Dừng giai đoạn sau, chuyển vốn sang kết nối hiện hữu", "tag": "pragmatic", "description": "Chấp nhận tổn thất chìm và phản ứng chính trị để tránh tiếp tục chi cho công suất không cần thiết; ưu tiên đường bộ, đường sắt và nâng cấp sân bay đang hoạt động.", "effects": [{ "kind": "debt", "pctGdp": -0.02 }, { "kind": "stat", "path": "macro.approval", "delta": -2 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }, { "kind": "faction", "id": "bureaucracy", "approval": -1 }, { "kind": "faction", "id": "labor", "approval": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "airport_complete_guaranteed", "label": "Hoàn tất bằng bảo lãnh ngân sách và trợ cấp khai thác", "tag": "hardline", "description": "Bảo vệ cam kết chính trị và công việc xây dựng trước mắt, nhưng biến rủi ro nhu cầu thành nghĩa vụ tài khóa thường xuyên.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.05 }, { "kind": "debt", "pctGdp": 0.05 }, { "kind": "stat", "path": "macro.approval", "delta": 2 }, { "kind": "faction", "id": "oligarchs", "approval": 4 }, { "kind": "faction", "id": "labor", "approval": 2 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "urban_housing_tuas_port_strike",
+    "deck": "dilemma",
+    "title": "Đình công tại siêu cảng Tuas làm gián đoạn chuỗi cung ứng",
+    "dossierPrefix": "ĐÔ THỊ & PHÚC LỢI #05",
+    "body": "Công nhân cảng đình công khi tự động hóa và tái bố trí bến tại siêu cảng Tuas làm dấy lên lo ngại mất việc, cường độ lao động và an toàn nghề nghiệp. Cảng trung chuyển quy mô lớn có thể trở thành động cơ thương mại nếu có lợi thế địa lý, kết nối và năng suất; song việc tập trung lưu lượng tạo điểm nghẽn hệ thống, còn chuyển đổi công nghệ thiếu thương lượng sẽ gây bất ổn lao động.",
+    "conditions": [{ "kind": "faction", "id": "labor", "field": "approval", "op": "<", "value": 45 }],
+    "weight": 6,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "industrial.coreTech", "op": ">=", "value": 60 }], "text": "Tự động hóa tăng năng suất cảng nhưng cần đào tạo lại và lộ trình chuyển việc để tránh đẩy chi phí sang người lao động." }],
+    "options": [
+      { "id": "tuas_labor_transition", "label": "Thương lượng chuyển việc và đào tạo lại", "tag": "lawful", "description": "Đặt lịch triển khai tự động hóa theo giai đoạn, bảo đảm an toàn và ngân sách đào tạo; chi phí chuyển đổi tăng nhưng giảm nguy cơ gián đoạn kéo dài.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.02 }, { "kind": "stat", "path": "macro.stability", "delta": 2 }, { "kind": "stat", "path": "industrial.coreTech", "delta": 2 }, { "kind": "faction", "id": "labor", "approval": 5 }, { "kind": "faction", "id": "oligarchs", "approval": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "tuas_strike_crackdown", "label": "Buộc quay lại làm việc, duy trì toàn bộ tiến độ", "tag": "hardline", "description": "Khôi phục hoạt động ngắn hạn nhưng làm sâu thêm xung đột lao động, gây tổn hại niềm tin và tăng nguy cơ đình công tái diễn.", "effects": [{ "kind": "stat", "path": "macro.stability", "delta": -3 }, { "kind": "stat", "path": "macro.approval", "delta": -2 }, { "kind": "faction", "id": "labor", "approval": -7 }, { "kind": "faction", "id": "military", "approval": 2 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "urban_housing_hukou_migration_services",
+    "deck": "dilemma",
+    "title": "Lao động nhập cư đô thị không có hộ khẩu và an sinh",
+    "dossierPrefix": "ĐÔ THỊ & PHÚC LỢI #06",
+    "body": "Hàng triệu lao động nhập cư sống và làm việc tại thành phố nhưng quy chế hộ khẩu khiến họ khó tiếp cận giáo dục, y tế và bảo hiểm xã hội tại nơi cư trú. Nới điều kiện cư trú giúp ổn định lực lượng lao động và hòa nhập dân cư; tuy nhiên, nếu ngân sách địa phương không được điều chỉnh theo dân số thực, trường học và dịch vụ công sẽ quá tải. [[tai_chinh_dat_dai|Tài chính đất đai và quy chế hộ khẩu]]; mô hình [[do_thi_nen_tod|đô thị nén và TOD]] cho thấy quy hoạch gắn với giao thông công cộng là một phương án thay thế dàn trải",
+    "conditions": [{ "kind": "stat", "path": "macro.unemployment", "op": ">=", "value": 0.04 }],
+    "weight": 8,
+    "cooldown": 7,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "bureaucracy.efficiency", "op": "<", "value": 50 }], "text": "Thiếu phối hợp giữa nơi cư trú, ngân sách và cơ sở dữ liệu an sinh làm tăng nguy cơ bỏ sót đối tượng hoặc cấp trùng quyền lợi." }],
+    "options": [
+      { "id": "hukou_portable_services", "label": "Mở quyền dịch vụ theo nơi cư trú thực tế", "tag": "lawful", "description": "Cho phép lao động nhập cư tiếp cận trường học, y tế và bảo hiểm có thể chuyển theo người lao động; phân bổ ngân sách theo dân số cư trú và kiểm toán minh bạch.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.03 }, { "kind": "stat", "path": "macro.stability", "delta": 2 }, { "kind": "stat", "path": "macro.gini", "delta": -2 }, { "kind": "faction", "id": "labor", "approval": 5 }, { "kind": "faction", "id": "middleClass", "approval": -1 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "hukou_restrict_entitlements", "label": "Giữ điều kiện hộ khẩu để giới hạn nghĩa vụ ngân sách", "tag": "hardline", "description": "Giảm áp lực chi tiêu tại đô thị tiếp nhận trong ngắn hạn nhưng duy trì phân tầng quyền lợi, lao động bấp bênh và bất bình đẳng tiếp cận dịch vụ.", "effects": [{ "kind": "stat", "path": "macro.gini", "delta": 3 }, { "kind": "stat", "path": "macro.stability", "delta": -2 }, { "kind": "faction", "id": "bureaucracy", "approval": 2 }, { "kind": "faction", "id": "labor", "approval": -5 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "urban_housing_payg_retirement_reform",
+    "deck": "dilemma",
+    "title": "Quỹ PAYG: nâng tuổi nghỉ hưu, tăng đóng hay bù thuế",
+    "dossierPrefix": "ĐÔ THỊ & PHÚC LỢI #07",
+    "body": "Tỷ lệ người đi làm trên người hưởng hưu giảm khiến quỹ PAYG thâm hụt. Nội các cân nhắc nâng tuổi nghỉ hưu theo lộ trình, tăng đóng góp trên tiền lương, điều chỉnh mức hưởng hay bù từ thuế chung; lựa chọn nào cũng phân phối lại chi phí. Một quỹ dự trữ đầu tư có thể đa dạng hóa nguồn lực nhưng không loại bỏ rủi ro thị trường và nghĩa vụ ngân sách. [[quy_huu_tri_payg|Quỹ hưu trí trả lương trực tiếp PAYG]]",
+    "conditions": [{ "kind": "stat", "path": "demographics.elderlyShare", "op": ">=", "value": 15 }],
+    "weight": 9,
+    "cooldown": 10,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "macro.unemployment", "op": ">=", "value": 0.08 }], "text": "Thất nghiệp cao làm suy yếu cơ sở đóng góp, nên tăng phí bảo hiểm có thể chuyển lao động sang khu vực phi chính thức." }],
+    "options": [
+      { "id": "payg_gradual_age_and_reserve", "label": "Nâng tuổi nghỉ hưu theo lộ trình, lập quỹ dự trữ minh bạch", "tag": "lawful", "description": "Gắn tuổi nghỉ hưu với tuổi thọ, có ngoại lệ nghề nặng nhọc và giám sát độc lập quỹ đầu tư; giảm áp lực dài hạn nhưng đòi hỏi đồng thuận và kỷ luật quản trị.", "effects": [{ "kind": "stat", "path": "demographics.retireAge", "delta": 1 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }, { "kind": "stat", "path": "macro.approval", "delta": -2 }, { "kind": "faction", "id": "labor", "approval": -4 }, { "kind": "faction", "id": "bureaucracy", "approval": 2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "payg_tax_transfer", "label": "Giữ tuổi nghỉ hưu, tăng đóng góp và bù từ thuế", "tag": "concession", "description": "Bảo vệ quyền lợi hiện tại của người nghỉ hưu nhưng làm tăng gánh nặng lên tiền lương, doanh nghiệp và ngân sách chung; có thể làm giảm năng lực cạnh tranh.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.05 }, { "kind": "stat", "path": "macro.approval", "delta": 1 }, { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.5 }, { "kind": "faction", "id": "labor", "approval": -2 }, { "kind": "faction", "id": "middleClass", "approval": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" }
+    ]
+  },
+  {
+    "id": "urban_housing_long_term_care_insurance",
+    "deck": "dilemma",
+    "title": "Bảo hiểm chăm sóc dài hạn trước làn sóng siêu già hóa",
+    "dossierPrefix": "ĐÔ THỊ & PHÚC LỢI #08",
+    "body": "Số người cần chăm sóc dài hạn tăng nhanh, trong khi nhiều cơ sở cung cấp dịch vụ thua lỗ và hộ gia đình nghỉ hưu phải chi nhiều hơn thu nhập. Mở rộng bảo hiểm chăm sóc dài hạn (LTCI) giúp chia sẻ rủi ro giữa các thế hệ nhưng đòi hỏi nguồn thu ổn định, nhân lực chăm sóc và cơ chế kiểm soát chất lượng. [[bao_hiem_cham_soc_dai_han|Bảo hiểm chăm sóc dài hạn]]",
+    "conditions": [{ "kind": "stat", "path": "demographics.elderlyShare", "op": ">=", "value": 15 }],
+    "weight": 7,
+    "cooldown": 9,
+    "once": false,
+    "systemNotes": [{ "when": [{ "kind": "stat", "path": "demographics.elderlyShare", "op": ">=", "value": 20 }], "text": "Tỷ trọng người cao tuổi rất cao làm nhu cầu chăm sóc và chi tiêu công tăng nhanh hơn khả năng mở rộng nhân lực." }],
+    "options": [
+      { "id": "ltci_universal_quality", "label": "Mở rộng bảo hiểm, kiểm định chất lượng và đào tạo nhân lực", "tag": "lawful", "description": "Chia sẻ chi phí chăm sóc qua cơ chế bảo hiểm, trợ giá có mục tiêu và chuẩn chất lượng; tăng chi ngân sách và cần thêm nhân lực chuyên môn.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": -0.04 }, { "kind": "stat", "path": "macro.stability", "delta": 2 }, { "kind": "stat", "path": "macro.gini", "delta": -1 }, { "kind": "faction", "id": "labor", "approval": 3 }, { "kind": "faction", "id": "bureaucracy", "approval": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "ltci_family_cost_shift", "label": "Giới hạn quyền lợi, chuyển thêm chăm sóc về gia đình", "tag": "hardline", "description": "Hạn chế chi phí công tức thời nhưng đẩy gánh nặng sang hộ gia đình, làm bất bình đẳng tiếp cận và thiếu hụt chăm sóc tăng lên.", "effects": [{ "kind": "treasury", "pctAnnualRevenue": 0.02 }, { "kind": "stat", "path": "macro.gini", "delta": 2 }, { "kind": "stat", "path": "macro.stability", "delta": -2 }, { "kind": "faction", "id": "labor", "approval": -3 }, { "kind": "faction", "id": "middleClass", "approval": -2 }], "stamp": "KHẨN" }
+    ]
+  }
+]

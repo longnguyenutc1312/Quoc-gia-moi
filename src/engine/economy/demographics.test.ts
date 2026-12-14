@@ -51,4 +51,58 @@ describe('economy/demographics — TFR, 3 nhóm tuổi, Dân số Vàng & Di cư
     expect(res.populationDelta).toBeLessThan(0);
     expect(res.state.factions.labor.approval).toBeLessThan(prevLabor);
   });
+
+  it('nhà ở khan hiếm/đắt đỏ làm giảm TFR; tự do hóa quy hoạch tăng nguồn cung', () => {
+    const affordable = createInitialState(setup);
+    affordable.demographics!.housingMultiple = 3;
+    affordable.demographics!.householdDebtToGdp = 45;
+    const affordableRes = tickDemographics(affordable);
+
+    const constrained = createInitialState(setup);
+    constrained.demographics!.housingMultiple = 9.5;
+    constrained.demographics!.housingSupply = 20;
+    constrained.demographics!.householdDebtToGdp = 90;
+    constrained.demographics!.housingPolicy = 'market';
+    const constrainedRes = tickDemographics(constrained);
+
+    const supply = createInitialState(setup);
+    supply.demographics!.housingMultiple = 9.5;
+    supply.demographics!.housingSupply = 20;
+    supply.demographics!.householdDebtToGdp = 90;
+    supply.demographics!.housingPolicy = 'tokyoZoning';
+    const supplyRes = tickDemographics(supply);
+
+    expect(constrainedRes.state.demographics!.tfr).toBeLessThan(affordableRes.state.demographics!.tfr);
+    expect(supplyRes.state.demographics!.housingSupply).toBeGreaterThan(20);
+    expect(supplyRes.housingMultiple).toBeLessThan(constrainedRes.housingMultiple);
+  });
+
+  it('tính PAYG từ lao động/người cao tuổi và trợ cấp thuế chung khi quỹ thâm hụt', async () => {
+    const { calculateBudgetSummary } = await import('@/engine/economy/budget');
+    const { computeDerivedModifiers } = await import('@/engine/modifiers');
+    const state = createInitialState(setup);
+    state.demographics!.working = 8;
+    state.demographics!.elderly = 15;
+    state.demographics!.welfareModel = 'liberal';
+    state.demographics!.longTermCareCost = 10;
+    const result = tickDemographics(state);
+    expect(result.pensionBalance).toBeLessThan(0);
+
+    const summary = calculateBudgetSummary(result.state, computeDerivedModifiers(setup));
+    expect(summary.report.spending.pension).toBeGreaterThan(0);
+  });
+
+  it('mô hình phúc lợi điều chỉnh mức đóng, thay thế, chi LTC và tái phân phối', () => {
+    const nordic = createInitialState(setup);
+    nordic.demographics!.welfareModel = 'nordic';
+    nordic.demographics!.elderly = 12;
+    const liberal = createInitialState(setup);
+    liberal.demographics!.welfareModel = 'liberal';
+    liberal.demographics!.elderly = 12;
+
+    const nordicRes = tickDemographics(nordic);
+    const liberalRes = tickDemographics(liberal);
+    expect(nordicRes.pensionBalance).toBeGreaterThan(liberalRes.pensionBalance);
+    expect(nordicRes.state.macro.gini ?? 35).toBeLessThan(liberalRes.state.macro.gini ?? 35);
+  });
 });

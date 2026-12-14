@@ -14,6 +14,8 @@ export interface DemographicsTickResult {
   populationDelta: number;
   gWelfare: number;
   gWelfareMin: number;
+  housingMultiple: number;
+  pensionBalance: number;
 }
 
 /**
@@ -41,9 +43,28 @@ export function tickDemographics(state: GameState): DemographicsTickResult {
   const gdpPpp = next.macro.gdpPpp ?? next.macro.gdp * 1.15;
   const gdpPerCapita = gdpPpp / popTotal;
 
-  // 1. Tỷ suất sinh TFR
+  // Nhà ở: áp lực cầu hộ gia đình/đòn bẩy so với nguồn cung; tương quan chỉ là
+  // một kênh tác động, không phải quan hệ nhân quả đơn tuyến.
+  const policy = demo.housingPolicy ?? 'market';
+  const supplyDelta = policy === 'tokyoZoning' ? 1.4 : policy === 'viennaSocial' ? 0.8 : policy === 'singaporeHdb' ? 0.6 : 0;
+  demo.housingSupply = round1(clamp((demo.housingSupply ?? 55) + supplyDelta - 0.15, 0, 100));
+  const housingDemandPressure =
+    0.025 * (demo.working / Math.max(1, demo.young + demo.elderly)) +
+    0.012 * ((demo.householdDebtToGdp ?? 45) - 45);
+  const policySupplyRelief = policy === 'viennaSocial' ? 0.18 : policy === 'singaporeHdb' ? 0.14 : policy === 'tokyoZoning' ? 0.28 : 0;
+  const housingRatioDelta = housingDemandPressure - (demo.housingSupply! / 100) * 0.025 - policySupplyRelief;
+  demo.housingMultiple = round1(clamp((demo.housingMultiple ?? 4.5) + housingRatioDelta, 1, 20));
+
+  // 1. Tỷ suất sinh TFR; hiệu ứng nhà ở giảm mức sinh khi khả năng chi trả xấu.
   demo.tfr = round2(
-    clamp(2.8 - 0.04 * gdpPerCapita + 15.0 * (natalBonus / gdpQ), 0.8, 5.0),
+    clamp(
+      2.8 - 0.04 * gdpPerCapita + 15.0 * (natalBonus / gdpQ) -
+        Math.max(0, (demo.housingMultiple! - 5) * 0.035) -
+        (demo.housingMultiple! >= 9 ? 0.18 : 0) -
+        Math.max(0, (demo.householdDebtToGdp ?? 45) - 80) * 0.003,
+      0.8,
+      5.0,
+    ),
   );
 
   // 2. Lưu chuyển 3 nhóm tuổi mỗi Quý (0.25 năm)
@@ -110,6 +131,14 @@ export function tickDemographics(state: GameState): DemographicsTickResult {
 
   // Phúc lợi tối thiểu & phản ứng chính trị
   const gWelfareMin = round2(demo.elderly * 0.15 + demo.young * 0.05);
+  // PAYG: đóng góp người lao động chính thức trừ lương hưu và chăm sóc dài hạn.
+  // Lương quỹ chuẩn hóa theo GDP bình quân/lao động; quy đổi về quý.
+  demo.pensionBalance = calculatePensionBalance(next);
+
+  // Tái phân phối và quy mô tầng lớp trung lưu theo mô hình phúc lợi.
+  const welfare = getWelfareModelParams(demo.welfareModel ?? 'continental');
+  const giniDelta = welfare.giniTarget - (next.macro.gini ?? 35);
+  next.macro.gini = round1(clamp((next.macro.gini ?? 35) + giniDelta * 0.04, 15, 70));
   let populationDelta = 0;
   if (demo.retireAge > 60) {
     populationDelta -= 0.6 * (demo.retireAge - 60);
@@ -144,5 +173,35 @@ export function tickDemographics(state: GameState): DemographicsTickResult {
     populationDelta: round2(populationDelta),
     gWelfare: round2(gWelfare),
     gWelfareMin,
+    housingMultiple: demo.housingMultiple!,
+    pensionBalance: demo.pensionBalance,
   };
+}
+
+export function calculatePensionBalance(state: GameState): number {
+  const demo = state.demographics;
+  if (!demo) return 0;
+  const welfare = getWelfareModelParams(demo.welfareModel ?? 'continental');
+  const effectiveRetireAge = clamp(demo.retireAge, 55, 75);
+  const ageWorkforceFactor = clamp(1 + (effectiveRetireAge - 60) * 0.025, 0.8, 1.4);
+  const effectiveWorking = demo.working * ageWorkforceFactor;
+  const elderlyRatio = demo.elderly / Math.max(0.5, effectiveWorking);
+  const pensionCosts = (state.macro.gdp / BALANCE.QUARTERS_PER_YEAR) * elderlyRatio * welfare.replacementRate +
+    Math.max(0, demo.longTermCareCost ?? 0) * welfare.ltcMultiplier;
+  const pensionRevenue = (state.macro.gdp / BALANCE.QUARTERS_PER_YEAR) * 0.65 * welfare.contributionRate;
+  return round1(pensionRevenue - pensionCosts);
+}
+
+function getWelfareModelParams(model: NonNullable<GameState['demographics']>['welfareModel']) {
+  switch (model) {
+    case 'nordic':
+      return { contributionRate: 0.3, replacementRate: 0.52, ltcMultiplier: 1.2, giniTarget: 27 };
+    case 'liberal':
+      return { contributionRate: 0.1, replacementRate: 0.28, ltcMultiplier: 0.65, giniTarget: 41 };
+    case 'eastAsian':
+      return { contributionRate: 0.12, replacementRate: 0.32, ltcMultiplier: 0.8, giniTarget: 36 };
+    case 'continental':
+    default:
+      return { contributionRate: 0.186, replacementRate: 0.48, ltcMultiplier: 1, giniTarget: 30 };
+  }
 }

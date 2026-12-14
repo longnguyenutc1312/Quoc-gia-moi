@@ -17,6 +17,7 @@ export interface FiscalReport {
   corruptionLeak: number;
   spending: Record<MinistryId | 'payroll' | 'interest', number> & {
     programs?: number;
+    pension?: number;
   };
   resourceRevenue?: number;
   cbamPenalty?: number;
@@ -74,6 +75,9 @@ export type DemographicStage =
   | 'middleIncomeAging'
   | 'superAged';
 
+export type HousingPolicy = 'market' | 'tokyoZoning' | 'viennaSocial' | 'singaporeHdb';
+export type WelfareModelId = 'nordic' | 'continental' | 'liberal' | 'eastAsian';
+
 export interface DemographicsState {
   young: number; // triệu người (0–17)
   working: number; // triệu người (18–64)
@@ -83,6 +87,13 @@ export interface DemographicsState {
   retireAge: number; // 60–68
   immigrationPolicy: number; // -1.0..+1.0 (đồng bộ netMigration sang state.population)
   stage: DemographicStage;
+  housingMultiple?: number; // bội số giá nhà/thu nhập trung vị
+  householdDebtToGdp?: number; // tỷ lệ nợ hộ gia đình/GDP, %
+  housingSupply?: number; // mức đáp ứng nguồn cung nhà ở, 0–100
+  housingPolicy?: HousingPolicy;
+  welfareModel?: WelfareModelId;
+  pensionBalance?: number; // thặng dư/thâm hụt theo quý, tỷ
+  longTermCareCost?: number; // chi chăm sóc dài hạn theo quý, tỷ
 }
 
 export type EnergyMixId = 'fossil' | 'renewable' | 'nuclear';

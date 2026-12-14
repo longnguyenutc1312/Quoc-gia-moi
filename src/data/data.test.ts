@@ -31,6 +31,7 @@ import {
   POLICIES,
   REGIMES,
   STATE_STRUCTURES,
+  URBAN_HOUSING_WELFARE_EVENTS,
 } from '@/data';
 import {
   CabinetEventListSchema,
@@ -48,6 +49,7 @@ import {
   NewbornEventListSchema,
   Phase6EventListSchema,
   PolicyListSchema,
+  UrbanHousingWelfarePackSchema,
 } from '@/data/schemas';
 import { validateSetup } from '@/engine/setup/validateSetup';
 
@@ -151,6 +153,43 @@ describe('data integrity', () => {
     for (const text of linked) {
       for (const { id } of extractCodexLinks(text)) expect(CODEX_MAP[id], `Thiếu Codex ${id}`).toBeDefined();
     }
+  });
+
+  it('8 thẻ Đô thị, Nhà ở & Phúc lợi hợp lệ, có ID duy nhất và Codex đầy đủ', () => {
+    expect(UrbanHousingWelfarePackSchema.safeParse(URBAN_HOUSING_WELFARE_EVENTS).success).toBe(true);
+    expect(URBAN_HOUSING_WELFARE_EVENTS).toHaveLength(8);
+    expect(URBAN_HOUSING_WELFARE_EVENTS.every((card) => card.conditions.length > 0)).toBe(true);
+    expect(URBAN_HOUSING_WELFARE_EVENTS.every((card) => (card.systemNotes?.length ?? 0) > 0)).toBe(true);
+    expect(URBAN_HOUSING_WELFARE_EVENTS.every((card) => card.options.every((option) => option.effects.length > 0))).toBe(true);
+    const ids = URBAN_HOUSING_WELFARE_EVENTS.map((card) => card.id);
+    expect(new Set(ids).size).toBe(8);
+    const linked = URBAN_HOUSING_WELFARE_EVENTS.flatMap((card) => [card.body, ...card.options.map((option) => option.description)]);
+    const linkedIds = linked.flatMap((text) => extractCodexLinks(text).map(({ id }) => id));
+    expect(linkedIds.length).toBeGreaterThan(0);
+    for (const id of linkedIds) expect(CODEX_MAP[id], `Thiếu Codex ${id}`).toBeDefined();
+    expect([...new Set(linkedIds)].sort()).toEqual([
+      'ba_lan_ranh_do',
+      'bao_hiem_cham_soc_dai_han',
+      'boi_so_gia_nha',
+      'do_thi_nen_tod',
+      'phan_khu_mac_dinh',
+      'quy_huu_tri_payg',
+      'quy_luat_sat_sieu_du_an',
+      'tai_chinh_dat_dai',
+    ]);
+    const newRequiredCodexIds = [
+      'boi_so_gia_nha',
+      'tai_chinh_dat_dai',
+      'do_thi_nen_tod',
+      'phan_khu_mac_dinh',
+      'ba_lan_ranh_do',
+      'quy_luat_sat_sieu_du_an',
+      'quy_huu_tri_payg',
+      'bao_hiem_cham_soc_dai_han',
+    ];
+    for (const id of newRequiredCodexIds) expect(CODEX_MAP[id], `Thiếu Codex bắt buộc ${id}`).toBeDefined();
+    const idsInAllEvents = ALL_EVENTS.map((card) => card.id);
+    expect(new Set(idsInAllEvents).size).toBe(idsInAllEvents.length);
   });
 
   it('mọi thẻ sự kiện có ID duy nhất trên toàn bộ ALL_EVENTS', () => {

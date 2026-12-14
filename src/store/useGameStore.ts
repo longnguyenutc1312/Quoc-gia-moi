@@ -9,6 +9,7 @@ import type {
   FactionId,
   GameState,
   GameStatus,
+  HousingPolicy,
   MacroPolicyLevers,
   MediaModelId,
   MilitaryState,
@@ -17,6 +18,7 @@ import type {
   PoliceState,
   SpinId,
   TaxRates,
+  WelfareModelId,
 } from '@/types';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
 import { appointMinister, dismissMinister } from '@/engine/cabinet/appoint';
@@ -174,6 +176,8 @@ interface GameStoreState {
   setAntitrust: (val: number) => void;
   setRetireAge: (age: number) => void;
   setImmigrationPolicy: (val: number) => void;
+  setHousingPolicy: (policy: HousingPolicy) => void;
+  setWelfareModel: (model: WelfareModelId) => void;
   setResExploit: (val: number) => void;
   setEnergyMix: (mix: EnergyMixId) => void;
   setEnergyImport: (val: number) => void;
@@ -906,6 +910,22 @@ export const useGameStore = create<GameStoreState>()(
         set((draft) => {
           draft.game = hydrated;
         });
+      },
+
+      setHousingPolicy: (policy) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.demographics!.housingPolicy = policy;
+        set((draft) => { draft.game = hydrated; });
+      },
+
+      setWelfareModel: (model) => {
+        const current = get().game;
+        if (!current) return;
+        const hydrated = ensurePhase6State(current);
+        hydrated.demographics!.welfareModel = model;
+        set((draft) => { draft.game = hydrated; });
       },
 
       setResExploit: (val) => {

@@ -113,4 +113,29 @@ describe('save/migrations', () => {
     expect(res.state?.industrial?.unicorns).toBe(3);
     expect(res.state?.industrial?.unicornCompanies?.length).toBe(3);
   });
+
+  it('bổ sung mặc định nhà ở/PAYG cho demographics cũ và giữ nguyên giá trị đã lưu', () => {
+    const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 910 });
+    const legacy = structuredClone(state) as unknown as Record<string, unknown>;
+    const demographics = legacy.demographics as Record<string, unknown>;
+    delete demographics.housingMultiple;
+    delete demographics.householdDebtToGdp;
+    delete demographics.housingSupply;
+    delete demographics.housingPolicy;
+    delete demographics.welfareModel;
+    delete demographics.pensionBalance;
+    delete demographics.longTermCareCost;
+
+    const migrated = migrateSaveData(legacy);
+    expect(migrated.ok).toBe(true);
+    expect(migrated.state?.demographics?.housingMultiple).toBe(4.5);
+    expect(migrated.state?.demographics?.housingPolicy).toBe('market');
+    expect(migrated.state?.demographics?.welfareModel).toBe('continental');
+
+    demographics.housingMultiple = 8.2;
+    demographics.housingPolicy = 'tokyoZoning';
+    const existing = migrateSaveData(legacy);
+    expect(existing.state?.demographics?.housingMultiple).toBe(8.2);
+    expect(existing.state?.demographics?.housingPolicy).toBe('tokyoZoning');
+  });
 });
