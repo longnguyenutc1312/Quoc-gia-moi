@@ -97,6 +97,9 @@ export interface ResourcesClimateState {
   greenRatio: number; // 0–100 (% năng lượng sạch)
   climateRisk: number; // 0–100 (CBAM nếu greenRatio < 30; thiên tai khi > 40)
   nuclearBuildTurnsLeft: number;
+  swfActive?: boolean;
+  swfBalance?: number;
+  swfRuleBroken?: boolean;
 }
 
 export interface Economy {

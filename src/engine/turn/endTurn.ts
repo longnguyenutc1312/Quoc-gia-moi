@@ -15,7 +15,7 @@ import { recomputeRecognitionLevel } from '@/engine/diplomacy/recognition';
 import { tickRelations } from '@/engine/diplomacy/relations';
 import { tickSanctions } from '@/engine/diplomacy/sanctions';
 import { checkAndTriggerCrises, tickActiveCrises } from '@/engine/events/crises';
-import { drawTurnEvents } from '@/engine/events/deck';
+import { deliverScheduledEvents, drawTurnEvents } from '@/engine/events/deck';
 import {
   checkCoalitionStability,
   evaluateBudgetPromises,
@@ -228,6 +228,7 @@ export function endTurn(state: GameState): GameState {
   if (!outcome) {
     next = tickActiveCrises(next);
     next = checkAndTriggerCrises(next);
+    next = deliverScheduledEvents(next);
     const { drawn, nextRngState } = drawTurnEvents(next, 2);
     next.events.hand = [...next.events.hand, ...drawn];
     next.rngState = nextRngState;

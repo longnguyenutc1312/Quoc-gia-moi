@@ -20,6 +20,31 @@ export interface ResourcesClimateTickResult {
   nuclearAccident: boolean;
 }
 
+export function activateSovereignWealthFund(state: GameState): { ok: boolean; state: GameState; error?: string } {
+  if (state.resources.politicalCapital < 8) return { ok: false, state, error: 'Cần 8 Vốn Chính trị để thành lập quỹ.' };
+  const next = ensurePhase6State(state);
+  if (next.resourcesClimate!.swfActive) return { ok: false, state, error: 'Quỹ Tài sản Quốc gia đã hoạt động.' };
+  next.resources.politicalCapital = round1(next.resources.politicalCapital - 8);
+  next.resourcesClimate!.swfActive = true;
+  return { ok: true, state: next };
+}
+
+export function emergencySovereignWealthWithdrawal(state: GameState): { ok: boolean; state: GameState; error?: string } {
+  const next = ensurePhase6State(state);
+  const rc = next.resourcesClimate!;
+  const balance = rc.swfBalance ?? 0;
+  if (!rc.swfActive || balance <= 0) return { ok: false, state, error: 'Quỹ chưa có số dư để rút.' };
+  if (next.resources.treasury > next.economy.annualRevenueBaseline * 0.05) return { ok: false, state, error: 'Chỉ được rút khẩn cấp khi ngân sách gần cạn.' };
+  const withdrawal = round2(balance * 0.25);
+  rc.swfBalance = round2(balance - withdrawal);
+  rc.swfRuleBroken = true;
+  next.resources.treasury = round2(next.resources.treasury + withdrawal);
+  next.core.ruleOfLaw = Math.max(0, next.core.ruleOfLaw - 5);
+  next.core.diplomacy = Math.max(0, next.core.diplomacy - 5);
+  next.macro.inflation = round2(next.macro.inflation + 2);
+  return { ok: true, state: next };
+}
+
 /**
  * Mô phỏng Tài nguyên Chiến lược, Bệnh Hà Lan, An ninh Năng lượng (3 nguồn) & Biến đổi Khí hậu / CBAM.
  */
@@ -39,13 +64,21 @@ export function tickResourcesClimate(state: GameState): ResourcesClimateTickResu
   rc.resStock = round1(Math.max(0, rc.resStock - resExtracted));
   const resRevenue = round2(resExtracted * 4.0);
 
+  const swfTransfer = rc.swfActive ? round2(resRevenue * 0.6) : 0;
+  if (rc.swfActive) {
+    rc.swfBalance = round2((rc.swfBalance ?? 0) * 1.012 + swfTransfer);
+    const annualizedReturn = round2((rc.swfBalance ?? 0) * 0.0075);
+    next.resources.treasury = round2(next.resources.treasury + annualizedReturn);
+  }
+
   const dutchDiseaseActive = resRevenue / gdpQ > 0.15;
+  const diseaseIntensity = rc.swfActive ? 0.3 : 1;
   let dutchDiseaseTechPenalty = 0;
   if (dutchDiseaseActive) {
-    levers.exchangeRate = round2(clamp(levers.exchangeRate + 0.05, 0.6, 1.6));
-    dutchDiseaseTechPenalty = -0.8;
-    next.macro.corruption = round1(clamp(next.macro.corruption + 1.5, 0, 100));
-    next.core.ruleOfLaw = round1(clamp(next.core.ruleOfLaw - 1.5, 0, 100));
+    levers.exchangeRate = round2(clamp(levers.exchangeRate + 0.05 * diseaseIntensity, 0.6, 1.6));
+    dutchDiseaseTechPenalty = -0.8 * diseaseIntensity;
+    next.macro.corruption = round1(clamp(next.macro.corruption + 1.5 * diseaseIntensity, 0, 100));
+    next.core.ruleOfLaw = round1(clamp(next.core.ruleOfLaw - 1.5 * diseaseIntensity, 0, 100));
   }
 
   // 2. An ninh Năng lượng (3 nguồn: fossil / renewable / nuclear)
@@ -181,7 +214,7 @@ export function tickResourcesClimate(state: GameState): ResourcesClimateTickResu
   return {
     state: next,
     resExtracted,
-    resRevenue,
+    resRevenue: round2(resRevenue - swfTransfer),
     dutchDiseaseActive,
     dutchDiseaseTechPenalty,
     energyGap,

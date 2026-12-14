@@ -357,6 +357,7 @@ export function createInitialState(setup: NationSetup): GameState {
       flags: {},
       timedEffects: [],
       activeCrises: [],
+      scheduledEvents: [],
     },
     cabinet: createDefaultCabinetState(setup, parties),
     globalOrder: createInitialGlobalOrder(

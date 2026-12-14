@@ -60,6 +60,7 @@ import { negotiateCeasefire } from '@/engine/security/war';
 import { launchAntiCorruptionCampaign, setRecruitmentModel } from '@/engine/bureaucracy';
 import { clamp, round2 } from '@/engine/core/math';
 import { executePrintMoney } from '@/engine/economy/debt';
+import { activateSovereignWealthFund as activateSwf, emergencySovereignWealthWithdrawal as withdrawSwf } from '@/engine/economy/resourcesClimate';
 import { applyUnicornAction, type UnicornActionType } from '@/engine/economy/unicorns';
 import { appeaseFaction } from '@/engine/factions';
 import {
@@ -168,6 +169,8 @@ interface GameStoreState {
   setResExploit: (val: number) => void;
   setEnergyMix: (mix: EnergyMixId) => void;
   setEnergyImport: (val: number) => void;
+  activateSovereignWealthFund: () => ActionResult;
+  emergencySovereignWealthWithdrawal: () => ActionResult;
   // Phase 7: Nội các Có Cái tôi (Cabinet AI)
   interactUnicorn: (
     companyId: string,
@@ -881,6 +884,24 @@ export const useGameStore = create<GameStoreState>()(
         set((draft) => {
           draft.game = hydrated;
         });
+      },
+
+      activateSovereignWealthFund: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có phiên chơi.' };
+        const result = activateSwf(current);
+        if (!result.ok) return { ok: false, error: result.error };
+        set((draft) => { draft.game = result.state; });
+        return { ok: true };
+      },
+
+      emergencySovereignWealthWithdrawal: () => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có phiên chơi.' };
+        const result = withdrawSwf(current);
+        if (!result.ok) return { ok: false, error: result.error };
+        set((draft) => { draft.game = result.state; });
+        return { ok: true };
       },
 
       loadGameState: (state) => {

@@ -41,9 +41,16 @@ export function migrateSaveData(raw: unknown): MigrationResult {
   if (clone.events && typeof clone.events === 'object') {
     const ev = clone.events as Record<string, unknown>;
     if (!Array.isArray(ev.activeCrises)) ev.activeCrises = [];
+    if (!Array.isArray(ev.scheduledEvents)) ev.scheduledEvents = [];
     if (!Array.isArray(ev.timedEffects)) ev.timedEffects = [];
     if (!ev.cooldowns || typeof ev.cooldowns !== 'object') ev.cooldowns = {};
     if (!ev.flags || typeof ev.flags !== 'object') ev.flags = {};
+  }
+  if (clone.resourcesClimate && typeof clone.resourcesClimate === 'object') {
+    const rc = clone.resourcesClimate as Record<string, unknown>;
+    if (typeof rc.swfActive !== 'boolean') rc.swfActive = false;
+    if (typeof rc.swfBalance !== 'number') rc.swfBalance = 0;
+    if (typeof rc.swfRuleBroken !== 'boolean') rc.swfRuleBroken = false;
   }
 
   if (clone.diplomacy && typeof clone.diplomacy === 'object') {

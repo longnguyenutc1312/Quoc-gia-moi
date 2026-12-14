@@ -80,6 +80,21 @@ describe('render màn hình khởi tạo quốc gia trên server', () => {
     }
   });
 
+  it('render MacroHub tab Tài nguyên hiển thị Quỹ Tài sản Quốc gia', async () => {
+    useGameStore.getState().startNewGame({ ...NATION_PRESETS[0].setup, seed: 312, randomizeWorld: false });
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    try {
+      await act(async () => root.render(<MacroHub initialSubTab="resources" />));
+      expect(host.textContent).toContain('Quỹ Tài sản Quốc gia');
+      expect(host.textContent).toContain('Thành lập quỹ (-8 Vốn Chính trị)');
+    } finally {
+      await act(async () => root.unmount());
+      host.remove();
+    }
+  });
+
   it('render SetupWizard và các dữ liệu preset đầy đủ không phát sinh lỗi', () => {
     expect(NATION_PRESETS).toHaveLength(4);
     expect(ASYMMETRIC_SCENARIOS).toHaveLength(4);

@@ -143,6 +143,7 @@ export interface EventsState {
   flags: Record<string, FlagValue>;
   timedEffects: TimedEffect[];
   activeCrises: ActiveCrisis[];
+  scheduledEvents?: { eventId: string; triggerTurn: number }[];
 }
 
 export interface CodexEntry {

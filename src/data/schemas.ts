@@ -253,6 +253,7 @@ export const Phase6EventListSchema = z.array(EventCardSchema).min(9);
 export const CabinetEventListSchema = z.array(EventCardSchema).min(6);
 export const ExileEventListSchema = z.array(EventCardSchema).min(8);
 export const MultipolarEventListSchema = z.array(EventCardSchema).min(4);
+export const EconomicMiraclesTrapsEventListSchema = z.array(EventCardSchema).length(12);
 
 export const HeadlineTemplateSchema = z.object({
   id: z.string().min(1),

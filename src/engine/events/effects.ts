@@ -346,6 +346,10 @@ export function applyEffect(
     case 'flag': {
       const next = structuredClone(state);
       next.events.flags[effect.flag] = effect.value;
+      if (effect.flag === 'swf_activate_pending' && effect.value === true && next.resourcesClimate) {
+        next.resourcesClimate.swfActive = true;
+        next.resourcesClimate.swfBalance = next.resourcesClimate.swfBalance ?? 0;
+      }
       return next;
     }
 
@@ -386,10 +390,11 @@ export function applyEffect(
 
     case 'queueEvent': {
       const next = structuredClone(state);
-      next.events.hand.push({
-        eventId: effect.eventId,
-        drawnTurn: next.calendar.turn + effect.delay,
-      });
+      next.events.scheduledEvents ??= [];
+      const triggerTurn = next.calendar.turn + Math.max(1, Math.round(effect.delay));
+      if (!next.events.scheduledEvents.some((item) => item.eventId === effect.eventId)) {
+        next.events.scheduledEvents.push({ eventId: effect.eventId, triggerTurn });
+      }
       return next;
     }
 

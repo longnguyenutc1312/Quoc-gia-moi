@@ -108,6 +108,9 @@ export function createDefaultPhase6State(
     resourcesClimate: {
       resStock,
       resExploit: 0.25,
+      swfActive: false,
+      swfBalance: 0,
+      swfRuleBroken: false,
       energyMix: 'fossil',
       energyDemand: round1(safeGdp * 0.1),
       energySupply: round1(safeGdp * 0.108),
@@ -163,6 +166,10 @@ export function ensurePhase6State(state: GameState): GameState {
   }
   if (!next.resourcesClimate) {
     next.resourcesClimate = defaults.resourcesClimate;
+  } else {
+    next.resourcesClimate.swfActive ??= false;
+    next.resourcesClimate.swfBalance ??= 0;
+    next.resourcesClimate.swfRuleBroken ??= false;
   }
 
   return next;

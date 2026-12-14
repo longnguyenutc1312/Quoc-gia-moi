@@ -1,0 +1,313 @@
+﻿Tác động của AI, Tự động hóa và Tiền tệ Số lên Quản trị Quốc gia Giai đoạn 2025–2035: Tư liệu Mở rộng cho Game Mô phỏng Nguyên thủ Quốc gia
+Giai đoạn 2025–2035 đặt các nguyên thủ quốc gia trước một tam giác đánh đổi vĩ mô chưa từng có tiền lệ: Trí tuệ nhân tạo (AI) tạo sinh và tự động hóa hứa hẹn cú hích năng suất tổng hợp (TFP) cùng tăng trưởng GDP dài hạn, nhưng đồng thời cắt đứt cầu thang nghề nghiệp của tầng lớp trung lưu văn phòng và đẩy bất bình đẳng tài sản (hệ số Gini) lên mức cực đoan1. Song song đó, cuộc chạy đua hạ tầng tính toán trị giá hàng nghìn tỷ USD không tạo ra giảm phát tức thì như kỳ vọng lý thuyết, mà trước mắt kích hoạt lạm phát chi phí đầu vào ở phần cứng, nhập khẩu thiết bị và điện năng5. Trên mặt trận tiền tệ và chủ quyền số, nhà nước buộc phải chọn lựa giữa việc triển khai Tiền kỹ thuật số của Ngân hàng Trung ương (CBDC) để kiểm soát dòng tiền và né rào cản thanh toán xuyên biên giới, hay bảo vệ hệ thống ngân hàng thương mại và quyền riêng tư công dân; giữa việc siết chặt Siêu tập đoàn Công nghệ (Big Tech / Decacorn) nhằm giữ chủ quyền dữ liệu hay nới lỏng quy chế để ngăn làn sóng Kỳ lân (Unicorn) di cư sang các thị trường vốn sâu hơn9.
+Báo cáo này tổng hợp bằng chứng thực nghiệm cập nhật đến cuối năm 2026 từ IMF, OECD, ILO, BIS, Cục Dự trữ Liên bang Mỹ (Fed), Ngân hàng Trung ương châu Âu (ECB) và các thử nghiệm chính sách thực tế tại Mỹ, Đức, Phần Lan, Kenya, Trung Quốc, Hàn Quốc, Singapore và El Salvador. Một lưu ý thiết kế cốt lõi cho game mô phỏng là phải tách bạch giữa "mức độ phơi nhiễm nhiệm vụ" (exposure) với "tỷ lệ mất việc thực tế" (displacement), cũng như phân biệt giai đoạn bùng nổ đầu tư hạ tầng (2025–2027) với giai đoạn chín muồi về năng suất (2028–2035): các dữ liệu khảo sát quy mô lớn đến cuối năm 2026 cho thấy AI chưa gây sa thải hàng loạt mà chủ yếu bóp nghẹt tuyển dụng nhân sự đầu vào (hiring freezes)5. Toàn bộ phân tích được hệ thống hóa thành ma trận tác động nhân quả lên 7 biến số (GDP, Core Tech, Kỳ lân, Thất nghiệp, Gini, Pháp quyền, Lạm phát), 6 thẻ sự kiện công nghệ gắn với Kỳ lân/Siêu Kỳ lân nội địa và 8 thuật ngữ Codex ngắn gọn.
+1. Cú sốc AI và Tự động hóa lên Thị trường Lao động, Năng suất và Phân phối Thu nhập
+Bản chất đảo ngược của cú sốc lao động: Tầng lớp trung lưu và "nút thắt cổ chai" nhân sự trẻ
+Khác với các làn sóng tự động hóa công nghiệp trước đây vốn chủ yếu thay thế lao động chân tay thu nhập thấp, AI thế hệ mới tác động trực diện vào nhóm lao động cổ cồn trắng, có bằng cấp đại học và thu nhập cao. Phân tích dữ liệu vi mô của IMF công bố năm 2025 chỉ ra rằng trong khi tự động hóa truyền thống khiến gần 50% lao động thuộc nhóm thu nhập thấp nhất bị phơi nhiễm và chưa tới 20% ở nhóm thu nhập cao, thì với AI, tỷ lệ phơi nhiễm ở nhóm thu nhập thấp nhất chỉ dưới 20% nhưng vọt lên trên 60% ở nhóm 10% thu nhập cao nhất1. Trên bình diện toàn cầu, IMF ước tính gần 40% việc làm nằm trong nhóm nghề nghiệp có mức độ phơi nhiễm cao với AI, tăng lên gần 60% tại các nền kinh tế phát triển (AEs), và dao động từ 41% tại Brazil đến 26% tại Ấn Độ trong nhóm thị trường mới nổi (bình quân các nước thu nhập thấp cũng quanh ngưỡng 26% theo các tổng hợp sau đó)3. Xét riêng AI tạo sinh, một bài phân tích chuyên ngành trích dẫn chỉ số toàn cầu của ILO và viện nghiên cứu NASK (ra mắt tháng 5/2025) ghi nhận 25% việc làm thế giới nằm trong các nghề nghiệp có mức độ phơi nhiễm tiềm năng, với sự chênh lệch giới rõ rệt khi nhóm rủi ro cao nhất bao phủ 9,6% việc làm của nữ giới so với 3,5% của nam giới do tỷ trọng lao động văn phòng và hành chính cao hơn13.
+Tuy nhiên, các bằng chứng thực nghiệm đến cuối năm 2026 bác bỏ kịch bản "sụp đổ việc làm tức thời" và hé lộ một cơ chế bào mòn âm thầm nhưng nguy hiểm hơn cho ổn định xã hội. Khảo sát của OECD công bố tháng 12/2026 trên hơn 8.000 doanh nghiệp và 22.000 người lao động tại 14 quốc gia (gồm 13 nước OECD và dữ liệu đối chiếu từ Nhật Bản) cho thấy chỉ 11% doanh nghiệp ứng dụng AI cắt giảm nhân sự trong năm qua (so với 39% tăng tuyển dụng), và chỉ 9% trong nhóm cắt giảm đó cho biết AI đóng vai trò chính — tức chỉ khoảng 1% tổng số doanh nghiệp dùng AI15. Theo tổng hợp từ các báo cáo phân tích thị trường lao động cuối năm 2026, nghiên cứu của Anthropic trên 58 khách hàng doanh nghiệp Mỹ cũng ghi nhận rất ít vụ sa thải trực tiếp nhưng có tới 2/3 doanh nghiệp giảm tuyển dụng mới nhờ AI, trong khi hãng tư vấn Challenger, Gray & Christmas thống kê 20.992 lượt cắt giảm việc làm tại Mỹ gắn lý do AI riêng tháng 11/2026 (chiếm 28% tổng sa thải tháng đó và 142.393 lượt lũy kế từ đầu năm)15. Khi cắt giảm xảy ra trong khảo sát OECD, doanh nghiệp ưu tiên đóng băng tuyển dụng (38%) hơn là sa thải trực tiếp (28%), hoặc kết hợp cả hai (31%)14. Hậu quả mang tính thế hệ lộ rõ: 47% doanh nghiệp cắt giảm nhân sự liên quan đến AI cho biết lao động mới vào nghề (early-career) chịu thiệt hại nặng nhất, so với chỉ 9% nhắm vào nhân sự cấp cao; tỷ lệ tương ứng với lao động kỹ năng thấp là 45% so với 18% ở nhóm kỹ năng cao14. Hiện tượng cắt đứt "cầu thang thăng tiến" (junior pipeline) khiến sinh viên mới tốt nghiệp mất cơ hội tích lũy kinh nghiệm nền tảng để trở thành nhân sự cấp cao trong thập niên 20304.
+Nghịch lý Solow, lạm phát hạ tầng và hai kênh đối lập tác động lên hệ số Gini
+Về tăng trưởng kinh tế, AI hành xử như một Công nghệ Đa năng (General-Purpose Technology - GPT) tương tự điện năng hoặc máy tính20. Theo Báo cáo Thường niên 2026 của IMF, đầu tư công nghệ liên quan đến AI đã đóng góp ước tính 0,5 điểm phần trăm vào tăng trưởng GDP Mỹ năm 202521. Dù vậy, tổng hợp học thuật năm 2026 cho thấy các ước lượng mức tăng GDP cộng dồn trong 10 năm vẫn phân hóa cực mạnh, từ mức khiêm tốn 0,93%–1,56% theo Daron Acemoglu (2024), lên 7% theo Briggs & Kodnani (2023), và có thể đạt tới 100% trong các kịch bản giả định Trí tuệ Nhân tạo Tổng quát (AGI) của Korinek và Suh (2024)22. Trên thực tế, dù tốc độ tăng năng suất lao động toàn nền kinh tế OECD đã tăng gấp đôi lên 1,2% vào năm 2024, phân tích của IMF (2026) chỉ ra phần lớn mức tăng này phản ánh hiệu ứng "tăng cường vốn" (capital deepening — tăng tỷ lệ máy móc/AI trên mỗi lao động) hơn là cải thiện hiệu suất thuần túy23. Tương tự, một bản tóm tắt nghiên cứu từ chuyên trang học thuật đối với tài liệu làm việc FEDS 2026-074 của Fed (tháng 11/2026) ghi nhận "Nghịch lý Solow kỷ nguyên tạo sinh": chi tiêu đầu tư trung tâm dữ liệu (capex) tại Mỹ dự phóng tăng vọt từ 100 tỷ USD năm 2024 lên hơn 880 tỷ USD vào năm 2027 (vượt 2% GDP Mỹ), nhưng tác động lên năng suất vĩ mô còn mờ nhạt vì mới chỉ khoảng 10% người lao động sử dụng AI hàng ngày và tỷ lệ tự động hóa hoàn toàn một quy trình trên chỉ số Remote Labor Index (RLI) tính đến tháng 4/2026 mới đạt 4,17%5.
+Đáng chú ý cho mô hình kinh tế vĩ mô trong game là động lực lạm phát ngắn–trung hạn của AI. Khác với giả định AI chỉ tạo giảm phát nhờ tăng cung và năng suất, làn sóng xây dựng hạ tầng AI đang tạo áp lực tăng giá rõ rệt ở thượng nguồn7. Theo tóm tắt tài liệu FEDS 2026-074 nêu trên, 67% vốn đầu tư trung tâm dữ liệu đổ vào chip và thiết bị công nghệ cao, kéo lạm phát giá phần cứng theo năm lên 7,8% (chấm dứt nhiều thập kỷ giảm phát giá thiết bị IT) và khiến khoảng 50% giá trị thiết bị bị "rò rỉ nhập khẩu" (import leakage), làm suy giảm hệ số nhân GDP nội địa5. Cục Dự trữ Liên bang San Francisco (tháng 10/2026) xác nhận lạm phát 12 tháng đối với hàng nhập khẩu liên quan đến AI đã vọt lên tiệm cận ngưỡng 20% vào tháng 8/20266. Theo tổng hợp của truyền thông tài chính dẫn ước tính thị trường (tháng 2026), bốn tập đoàn hyperscaler lớn nhất Mỹ (Amazon, Microsoft, Alphabet, Meta) định hướng nâng capex năm 2026 lên khoảng 700 tỷ USD (từ mức 410 tỷ USD năm 2025), tổng đầu tư trung tâm dữ liệu giai đoạn 2026–2028 ước đạt 2,9 nghìn tỷ USD (với nợ AI mới toàn cầu năm 2026 dự báo đạt 570 tỷ USD), còn nhu cầu điện trung tâm dữ liệu được nhóm nghiên cứu Dallas Fed ước tính cộng thêm 0,05 điểm phần trăm vào lạm phát toàn phần năm 2026 và tăng lên 0,13 điểm phần trăm vào năm 2030 (trong khi một dự báo ngân hàng đầu tư ước tính chi phí điện tăng 6% giai đoạn 2026–2027 và thêm 3% vào năm 2028)7. Kết hợp với cảnh báo của BIS (tháng 6 và 12/2026) về xung đột năng lượng Trung Đông cùng rủi ro điều chỉnh định giá nhóm cổ phiếu AI, ngân hàng trung ương đối mặt thế tiến thoái lưỡng nan: giữ lãi suất cao để ghìm lạm phát sẽ đẩy chi phí vay của các công ty hạ tầng AI vừa và nhỏ lên mức 10%–12%, nhưng hạ lãi suất quá sớm sẽ thổi bùng lạm phát chi phí đẩy7.
+Về phân phối thu nhập (Gini), mô hình cân bằng của IMF (tháng 4/2025) cho thấy hai lực kéo ngược chiều: (1) Kênh thay thế lao động thu nhập cao có thể thu hẹp bất bình đẳng tiền lương thuần túy; nhưng (2) Kênh bổ trợ (complementarity) giúp nhóm nhân sự tinh hoa dùng AI đạt năng suất vượt trội, cộng hưởng với sự bùng nổ tỷ suất sinh lợi của vốn và tài sản rủi ro — vốn tập trung trong tay nhóm giàu nhất — khiến bất bình đẳng thu nhập và tài sản tổng thể nhiều khả năng gia tăng mạnh trong phần lớn các kịch bản1. Trên bình diện địa kinh tế, "Khoảng cách AI Toàn cầu" ngày càng đào sâu: theo số liệu Ngân hàng Thế giới (World Bank) tính đến tháng 6/2025, các nước thu nhập cao nắm giữ 77% công suất trung tâm dữ liệu toàn cầu, các nước thu nhập trung bình 23%, còn các nước thu nhập thấp dưới 0,1% (Mỹ sở hữu số máy chủ trên đầu người gấp 20.000 lần nước thu nhập thấp); tỷ lệ truy cập ChatGPT trên mỗi người dùng internet tại nước giàu tính đến tháng 5/2025 cao gấp gần 50 lần nước thu nhập thấp26.
+2. So sánh Các Phương án Ứng phó Chính sách: UBI, Đánh thuế Robot/AI và Đào tạo lại
+Khi cú sốc AI bào mòn tầng lớp trung lưu và chuyển dịch tỷ trọng thu nhập từ lao động sang vốn, nguyên thủ quốc gia phải phối hợp ba công cụ chính sách chủ chốt: Thu nhập cơ bản phổ quát (UBI), Đánh thuế Robot/AI, và Đào tạo lại lực lượng lao động (Reskilling). Các bằng chứng thực nghiệm đến năm 2025–2026 cho thấy không có công cụ nào là giải pháp hoàn hảo, và mỗi lựa chọn đều tạo ra gánh nặng ngân sách hoặc méo mó thị trường đặc thù.
+Thu nhập cơ bản phổ quát (UBI): Bằng chứng thực nghiệm và bức tường ngân sách
+Các thử nghiệm thực địa quy mô lớn tại Phần Lan, Kenya, Mỹ và Đức đã cung cấp câu trả lời tương đối rõ ràng về tác động lên động lực làm việc (work ethic), nhưng lại phơi bày bài toán tài khóa nan giải.
+
+
+Quốc gia & Chương trình
+	Quy mô & Mức trợ cấp
+	Tác động lên Động lực Làm việc
+	Tác động Kinh tế – Xã hội
+	Hạn chế & Ghi chú Chính sách
+	Phần Lan (2017–2018; đánh giá cuối 2020)27
+	Người nhận trợ cấp thất nghiệp được chuyển sang nhận trợ cấp cơ bản vô điều kiện trong 2 năm
+	Tăng nhẹ 6 ngày có việc làm trong năm tham chiếu (trung bình 78 ngày); không có khác biệt có ý nghĩa thống kê về khả năng tìm việc toàn thời gian trên thị trường mở27
+	Cải thiện rõ rệt sức khỏe tâm thần, sự hài lòng cuộc sống, khả năng tập trung và giảm cảm nhận về rào cản thủ tục khi nhận việc28
+	Kết quả việc làm bị nhiễu bởi mô hình kích hoạt (activation model) ban hành năm 2018; không đại diện cho toàn dân29
+	Kenya (GiveDirectly, nghiên cứu 12 năm; kết quả 2 năm)30
+	44 làng nhận UBI dài hạn ~22–22,50 USD/tháng (~0,75 USD/ngày) trong 12 năm, đối chứng với nhóm 2 năm và nhóm nhận gộp 500 USD30
+	Không gây "lười biếng" hay tăng nghiện rượu; tổng giờ lao động hộ gia đình không đổi, nhưng chuyển từ làm thuê nông nghiệp sang tự kinh doanh phi nông nghiệp30
+	Tăng mạnh tiết kiệm hộ gia đình và doanh nghiệp, tăng tham gia quỹ tín dụng xoay vòng ROSCA (+11,3% tỷ lệ tham gia, +69,9% số tiền đóng góp)30
+	Cam kết dài hạn (12 năm) và khoản chi một lần lớn hiệu quả vượt trội so với UBI ngắn hạn 2 năm30
+	Mỹ (OpenResearch / Sam Altman, 3 năm; công bố 2024 & sửa đổi 1/2026)33
+	1.000 người thu nhập thấp (21–40 tuổi) tại Illinois & Texas nhận 1.000 USD/tháng, so với nhóm đối chứng 50 USD/tháng33
+	Báo cáo sửa đổi 1/2026 ước tính tỷ lệ tham gia lực lượng lao động giảm 4,1 điểm % và giờ làm giảm ~1–2 giờ/tuần (~1,3 giờ/tuần theo phân tích khác); tuy nhiên giới ủng hộ phản biện rằng người nhận tìm việc và khởi sự kinh doanh tích cực hơn34
+	Chi tiêu tăng thêm trung bình 310 USD/tháng vào nhu yếu phẩm (nhà ở, thực phẩm, đi lại) và giải trí; tăng dịch chuyển nhà ở và khám nha khoa/cấp cứu (~10%)33
+	Không có cải thiện rõ rệt về chất lượng việc làm dài hạn, sức khỏe tổng thể hay tài sản ròng bền vững sau khi hết tài trợ33
+	Đức (Mein Grundeinkommen / DIW Berlin, 2021–2024; công bố 4/2025)39
+	122 người nhận 1.200 EUR/tháng trong 3 năm, so sánh với nhóm đối chứng 1.580 người40
+	Người nhận không rút khỏi thị trường lao động hay giảm giờ làm việc có ý nghĩa ("bác bỏ huyền thoại chiếc võng xã hội")39
+	Cải thiện cảm nhận tự chủ tài chính và tinh thần mà không làm suy giảm đạo đức lao động39
+	Mẫu thử nghiệm nhỏ (122 người) và tài trợ tư nhân, chưa mô phỏng được tác động tăng thuế toàn dân để cấp vốn40
+	Rào cản lớn nhất của UBI trong quản trị quốc gia không nằm ở tâm lý lười biếng, mà nằm ở toán học tài khóa. Theo ước tính của IMF và Quỹ Tiền tệ Ả Rập (AMF), một chương trình UBI thiết lập ở mức khiêm tốn bằng 25% thu nhập trung vị bình quân đầu người sẽ tiêu tốn 6%–7% GDP tại các nền kinh tế phát triển (khoảng 6,50% GDP) và khoảng 3,75% GDP tại các nền kinh tế mới nổi46. Đổi lại, gói UBI này có thể kéo giảm hệ số Gini khoảng 6 điểm phần trăm và giảm tỷ lệ nghèo 10 điểm phần trăm nếu không cắt bỏ các chương trình an sinh hiện hành46. Tuy nhiên, trong bối cảnh tỷ lệ thuế trên GDP của Đức đã ở mức 38,9% năm 2025 (trung bình OECD là 34,2%) hay thâm hụt ngân sách của Phần Lan chạm 4,5% GDP với nợ công lên tới 88% GDP năm 2025, việc triển khai UBI toàn phần buộc nguyên thủ phải cắt giảm mạnh phúc lợi truyền thống hoặc tăng thuế biên rất cao — vốn dễ kích hoạt bẫy nghèo đói hoặc áp lực lạm phát cầu kéo49.
+Đánh thuế Robot và Token AI: Lý thuyết tối ưu đối đầu thực nghiệm Hàn Quốc
+Cuộc tranh luận về thuế Robot và đề xuất mới của Bill Gates (được báo chí công nghiệp trích dẫn tháng 8/2026) mở rộng đánh thuế sang các "AI token" đối mặt với sự chia rẽ sâu sắc giữa lý thuyết phúc lợi và thực tế cạnh tranh công nghệ52. Về mặt lý thuyết, mô hình tối ưu của Guerreiro, Rebelo và Teles (NBER w23806) chứng minh rằng thuế robot chỉ tối ưu trong giai đoạn chuyển tiếp kéo dài khoảng ba thập kỷ — cụ thể là 5,1% trong thập niên đầu (2018), giảm xuống 2,2% (2028), 0,6% (2038) và tiến về 0% khi thế hệ lao động kỹ năng cũ (routine workers) nghỉ hưu hết54. Lý do không phải để bù đắp hụt thu ngân sách từ thuế lương (vì tự động hóa làm tăng tổng sản lượng và nguồn thu chung), mà nhằm kìm hãm tốc độ thay thế để bảo vệ tiền lương cho nhóm lao động lớn tuổi không thể tái đào tạo54.
+Thực nghiệm tiệm cận nhất thế giới diễn ra tại Hàn Quốc năm 2018 (điều chỉnh Điều 24 Đạo luật Hạn chế Thuế Đặc biệt), khi chính phủ cắt giảm ưu đãi thuế đầu tư tự động hóa đối với doanh nghiệp vừa và lớn (giảm 2 điểm phần trăm theo nhóm doanh nghiệp trong nghiên cứu thực nghiệm năm 2025; riêng doanh nghiệp lớn giảm từ 7% xuống 3% theo tổng hợp của ITIF tháng 2/2026)55. Các nghiên cứu dữ liệu thuế quốc gia giai đoạn 2025–2026 rút ra ba bài học cảnh báo: (1) Các ngành chịu tác động tại Hàn Quốc thực sự đã giảm lắp đặt robot công nghiệp mới (tuy nhiên mức giảm tính bằng phần trăm cụ thể không có trong các bản tóm tắt công khai sẵn có)56; (2) Doanh nghiệp gặp hạn chế tài chính cắt giảm đầu tư robot mạnh hơn doanh nghiệp dư dả vốn, trong khi doanh nghiệp không bị ràng buộc vốn chuyển sang nâng chất lượng đầu tư thay vì số lượng55; và (3) Quan trọng nhất, nghiên cứu thực nghiệm của Quach trên dữ liệu thuế Hàn Quốc không ghi nhận tác động tăng lương tích cực cho nhóm lao động thu nhập thấp ở phần đuôi phân phối — trái ngược với dự đoán tái phân phối của các mô hình lý thuyết57. Hơn nữa, một sắc thuế robot/AI đơn phương rất dễ vấp phải rào cản định nghĩa pháp lý (phân biệt đâu là phần mềm năng suất, đâu là AI thay thế lao động) và kích hoạt làn sóng rút vốn Core Tech sang các quốc gia có chế độ thuế ưu đãi hơn52.
+Đào tạo lại lực lượng lao động (Reskilling): Khoảng trống kỹ năng và độ trễ chuyển dịch
+Khảo sát của OECD khẳng định nút thắt lớn nhất kìm hãm doanh nghiệp hấp thụ AI là thiếu hụt kỹ năng: 40% doanh nghiệp sản xuất và tài chính chưa dùng AI, cùng hơn 50% doanh nghiệp vừa và nhỏ (SMEs) chưa dùng AI tạo sinh, coi thiếu nhân lực là rào cản chính59. Đáng chú ý, dưới 1% lực lượng lao động cần kỹ năng lập trình AI chuyên sâu; đại đa số chỉ cần năng lực sử dụng dữ liệu, phối hợp cùng công cụ AI và các kỹ năng con người như giải quyết vấn đề, đổi mới, quản lý59. Tuy vậy, kỳ vọng biến reskilling thành phương thuốc giải quyết thất nghiệp cơ cấu ngay lập tức là phi thực tế do độ trễ cấu trúc. Dữ liệu chính thức từ Bộ Giáo dục Singapore về chương trình quốc gia mẫu mực SkillsFuture (công bố tháng 4/2026) cho thấy trong 8.000 học viên hoàn thành Chương trình Chuyển đổi Nghề nghiệp (SCTP) lĩnh vực ICT giai đoạn 6/2022–3/2025, chỉ có 44% tìm được việc làm mới trong vòng 6 tháng sau tốt nghiệp (tính đến 30/9/2025), và cơ quan quản lý cũng chưa theo dõi được tác động tăng lương thuần túy do nhiều yếu tố nhiễu60. Tương tự, Báo cáo Triển vọng Việc làm OECD 2026 cảnh báo người lao động mất việc trong sản xuất hiếm khi chuyển được sang các việc làm dịch vụ mới (vốn rơi vào tay lao động trẻ), một phần do khoảng 30% người lao động tại 15 nước OECD bị trói buộc bởi các điều khoản cấm cạnh tranh (non-compete clauses) cùng các rào cản về nhà ở và chăm sóc trẻ em theo vùng61.
+3. Tiền kỹ thuật số của Ngân hàng Trung ương (CBDC) và Tiền mã hóa trong Quản trị Tiền tệ
+Trong thập kỷ 2025–2035, tiền tệ số không còn là thử nghiệm công nghệ mà trở thành công cụ địa chính trị và quản trị vĩ mô trực tiếp, xoay quanh ba hình thái đối lập: CBDC tập trung kiểu Trung Quốc (e-CNY), CBDC giới hạn bảo vệ ổn định ngân hàng kiểu châu Âu (Digital Euro), và tiền mã hóa phi tập trung/stablecoin kiểu El Salvador và Mỹ.
+
+
+Mô hình Tiền tệ Số
+	Trạng thái & Quy mô (2025–2026)
+	Kiến trúc & Lãi suất / Hạn mức
+	Mục tiêu Chiến lược
+	Đánh đổi Cốt lõi & Rủi ro Hệ thống
+	e-CNY (Trung Quốc)9
+	Theo số liệu PBoC được tổng hợp, đạt 3,48 tỷ giao dịch với tổng giá trị 16,7 nghìn tỷ NDT đến tháng 11/2025 (chủ yếu nội địa); ra mắt hạ tầng DCEPS & CBETS quốc tế tháng 10/202662
+	Kiến trúc 2 tầng; tháng 1/2026 chuyển đổi từ "tiền mặt số" sang "tiền gửi số" trả lãi suất không kỳ hạn (~0,05%) và có bảo hiểm tiền gửi9
+	Dự phòng cho Big Tech thanh toán; lập trình hợp đồng thông minh; né rủi ro cấm vận SWIFT qua mBridge và CBETS9
+	Giám sát tài chính thời gian thực và kiểm soát dòng vốn chặt chẽ gây lo ngại về quyền riêng tư; mBridge đối mặt ma sát địa chính trị phương Tây9
+	Digital Euro (Khu vực Eurozone / ECB)10
+	Kết thúc giai đoạn chuẩn bị tháng 10/2025; thí điểm dự kiến nửa cuối 2027; sẵn sàng phát hành từ năm 2029 sau khi thông qua luật67
+	Không trả lãi; xác nhận trần nắm giữ ~3.000 EUR/người (tháng 12/2026); hỗ trợ thanh toán ngoại tuyến ẩn danh cho giao dịch nhỏ hợp pháp68
+	Bảo vệ chủ quyền thanh toán châu Âu; ngăn dòng tiền gửi chảy ra ngoài vào USD stablecoin không bị giới hạn trần10
+	Phải cân bằng mong manh giữa bảo vệ thanh khoản ngân hàng thương mại với sức hấp dẫn đủ để người dân sử dụng10
+	Bitcoin & Crypto (El Salvador vs. Mỹ)62
+	El Salvador: >60% người dùng ví Chivo ngừng giao dịch sau khi tiêu hết 30 USD thưởng (theo nghiên cứu NBER); năm 2025 sửa luật để nhận gói vay 1,4 tỷ USD của IMF73
+	El Salvador: chấp nhận BTC thành tự nguyện, bỏ nộp thuế bằng BTC, đóng dần ví Chivo, giữ ~7.700 BTC (~490–540 triệu USD); Mỹ: luật tháng 7/2026 cấm Fed phát hành CBDC đến 31/12/203062
+	El Salvador muốn thu hút đầu tư công nghệ (kéo trụ sở Tether tháng 1/2026); Mỹ ưu tiên hệ sinh thái stablecoin tư nhân gắn với USD62
+	Tổn thất tín nhiệm tài khóa và bị kỷ luật bởi IMF khi nợ công >80% GDP; biến động giá tài sản và rủi ro rửa tiền73
+	Bài học về "Phi trung gian hóa ngân hàng" và Địa chính trị thanh toán
+Nỗi sợ lớn nhất của các nguyên thủ khi phát hành CBDC bán lẻ là nguy cơ phi trung gian hóa ngân hàng thương mại (bank disintermediation): trong một cuộc khủng hoảng niềm tin, người dân có thể rút tiền ồ ạt từ ngân hàng thương mại chỉ bằng vài thao tác điện thoại để chuyển sang ví CBDC — vốn là nợ trực tiếp không rủi ro của Ngân hàng Trung ương — làm tê liệt khả năng cấp tín dụng cho nền kinh tế thực10. Dữ liệu thực nghiệm năm 2025–2026 cho thấy hai lời giải kỹ thuật hoàn toàn trái ngược cho cùng một bài toán.
+Trung Quốc ban đầu thiết kế e-CNY như tiền mặt số không lãi suất, nhưng từ ngày 1/1/2026, Ngân hàng Nhân dân Trung Quốc (PBoC) đã thực hiện bước ngoặt thể chế lớn: tái định vị e-CNY thành "tiền gửi số" (digital deposits) nằm trên bảng cân đối kế toán của ngân hàng thương mại, được hưởng lãi suất (~0,05%) và bảo hiểm tiền gửi9. Cách làm này triệt tiêu động cơ rút tiền khỏi ngân hàng thương mại đồng thời giữ trọn quyền truy vết giao dịch, thực thi chính sách tiền tệ chính xác và tích hợp hợp đồng thông minh cho trợ cấp có điều kiện62. Ở chiều quốc tế, việc PBoC vận hành song song nền tảng đa CBDC mBridge (đạt sản phẩm khả dụng tối thiểu năm 2024) và hệ thống CBETS (ra mắt tháng 10/2026 với 26 ngân hàng tham gia, thanh toán 24/7) cho phép Trung Quốc mở rộng thanh toán thương mại năng lượng bằng Nhân dân tệ bên ngoài mạng lưới ngân hàng đại lý và SWIFT — đóng vai trò "bảo hiểm chiến lược" trước các lệnh trừng phạt tài chính, dù điều này làm dấy lên lo ngại từ một số định chế phương Tây về rủi ro né cấm vận9.
+Ngược lại, ECB chọn giải pháp đặt trần nắm giữ khoảng 3.000 EUR/người (do Chủ tịch Christine Lagarde nêu rõ tháng 12/2026) để bảo vệ thanh khoản hệ thống ngân hàng69. Phụ lục kỹ thuật của ECB (tháng 10/2025) mô phỏng trên 2.025 ngân hàng cho thấy với trần 3.000 EUR trong kịch bản bình thường, tỷ lệ bảo đảm thanh khoản (LCR) toàn hệ thống chỉ giảm nhẹ từ 166% xuống 163% và tỷ lệ nguồn vốn ổn định ròng (NSFR) từ 128% xuống 127%; ngay cả trong kịch bản khủng hoảng "chạy sang tài sản an toàn" (flight-to-safety) cực đoan, chỉ có 13 ngân hàng (0,3% tổng tài sản ngành) chạm ngưỡng 100% LCR và 9 ngân hàng (0,1% tài sản) có nguy cơ thủng bộ đệm thanh khoản10. Đáng chú ý, ECB lập luận rằng việc không có Digital Euro còn nguy hiểm hơn cho ổn định tài chính, bởi người dân châu Âu có thể chuyển tiền gửi sang các USD stablecoin tư nhân không bị giới hạn trần nắm giữ, làm xói mòn chủ quyền tiền tệ Eurozone — nhất là sau khi Mỹ ban hành luật cấm Fed phát hành CBDC đến hết năm 2030 (tháng 7/2026) nhằm mở đường cho hệ sinh thái tài sản số tư nhân10.
+Trong khi đó, trường hợp El Salvador là lời cảnh tỉnh đắt giá cho chiến lược "hợp pháp hóa toàn phần Bitcoin" tại các quốc gia có dư địa tài khóa yếu. Dù thu hút được trụ sở Tether chuyển về nước vào tháng 1/2026, thực tế sử dụng nội địa của El Salvador không lan tỏa rộng rãi (hơn 60% người dùng ví Chivo dừng sử dụng ngay sau khi tiêu hết khoản thưởng 30 USD ban đầu, theo trích dẫn nghiên cứu NBER)74. Khi nợ công vượt 80% GDP, chính phủ buộc phải chấp nhận các điều kiện cứng rắn của gói vay 1,4 tỷ USD từ IMF (40 tháng, phê duyệt tháng 2/2025): sửa luật biến việc chấp nhận Bitcoin của khu vực tư nhân thành tự nguyện, xóa bỏ quyền nộp thuế bằng Bitcoin, cam kết trần mua ròng 0 BTC bằng ngân sách công (dù vẫn giữ kho dự trữ khoảng 7.700 BTC trị giá 490–540 triệu USD và từng phải xin miễn trừ vi phạm tiêu chí hồi cuối năm 2025–2026), thanh lý quỹ Fidebitcoin 150 triệu USD và rút nhà nước khỏi ví Chivo72.
+4. Chủ quyền Dữ liệu và Kiểm soát Siêu Tập đoàn Công nghệ (Big Tech / Decacorn)
+Cuộc đối đầu giữa mô hình điều tiết chặt chẽ của Liên minh châu Âu (EU) và mô hình nới lỏng thúc đẩy tốc độ của Hoa Kỳ trong giai đoạn 2024–2026 phơi bày thế lưỡng nan tàn khốc đối với bất kỳ nguyên thủ quốc gia nào: bảo vệ pháp quyền số và dữ liệu công dân hay giữ chân dòng vốn đầu tư và các Kỳ lân công nghệ.
+Mô hình EU (AI Act, DMA, DSA): Chiến thắng về Pháp quyền nhưng trả giá bằng "Di cư Kỳ lân"
+EU thiết lập bộ khung pháp lý số nghiêm ngặt nhất hành tinh. Đạo luật AI (AI Act) có hiệu lực từ tháng 8/2024 với lộ trình phân tầng: cấm các hành vi rủi ro không thể chấp nhận và áp đặt nghĩa vụ hiểu biết AI (Điều 4) từ tháng 2/2025, kích hoạt quyền thực thi của Văn phòng AI và cơ quan quốc gia từ tháng 8/2026, kèm mức phạt tối đa lên tới 35 triệu EUR hoặc 7% doanh thu toàn cầu78. Song hành là Đạo luật Thị trường Số (DMA) và Đạo luật Dịch vụ Số (DSA) với chiến dịch phạt dồn dập năm 2025–2026: Apple bị phạt 500 triệu EUR và Meta 200 triệu EUR theo DMA (tháng 4/2025); Google bị phạt 890 triệu EUR (năm 2026: 460 triệu EUR vì tự ưu tiên kết quả tìm kiếm và 430 triệu EUR vì hạn chế điều hướng ngoài Google Play); Microsoft Azure và Amazon AWS bị đưa vào danh sách "người gác cổng" (gatekeepers) đám mây; đồng thời tháng 4/2026 Ủy ban châu Âu mở rộng giải thích DMA để buộc công cụ tìm kiếm chia sẻ dữ liệu người dùng cho các chatbot AI đối thủ80. Ở mặt trận DSA, tổng tiền phạt tăng vọt từ 120 triệu EUR năm 2025 (án phạt đầu tiên nhằm vào mạng xã hội X vì dấu tích xanh đánh lừa, kho lưu trữ quảng cáo thiếu minh bạch và chặn nhà nghiên cứu truy cập dữ liệu công khai) lên 750 triệu EUR năm 2026 (bổ sung án phạt Temu 200 triệu EUR và AliExpress 550 triệu EUR)85.
+Tuy nhiên, Báo cáo Draghi về Năng lực cạnh tranh châu Âu cùng các tổng hợp nghiên cứu năm 2025–2026 phơi bày cái giá kinh tế khổng lồ của sự phân mảnh và quá tải quy định. Theo các bài phân tích trích dẫn Báo cáo Draghi và viện nghiên cứu ECIPE, giai đoạn 2019–2024 EU ban hành hơn 13.000 văn bản quy định mới so với 5.500 ở Mỹ, tạo ra khoảng 100 đạo luật công nghệ và hơn 270 cơ quan quản lý số cấp quốc gia88. Một doanh nghiệp cỡ vừa 500 nhân sự tại EU phải gánh trung bình khoảng 1,3 triệu EUR chi phí tuân thủ GDPR; các doanh nghiệp châu Âu giảm 26% lưu trữ dữ liệu và 15% xử lý dữ liệu so với đối thủ Mỹ88. Hệ quả là cuộc tháo chạy của tầng lớp tinh hoa công nghệ: Báo cáo Draghi xác định khoảng 30% số Kỳ lân thành lập tại châu Âu giai đoạn 2008–2021 (40 trên 147 công ty) đã chuyển trụ sở ra nước ngoài, trong đó khoảng 85% sang Mỹ12. Số liệu Dealroom cuối năm 2026 (trích dẫn trên truyền thông kinh tế) nâng tỷ lệ Kỳ lân có nhà sáng lập châu Âu được xây dựng tại Mỹ lên 42%, và nghiên cứu về hệ sinh thái công nghệ sâu (deep-tech) cho thấy 40% nhà sáng lập Kỳ lân deep-tech châu Âu hiện đặt căn cứ tại Mỹ91. Toàn khối EU chỉ thu hút được 5% vốn đầu tư mạo hiểm (VC) toàn cầu (so với 52% của Mỹ và 40% của Trung Quốc) và chỉ 6% vốn đầu tư startup AI toàn cầu (so với 61% của Mỹ và 17% của Trung Quốc), trong khi chi tiêu R&D đạt 2,1% GDP so với 3,4% của Mỹ và giá điện doanh nghiệp cao gấp 2–3 lần Mỹ12. Hơn thế, các tập đoàn Mỹ như Meta và Apple đã đáp trả bằng cách tạm giữ không phát hành trợ lý AI hay Apple Intelligence tại thị trường EU88. Dưới áp lực tụt hậu công nghệ cùng đòn trả đũa từ Washington (đe dọa thuế quan đáp trả và lệnh cấm thị thực tháng 12/2025 nhắm vào 5 cá nhân châu Âu liên quan thực thi luật số), Ủy ban châu Âu đã phải nhượng bộ một phần qua gói cải cách "Digital Omnibus" (giảm nhẹ nghĩa vụ Điều 4 AI Act tháng 7/2026, trì hoãn một số quy định hệ thống rủi ro cao Phụ lục III và xem xét nới định nghĩa dữ liệu cá nhân trong GDPR) — khiến giới bảo vệ quyền riêng tư chỉ trích EU đang tự từ bỏ chủ quyền dữ liệu vào tay Big Tech Mỹ79.
+Mô hình Mỹ ("America's AI Action Plan" 2025): Tối đa hóa Kỳ lân nhưng đánh đổi Chủ quyền Thông tin
+Ngược lại hoàn toàn, tháng 7/2025 Nhà Trắng công bố Kế hoạch Hành động AI của Hoa Kỳ xoay quanh ba trụ cột: Đổi mới tối đa bằng bãi bỏ quy định (lệnh hành pháp 14179 và 14192 rà soát xóa bỏ rào cản liên bang, tái thúc đẩy lệnh cấm các bang tự ban hành luật AI trong 10 năm), Hạ tầng ("Build, Baby, Build!" — nới lỏng quy định Đạo luật Nước/Không khí Sạch để đẩy nhanh cấp phép trung tâm dữ liệu, nhà máy bán dẫn, điện hạt nhân và địa nhiệt), và Ngoại giao – An ninh Quốc tế11. Cách tiếp cận này giúp Mỹ giữ vững ngôi vương về Core Tech và quy mô vốn (Alphabet một mình nâng dự báo capex lên tới 205 tỷ USD/năm, khiến án phạt 890 triệu EUR của EU chỉ như sai số làm tròn)12. Tuy vậy, mặt trái đối với quản trị quốc gia là sự tập trung quyền lực cực đoan vào tay các tập đoàn công nghệ chi phối thuật toán: các nền tảng mạng xã hội và mô hình nền tảng có thể định hình diễn ngôn công cộng, thao túng thông tin và làm suy yếu quyền thương lượng tập thể của lao động nền tảng98. Đáng lưu ý là trường hợp ngoại lệ của Trung Quốc (DeepSeek): mô hình AI hàng đầu này ra đời dưới chế độ kiểm duyệt và cấp phép tiền triển khai còn khắt khe hơn cả EU, cho thấy nguyên nhân gốc rễ khiến EU tụt hậu không chỉ nằm ở quy định pháp lý, mà còn ở thị trường vốn phân mảnh và chi phí năng lượng đắt đỏ12.
+5. Ma trận Tác động Nhân quả lên 7 Chỉ số Cốt lõi của Game
+Bảng dưới đây tổng hợp hướng và cơ chế tác động nhân quả (ngắn hạn 1–3 năm so với trung/dài hạn 4–10 năm) của từng xu hướng và lựa chọn chính sách lên 7 biến số bắt buộc để phục vụ cân bằng hệ thống trong game.
+
+
+Lựa chọn Chính sách / Cú sốc
+	GDP
+	Core Tech
+	Kỳ lân (Unicorns)
+	Thất nghiệp
+	Gini (Bất bình đẳng)
+	Pháp quyền (Rule of Law)
+	Lạm phát
+	Bùng nổ AI Tự do (Laissez-faire kiểu Mỹ)5
+	Tăng mạnh (+) nhờ capex hạ tầng và tăng TFP trung hạn (lưu ý rò rỉ nhập khẩu thiết bị)5
+	Tăng rất mạnh (++) nhờ tập trung vốn, năng lượng và tự do thử nghiệm11
+	Tăng rất mạnh (++); thu hút nhân tài và dòng vốn VC toàn cầu12
+	Tăng chậm (+) ban đầu qua đóng băng tuyển dụng nhân sự trẻ; rủi ro Tăng mạnh (++) trung hạn4
+	Tăng rất mạnh (++) do lợi tức vốn và cổ phiếu công nghệ dồn về nhóm đỉnh1
+	Giảm (-) nếu Big Tech thao túng thuật toán và thông tin ngoài vòng kiểm soát98
+	Tăng (+) ngắn hạn do giá chip (+7,8%) và điện năng; Giảm (-) dài hạn nếu TFP bứt phá2
+	Thu nhập Cơ bản Phổ quát (UBI toàn phần)28
+	Trung tính / Giảm nhẹ (-) nếu phải tăng thuế biên cao để bù 6%–7% GDP chi phí46
+	Trung tính (0); có thể kích thích khởi nghiệp nhỏ ở nhóm thu nhập thấp30
+	Giảm nhẹ (-) nếu tài trợ bằng đánh thuế nặng lên lợi nhuận doanh nghiệp công nghệ
+	Tăng nhẹ (+) (~1–4 điểm % giảm tham gia LĐ theo thử nghiệm Mỹ) hoặc chuyển sang tự kinh doanh (Kenya)30
+	Giảm mạnh (--) (~6 điểm % Gini) và xóa nghèo nhanh chóng46
+	Tăng (+) nhờ giảm quan liêu xét duyệt phúc lợi và ổn định trật tự xã hội28
+	Tăng (+) nếu chi trả bằng nới lỏng tài khóa mà cung hàng hóa không theo kịp
+	Thuế Robot / Token AI54
+	Giảm nhẹ (-) do kìm hãm tích lũy vốn và tăng năng suất55
+	Giảm (-); doanh nghiệp thiếu vốn cắt giảm đầu tư tự động hóa55
+	Giảm (-); nguy cơ Kỳ lân chuyển cơ sở R&D sang nước khác58
+	Giảm áp lực ngắn hạn (-) cho lao động cũ; kém hiệu quả dài hạn54
+	Giảm nhẹ (-) trên lý thuyết chuyển tiếp, nhưng thực nghiệm Hàn Quốc chưa thấy cải thiện lương nhóm đáy54
+	Giảm nhẹ (-) nếu định nghĩa pháp lý mập mờ tạo kẽ hở né thuế58
+	Tăng nhẹ (+) do chi phí sản xuất không được tối ưu hóa
+	Đào tạo lại Quốc gia (Reskilling kiểu Singapore)59
+	Tăng (+) trung hạn khi giải phóng nút thắt kỹ năng cho SMEs59
+	Tăng (+) nhờ nâng tỷ lệ hấp thụ công nghệ toàn nền kinh tế59
+	Tăng nhẹ (+) nhờ nguồn cung nhân lực hiểu dữ liệu và AI59
+	Giảm chậm (-) (độ trễ cao: 44% có việc sau 6 tháng với lao động chuyển ngành ICT)60
+	Giảm nhẹ (-) khi giúp tầng lớp trung lưu giữ được khả năng bổ trợ với AI3
+	Tăng (+) nhờ đối thoại xã hội và minh bạch hóa kỹ năng59
+	Giảm nhẹ (-) dài hạn nhờ tăng cung lao động có tay nghề, giảm tắc nghẽn lương
+	CBDC Giám sát / Tiền gửi số (kiểu e-CNY)9
+	Tăng nhẹ (+) nhờ giảm chi phí thanh toán và tăng tốc độ lưu thông vốn62
+	Tăng (+) trong lĩnh vực FinTech hạ tầng nhà nước và thanh toán xuyên biên giới63
+	Giảm (-) đối với các Kỳ lân thanh toán tư nhân bị cạnh tranh hoặc siết chặt62
+	Trung tính (0)
+	Giảm nhẹ (-) nhờ tài chính toàn diện vùng sâu và trợ cấp lập trình chính xác62
+	Hai chiều (+/-): Tăng năng lực chống rửa tiền/trốn thuế nhưng Giảm quyền riêng tư & giới hạn quyền lực nhà nước62
+	Kiểm soát tốt hơn (0/-) nhờ NHTW nắm dữ liệu giao dịch thực và điều chỉnh lãi suất linh hoạt9
+	CBDC Giới hạn Trần (kiểu Digital Euro)10
+	Trung tính (0); bảo vệ ổn định tín dụng ngân hàng thương mại10
+	Tăng nhẹ (+) cho các giải pháp thanh toán ngoại tuyến bảo mật68
+	Trung tính (0)
+	Trung tính (0)
+	Trung tính (0)
+	Tăng (+) vì bảo vệ ẩn danh giao dịch nhỏ đồng thời chặn rửa tiền lớn68
+	Trung tính (0); ngăn nguy cơ rút tiền ồ ạt sang stablecoin ngoại tệ10
+	Hợp pháp hóa Crypto Tự do (kiểu El Salvador)72
+	Bất ổn (+/-); thu hút vốn đầu cơ ngắn hạn nhưng dễ bị IMF siết nợ73
+	Tăng nhẹ (+) ở ngách Web3/Stablecoin (ví dụ kéo được trụ sở doanh nghiệp crypto)74
+	Tăng (+) số lượng Kỳ lân Web3/Blockchain
+	Trung tính (0)
+	Tăng (+) do biến động giá tài sản số làm giàu cho nhóm đầu cơ sớm
+	Giảm (-) vì suy yếu kiểm soát thuế, AML/CFT và chủ quyền tiền tệ74
+	Tăng (+) hoặc mất neo tỷ giá nếu đồng nội tệ yếu bị thay thế
+	Quản lý Big Tech Chặt (kiểu EU AI Act / DMA)12
+	Giảm nhẹ (-) ngắn hạn do gánh nặng tuân thủ và chậm triển khai sản phẩm AI88
+	Giảm (-) nếu thiếu thị trường vốn sâu đi kèm (EU chỉ hút 6% vốn AI toàn cầu)12
+	Giảm mạnh (--); 30%–42% Kỳ lân nội địa chuyển trụ sở sang quốc gia dễ tính hơn12
+	Trung tính (0) (chặn một phần tự động hóa rủi ro cao ở nhân sự)
+	Giảm nhẹ (-) nhờ kiềm chế độc quyền nền tảng và bảo vệ doanh nghiệp nhỏ82
+	Tăng rất mạnh (++); bảo vệ dữ liệu công dân, minh bạch thuật toán và cạnh tranh công bằng79
+	Trung tính (0) (có thể Tăng nhẹ do chi phí tuân thủ chuyển vào giá dịch vụ)88
+	6. Bộ 6 Thẻ Sự kiện Công nghệ Hiện đại Gắn với Kỳ lân và Siêu Kỳ lân Nội địa
+Các thẻ sự kiện dưới đây được thiết kế sẵn cho cơ chế ra quyết định trong game, liên kết trực tiếp với các Công ty Kỳ lân (>1 tỷ USD) hoặc Siêu Kỳ lân/Decacorn (>10 tỷ USD) hư cấu trong nước dựa trên các tình huống chính sách thực tế. Các con số thay đổi chỉ số là tham số cân bằng game đề xuất dựa trên hướng nhân quả ở Mục 5.
+Thẻ 1: Cú nhảy "Tác nhân Tự chủ" và Khủng hoảng Tuyển dụng Sinh viên
+* Kỳ lân nội địa liên kết: AuraCore Labs (Kỳ lân Mô hình AI Nền tảng nội địa định giá 5 tỷ USD).
+* Bối cảnh thực tế làm nền: Kỳ lân trong nước ra mắt mô hình AI tác nhân (Agentic AI) có khả năng tự lập trình, kiểm toán và xử lý hồ sơ pháp lý liên tục nhiều giờ với chi phí chỉ bằng một phần nhỏ lương nhân sự mới vào nghề16. Trong vòng 6 tháng, phần lớn doanh nghiệp tài chính và phần mềm trong nước đóng băng tuyển dụng nhân sự sơ cấp, khiến tỷ lệ thất nghiệp thanh niên có bằng đại học tăng vọt và sinh viên biểu tình4.
+* Lựa chọn 1 — Quỹ Tái đào tạo Bắt buộc (Trích 2% doanh thu AI Lab): Ép AuraCore cùng các doanh nghiệp hưởng lợi đóng góp tài trợ chương trình học việc văn phòng (white-collar apprenticeships) và đào tạo lại kỹ năng dữ liệu cho sinh viên14. Hiệu ứng game đề xuất: Thất nghiệp -1,5% (có độ trễ 2 năm); Gini -1 điểm; Kỳ lân -1; Pháp quyền +1.
+* Lựa chọn 2 — Đánh thuế Token AI Chuyển tiếp (Thuế 5% trong 10 năm): Áp thuế tạm thời lên lượng token doanh nghiệp dùng để thay thế vị trí sơ cấp, dùng tiền trợ cấp trực tiếp cho lao động bị gạt ra lề53. Hiệu ứng game đề xuất: Gini -2 điểm; Core Tech -2; Kỳ lân -3 (nguy cơ AuraCore dời đội R&D ra nước ngoài); GDP -0,4%.
+* Lựa chọn 3 — Toàn quyền Đổi mới (Laissez-faire): Cho phép tự do triển khai và cắt giảm thủ tục khởi nghiệp cho các sinh viên bị từ chối tuyển dụng11. Hiệu ứng game đề xuất: GDP +1,2%; Core Tech +3; Kỳ lân +3; Thất nghiệp thanh niên +3%; Gini +3 điểm.
+Thẻ 2: Cơn khát Điện năng của Siêu Cụm Trung tâm Dữ liệu
+* Siêu Kỳ lân nội địa liên kết: HyperGrid Cloud (Siêu Kỳ lân/Decacorn Hạ tầng Đám mây & Trung tâm Dữ liệu quốc gia định giá 12 tỷ USD).
+* Bối cảnh thực tế làm nền: Để không tụt hậu trong cuộc đua tính toán, HyperGrid Cloud đề xuất xây dựng tổ hợp trung tâm dữ liệu siêu lớn, đòi hỏi nhập khẩu khoảng 50% thiết bị GPU/máy chủ từ nước ngoài và đẩy áp lực tăng giá điện sinh hoạt toàn quốc trong hai năm tới5. Các nhóm môi trường và người dân phản đối vì hóa đơn tiền điện leo thang7.
+* Lựa chọn 1 — "Build, Baby, Build!" (Phá rào Môi trường & Trợ giá Lưới điện): Bỏ qua đánh giá khí thải kéo dài, ưu tiên cấp đất công và đấu nối điện hạt nhân/khí cho HyperGrid11. Hiệu ứng game đề xuất: Core Tech +3; Kỳ lân +2; GDP +0,8% (một phần bị triệt tiêu bởi rò rỉ nhập khẩu); Lạm phát +0,8%; Pháp quyền -1.
+* Lựa chọn 2 — Siết Hạn ngạch Năng lượng Xanh & Tạm dừng Cấp phép (Kiểu Amsterdam): Yêu cầu HyperGrid tự đầu tư 100% nguồn điện tái tạo mới trước khi đấu nối103. Hiệu ứng game đề xuất: Lạm phát -0,3%; Pháp quyền +1; Core Tech -2; Kỳ lân -2 (HyperGrid chuyển vốn đầu tư cụm máy chủ sang nước láng giềng có giá điện rẻ).
+* Lựa chọn 3 — Tài trợ Trái phiếu Hạ tầng Hỗn hợp: Nhà nước đồng tài trợ nâng cấp lưới truyền tải đổi lấy 20% công suất tính toán miễn phí cho nghiên cứu công và SMEs97. Hiệu ứng game đề xuất: Nợ công +1,5% GDP; Core Tech +2; Kỳ lân +1; Lạm phát +0,3%.
+Thẻ 3: Cuộc đối đầu "Siêu Ứng dụng Thanh toán" và Tiền gửi Số Quốc gia
+* Kỳ lân nội địa liên kết: PaySphere (Kỳ lân Ví điện tử & Siêu ứng dụng Tài chính chiếm 60% thị phần bán lẻ nội địa).
+* Bối cảnh thực tế làm nền: Ngân hàng Trung ương phát hành CBDC quốc gia. Nếu giữ mô hình không trả lãi và không giới hạn trần, người dân có nguy cơ rút ồ ạt tiền gửi khỏi các ngân hàng thương mại yếu kém khi có tin đồn tài chính10. Trong khi đó, PaySphere tạo rủi ro phụ thuộc hệ thống thanh toán bán lẻ vào doanh nghiệp công nghệ tư nhân62.
+* Lựa chọn 1 — Tích hợp "Tiền gửi Số có Lãi" & Ép PaySphere Làm Đại lý Tầng 2 (Kiểu e-CNY 2026): Biến CBDC thành tiền gửi thương mại trả lãi 0,05%, bắt buộc PaySphere kết nối dữ liệu thời gian thực về Ngân hàng Trung ương9. Hiệu ứng game đề xuất: Kiểm soát Lạm phát & Trốn thuế +2; Kỳ lân -2 (PaySphere mất độc quyền dữ liệu); Pháp quyền -2 (dân chúng lo ngại giám sát toàn diện).
+* Lựa chọn 2 — Áp Trần Nắm giữ 3.000 Đơn vị & Bảo mật Ngoại tuyến (Kiểu Digital Euro): Giới hạn số dư CBDC cá nhân để bảo vệ thanh khoản ngân hàng thương mại, cho phép PaySphere cạnh tranh dịch vụ giá trị gia tăng10. Hiệu ứng game đề xuất: Pháp quyền +2; Kỳ lân +1; Ổn định tài chính +2; Giảm khả năng truy vết rửa tiền ở giao dịch nhỏ ngoại tuyến.
+* Lựa chọn 3 — Đình chỉ CBDC, Hợp tác Stablecoin Tư nhân cùng PaySphere (Kiểu Mỹ 2026): Cấm Ngân hàng Trung ương phát hành CBDC bán lẻ, cấp phép cho PaySphere phát hành stablecoin bảo chứng 100% bằng trái phiếu chính phủ62. Hiệu ứng game đề xuất: Kỳ lân +3; Core Tech +1; Rủi ro mất kiểm soát chính sách tiền tệ khi khủng hoảng thanh khoản +2.
+Thẻ 4: Tối hậu thư "Di cư Trụ sở" của Kỳ lân Công nghệ Sâu
+* Kỳ lân nội địa liên kết: QuantumLeap (Kỳ lân Công nghệ sinh học & AI dẫn đầu khu vực, đang cần vòng gọi vốn Series D trị giá 800 triệu USD).
+* Bối cảnh thực tế làm nền: Do quy định bảo vệ dữ liệu quá khắt khe và thị trường vốn nội địa nông, QuantumLeap thông báo sẽ chuyển trụ sở chính sang Mỹ (tương tự 30%–42% Kỳ lân châu Âu đã rời đi) trừ khi chính phủ nới lỏng luật bảo mật dữ liệu huấn luyện AI và cho phép quỹ hưu trí rót vốn mạo hiểm12.
+* Lựa chọn 1 — Gói Nhượng bộ "Digital Omnibus" & Mở Quỹ Hưu trí vào VC: Sửa luật cho phép dùng dữ liệu ẩn danh quy mô lớn huấn luyện AI và mở khóa vốn đầu tư mạo hiểm nội địa12. Hiệu ứng game đề xuất: Kỳ lân +3; Core Tech +2; GDP +0,6%; Pháp quyền -2 (phản ứng dữ dội từ hiệp hội bảo vệ quyền riêng tư).
+* Lựa chọn 2 — Giữ Vững Pháp quyền & Trợ cấp Công (EuroStack): Từ chối hạ chuẩn quyền riêng tư, dùng ngân sách thành lập quỹ đầu tư công nghệ chủ quyền để đối ứng vốn95. Hiệu ứng game đề xuất: Pháp quyền +2; Thâm hụt ngân sách +0,8% GDP; Kỳ lân -1 (nguy cơ vẫn mất cổ phần chi phối vào tay quỹ ngoại).
+* Lựa chọn 3 — Kiên quyết Bảo lưu Quy chuẩn: Đặt chuẩn mực đạo đức và bảo vệ dữ liệu lên hàng đầu79. Hiệu ứng game đề xuất: Pháp quyền +3; Kỳ lân -3 (QuantumLeap chuyển trụ sở ra nước ngoài, chảy máu chất xám và nguồn thu thuế tương lai).
+Thẻ 5: Liên minh Thanh toán Xuyên Biên giới và Rủi ro Cấm vận Thứ cấp
+* Kỳ lân nội địa liên kết: CrossBorderX (Kỳ lân hạ tầng thanh toán B2B & Blockchain kết nối doanh nghiệp xuất khẩu).
+* Bối cảnh thực tế làm nền: Trước biến động địa chính trị và phí giao dịch ngân hàng đại lý đắt đỏ, CrossBorderX xin phép kết nối trực tiếp vào mạng lưới thanh toán đa CBDC quốc tế (mô hình tương tự mBridge / CBETS) để giao dịch trực tiếp hàng hóa và năng lượng bằng bản tệ, bỏ qua mạng lưới SWIFT9. Tuy nhiên, cường quốc tài chính phương Tây cảnh báo động thái này có thể bị coi là tiếp tay né cấm vận và đe dọa áp thuế quan trả đũa9.
+* Lựa chọn 1 — Phê duyệt Kết nối Đa CBDC toàn phần: Hỗ trợ CrossBorderX trở thành nút thanh toán khu vực9. Hiệu ứng game đề xuất: Độc lập tài chính +3; Core Tech +2; GDP biến động -1,0% đến +1,0% (tùy xác suất kích hoạt đòn thuế quan trả đũa từ đối tác lớn).
+* Lựa chọn 2 — Kết nối Song phương Hạn chế (Mô hình CBETS có Kiểm soát): Chỉ cho phép thanh toán hàng hóa thiết yếu phi trừng phạt thông qua cầu nối song phương minh bạch AML/CFT63. Hiệu ứng game đề xuất: GDP +0,4%; Kỳ lân +1; Pháp quyền +1; Tránh được xung đột ngoại giao trực diện.
+* Lựa chọn 3 — Từ chối Kết nối, Tuân thủ Tuyệt đối Chuẩn SWIFT: Bắt buộc CrossBorderX chỉ hoạt động trong khuôn khổ ngân hàng đại lý truyền thống. Hiệu ứng game đề xuất: Ổn định quan hệ thương mại phương Tây; Kỳ lân -2; Lộ điểm yếu chiến lược nếu bị ngắt khỏi SWIFT trong tương lai.
+Thẻ 6: Cú sốc "Thị trường Xám Dữ liệu" và Án phạt Phản độc quyền
+* Siêu Kỳ lân nội địa liên kết: SocialNexus (Siêu Kỳ lân/Decacorn Mạng xã hội & Tìm kiếm nội địa định giá 15 tỷ USD, nắm 75% lưu lượng thông tin công dân).
+* Bối cảnh thực tế làm nền: Cơ quan quản lý phát hiện SocialNexus khai thác dữ liệu hành vi người dùng trái phép, triển khai huy hiệu "xác minh trả phí" gây lừa đảo diện rộng và bóp nghẹt kết quả hiển thị của các startup nhỏ hơn — vi phạm nguyên tắc tương tự DMA/DSA82. Đúng lúc này, chính phủ nước ngoài nơi các cổ đông lớn của SocialNexus đặt trụ sở đe dọa cấm vận thị thực quan chức nếu án phạt được ban hành83.
+* Lựa chọn 1 — Thực thi Án phạt Tối đa 6%–7% Doanh thu & Buộc Mở Dữ liệu (Kiểu EU): Phạt nặng theo khung DSA/AI Act và ép chia sẻ dữ liệu xếp hạng tìm kiếm cho các startup AI nội địa79. Hiệu ứng game đề xuất: Pháp quyền +3; Hệ sinh thái Startup nhỏ +2; Gini -1; Căng thẳng thương mại quốc tế +2; Siêu Kỳ lân -1.
+* Lựa chọn 2 — Thỏa thuận Nhượng bộ Tự nguyện: Hủy án phạt tài chính để đổi lấy cam kết SocialNexus đầu tư trung tâm R&D trong nước và tự kiểm duyệt tin giả bầu cử. Hiệu ứng game đề xuất: Kỳ lân +2; GDP +0,3%; Pháp quyền -2 (bị chỉ trích thỏa hiệp với độc quyền thông tin).
+* Lựa chọn 3 — Tài trợ Nền tảng Mã nguồn mở Công cộng: Đầu tư phát triển nền tảng công cộng phi lợi nhuận cạnh tranh trực tiếp với SocialNexus98. Hiệu ứng game đề xuất: Ngân sách -0,5% GDP; Pháp quyền +1; Độc quyền Big Tech -2; Hiệu quả thực tế phụ thuộc tỷ lệ người dùng di cư.
+7. Bộ 8 Thuật ngữ Codex Cốt lõi
+1. Bẫy Đóng băng Nhân sự Sơ cấp (Junior Pipeline Freeze) Hiện tượng doanh nghiệp không sa thải ồ ạt nhân sự hiện có mà ngừng tuyển mới sinh viên tốt nghiệp hoặc nhân viên cấp thấp do AI đảm nhiệm các tác vụ đầu vào4. Về dài hạn trong game, cơ chế này làm đứt gãy nguồn cung chuyên gia cấp cao cho thập niên tiếp theo và thổi bùng bất mãn xã hội ở nhóm lao động trẻ có học thức4.
+2. Nghịch lý Solow Kỷ nguyên Tạo sinh (Generative Solow Paradox) Hiện tượng đầu tư hạ tầng AI (capex trung tâm dữ liệu và chip) tăng vọt lên hàng trăm tỷ USD nhưng tăng trưởng năng suất tổng hợp (TFP) cấp quốc gia tăng chậm hoặc chủ yếu phản ánh hiệu ứng "tăng cường vốn" (capital deepening)5. Trong mô phỏng, người chơi chỉ mở khóa được phần thưởng TFP thực sự sau độ trễ nhiều năm khi tỷ lệ ứng dụng hàng ngày vượt ngưỡng tới hạn5.
+3. Rò rỉ Nhập khẩu Hạ tầng AI (AI Capex Import Leakage) Tỷ lệ vốn đầu tư xây dựng trung tâm dữ liệu nội địa bị chảy ra nước ngoài để mua GPU, chip nhớ và máy chủ công nghệ cao (ước tính khoảng 50% giá trị thiết bị IT)5. Hiệu ứng này làm giảm hệ số nhân GDP nội địa và tạo áp lực nhập siêu công nghệ kèm lạm phát phần cứng5.
+4. Phi trung gian hóa Ngân hàng (Bank Disintermediation) Rủi ro người dân rút tiền gửi từ ngân hàng thương mại chuyển sang ví CBDC không rủi ro của Ngân hàng Trung ương, làm thu hẹp nguồn vốn cho vay của hệ thống ngân hàng10. Người chơi phải hóa giải bằng trần nắm giữ (như Digital Euro 3.000 EUR) hoặc cơ chế tiền gửi số có lãi suất (như e-CNY 2026)9.
+5. Thuế Gián tiếp Tự động hóa (Quasi-Robot Tax) Biện pháp cắt giảm ưu đãi thuế đầu tư robot/tự động hóa (như cải cách năm 2018 của Hàn Quốc) thay vì đánh thuế trực tiếp lên từng máy móc55. Về lý thuyết chỉ tối ưu tạm thời để bảo vệ lao động cũ trong giai đoạn chuyển tiếp, nhưng thực nghiệm cho thấy làm chậm tích lũy Core Tech ở các doanh nghiệp thiếu vốn54.
+6. Độ trễ Đào tạo lại (Reskilling Lag) Khoảng cách thời gian và tỷ lệ rơi rụng khi tái đào tạo lao động mất việc (ví dụ chỉ 44% học viên chuyển đổi nghề ICT tại Singapore có việc mới sau 6 tháng, trong khi lao động sản xuất lớn tuổi khó chuyển sang dịch vụ mới)60. Khiến chính sách Reskilling không thể thay thế hoàn toàn lưới an sinh xã hội trong ngắn hạn.
+7. Di cư Kỳ lân (Unicorn Flight) Hiện tượng các startup định giá tỷ USD sinh ra tại quốc gia có quy định chặt chẽ và thị trường vốn phân mảnh chuyển trụ sở sang các trung tâm tài chính – công nghệ thông thoáng hơn (như 30%–42% Kỳ lân gốc châu Âu gắn với Mỹ)12. Làm thất thoát nguồn thu thuế, vốn hóa Core Tech và hệ sinh thái khởi nghiệp kế cận12.
+8. Chủ quyền Dữ liệu vs. Độc quyền Cổng gác (Data Sovereignty vs. Gatekeeper Monopoly) Thế đối đầu giữa quyền kiểm soát dữ liệu công dân và thuật toán của nhà nước với sức mạnh chi phối thị trường của các Siêu tập đoàn Công nghệ82. Siết quá chặt (kiểu EU) làm tăng nguy cơ Kỳ lân rời đi và gây trả đũa thương mại, nhưng thả lỏng hoàn toàn (kiểu Mỹ) làm suy yếu Pháp quyền và trao quyền định hình dư luận vào tay các tập đoàn tư nhân83.
+Nguồn trích dẫn
+1. AI Adoption and Inequality, WP/25/68, April 2025, https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025068-print-pdf.pdf
+2. The Global Impact of AI: Mind the Gap, WP/25/76, April 2025, https://www.imf.org/-/media/files/publications/wp/2025/english/wpiea2025076-print-pdf.pdf
+3. Gen-AI: Artificial Intelligence and the Future of Work - IMF, https://www.imf.org/-/media/files/publications/sdn/2024/english/sdnea2024001.pdf
+4. 'Slow-moving tsunami' - IMF warns AI could hit 60 per cent of jobs, https://www.cityam.com/slow-moving-tsunami-imf-warns-ai-could-hit-60-per-cent-of-jobs-in-advanced-economies/
+5. Fed Study: AI Data Centers vs Productivity Gains - CASRAI, https://casrai.org/news/federal-reserve-feds-2026-074-ai-us-economy-evidence
+6. SF FedViews: AI and Energy Shaping the Outlook for Growth and, https://www.frbsf.org/research-and-insights/publications/fedviews/2026/10/sf-fedviews-october-15-2026/
+7. Fed Faces a Bigger Inflation Threat as AI Spending Explodes, https://memeburn.com/fed-faces-a-bigger-inflation-threat-as-ai-spending-explodes/
+8. IMF says AI spending is lifting inflation and rates - Adalytica, https://adalytica.com/news/imf-ai-spending-lifts-inflation-rates-039523f5
+9. The Shift in China's CBDC (Digital Yuan) Policy and Key Implications, https://www.jri.co.jp/en/MediaLibrary/file/english/periodical/jrirj/2026/13/katsurada.pdf
+10. Technical data on the financial stability impact of the digital euro, https://www.ecb.europa.eu/euro/digital_euro/timeline/profuse/shared/pdf/ecb.deprep251010_technical_annex_financial_stability_impact_digital_euro.en.pdf
+11. America's AI Action Plan - The White House, https://www.whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf
+12. Europe's venture gap: what the Draghi report says about scaling, https://www.watkinsbay.com/insights/draghi-report-europe-venture-gap/
+13. Jobs Most Exposed to AI: What the ILO and IMF Studies Say About, https://www.theplatinumcapital.com/article/jobs-most-exposed-to-ai-what-the-ilo-and-imf-studies-say-about-tasks-not-just-job-titles
+14. OECD survey finds little AI-driven job loss so far, but early-career, https://groupofnations.com/jobs-skills/oecd-survey-finds-little-ai-driven-job-loss-so-far-but-early-career-workers-carry-more-of-the-risk/
+15. OECD Survey Finds AI Cuts Often Come Through Hiring Freezes, https://www.beri.net/article/oecd-2026-ai-surveys-employers-workers-11-percent-cut-headcount-39-percent-grew-hiring-freezes-early-career-47-percent-junior-pipeline-workforce-plan
+16. IMF: 40% of Jobs Exposed to AI, Gradual Impact Expected - Brief IA, https://www.briefia.fr/en/article/imf-40-of-jobs-exposed-to-ai-gradual-impact-expected
+17. Generative AI and Jobs: A global analysis of potential effects on job, https://www.ilo.org/publications/generative-ai-and-jobs-global-analysis-potential-effects-job-quantity-and
+18. The employment impact of AI - OECD, https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en.html
+19. Full Report: The employment impact of AI - OECD, https://www.oecd.org/en/publications/the-employment-impact-of-ai_2d7de510-en/full-report.html
+20. The Macroeconomic Consequences of AI, https://www.undp.org/sites/g/files/zskgke326/files/2025-12/the-macroeconomic-consequences-of-ai.pdf
+21. AI: Deployment and Disruption | The 2026 IMF Annual Report, https://www.imf.org/annual-report/2026/in-focus/ai-deployment-and-disruption/
+22. AI and the Future of Labour Taxation - Georg Kofler, https://koflerge.org/wp-content/uploads/2026/04/kofler_ai-and-labour-taxation.pdf
+23. Generative AI and the Limits of Productivity Measurement in the, https://www.elibrary.imf.org/downloadpdf/view/journals/001/2026/201/article-A001-en.pdf
+24. BIS Quarterly Review, December 2026, https://www.bis.org/publications/qr-202612
+25. I. Progress and peril - the BIS, https://www.bis.org/publications/aer-2026/progress-peril
+26. Inequalities in Use of and Exposure to Artificial Intelligence, https://data360.worldbank.org/en/atlas/artificial-intelligence/
+27. Finland's Basic Income Experiment 2017–2018, https://toolbox.finland.fi/life-society/finlands-basic-income-experiment-2017-2018/
+28. Universal basic income and the Finnish experiment - Bruegel, https://www.bruegel.org/blog-post/universal-basic-income-and-finnish-experiment
+29. Results of the basic income experiment: small employment effects, https://stm.fi/en/-/perustulokokeilun-tulokset-tyollisyysvaikutukset-vahaisia-toimeentulo-ja-psyykkinen-terveys-koettiin-paremmaksi
+30. Early findings from the world's largest UBI study - GiveDirectly, https://www.givedirectly.org/2023-ubi-results
+31. Kenya | BIEN — Basic Income Earth Network, https://basicincome.org/topic/kenya/
+32. Does Universal Basic Income Really Work? Understanding the Early, https://nextbillion.net/universal-basic-income-early-findings-largest-ubi-experiment-implications-financial-resilience/
+33. The results of the biggest study on guaranteed income programs are, https://19thnews.org/2024/07/study-guaranteed-income-program-results/
+34. OpenResearch Unconditional Cash Study - UBI Council, https://ubicouncil.org/studies/openresearch
+35. Has the dream of a basic income now been shattered?, https://www.pilotprojekt-grundeinkommen.de/en/blog/basic-income-study-sam-altman
+36. The Employment Effects of a Guaranteed Income - NBER, https://www.nber.org/papers/w32719
+37. Basic Income Experiment, https://basicincome.org/wp-content/uploads/2024/08/Critique-of-Open-Research-Lab-pilot.pdf
+38. A summary of existing research on guaranteed income., https://urbanlabs.uchicago.edu/attachments/5ff88f36218ed7d9bee03d8b2e3f5e87998b51c9/store/71b4d2b6c98f6d7d0e4b8e5ac62db72a0139a748a1dc59ee192309d9e7cf/092024+IEL+GI+Literature+Review.pdf
+39. Debunking the Social Hammock Myth: German Basic Income, https://www.ubie.org/debunking-the-social-hammock-myth-german-basic-income-experiment-shows-remarkable-results/
+40. Pilotprojekt Grundeinkommen (Basic Income Pilot Project) - UBI List, https://ubi-list.vercel.app/programs/de-pilotprojekt-grundeinkommen
+41. Universal basic income: German experiment bring surprising results, https://www.cp24.com/news/world/2025/04/12/a-german-experiment-gave-people-a-basic-monthly-income-the-effect-on-their-work-ethic-was-surprising/
+42. Basic Income Pilot Project - DIW Berlin, https://www.diw.de/en/diw_01.c.796681.en/projects/basic_income_pilot_project.html
+43. German Basic Income Study Busts “Social Hammock” Myth, https://basicincome.org/news/2025/04/german-basic-income-study-busts-social-hammock-myth/
+44. They Got Free Money For Three Years. What They Did With It, https://westernrelations.com/pt/2025/04/12/they-got-free-money-for-three-years-what-they-did-with-it-surprised-everyone/
+45. Germany trials a universal basic income for 120 citizens, https://www.weforum.org/stories/jobs-and-the-future-of-work/germany-universal-basic-income-trial-citizens
+46. Universal Basic Income (UBI), https://www.amf.org.ae/uploads/migrated/publications/2021-12/universal-basic-income-ubi.pdf
+47. Public Expenditure and Inclusive Growth – A Survey - IMF e-Library, https://www.elibrary.imf.org/downloadpdf/view/journals/001/2021/083/001.2021.issue-083-en.pdf
+48. Universal basic income proposals in light of ILO standards, https://socialprotection-humanrights.org/wp-content/uploads/2018/07/55171.pdf
+49. Finland - IMF E-Library, https://www.elibrary.imf.org/view/journals/002/2026/006/article-A001-en.pdf
+50. Revenue Statistics 2026: Germany - OECD, https://www.oecd.org/en/publications/revenue-statistics-2026_fa604a27-en/germany_6c9f74b3-en.html
+51. The economics of a Universal Basic Income - IFS, https://ifs.org.uk/articles/economics-universal-basic-income
+52. AI, Automation and Taxation - IZA - Institute of Labor Economics, https://docs.iza.org/pp212.pdf
+53. South Korea's Robot Tax Cut Robots by 28% | Manufacturing Mag, https://www.manufacturingmag.com/article/bill-gates-robot-tax-ai-token-tax-south-korea-precedent
+54. Should Robots be Taxed? Joao Guerreiro, Sergio Rebelo ... - NBER, https://www.nber.org/system/files/working_papers/w23806/w23806.pdf
+55. Investment effects of a quasi-robot tax: Evidence from South Korea, https://www.econstor.eu/bitstream/10419/335022/1/1948706962.pdf
+56. Fact of the Week: Industries Impacted by a Quasi-Robot Tax in South, https://itif.org/publications/2026/02/09/industries-impacted-by-quasi-robot-tax-south-korea-reduced-industrial-robot-installations/
+57. The Welfare Effects of a Robot Tax: Evidence from a Tax Credit for, https://raw.githubusercontent.com/SimonQuach1/Papers/main/Robot_Tax.pdf
+58. Robot Taxes and the Challenges of Effective Taxation of AI, https://www.researchgate.net/publication/357814957_A_Taxing_Dilemma_Robot_Taxes_and_the_Challenges_of_Effective_Taxation_of_AI_Automation_and_Robotics_in_the_Fourth_Industrial_Revolution
+59. Full Report: AI and skills | OECD, https://www.oecd.org/en/publications/ai-and-skills_f843b352-en/full-report.html
+60. Outcomes and Effectiveness of AI-Related SkillsFuture Programmes, https://www.moe.gov.sg/news/parliamentary-replies/20260407-outcomes-and-effectiveness-of-ai-related-skillsfuture-programmes
+61. OECD Employment Outlook 2026, https://www.oecd.org/en/publications/oecd-employment-outlook-2026_7e710f54-en.html
+62. Project mBridge Explained: Members, Status, e-CNY | IFB, https://if-bank.com/banking-services/currency-transfers/cbdc-payments/
+63. The digital yuan is only part of China's expanding global payments, https://www.atlanticcouncil.org/blogs/econographics/the-digital-yuan-is-only-part-of-chinas-expanding-global-payments-network/
+64. China launches e-CNY digital currency internationally as 26 banks, https://www.ledgerinsights.com/china-launches-e-cny-digital-currency-internationally-as-26-banks-sign-up-for-cbets/
+65. The Digital Yuan (e-CNY) as a Pioneer with the mBridge Project, https://atlasinstitute.org/the-digital-yuan-e-cny-as-a-pioneer-with-the-mbridge-project/
+66. The Digital Yuan vs. the Digital Euro: Diverging Paths in Central, https://www.researchgate.net/publication/394275013_The_Digital_Yuan_vs_the_Digital_Euro_Diverging_Paths_in_Central_Bank_Digital_Currency_Developments
+67. Preparation phase of a digital euro - Closing report, https://www.ecb.europa.eu/euro/digital_euro/progress/shared/pdf/ecb.deprp202510.en.pdf
+68. Assessing the European Central Bank's Institutional Capacity ... - MDPI, https://www.mdpi.com/1911-8074/19/2/148
+69. European Central Bank President Sets Out €3,000 Digital Euro Limit, https://sumsub.com/media/news/european-central-bank-president-sets-out-3000-digital-euro-limit/
+70. ECB's Lagarde says digital euro accounts will be capped at €3,000, https://live.euronext.com/en/financial-news/ecbs-lagarde-says-digital-euro-accounts-will-be-capped-eu3000
+71. Consumer attitudes towards a central bank digital currency, https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp3035~cde4bd616e.en.pdf
+72. El Salvador ends mandatory bitcoin acceptance ... - Pluang, https://pluang.com/en/news-feed/undang-undang-bitcoin-el-salvador-reformasi-2025-kepemilikan-negara-dompet-chivo
+73. El Salvador - International Monetary Fund, https://www.imf.org/-/media/files/publications/cr/2025/english/1slvea2025001-print-pdf.pdf
+74. El Salvador IMF $1.4 Billion Loan & Bitcoin Restrictions - ia.sv, https://ia.sv/blog/el-salvador-imf-1.4-billion-loan-bitcoin
+75. Project mBridge | Bank for International Settlements - the BIS, https://www.bis.org/project/mbridge
+76. El Salvador: 2025 Article IV Consultation, First Review Under the, https://www.imf.org/-/media/files/publications/cr/2025/english/1slvea2025004-source-pdf.pdf
+77. El Salvador receives $138 million from IMF after Bitcoin waivers, https://fr.tradingview.com/news/cointelegraph:76390824e094b:0-el-salvador-receives-138-million-from-imf-after-bitcoin-waivers-granted/
+78. The enforcement framework of the AI Act, https://digital-strategy.ec.europa.eu/en/policies/enforcement-ai-act
+79. EU AI Act 2026: Artificial Intelligence Rules, Deadlines & Compliance, https://founderz.com/blog/ai-act/
+80. Commission finds Apple and Meta in breach of the Digital Markets Act, https://digital-markets-act.ec.europa.eu/commission-finds-apple-and-meta-breach-digital-markets-act-2025-04-23_en
+81. Europe's Tech Regulation Regime Enters A New Phase - CEPA, https://cepa.org/article/europes-tech-regulation-regime-enters-a-new-phase/
+82. EU Fines Google €890 Million in Its Biggest Digital Markets Act Penalty, https://www.euinsider.eu/news/eu-google-890-million-dma-fine-2026
+83. Digital Markets Act (DMA) | Updates, Compliance, https://www.eu-digital-markets-act.com/
+84. EU Expands DMA Reach to Cloud, Designates Microsoft Azure and, https://finance.biggo.com/news/6226d064-534d-48bc-9d55-4008dda28ce8
+85. Commission fines X €120 million under the Digital Services Act, https://digital-strategy.ec.europa.eu/en/news/commission-fines-x-eu120-million-under-digital-services-act
+86. Why is the European Commission fining X? The €120m DSA case, https://corp-intl.com/news/why-is-the-european-commission-fining-x
+87. EU's Six-Week DSA Review Risks Becoming a Box-Ticking Exercise, https://www.techpolicy.press/eus-sixweek-dsa-review-risks-becoming-a-boxticking-exercise/
+88. Draghi's Competitiveness Warning Reveals Europe's Regulatory, https://medium.com/sisalhubs/draghis-competitiveness-warning-reveals-europe-s-regulatory-burden-crisis-0a965e5cde93
+89. The Draghi Report's proposals for the energy sector - Iberdrola, https://www.iberdrola.com/about-us/our-sector/electrification/draghi-report
+90. US Backs European Startups Growth Amid Relocation Trends, https://www.polaris7.io/signals/us-backs-european-startups-growth-amid-relocation-trends-signal
+91. Why So Many Unicorn Founders Relocate and Whether EU Inc Can, https://www.mandalorepartners.com/en/research/the-european-founder-mobility-problem
+92. Europe's founders, more than its startups, are leaving for America, https://dealroom.co/news/179325-europe-s-founders-more-than-its-startups-are-leaving-for-america-almost-/
+93. Draghi sounds alarm on Europe's productivity - Intuition, https://www.intuition.com/draghi-sounds-alarm-on-europes-productivity/
+94. Article by article, how Big Tech shaped the EU's roll-back of digital, https://corporateeurope.org/en/2026/01/article-article-how-big-tech-shaped-eus-roll-back-digital-rights
+95. Brussels wants to hand Europeans' private data to US AI giants for free, https://www.opendemocracy.net/brussels-wants-to-hand-europeans-private-data-to-us-ai-giants-for-free/
+96. Enforcement spotlight - Autumn 2025 - Centre for Future Generations, https://cfg.eu/enforcement-spotlight-autumn-2025/
+97. Verenigde Staten van Amerika - America's AI Action Plan, https://data-en-maatschappij.ai/en/publications/verenigde-staten-van-amerika-americas-ai-action-plan
+98. Humanity faces a choice: Radical change or rising fascism, https://www.dailymaverick.co.za/opinionista/2026-12-07-humanity-faces-a-choice-radical-change-or-rising-fascism/
+99. The EU has let US tech giants run riot. Diluting our data law will only, https://www.epc.eu/publication/the-eu-has-let-us-tech-giants-run-riot-diluting-our-data-law-will-only-entrench-their-power/
+100. the basic income in Finland led to a small increase in employment, https://www.reddit.com/r/Futurology/comments/k323ru/the_final_results_from_finlands_experiment_are/
+101. EU Fines X €120 Million in First DSA Non-Compliance Decision, https://eucrim.eu/news/eu-fines-x-120-million-in-first-dsa-non-compliance-decision/
+102. The AI Buildout and the Economy: Publicly Available Data to Assess, https://www.federalreserve.gov/econres/notes/feds-notes/the-ai-buildout-and-the-economy-publicly-available-data-to-assess-ais-impact-20260717.html
+103. Where $31.6 trillion of capex flows in the era-defining AI build-out, https://www.pwc.com/gx/en/1/services/consulting/technology/data-centre-outlook.html
+104. The EU's AI Power Play: Between Deregulation and Innovation, https://carnegieendowment.org/europe/research/2025/05/the-eus-ai-power-play-between-deregulation-and-innovation
+105. The Draghi report: How Europe can become fit for a competitive, https://nextcloud.com/blog/the-draghi-report-how-europe-can-become-fit-for-a-competitive-digital-future/

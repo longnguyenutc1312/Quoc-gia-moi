@@ -444,8 +444,81 @@
   {
     "id": "dutch_disease",
     "term": "Bệnh Hà Lan (Dutch Disease)",
-    "short": "Nghịch lý khi xuất khẩu tài nguyên thô vượt 15% GDP làm nội tệ tăng giá, bóp chết công nghiệp chế tạo, tăng tham nhũng và kìm hãm công nghệ lõi.",
+    "short": "Bùng nổ xuất khẩu tài nguyên làm tỷ giá thực tăng, giảm sức cạnh tranh của chế tạo và nông nghiệp; lâu dài gây phi công nghiệp hóa và lệ thuộc chu kỳ giá hàng hóa.",
+    "inGame": "Khi thu tài nguyên chiếm tỷ trọng lớn mà không được cách ly vào quỹ, đồng tiền lên giá, công nghệ lõi suy yếu và tham nhũng tăng. Quỹ tài sản quốc gia cùng quy tắc rút 3% giúp giảm tác động này.",
     "source": "Kinh tế Tài nguyên",
+    "category": "kinhTe"
+  },
+  {
+    "id": "quy_tai_san_quoc_gia",
+    "term": "Quỹ Tài sản Quốc gia & Quy tắc 3%",
+    "short": "Quỹ đầu tư nguồn thu tài nguyên ra thị trường quốc tế và chỉ chuyển lợi suất thực kỳ vọng khoảng 3% mỗi năm vào ngân sách.",
+    "inGame": "Trong game: Quỹ nhận 60% doanh thu khai thác, sinh lời 1,2% mỗi Quý và chỉ rót 0,75% số dư mỗi Quý về ngân sách; giúp bảo toàn tài sản liên thế hệ và giảm Bệnh Hà Lan.",
+    "source": "Quỹ Hưu trí Chính phủ Toàn cầu Na Uy; Quy tắc Tài khóa Na Uy (2017–2018)",
+    "category": "kinhTe"
+  },
+  {
+    "id": "chaebol_than_huu",
+    "term": "Chaebol & Chủ nghĩa Tư bản Thân hữu",
+    "short": "Các tập đoàn gia đình đa ngành Hàn Quốc phát triển nhờ tín dụng ưu đãi và bảo hộ xuất khẩu; mặt trái là tập trung quyền lực, sở hữu chéo, đòn bẩy cao và cấu kết chính trị.",
+    "inGame": "Trong game: Nuôi dưỡng tập đoàn lớn có thể tăng GDP và công nghệ nhanh, nhưng làm nợ doanh nghiệp, tham nhũng và bất bình đẳng tăng; SME và cạnh tranh bị chèn ép.",
+    "source": "Kinh nghiệm công nghiệp hóa Hàn Quốc và khủng hoảng châu Á 1997",
+    "category": "kinhTe"
+  },
+  {
+    "id": "bay_thu_nhap_trung_binh",
+    "term": "Bẫy Thu nhập Trung bình",
+    "short": "Tăng trưởng dựa vào lao động rẻ chững lại khi tiền lương tăng, trước khi năng suất, nghiên cứu và công nghệ đủ sức đưa nền kinh tế lên nấc giá trị cao.",
+    "inGame": "Trong game: Nếu R&D, giáo dục STEM và công nghệ lõi thấp, FDI gia công rời đi, GDP giảm tốc và lao động chuyển sang dịch vụ năng suất thấp.",
+    "source": "World Bank, World Development Report 2024; IMF và ADB",
+    "category": "kinhTe"
+  },
+  {
+    "id": "phi_cong_nghiep_hoa_som",
+    "term": "Phi công nghiệp hóa Sớm",
+    "short": "Tỷ trọng chế tạo và việc làm công nghiệp suy giảm ở mức thu nhập thấp, trước khi nền kinh tế tích lũy đủ năng suất và công nghệ.",
+    "inGame": "Trong game: Khi lương tăng nhưng R&D, giáo dục và năng suất trì trệ, nhà máy rời đi, lao động dồn vào dịch vụ năng suất thấp và tăng trưởng dài hạn suy yếu.",
+    "source": "Kaldor; nghiên cứu phát triển công nghiệp và kinh nghiệm Brazil, Thái Lan, Malaysia",
+    "category": "kinhTe"
+  },
+  {
+    "id": "doanh_nghiep_xac_song",
+    "term": "Doanh nghiệp “Xác sống”",
+    "short": "Doanh nghiệp không tạo đủ lợi nhuận để trả lãi nhưng tiếp tục tồn tại nhờ ngân hàng đảo nợ, che giấu nợ xấu.",
+    "inGame": "Trong game: Khoanh nợ vô điều kiện giữ việc làm và tập đoàn trước mắt nhưng làm nợ công tăng, tín dụng bị hút khỏi doanh nghiệp hiệu quả và đầu tư đổi mới.",
+    "source": "Kinh nghiệm Nhật Bản sau bong bóng tài sản thập niên 1990",
+    "category": "kinhTe"
+  },
+  {
+    "id": "suy_thoai_bang_can_doi",
+    "term": "Suy thoái Bảng cân đối",
+    "short": "Sau khi bong bóng vỡ, doanh nghiệp và hộ gia đình ưu tiên trả nợ thay vì vay vốn, đầu tư hay tiêu dùng; lãi suất thấp khó khôi phục cầu.",
+    "inGame": "Trong game: Tái cấp vốn có điều kiện và xử lý nợ minh bạch giúp phục hồi tín dụng; kéo dài đảo nợ khiến tăng trưởng và đầu tư công nghệ trì trệ.",
+    "source": "Kinh nghiệm Nhật Bản sau bong bóng tài sản; Richard Koo",
+    "category": "kinhTe"
+  },
+  {
+    "id": "lech_pha_tien_te",
+    "term": "Sự lệch pha Tiền tệ",
+    "short": "Chính phủ hoặc doanh nghiệp thu nội tệ nhưng vay ngoại tệ không phòng hộ; khi nội tệ mất giá, nghĩa vụ nợ tính bằng nội tệ tăng đột biến.",
+    "inGame": "Trong game: Tỷ giá neo cứng có thể khuyến khích vay ngoại tệ ngắn hạn; phá giá sau đó làm bảng cân đối xấu đi, gây phá sản và rút vốn.",
+    "source": "Khủng hoảng Tài chính châu Á 1997; IMF",
+    "category": "kinhTe"
+  },
+  {
+    "id": "lieu_phap_soc_doi_no",
+    "term": "Liệu pháp Sốc & Đổi nợ lấy Cổ phần",
+    "short": "Tự do hóa và tư nhân hóa nhanh khi thiếu pháp quyền có thể làm lạm phát xóa tiết kiệm, còn tài sản chiến lược bị chuyển nhượng rẻ qua cơ chế đổi nợ lấy cổ phần.",
+    "inGame": "Trong game: Tư nhân hóa sốc khi pháp quyền yếu làm tài phiệt thâu tóm, bất bình đẳng và tham nhũng tăng; củng cố tư pháp và minh bạch đấu giá giúp giảm rủi ro.",
+    "source": "Nga thập niên 1990; chương trình loans-for-shares 1995–1996",
+    "category": "kinhTe"
+  },
+  {
+    "id": "cai_cach_hai_duong_ray",
+    "term": "Cải cách Hai đường ray",
+    "short": "Duy trì có kiểm soát khu vực kế hoạch và doanh nghiệp nhà nước hiện hữu, đồng thời mở không gian cho khu vực tư nhân và FDI theo tín hiệu thị trường.",
+    "inGame": "Trong game: Cải cách hai đường ray hạn chế cú sốc sản lượng và thất nghiệp, nhưng cơ chế hai giá có thể nuôi tham nhũng và khiến doanh nghiệp nhà nước yếu tích tụ nợ ẩn.",
+    "source": "Cải cách kinh tế Trung Quốc từ 1978 và Việt Nam từ 1986–1987",
     "category": "kinhTe"
   },
   {

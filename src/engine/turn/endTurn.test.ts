@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { NATION_PRESETS } from '@/data';
 import { createInitialState } from '@/engine/setup/createInitialState';
 import { endTurn } from '@/engine/turn/endTurn';
+import { applyEffects } from '@/engine/events/effects';
+import { deliverScheduledEvents } from '@/engine/events/deck';
+import { advanceCalendar } from '@/engine/core/calendar';
 
 describe('turn/endTurn — Vòng lặp Phase 2 & Quyết toán Q4', () => {
   const setup = { ...NATION_PRESETS[0].setup, seed: 99 };
@@ -35,5 +38,19 @@ describe('turn/endTurn — Vòng lặp Phase 2 & Quyết toán Q4', () => {
     expect(state.outcome).not.toBeNull();
     expect(state.outcome?.kind).toBe('gameOver');
     expect(state.outcome?.reason).toBe('default');
+  });
+
+  it('hẹn sự kiện bước 2 và chuyển vào tay đúng sau số Quý delay', () => {
+    let state = createInitialState(setup);
+    state = applyEffects(state, [{ kind: 'queueEvent', eventId: 'eco_black_gold_2', delay: 3 }]);
+    expect(state.events.hand.some((card) => card.eventId === 'eco_black_gold_2')).toBe(false);
+    expect(state.events.scheduledEvents).toEqual([{ eventId: 'eco_black_gold_2', triggerTurn: 4 }]);
+    state.calendar = advanceCalendar(state.calendar);
+    state.calendar = advanceCalendar(state.calendar);
+    state.calendar = advanceCalendar(state.calendar);
+    state = deliverScheduledEvents(state);
+    expect(state.events.hand.some((card) => card.eventId === 'eco_black_gold_2')).toBe(true);
+    expect(state.events.hand.find((card) => card.eventId === 'eco_black_gold_2')?.drawnTurn).toBe(4);
+    expect(state.events.scheduledEvents).toEqual([]);
   });
 });

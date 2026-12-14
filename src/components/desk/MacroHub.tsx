@@ -97,7 +97,7 @@ const ENERGY_MIX_OPTIONS: { id: EnergyMixId; label: string; desc: string }[] = [
   { id: 'nuclear', label: 'Hạt nhân', desc: 'Phát thải 0, cung lớn sau 8 Quý xây dựng.' },
 ];
 
-export function MacroHub() {
+export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' | 'industrial' | 'demographics' | 'resources' } = {}) {
   const rawGame = useGameStore((s) => s.game);
   const setInterestRate = useGameStore((s) => s.setInterestRate);
   const setExchangeRate = useGameStore((s) => s.setExchangeRate);
@@ -110,8 +110,10 @@ export function MacroHub() {
   const setResExploit = useGameStore((s) => s.setResExploit);
   const setEnergyMix = useGameStore((s) => s.setEnergyMix);
   const setEnergyImport = useGameStore((s) => s.setEnergyImport);
+  const activateSovereignWealthFund = useGameStore((s) => s.activateSovereignWealthFund);
+  const emergencySovereignWealthWithdrawal = useGameStore((s) => s.emergencySovereignWealthWithdrawal);
 
-  const [subTab, setSubTab] = useState<'macro' | 'industrial' | 'demographics' | 'resources'>('macro');
+  const [subTab, setSubTab] = useState<'macro' | 'industrial' | 'demographics' | 'resources'>(initialSubTab);
 
   if (!rawGame) return null;
 
@@ -752,6 +754,39 @@ export function MacroHub() {
             <KpiCard label="Năng lượng xanh" value={`${rc.greenRatio.toFixed(1)}%`} status={rc.greenRatio >= 30 ? 'Đạt ngưỡng CBAM' : 'Có nguy cơ CBAM'} variant={rc.greenRatio >= 30 ? 'success' : 'warning'} threshold="Cần ≥30% né CBAM" explanation="Tỷ lệ năng lượng sạch trong cơ cấu cung ứng. Tăng tỷ lệ giúp giảm phát thải và nguy cơ thuế carbon." codexId="cbam" />
             <KpiCard label="Rủi ro khí hậu" value={`${rc.climateRisk.toFixed(1)} / 100`} status={rc.climateRisk < 25 ? 'An toàn' : rc.climateRisk < 50 ? 'Cảnh báo' : 'Nguy hiểm'} variant={rc.climateRisk < 25 ? 'success' : rc.climateRisk < 50 ? 'warning' : 'destructive'} threshold=">50 cần thích ứng khẩn cấp" explanation="Mức độ dễ tổn thương của nền kinh tế trước thiên tai và biến đổi khí hậu." codexId="cbam" />
           </div>
+
+          <Card className="border-emerald-600/30 bg-emerald-600/5">
+            <CardContent className="flex flex-wrap items-center justify-between gap-3 p-3">
+              <div className="min-w-0 space-y-1">
+                <div className="flex items-center gap-1.5 text-xs font-semibold">
+                  <span>Quỹ Tài sản Quốc gia</span>
+                  <KpiInfo label="Quỹ Tài sản Quốc gia" text="Quỹ cách ly một phần thu tài nguyên để đầu tư dài hạn. Quy tắc rút giới hạn chi tiêu ngân sách ở mức xấp xỉ 3% giá trị quỹ mỗi năm." codexId="quy_tai_san_quoc_gia" />
+                  <Badge variant={rc.swfActive ? 'success' : 'secondary'} className="text-[9px]">{rc.swfActive ? 'Đang hoạt động' : 'Chưa thành lập'}</Badge>
+                  {rc.swfRuleBroken && <Badge variant="destructive" className="text-[9px]">Đã phá quy tắc</Badge>}
+                </div>
+                <p className="text-[10px] leading-snug text-muted-foreground">
+                  {rc.swfActive
+                    ? `Số dư ${formatBillion(rc.swfBalance ?? 0)} • 60% thu khai thác vào quỹ • sinh lời 1,2%/Quý • rót 0,75%/Quý về ngân sách.`
+                    : 'Quỹ Tài sản Quốc gia cách ly nguồn thu tài nguyên, giảm 70% Bệnh Hà Lan và dành tài sản cho các thế hệ sau.'}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {!rc.swfActive ? (
+                  <Button size="sm" variant="outline" className="h-7 text-[10px]" onClick={() => {
+                    const result = activateSovereignWealthFund();
+                    if (!result.ok) toast.error(result.error);
+                    else toast.success('Đã thành lập Quỹ Tài sản Quốc gia.');
+                  }}>Thành lập quỹ (-8 Vốn Chính trị)</Button>
+                ) : (
+                  <Button size="sm" variant="destructive" className="h-7 text-[10px]" disabled={(rc.swfBalance ?? 0) <= 0 || game.resources.treasury > game.economy.annualRevenueBaseline * 0.05} title="Chỉ khả dụng khi ngân sách gần cạn; làm giảm Pháp quyền, Quốc tế và tăng lạm phát." onClick={() => {
+                    const result = emergencySovereignWealthWithdrawal();
+                    if (!result.ok) toast.error(result.error);
+                    else toast.warning('Đã rút khẩn cấp 25% quỹ; quy tắc tài khóa bị phá vỡ.');
+                  }}>Phá quy tắc rút khẩn cấp (+25% quỹ)</Button>
+                )}
+              </div>
+            </CardContent>
+          </Card>
 
           <Card className="min-w-0">
             <CardHeader className="pb-2">

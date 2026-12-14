@@ -3,6 +3,7 @@ import {
   ALL_EVENTS,
   CONFLICT_MEMOS,
   DILEMMAS,
+  ECONOMIC_MIRACLES_TRAPS_EVENTS,
   DIPLOMACY_EVENTS,
   EVENT_MAP,
   EXILE_EVENTS,
@@ -29,6 +30,8 @@ function pickWeightedEvents(
   );
 
   const eligible = cards.filter((card) => {
+    // The six second-stage cards are exclusively delivered by their scheduled chain.
+    if (/^eco_(black_gold|industrial_model|middle_income|currency_crisis|inflation|soe_reform)_2$/.test(card.id)) return false;
     if (existingIds.has(card.id)) return false;
     if (resolvedOnceIds.has(card.id)) return false;
     if ((state.events.cooldowns[card.id] ?? 0) > 0) return false;
@@ -85,6 +88,7 @@ export function drawTurnEvents(
 
   const combinedPool: EventCard[] = [
     ...DILEMMAS,
+    ...ECONOMIC_MIRACLES_TRAPS_EVENTS,
     ...DIPLOMACY_EVENTS,
     ...CONFLICT_MEMOS,
     ...NEWBORN_EVENTS,
@@ -92,6 +96,23 @@ export function drawTurnEvents(
     ...(state.globalOrder?.enabled ? MULTIPOLAR_EVENTS : []),
   ];
   return pickWeightedEvents(state, toDraw, combinedPool);
+}
+
+/** Moves due chained cards to the hand at the beginning of their trigger turn. */
+export function deliverScheduledEvents(state: GameState): GameState {
+  const next = structuredClone(state);
+  const queue = next.events.scheduledEvents ?? [];
+  const due = queue.filter((item) => item.triggerTurn <= next.calendar.turn);
+  if (!due.length) return next;
+  const handIds = new Set(next.events.hand.map((item) => item.eventId));
+  for (const item of due) {
+    if (!handIds.has(item.eventId) && EVENT_MAP[item.eventId]) {
+      next.events.hand.push({ eventId: item.eventId, drawnTurn: next.calendar.turn });
+      handIds.add(item.eventId);
+    }
+  }
+  next.events.scheduledEvents = queue.filter((item) => item.triggerTurn > next.calendar.turn);
+  return next;
 }
 
 export function drawExileEvents(
