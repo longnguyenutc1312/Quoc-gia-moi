@@ -16,6 +16,12 @@ import urbanHousingWelfareRaw from './events/urbanHousingWelfare.json';
 import shadowStateCaptureRaw from './events/shadowStateCapture.json';
 import aiDigitalEraRaw from './events/aiDigitalEra.json';
 import doctrineEventsRaw from './events/doctrineEvents.json';
+import summitDiplomacyRaw from './events/summitDiplomacy.json';
+import societyCultureRaw from './events/societyCulturePack.json';
+import disasterEnvAgriRaw from './events/disasterEnvAgriPack.json';
+import politicsScandalRaw from './events/politicsScandalPack.json';
+import borderGlobalLifeRaw from './events/borderGlobalLifePack.json';
+import pppInfraEventsRaw from './events/pppInfraEvents.json';
 import headlinesRaw from './headlines.json';
 import {
   CabinetEventListSchema,
@@ -33,6 +39,12 @@ import {
   ShadowStateCapturePackSchema,
   AiDigitalEraPackSchema,
   DoctrineEventListSchema,
+  SummitDiplomacyEventListSchema,
+  SocietyCulturePackSchema,
+  DisasterEnvAgriPackSchema,
+  PoliticsScandalPackSchema,
+  BorderGlobalLifePackSchema,
+  PppInfraEventListSchema,
   MultipolarEventListSchema,
   NewbornEventListSchema,
   Phase6EventListSchema,
@@ -60,6 +72,9 @@ export * from './parties';
 export * from './nations';
 export * from './organizations';
 export * from './foreignDoctrines';
+export * from './advisors';
+export * from './treaties';
+export * from './infrastructure';
 export * from './schemas';
 
 export const CODEX_LIST: CodexEntry[] = CodexListSchema.parse(codexRaw);
@@ -131,6 +146,12 @@ export const AI_DIGITAL_ERA_EVENTS: EventCard[] = AiDigitalEraPackSchema.parse(
 ) as EventCard[];
 
 export const DOCTRINE_EVENTS: EventCard[] = DoctrineEventListSchema.parse(doctrineEventsRaw) as EventCard[];
+export const SUMMIT_DIPLOMACY_EVENTS: EventCard[] = SummitDiplomacyEventListSchema.parse(summitDiplomacyRaw) as EventCard[];
+export const SOCIETY_CULTURE_EVENTS: EventCard[] = SocietyCulturePackSchema.parse(societyCultureRaw) as EventCard[];
+export const DISASTER_ENV_AGRI_EVENTS: EventCard[] = DisasterEnvAgriPackSchema.parse(disasterEnvAgriRaw) as EventCard[];
+export const POLITICS_SCANDAL_EVENTS: EventCard[] = PoliticsScandalPackSchema.parse(politicsScandalRaw) as EventCard[];
+export const BORDER_GLOBAL_LIFE_EVENTS: EventCard[] = BorderGlobalLifePackSchema.parse(borderGlobalLifeRaw) as EventCard[];
+export const PPP_INFRA_EVENTS: EventCard[] = PppInfraEventListSchema.parse(pppInfraEventsRaw) as EventCard[];
 
 export const ALL_EVENTS: EventCard[] = [
   ...CONFLICT_MEMOS,
@@ -149,6 +170,12 @@ export const ALL_EVENTS: EventCard[] = [
   ...SHADOW_STATE_CAPTURE_EVENTS,
   ...AI_DIGITAL_ERA_EVENTS,
   ...DOCTRINE_EVENTS,
+  ...SUMMIT_DIPLOMACY_EVENTS,
+  ...SOCIETY_CULTURE_EVENTS,
+  ...DISASTER_ENV_AGRI_EVENTS,
+  ...POLITICS_SCANDAL_EVENTS,
+  ...BORDER_GLOBAL_LIFE_EVENTS,
+  ...PPP_INFRA_EVENTS,
 ];
 
 export const EVENT_MAP: Record<string, EventCard> = Object.fromEntries(

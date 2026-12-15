@@ -37,7 +37,7 @@ vi.hoisted(() => {
 
 import { TitleScreen } from './TitleScreen';
 import { SetupWizard } from '@/components/setup/SetupWizard';
-import { ASYMMETRIC_SCENARIOS, NATION_PRESETS } from '@/data';
+import { ASYMMETRIC_SCENARIOS, FOREIGN_DOCTRINES, NATION_PRESETS } from '@/data';
 import { MacroHub } from '@/components/desk/MacroHub';
 import { TopBar } from '@/components/layout/TopBar';
 import { DiplomacyPanel } from '@/components/desk/DiplomacyPanel';
@@ -51,10 +51,10 @@ import { useGameStore } from '@/store/useGameStore';
 describe('render màn hình khởi tạo quốc gia trên server', () => {
   it('render TitleScreen không phát sinh lỗi runtime', () => {
     const html = renderToStaticMarkup(<TitleScreen />);
-    expect(html).toContain('QUỐC GIA MỚI');
+    expect(html).toContain('QUỐC THƯ');
     expect(html).toContain('Kiến tạo Quốc gia mới');
     expect(html).toContain('Phiên bản v3.0');
-    expect(html).toContain('mục Codex');
+    expect(html).toContain('mục Bách khoa');
   });
 
   it('render đầu mối MacroHub, TopBar và ngoại giao: giữ thuật ngữ chuẩn, không có lặp nhãn takeaways', async () => {
@@ -125,8 +125,26 @@ describe('render màn hình khởi tạo quốc gia trên server', () => {
     for (const preset of NATION_PRESETS) expect(html).toContain(preset.name);
     expect(html).toContain('Kịch bản Chuẩn (4)');
     expect(html).toContain('Ngẫu nhiên');
-    expect(html).toContain('Học thuyết Đối ngoại');
-    expect(html).toContain('Học thuyết Đối ngoại Khởi đầu');
+    expect(html).not.toContain('<select');
+
+    const decodeHtml = (s: string) => s.replace(/&amp;/g, '&');
+
+    const step3Html = decodeHtml(renderToStaticMarkup(<SetupWizard initialStep={2} />));
+    expect(step3Html).not.toContain('<select');
+    expect(step3Html).toContain('Đường lối Đối ngoại Khởi đầu');
+    expect(step3Html).toContain('Định hình cách quốc gia ứng xử với các cường quốc');
+    for (const doctrine of FOREIGN_DOCTRINES) {
+      expect(step3Html).toContain(doctrine.name);
+      expect(step3Html).toContain(`+ ${doctrine.advantages}`);
+      expect(step3Html).toContain(`- ${doctrine.constraints}`);
+      expect(step3Html).toContain(doctrine.skill);
+    }
+
+    const step7Html = decodeHtml(renderToStaticMarkup(<SetupWizard initialStep={6} />));
+    expect(step7Html).toContain('Đường lối Đối ngoại Khởi đầu');
+    expect(step7Html).toContain(FOREIGN_DOCTRINES[0].name);
+    expect(step7Html).toContain(`+ ${FOREIGN_DOCTRINES[0].advantages}`);
+    expect(step7Html).toContain(`- ${FOREIGN_DOCTRINES[0].constraints}`);
   });
 
   it('render tab kịch bản bất đối xứng với đầy đủ bốn thử thách', () => {

@@ -1,0 +1,1398 @@
+[
+  {
+    "id": "bor_hostage_abroad_1",
+    "deck": "diplomacy",
+    "title": "Giải cứu Công dân Bị Bắt cóc tại Vùng Xung đột Nước ngoài",
+    "dossierPrefix": "BG-01",
+    "body": "Một nhóm kỹ sư và tình nguyện viên mang quốc tịch nước ta bị lực lượng vũ trang phiến quân bắt cóc tại nước ngoài, đòi tiền chuộc lớn hoặc trao đổi tù nhân trong vòng 72 giờ. Gia đình các nạn nhân tập trung trước Bộ Ngoại giao cầu cứu.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 5,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "recognition", "atLeast": "deJure" }],
+        "text": "Vị thế công nhận đầy đủ giúp Bộ Ngoại giao huy động mạng lưới lãnh sự và đồng minh khu vực phối hợp nhanh."
+      }
+    ],
+    "options": [
+      {
+        "id": "diplomatic_mediation_channel",
+        "label": "Nhờ nước trung gian và Hội Chữ thập đỏ quốc tế đàm phán thả người không trả tiền chuộc",
+        "tag": "lawful",
+        "description": "Giữ nguyên tắc không tài trợ khủng bố, nhưng thời gian đàm phán kéo dài đầy rủi ro.",
+        "effects": [
+          { "kind": "flag", "flag": "bor_hostage_choice", "value": "mediate" },
+          { "kind": "queueEvent", "eventId": "bor_hostage_abroad_2", "delay": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "faction", "id": "international", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "special_ops_rescue",
+        "label": "Cử lực lượng đặc nhiệm bí mật phối hợp an ninh sở tại đột kích giải cứu",
+        "tag": "hardline",
+        "description": "Hành động táo bạo khẳng định sức mạnh bảo hộ công dân, nhưng rủi ro thương vong rất cao.",
+        "cost": { "pctAnnualRevenue": 0.015 },
+        "effects": [
+          { "kind": "flag", "flag": "bor_hostage_choice", "value": "raid" },
+          { "kind": "queueEvent", "eventId": "bor_hostage_abroad_2", "delay": 3 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "faction", "id": "military", "approval": 5 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "secret_ransom_fund",
+        "label": "Chi tiền chuộc qua quỹ bình phong trung gian để đưa toàn bộ con tin về nước an toàn",
+        "tag": "pragmatic",
+        "description": "Ưu tiên cao nhất mạng sống công dân trước mắt, nhưng có nguy cơ khuyến khích các vụ bắt cóc mới.",
+        "effects": [
+          { "kind": "flag", "flag": "bor_hostage_choice", "value": "ransom" },
+          { "kind": "queueEvent", "eventId": "bor_hostage_abroad_2", "delay": 3 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "macro.approval", "delta": 4 },
+          { "kind": "faction", "id": "international", "approval": -4 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "bor_hostage_abroad_2",
+    "deck": "diplomacy",
+    "title": "Hồi kết Chiến dịch Bảo hộ Công dân ở Nước ngoài",
+    "dossierPrefix": "BG-01B",
+    "body": "Ba quý sau vụ bắt cóc công dân, toàn bộ hồ sơ chiến dịch và phản ứng từ cộng đồng quốc tế đã khép lại, để lại dấu ấn rõ nét lên uy tín đối ngoại và an ninh công dân.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "bor_hostage_choice", "equals": "mediate" }],
+        "text": "Đàm phán kiên trì đã đưa phần lớn con tin trở về mà không làm giàu cho nhóm vũ trang, dù một nạn nhân chịu thương tật."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "bor_hostage_choice", "equals": "raid" }],
+        "text": "Cuộc đột kích thành công vang dội giúp tinh thần dân tộc dâng cao, nhưng nước sở tại phàn nàn về vi phạm quy trình."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "bor_hostage_choice", "equals": "ransom" }],
+        "text": "Con tin trở về lành lặn, nhưng thông tin về khoản tiền chuộc bị rò rỉ khiến các đối tác an ninh chỉ trích."
+      }
+    ],
+    "options": [
+      {
+        "id": "travel_advisory_law",
+        "label": "Ban hành hệ thống cảnh báo công dân vùng chiến sự và bảo hiểm lãnh sự bắt buộc",
+        "tag": "lawful",
+        "description": "Phòng ngừa rủi ro từ sớm thay vì bị động giải cứu.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 },
+          { "kind": "stat", "path": "macro.stability", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ban_travel_conflict_zones",
+        "label": "Cấm công dân xuất cảnh tới các quốc gia nằm trong danh sách đen xung đột",
+        "tag": "hardline",
+        "description": "Cắt đứt triệt để nguy cơ bắt cóc nhưng hạn chế quyền tự do đi lại và làm ăn.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "consular_rapid_fund",
+        "label": "Lập quỹ phản ứng nhanh lãnh sự phối hợp với các hãng hàng không",
+        "tag": "pragmatic",
+        "description": "Chuẩn bị sẵn năng lực sơ tán cho các tình huống khẩn cấp tương lai.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_flag_carrier_1",
+    "deck": "diplomacy",
+    "title": "Hãng Hàng không Quốc gia Bên Bờ Phá sản",
+    "dossierPrefix": "BG-02",
+    "body": "Hãng hàng không quốc gia gánh khoản lỗ lũy kế khổng lồ vì giá nhiên liệu bay tăng cao và cạnh tranh từ các hãng giá rẻ. Chủ nợ nước ngoài dọa siết nợ đội tàu bay thuê nếu chính phủ không bảo lãnh.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 5,
+    "cooldown": 0,
+    "once": true,
+    "options": [
+      {
+        "id": "court_restructuring_sale",
+        "label": "Đưa hãng vào quy trình tái cấu trúc phá sản minh bạch, bán bớt đường bay lỗ",
+        "tag": "lawful",
+        "description": "Cắt bỏ [[doanh_nghiep_xac_song|doanh nghiệp xác sống]] theo luật thị trường, chấp nhận thu hẹp mạng bay quốc tế.",
+        "effects": [
+          { "kind": "flag", "flag": "bor_airline_choice", "value": "restructure" },
+          { "kind": "queueEvent", "eventId": "bor_flag_carrier_2", "delay": 4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "macro.unemployment", "delta": 1 },
+          { "kind": "faction", "id": "labor", "approval": -4 },
+          { "kind": "faction", "id": "international", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "full_state_bailout",
+        "label": "Bơm gói cứu trợ ngân sách giữ nguyên đội bay và biểu tượng quốc gia",
+        "tag": "hardline",
+        "description": "Bảo toàn việc làm phi công, tiếp viên và mạng bay ngoại giao bằng tiền thuế dân.",
+        "effects": [
+          { "kind": "flag", "flag": "bor_airline_choice", "value": "bailout" },
+          { "kind": "queueEvent", "eventId": "bor_flag_carrier_2", "delay": 4 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.04 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+          { "kind": "faction", "id": "labor", "approval": 5 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "strategic_foreign_stake",
+        "label": "Bán 49% cổ phần cho liên minh hàng không quốc tế để đổi lấy vốn và mạng bay",
+        "tag": "pragmatic",
+        "description": "Chia sẻ quyền kiểm soát thương hiệu quốc gia để nhận dòng vốn và quản trị hiện đại.",
+        "effects": [
+          { "kind": "flag", "flag": "bor_airline_choice", "value": "sell_stake" },
+          { "kind": "queueEvent", "eventId": "bor_flag_carrier_2", "delay": 4 },
+          { "kind": "treasury", "pctAnnualRevenue": 0.02 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 3 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_flag_carrier_2",
+    "deck": "diplomacy",
+    "title": "Bầu trời Sau Cuộc Giải cứu Hàng không Quốc gia",
+    "dossierPrefix": "BG-02B",
+    "body": "Một năm sau quyết định với hãng hàng không quốc gia, thị trường vận tải hàng không và lưu lượng du lịch quốc tế phản ánh rõ hệ quả của phương án đã chọn.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "bor_airline_choice", "equals": "restructure" }],
+        "text": "Các hãng tư nhân và quốc tế lấp đầy chỗ trống nhanh chóng, nhưng nhiều đường bay thẳng ngoại giao chiến lược bị cắt bỏ."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "bor_airline_choice", "equals": "bailout" }],
+        "text": "Hãng tiếp tục bay nhưng vẫn báo lỗ vì bộ máy cồng kềnh, khiến các hãng tư nhân kiện cáo cạnh tranh không bình đẳng."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "bor_airline_choice", "equals": "sell_stake" }],
+        "text": "Liên doanh mới có lãi trở lại, nhưng công đoàn phản đối việc cắt giảm phụ cấp theo chuẩn quản trị mới."
+      }
+    ],
+    "options": [
+      {
+        "id": "equal_slot_auction",
+        "label": "Đấu giá công khai giờ cất hạ cánh tại sân bay quốc tế cho mọi hãng",
+        "tag": "lawful",
+        "description": "Tạo sân chơi cạnh tranh bình đẳng để giảm giá vé cho hành khách.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.015 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "essential_route_mandate",
+        "label": "Áp nghĩa vụ bay công ích tới các đảo và vùng biên giới lên toàn bộ hãng nội địa",
+        "tag": "hardline",
+        "description": "Bảo đảm kết nối lãnh thổ bằng mệnh lệnh quản lý ngành hàng không.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 2 },
+          { "kind": "faction", "id": "oligarchs", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "aviation_hub_tax_break",
+        "label": "Giảm phí hạ cánh cho các chuyến bay trung chuyển quốc tế mới mở",
+        "tag": "pragmatic",
+        "description": "Thu hút hành khách và hàng hóa quá cảnh để tăng doanh thu phi hàng không.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_diaspora_return_1",
+    "deck": "diplomacy",
+    "title": "Làn sóng Kiều bào Hồi hương Đầu tư và Mang Tri thức về Nước",
+    "dossierPrefix": "BG-03",
+    "body": "Hàng vạn chuyên gia và doanh nhân kiều bào ở nước ngoài muốn chuyển vốn, công nghệ và gia đình về quê hương sinh sống. Tuy nhiên, họ đòi hỏi khung pháp lý sở hữu đất đai, miễn giảm thuế và thủ tục thông thoáng.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 0,
+    "once": true,
+    "options": [
+      {
+        "id": "equal_investor_charter",
+        "label": "Mở quyền sở hữu nhà ở và khởi nghiệp bình đẳng cho kiều bào theo luật chung",
+        "tag": "lawful",
+        "description": "Thu hút nhân tài bền vững bằng môi trường pháp quyền minh bạch thay vì đặc quyền riêng.",
+        "effects": [
+          { "kind": "flag", "flag": "bor_diaspora_choice", "value": "equal" },
+          { "kind": "queueEvent", "eventId": "bor_diaspora_return_2", "delay": 5 },
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 4 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "strict_security_vetting",
+        "label": "Siết thẩm tra an ninh lý lịch và hạn chế kiều bào tham gia ngành chiến lược",
+        "tag": "hardline",
+        "description": "Phòng ngừa rủi ro gián điệp và ảnh hưởng chính trị từ bên ngoài, nhưng làm nản lòng giới chuyên gia.",
+        "effects": [
+          { "kind": "flag", "flag": "bor_diaspora_choice", "value": "vetting" },
+          { "kind": "queueEvent", "eventId": "bor_diaspora_return_2", "delay": 5 },
+          { "kind": "stat", "path": "macro.stability", "delta": 2 },
+          { "kind": "stat", "path": "industrial.coreTech", "delta": -2 },
+          { "kind": "faction", "id": "military", "approval": 4 },
+          { "kind": "faction", "id": "international", "approval": -4 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "golden_diaspora_zone",
+        "label": "Lập đặc khu ưu đãi thuế 10 năm riêng cho quỹ đầu tư và chuyên gia kiều bào",
+        "tag": "pragmatic",
+        "description": "Hút vốn nhanh chóng nhưng có thể gây bất bình đẳng với doanh nhân trong nước.",
+        "effects": [
+          { "kind": "flag", "flag": "bor_diaspora_choice", "value": "special" },
+          { "kind": "queueEvent", "eventId": "bor_diaspora_return_2", "delay": 5 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 5 },
+          { "kind": "stat", "path": "macro.gini", "delta": 2 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_diaspora_return_2",
+    "deck": "diplomacy",
+    "title": "Hòa nhập hay Va chạm: Cộng đồng Kiều bào Hồi hương",
+    "dossierPrefix": "BG-03B",
+    "body": "Hơn một năm sau chính sách đón kiều bào, dòng vốn và nhân lực hồi hương đã tạo ra những chuyển biến rõ rệt trên thị trường công nghệ, bất động sản và đời sống văn hóa.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "bor_diaspora_choice", "equals": "equal" }],
+        "text": "Các công ty khởi nghiệp do kiều bào đồng sáng lập với kỹ sư nội địa phát triển ổn định và ít gây phản ứng xã hội."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "bor_diaspora_choice", "equals": "vetting" }],
+        "text": "Thủ tục thẩm tra kéo dài khiến nhiều nhà khoa học kiều bào chuyển hướng sang định cư tại các nước láng giềng."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "bor_diaspora_choice", "equals": "special" }],
+        "text": "Đặc khu kiều bào đẩy giá nhà đất khu vực lân cận tăng vọt và làm doanh nghiệp nội địa phàn nàn bị phân biệt đối xử."
+      }
+    ],
+    "options": [
+      {
+        "id": "joint_rd_fellowship",
+        "label": "Tài trợ học bổng nghiên cứu chung giữa chuyên gia kiều bào và đại học trong nước",
+        "tag": "lawful",
+        "description": "Lan tỏa tri thức công nghệ lõi sang đội ngũ khoa học bản địa.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 4 },
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "foreign_speculation_tax",
+        "label": "Áp thuế chuyển nhượng bất động sản cao với người mua có thu nhập từ nước ngoài",
+        "tag": "hardline",
+        "description": "Hạ nhiệt cơn sốt giá nhà nhưng làm giảm sức hấp dẫn hồi hương.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.015 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "diaspora_advisory_council",
+        "label": "Thành lập Hội đồng Tư vấn Kinh tế Kiều bào kết nối xuất khẩu toàn cầu",
+        "tag": "pragmatic",
+        "description": "Tận dụng mạng lưới thương mại quốc tế của kiều bào để mở rộng thị trường cho hàng nội.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_eez_fishing_clash",
+    "deck": "diplomacy",
+    "title": "Tranh chấp Tàu cá và Tàu Tuần ngư trong Vùng Đặc quyền Kinh tế",
+    "dossierPrefix": "BG-04",
+    "body": "Đội tàu cá nước láng giềng liên tục tiến sâu vào [[vung_dac_quyen_kinh_te|Vùng Đặc quyền Kinh tế]] của ta đánh bắt trái phép dưới sự hộ tống của tàu công vụ cải trang. Ngư dân trong nước đòi Hải quân ra tay bảo vệ ngư trường.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 5,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "coast_guard_unclos_arrest",
+        "label": "Điều Cảnh sát biển thực thi pháp luật theo [[unclos_1982|UNCLOS 1982]] và ghi hình công khai",
+        "tag": "lawful",
+        "description": "Giữ vững chủ quyền bằng lực lượng chấp pháp dân sự và bằng chứng pháp lý quốc tế.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }
+        ],
+        "chance": {
+          "p": 0.7,
+          "scaledBy": "core.diplomacy",
+          "success": [
+            { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+            { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+            { "kind": "faction", "id": "international", "approval": 4 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "core.diplomacy", "delta": -3 },
+            { "kind": "stat", "path": "globalOrder.globalTension", "delta": 4 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "naval_ram_and_seize",
+        "label": "Điều tàu Hải quân bắn cảnh cáo và tịch thu toàn bộ tàu vi phạm",
+        "tag": "hardline",
+        "description": "Răn đe quyết liệt trên biển, nhưng có nguy cơ châm ngòi đụng độ vũ trang cục bộ.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 5 },
+          { "kind": "stat", "path": "globalOrder.globalTension", "delta": 6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "faction", "id": "military", "approval": 6 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "joint_fishery_hotline",
+        "label": "Thiết lập đường dây nóng tuần ngư song phương và đàm phán vùng đánh cá chung",
+        "tag": "pragmatic",
+        "description": "Hạ nhiệt thực địa nhanh chóng nhưng dễ bị chỉ trích là nhân nhượng chủ quyền.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -3 },
+          { "kind": "faction", "id": "labor", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_summit_bid_host",
+    "deck": "diplomacy",
+    "title": "Đấu thầu Đăng cai Hội nghị Thượng đỉnh Quốc tế Thường niên",
+    "dossierPrefix": "BG-05",
+    "body": "Quốc gia có cơ hội đăng cai Hội nghị Thượng đỉnh Kinh tế – Ngoại giao lớn nhất khu vực vào năm tới. Cơ hội quảng bá vị thế đi kèm hóa đơn khổng lồ về an ninh, trung tâm hội nghị và chỉnh trang thủ đô.",
+    "conditions": [
+      { "kind": "recognition", "atLeast": "deFacto" }
+    ],
+    "weight": 4,
+    "cooldown": 12,
+    "once": true,
+    "options": [
+      {
+        "id": "austere_green_summit",
+        "label": "Nộp hồ sơ đăng cai theo mô hình tiết kiệm, tận dụng hạ tầng sẵn có",
+        "tag": "lawful",
+        "description": "Thể hiện trách nhiệm tài khóa và cam kết xanh; khả năng thắng thầu phụ thuộc vào uy tín ngoại giao.",
+        "cost": { "pctAnnualRevenue": 0.02 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 }
+        ],
+        "chance": {
+          "p": 0.65,
+          "scaledBy": "core.diplomacy",
+          "success": [
+            { "kind": "stat", "path": "core.diplomacy", "delta": 6 },
+            { "kind": "stat", "path": "industrial.fdiStock", "delta": 4 },
+            { "kind": "stat", "path": "macro.nationalSpirit", "delta": 4 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "core.diplomacy", "delta": -2 },
+            { "kind": "stat", "path": "macro.approval", "delta": -2 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "mega_prestige_bid",
+        "label": "Chi ngân sách lớn xây tổ hợp hội nghị biểu tượng để giành quyền đăng cai bằng được",
+        "tag": "hardline",
+        "description": "Gây ấn tượng mạnh mẽ về năng lực tổ chức nhưng làm đội nợ công và dễ bị chỉ trích phô trương.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.05 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 7 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 5 },
+          { "kind": "faction", "id": "oligarchs", "approval": 6 },
+          { "kind": "faction", "id": "labor", "approval": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "withdraw_for_domestic",
+        "label": "Rút lui khỏi cuộc đua đăng cai để dồn ngân sách cho an sinh trong nước",
+        "tag": "pragmatic",
+        "description": "Giữ vững nguồn lực tài chính quốc nội, chấp nhận nhường sân khấu ngoại giao cho nước khác.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -2 },
+          { "kind": "faction", "id": "labor", "approval": 4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "bor_cross_border_smuggling",
+    "deck": "diplomacy",
+    "title": "Đường dây Buôn lậu Quy mô Lớn qua Cửa khẩu Đường bộ",
+    "dossierPrefix": "BG-06",
+    "body": "Tình báo kinh tế phát hiện một mạng lưới buôn lậu hàng điện tử, thuốc lá và ngoại tệ xuyên biên giới hoạt động công khai vào ban đêm với sự tiếp tay của một số trạm kiểm soát địa phương.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "joint_customs_scan_raid",
+        "label": "Triển khai máy soi tự động và lực lượng liên ngành trung ương đột kích làm sạch cửa khẩu",
+        "tag": "lawful",
+        "description": "Chặn thất thu thuế và làm sạch bộ máy hải quan; kết quả phụ thuộc vào năng lực hành chính.",
+        "cost": { "pctAnnualRevenue": 0.01 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 }
+        ],
+        "chance": {
+          "p": 0.72,
+          "scaledBy": "bureaucracy.efficiency",
+          "success": [
+            { "kind": "treasury", "pctAnnualRevenue": 0.03 },
+            { "kind": "stat", "path": "macro.corruption", "delta": -3 },
+            { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "hidden.scandalHeat", "delta": 4 },
+            { "kind": "faction", "id": "bureaucracy", "approval": -3 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "close_minor_crossings",
+        "label": "Đóng cửa toàn bộ lối mở biên giới và giao quân đội kiểm soát tuyệt đối",
+        "tag": "hardline",
+        "description": "Chặt đứt đường dây buôn lậu tức thì nhưng làm tê liệt giao thương tiểu ngạch của cư dân biên giới.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "region", "target": "event", "discontent": 8 },
+          { "kind": "faction", "id": "military", "approval": 4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "formalize_border_trade",
+        "label": "Mở khu kinh tế cửa khẩu miễn thuế quy mô nhỏ để hợp thức hóa giao thương cư dân",
+        "tag": "pragmatic",
+        "description": "Thu hẹp động cơ buôn lậu bằng cách giảm thuế suất biên mậu chính ngạch.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.01 },
+          { "kind": "region", "target": "event", "discontent": -4 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_consular_visa_scandal",
+    "deck": "diplomacy",
+    "title": "Bê bối Bán Thị thực Ưu đãi tại Đại sứ quán Nước ngoài",
+    "dossierPrefix": "BG-07",
+    "body": "Cơ quan điều tra nhận được tố cáo một số cán bộ lãnh sự tại đại sứ quán nước ta ở nước ngoài đã cấu kết với môi giới để cấp thị thực lao động và đầu tư giả mạo với giá hàng chục nghìn đô la mỗi suất.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "recall_prosecute_evisa",
+        "label": "Triệu hồi toàn bộ kíp lãnh sự về nước xét xử và chuyển sang cấp thị thực điện tử tập trung",
+        "tag": "lawful",
+        "description": "Xử lý nghiêm minh và bịt lỗ hổng tham nhũng bằng số hóa quy trình.",
+        "effects": [
+          { "kind": "stat", "path": "macro.corruption", "delta": -3 }
+        ],
+        "chance": {
+          "p": 0.75,
+          "success": [
+            { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+            { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 3 },
+            { "kind": "faction", "id": "international", "approval": 4 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "hidden.scandalHeat", "delta": 5 },
+            { "kind": "stat", "path": "core.diplomacy", "delta": -2 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "quiet_transfer_silence",
+        "label": "Âm thầm điều chuyển cán bộ về nước để giữ thể diện ngành ngoại giao",
+        "tag": "hardline",
+        "description": "Tránh bê bối công khai trước truyền thông quốc tế nhưng dung túng sai phạm.",
+        "effects": [
+          { "kind": "stat", "path": "macro.corruption", "delta": 3 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 4 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 3 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "outsource_visa_intake",
+        "label": "Thuê trung tâm tiếp nhận hồ sơ quốc tế độc lập và tách khâu xét duyệt",
+        "tag": "pragmatic",
+        "description": "Giảm tiếp xúc trực tiếp giữa cán bộ lãnh sự và người nộp đơn.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.008 },
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_superpower_radar_station",
+    "deck": "diplomacy",
+    "title": "Siêu cường Đề nghị Đặt Trạm Radar Cảnh báo Sớm trên Lãnh thổ",
+    "dossierPrefix": "BG-08",
+    "body": "Một cường quốc đề nghị tài trợ toàn bộ chi phí xây dựng một trạm radar khí tượng và theo dõi hàng không hiện đại tại vùng núi biên giới, kèm điều khoản chia sẻ dữ liệu trực tiếp với bộ chỉ huy của họ.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 12,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "worldOrder", "in": ["coldWar"] }],
+        "text": "Trong bối cảnh Chiến tranh Lạnh mới, mọi hạ tầng cảm biến đều mang tính chất quân sự nhạy cảm và kích hoạt [[rui_ro_cuon_vao_xung_dot|rủi ro bị cuốn vào xung đột]]."
+      }
+    ],
+    "options": [
+      {
+        "id": "civilian_only_sovereign_control",
+        "label": "Chỉ nhận chuyển giao công nghệ dân sự và giữ quyền vận hành độc lập 100%",
+        "tag": "lawful",
+        "description": "Kiên trì đường lối [[ngoai_giao_cay_tre|tự chủ chiến lược]], từ chối trở thành tiền đố tình báo của bất kỳ bên nào.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+          { "kind": "faction", "id": "military", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "reject_foreign_footprint",
+        "label": "Từ chối thẳng thừng mọi hiện diện thiết bị trinh sát nước ngoài",
+        "tag": "hardline",
+        "description": "Bảo vệ chủ quyền không gian tuyệt đối nhưng bỏ lỡ nguồn tài trợ thiết bị và làm phật lòng siêu cường.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -3 },
+          { "kind": "faction", "id": "international", "approval": -4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "accept_for_defense_aid",
+        "label": "Chấp thuận đặt trạm đổi lấy gói viện trợ trang bị phòng không và xóa nợ",
+        "tag": "pragmatic",
+        "description": "Nhận lợi ích an ninh và tài chính lớn trước mắt, nhưng đánh mất thế cân bằng với cường quốc đối thủ.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.03 },
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 5 },
+          { "kind": "stat", "path": "globalOrder.globalTension", "delta": 4 },
+          { "kind": "faction", "id": "military", "approval": 5 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "bor_open_skies_aviation",
+    "deck": "diplomacy",
+    "title": "Hiệp định Bầu trời Mở và Sức ép Cạnh tranh Hàng không",
+    "dossierPrefix": "BG-09",
+    "body": "Liên minh kinh tế khu vực mời nước ta ký Hiệp định Bầu trời Mở, cho phép các hãng bay thành viên tự do mở đường bay thẳng không giới hạn tần suất. Ngành du lịch hoan nghênh nhưng các hãng bay nội địa lo bị đè bẹp.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "phased_open_skies",
+        "label": "Ký kết theo lộ trình mở cửa từng bước trong 4 năm để hãng nội kịp tái cấu trúc",
+        "tag": "lawful",
+        "description": "Tôn trọng cam kết hội nhập có trách nhiệm mà không gây sốc đột ngột cho doanh nghiệp trong nước.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 },
+          { "kind": "faction", "id": "international", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "protect_bilateral_caps",
+        "label": "Từ chối Bầu trời Mở, giữ cơ chế đàm phán song phương giới hạn số chuyến bay",
+        "tag": "hardline",
+        "description": "Bảo hộ thị phần cho các hãng hàng không trong nước nhưng giá vé quốc tế tiếp tục đắt đỏ.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": -2 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 },
+          { "kind": "faction", "id": "middleClass", "approval": -3 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "full_open_secondary_airports",
+        "label": "Mở tự do hoàn toàn tại các sân bay địa phương, giữ hạn chế ở sân bay thủ đô",
+        "tag": "pragmatic",
+        "description": "Kích cầu du lịch trực tiếp tới các vùng ven biển mà vẫn giữ lợi thế trung chuyển thủ đô.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.3 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_dual_citizenship_law",
+    "deck": "diplomacy",
+    "title": "Dự luật Song tịch và Quyền Tham chính của Kiều bào",
+    "dossierPrefix": "BG-10",
+    "body": "Hiệp hội kiều bào kiến nghị cho phép giữ hai quốc tịch khi nhập lại quốc tịch gốc và được ứng cử vào nghị viện. Phe bảo thủ lo ngại vấn đề trung thành kép trong các cơ quan công quyền.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 12,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "regime", "in": ["oneParty", "militaryJunta", "absoluteMonarchy"] }],
+        "text": "Hệ thống chính trị hiện hành đặt nặng yêu cầu một quốc tịch duy nhất đối với mọi nhân sự bộ máy công."
+      }
+    ],
+    "options": [
+      {
+        "id": "dual_citizen_non_security",
+        "label": "Cho phép song tịch rộng rãi nhưng giới hạn chức vụ an ninh – quốc phòng chỉ dành cho đơn tịch",
+        "tag": "lawful",
+        "description": "Mở rộng vòng tay với cộng đồng kiều bào trong khi vẫn giữ chốt chặn an ninh hiến định.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "single_citizenship_strict",
+        "label": "Giữ nguyên luật một quốc tịch duy nhất đối với mọi công dân trưởng thành",
+        "tag": "hardline",
+        "description": "Khẳng định lòng trung thành công dân không chia sẻ, chấp nhận mất nhiều nhân tài kiều bào.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -2 },
+          { "kind": "faction", "id": "military", "approval": 4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "special_heritage_card",
+        "label": "Giữ luật đơn tịch nhưng cấp thẻ miễn thị thực trọn đời và quyền cư trú như công dân",
+        "tag": "pragmatic",
+        "description": "Đáp ứng nhu cầu đi lại, làm ăn của kiều bào mà không đụng chạm hiến pháp quốc tịch.",
+        "effects": [
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 2 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_border_wall_fence",
+    "deck": "diplomacy",
+    "title": "Đề xuất Xây Hàng rào An ninh Kiên cố Dọc Biên giới Đất liền",
+    "dossierPrefix": "BG-11",
+    "body": "Tình trạng vượt biên trái phép và tội phạm xuyên biên giới gia tăng ở vùng giáp ranh. Bộ Quốc phòng và Bộ Nội vụ trình dự án xây dựng 400 cây số hàng rào thép cảm biến dọc tuyến biên giới.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "smart_sensor_corridors",
+        "label": "Triển khai cảm biến thông minh kết hợp trạm kiểm soát nhân đạo và tuân thủ [[non_refoulement|nguyên tắc không đẩy trả]]",
+        "tag": "lawful",
+        "description": "Kiểm soát an ninh biên giới hiện đại mà vẫn giữ nghĩa vụ nhân đạo quốc tế.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "fortified_wall_militarize",
+        "label": "Xây tường rào kiên cố toàn tuyến và tăng gấp đôi lực lượng biên phòng vũ trang",
+        "tag": "hardline",
+        "description": "Chặn đứng vượt biên trái phép nhưng tốn kém ngân sách lớn và làm lạnh nhạt quan hệ láng giềng.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.04 },
+          { "kind": "stat", "path": "macro.stability", "delta": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "faction", "id": "military", "approval": 5 },
+          { "kind": "faction", "id": "international", "approval": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "joint_border_patrols",
+        "label": "Thỏa thuận tuần tra chung với nước láng giềng thay vì dựng tường rào tốn kém",
+        "tag": "pragmatic",
+        "description": "Chia sẻ chi phí kiểm soát biên giới thông qua hợp tác an ninh song phương.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.008 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "stat", "path": "macro.stability", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_visa_free_tourism",
+    "deck": "diplomacy",
+    "title": "Mở rộng Miễn Thị thực Đơn phương cho Khách Du lịch Quốc tế",
+    "dossierPrefix": "BG-12",
+    "body": "Ngành du lịch và khách sạn kiến nghị miễn thị thực 45 ngày cho công dân 30 quốc gia có mức chi tiêu cao để phục hồi nguồn thu ngoại tệ. Cơ quan an ninh lo ngại khó kiểm soát người ở lại quá hạn.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "eta_electronic_waiver",
+        "label": "Áp dụng miễn thị thực kèm khai báo điện tử trước chuyến bay để sàng lọc an ninh",
+        "tag": "lawful",
+        "description": "Kết hợp thủ tục thông thoáng cho du khách với khả năng kiểm tra dữ liệu an ninh từ xa.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 },
+          { "kind": "popGroup", "id": "foreigners", "satisfaction": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "reciprocal_visa_only",
+        "label": "Chỉ miễn thị thực cho những nước miễn lại cho công dân nước ta theo nguyên tắc có đi có lại",
+        "tag": "hardline",
+        "description": "Giữ thể diện bình đẳng ngoại giao nhưng bỏ lỡ hàng triệu lượt khách chi tiêu cao.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 2 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "unilateral_peak_season",
+        "label": "Miễn thị thực đơn phương trong 2 năm cho nhóm nước chi tiêu cao để kích cầu ngay",
+        "tag": "pragmatic",
+        "description": "Tối đa hóa doanh thu du lịch và hàng không trong ngắn hạn.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.015 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.4 },
+          { "kind": "faction", "id": "oligarchs", "approval": 5 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_stranded_students_war",
+    "deck": "diplomacy",
+    "title": "Cầu Hàng không Sơ tán Du học sinh khỏi Vùng Chiến sự",
+    "dossierPrefix": "BG-13",
+    "body": "Chiến sự bất ngờ nổ ra tại một quốc gia có hơn 4.000 du học sinh và lao động nước ta đang sinh sống. Không phận thương mại đã đóng cửa, các gia đình trong nước khẩn thiết kêu gọi giải cứu.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "charter_evacuation_free",
+        "label": "Thuê máy bay sơ tán miễn phí toàn bộ công dân qua hành lang nhân đạo nước thứ ba",
+        "tag": "lawful",
+        "description": "Thực hiện đầy đủ trách nhiệm bảo hộ công dân bằng ngân sách công minh bạch.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "macro.approval", "delta": 6 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 4 },
+          { "kind": "faction", "id": "middleClass", "approval": 5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "military_transport_airlift",
+        "label": "Điều máy bay vận tải quân sự bay thẳng vào sân bay dã chiến đón người",
+        "tag": "hardline",
+        "description": "Thể hiện năng lực viễn chinh và quyết tâm bảo hộ tối đa, dù tiềm ẩn rủi ro an toàn bay.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 6 },
+          { "kind": "faction", "id": "military", "approval": 5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "bus_convoy_cost_share",
+        "label": "Thuê đoàn xe buýt đưa công dân sang biên giới nước láng giềng và hỗ trợ vé hồi hương một phần",
+        "tag": "pragmatic",
+        "description": "Giải pháp thực tế, ít rủi ro an toàn bay và tiết kiệm ngân sách.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_remittance_tax_debate",
+    "deck": "diplomacy",
+    "title": "Đề xuất Đánh thuế Kiều hối Chuyển về Nước",
+    "dossierPrefix": "BG-14",
+    "body": "Lượng kiều hối hàng năm chảy vào tiêu dùng và bất động sản lên tới hàng tỷ đô la nhưng hoàn toàn miễn thuế. Bộ Tài chính cân nhắc thu phí 2% giao dịch kiều hối để bù thâm hụt ngân sách.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "keep_remittance_tax_free",
+        "label": "Giữ nguyên miễn thuế kiều hối và phát hành trái phiếu kiều bào lãi suất ưu đãi",
+        "tag": "lawful",
+        "description": "Khuyến khích dòng ngoại tệ chảy qua kênh ngân hàng chính thức thay vì đẩy người dân ra chợ đen.",
+        "effects": [
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": 3 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "faction", "id": "labor", "approval": 4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "enact_remittance_levy",
+        "label": "Áp dụng thuế 2% lên mọi khoản kiều hối chuyển về qua hệ thống ngân hàng",
+        "tag": "hardline",
+        "description": "Tăng thu ngân sách tức thì, nhưng khiến dòng kiều hối chuyển sang kênh chuyển tiền ngầm không kiểm soát.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.02 },
+          { "kind": "stat", "path": "macro.approval", "delta": -5 },
+          { "kind": "stat", "path": "macro.corruption", "delta": 2 },
+          { "kind": "faction", "id": "labor", "approval": -6 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "tax_only_real_estate_inflow",
+        "label": "Miễn thuế kiều hối tiêu dùng gia đình, chỉ đánh thuế khoản chuyển về mua bất động sản",
+        "tag": "pragmatic",
+        "description": "Hạn chế đầu cơ nhà đất từ tiền ngoại tệ mà không làm tổn thương gia đình lao động xuất khẩu.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.01 },
+          { "kind": "faction", "id": "middleClass", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_maritime_search_rescue",
+    "deck": "diplomacy",
+    "title": "Tàu Hàng Nước Láng giềng Gặp Nạn Xin Vào Cảng Tránh Bão",
+    "dossierPrefix": "BG-15",
+    "body": "Một tàu vận tải mang cờ quốc gia đang có tranh chấp lãnh hải với ta bị hỏng máy giữa bão lớn và phát tín hiệu cấp cứu xin vào cảng quân – dân sự gần nhất. An ninh cảnh báo nguy cơ trinh sát.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "humanitarian_port_escort",
+        "label": "Cho phép vào cảng dân sự tránh bão theo luật nhân đạo hàng hải kèm giám sát chặt",
+        "tag": "lawful",
+        "description": "Thể hiện thiện chí và tuân thủ chuẩn mực cứu nạn quốc tế mà vẫn bảo đảm an ninh cảng.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "faction", "id": "international", "approval": 5 },
+          { "kind": "faction", "id": "military", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "deny_entry_tow_outside",
+        "label": "Từ chối cho cập cảng, chỉ thả xuồng cứu sinh và kéo tàu ra vùng biển quốc tế",
+        "tag": "hardline",
+        "description": "Không để tàu đối phương tiếp cận hạ tầng cảng, nhưng dễ bị lên án vì thiếu tinh thần nhân đạo trên biển.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "faction", "id": "military", "approval": 4 },
+          { "kind": "faction", "id": "international", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "commercial_salvage_fee",
+        "label": "Cứu hộ thuyền viên vào bờ và yêu cầu chủ tàu trả phí lai dắt thương mại",
+        "tag": "pragmatic",
+        "description": "Tách bạch nghĩa vụ cứu người với trách nhiệm tài chính của chủ tàu.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.005 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_cultural_institute_spying",
+    "deck": "diplomacy",
+    "title": "Nghi vấn Trung tâm Văn hóa Nước ngoài Thu thập Thông tin Sinh viên",
+    "dossierPrefix": "BG-16",
+    "body": "Cơ quan phản gián báo cáo một viện văn hóa – ngôn ngữ do chính phủ nước ngoài tài trợ tại các trường đại học lớn đang lập hồ sơ theo dõi sinh viên và định hướng tài liệu học thuật.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "academic_transparency_audit",
+        "label": "Buộc công khai toàn bộ tài trợ nước ngoài tại đại học và chấm dứt hợp đồng nếu vi phạm",
+        "tag": "lawful",
+        "description": "Xử lý minh bạch theo luật giáo dục và tự do học thuật.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -1 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "close_institute_expel",
+        "label": "Đóng cửa ngay toàn bộ các trung tâm này và tuyên bố [[persona_non_grata|không được hoan nghênh]] với giám đốc",
+        "tag": "hardline",
+        "description": "Chặn đứng ảnh hưởng quyền lực mềm nước ngoài nhưng gây căng thẳng ngoại giao trực diện.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -5 },
+          { "kind": "faction", "id": "military", "approval": 4 },
+          { "kind": "faction", "id": "international", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "curriculum_co_governance",
+        "label": "Yêu cầu hiệu trưởng bản địa đồng kiểm duyệt giáo trình và dữ liệu học viên",
+        "tag": "pragmatic",
+        "description": "Giữ lại học bổng ngôn ngữ cho sinh viên nhưng kiểm soát chặt hoạt động nội bộ.",
+        "effects": [
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": 1 },
+          { "kind": "stat", "path": "macro.stability", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_cross_border_river_ferry",
+    "deck": "diplomacy",
+    "title": "Xây Cầu Hữu nghị Xuyên Biên giới hay Giữ Kiểm soát Phà Truyền thống",
+    "dossierPrefix": "BG-17",
+    "body": "Tỉnh biên giới và nước láng giềng đề xuất xây cây cầu đường bộ đầu tiên nối hai bờ sông biên giới để thúc đẩy thương mại. Phe an ninh lo ngại mất lá chắn tự nhiên khi xảy ra xung đột.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": true,
+    "options": [
+      {
+        "id": "build_bridge_joint_customs",
+        "label": "Xây cầu hữu nghị kèm trạm kiểm soát liên hợp minh bạch hai đầu cầu",
+        "tag": "lawful",
+        "description": "Mở rộng giao thương hợp pháp và gắn kết cộng đồng hai bên biên giới.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 4 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "keep_ferry_defense_barrier",
+        "label": "Từ chối xây cầu, giữ bến phà kiểm soát chặt để bảo toàn phòng tuyến sông tự nhiên",
+        "tag": "hardline",
+        "description": "Ưu tiên thế phòng thủ quân sự truyền thống, chấp nhận chi phí vận tải vùng biên cao.",
+        "effects": [
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 2 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -2 },
+          { "kind": "faction", "id": "military", "approval": 4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "build_bridge_demolition_ready",
+        "label": "Xây cầu nhưng thiết kế kết cấu chịu tải nặng có buồng kỹ thuật phòng thủ",
+        "tag": "pragmatic",
+        "description": "Phục vụ kinh tế thời bình trong khi vẫn bảo đảm phương án tác chiến khi cần.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_airline_overflight_ban",
+    "deck": "diplomacy",
+    "title": "Cấm Bay qua Không phận Láng giềng sau Căng thẳng Ngoại giao",
+    "dossierPrefix": "BG-18",
+    "body": "Sau một sự cố ngoại giao, nước láng giềng bất ngờ đóng cửa không phận đối với mọi máy bay đăng ký tại nước ta. Các chuyến bay quốc tế phải bay vòng thêm ba giờ, đẩy giá vé và chi phí nhiên liệu tăng vọt.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "icao_dispute_filing",
+        "label": "Khiếu nại lên Tổ chức Hàng không Dân dụng Quốc tế đòi khôi phục quyền quá cảnh",
+        "tag": "lawful",
+        "description": "Giải quyết tranh chấp theo công ước hàng không dân dụng quốc tế, tránh trả đũa leo thang.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "faction", "id": "international", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "tit_for_tat_airspace_ban",
+        "label": "Đáp trả tương xứng: đóng cửa ngay không phận nước ta với các hãng bay của họ",
+        "tag": "hardline",
+        "description": "Thể hiện thái độ không nhượng bộ, nhưng làm tê liệt thêm hành lang hàng không khu vực.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.2 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "reroute_fuel_subsidy",
+        "label": "Hỗ trợ phí nhiên liệu bay vòng tạm thời và mở đàm phán kỹ thuật hậu trường",
+        "tag": "pragmatic",
+        "description": "Duy trì kết nối hàng không thông suốt trong lúc tìm lối thoát ngoại giao êm đẹp.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "macro.stability", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_human_trafficking_ring",
+    "deck": "diplomacy",
+    "title": "Giải cứu Nạn nhân Buôn người tại Khu Tự trị Biên giới",
+    "dossierPrefix": "BG-19",
+    "body": "Hàng trăm thanh niên bị lừa sang làm việc cưỡng bức tại các tổ hợp lừa đảo trực tuyến ngay sát bên kia biên giới. Gia đình nạn nhân kêu cứu trong tuyệt vọng còn tội phạm mạng vẫn tiếp tục gọi điện đe dọa.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "cross_border_police_taskforce",
+        "label": "Thành lập lực lượng đặc nhiệm cảnh sát liên quốc gia triệt phá và hồi hương nạn nhân",
+        "tag": "lawful",
+        "description": "Phối hợp hợp pháp với chính quyền nước bạn để giải cứu an toàn và truy tố kẻ chủ mưu.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "stat", "path": "macro.approval", "delta": 4 },
+          { "kind": "faction", "id": "labor", "approval": 4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "cut_power_telecom_border",
+        "label": "Cắt điện, viễn thông và đóng băng giao dịch ngân hàng qua khu vực biên giới đó",
+        "tag": "hardline",
+        "description": "Bóp nghẹt hạ tầng của các tổ hợp lừa đảo tức thì, dù ảnh hưởng tới cư dân lương thiện quanh vùng.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -2 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "rehab_and_cyber_alert",
+        "label": "Chiến dịch cảnh báo tuyển dụng lừa đảo toàn quốc và lập quỹ hỗ trợ tái hòa nhập",
+        "tag": "pragmatic",
+        "description": "Chặn nguồn nạn nhân mới từ trong nước và chăm lo tâm lý cho người trở về.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_embassy_protest_security",
+    "deck": "diplomacy",
+    "title": "Biểu tình Bao vây Đại sứ quán Nước Lớn tại Thủ đô",
+    "dossierPrefix": "BG-20",
+    "body": "Phẫn nộ trước một tuyên bố ngoại giao gây tranh cãi, hàng nghìn người biểu tình tập trung bao vây Đại sứ quán nước lớn tại thủ đô, ném sơn và đòi trục xuất đại sứ. Nước bạn gửi công hàm cảnh báo.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "vienna_convention_cordon",
+        "label": "Lập hàng rào bảo vệ nghiêm ngặt Đại sứ quán đúng [[cong_uoc_vien_1961|Công ước Viên 1961]] và cho phép tuần hành cách xa 200 mét",
+        "tag": "lawful",
+        "description": "Bảo đảm an toàn ngoại giao theo luật quốc tế nhưng vẫn tôn trọng quyền bày tỏ chính kiến ôn hòa.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "faction", "id": "international", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "disperse_riot_police",
+        "label": "Điều cảnh sát cơ động giải tán đám đông ngay lập tức và bắt giữ người quá khích",
+        "tag": "hardline",
+        "description": "Bảo vệ tuyệt đối cơ quan ngoại giao nhưng dễ bị dư luận trong nước cho là mềm yếu trước nước lớn.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "stat", "path": "macro.approval", "delta": -5 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "summon_ambassador_calm",
+        "label": "Triệu tập đại sứ nước bạn phản đối công khai để hạ nhiệt đám đông rồi giải tỏa êm thấm",
+        "tag": "pragmatic",
+        "description": "Đáp ứng tâm lý tự tôn dân tộc bằng đòn ngoại giao lời nói mà tránh xô xát đường phố.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 2 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -1 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_nomad_digital_visa",
+    "deck": "diplomacy",
+    "title": "Thị thực Lưu trú Dài hạn cho Lao động Từ xa Quốc tế",
+    "dossierPrefix": "BG-21",
+    "body": "Hàng chục nghìn chuyên gia công nghệ nước ngoài làm việc từ xa muốn đến sống tại các thành phố biển có chi phí dễ chịu. Cư dân địa phương lo ngại giá thuê nhà tăng vọt đẩy người bản địa ra ngoại ô.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "nomad_visa_housing_levy",
+        "label": "Cấp thị thực lao động từ xa kèm phí đóng góp quỹ nhà ở xã hội địa phương",
+        "tag": "lawful",
+        "description": "Thu hút ngoại tệ tiêu dùng cao và bù đắp trực tiếp cho người thuê nhà bản địa.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.015 },
+          { "kind": "popGroup", "id": "foreigners", "satisfaction": 5 },
+          { "kind": "faction", "id": "middleClass", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "cap_foreign_rentals",
+        "label": "Từ chối thị thực dài hạn và siết thời gian lưu trú để giữ ổn định giá thuê nhà",
+        "tag": "hardline",
+        "description": "Bảo vệ người thuê nhà nội địa khỏi lạm phát dịch vụ nhưng bỏ lỡ nguồn thu du lịch cao cấp.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "popGroup", "id": "foreigners", "satisfaction": -5 },
+          { "kind": "faction", "id": "labor", "approval": 3 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "regional_tier_nomad_visa",
+        "label": "Chỉ cấp thị thực lao động từ xa tại các thành phố hạng hai đang thiếu dân số trẻ",
+        "tag": "pragmatic",
+        "description": "Phân bổ dòng tiêu dùng quốc tế về các địa phương cần kích thích kinh tế.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 },
+          { "kind": "popGroup", "id": "foreigners", "satisfaction": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "bor_international_rail_gauge",
+    "deck": "diplomacy",
+    "title": "Chọn Khổ Đường sắt Kết nối Xuyên Biên giới",
+    "dossierPrefix": "BG-22",
+    "body": "Tuyến đường sắt liên vận quốc tế chuẩn bị khởi công đặt ra bài toán chiến lược: dùng khổ đường sắt tiêu chuẩn khớp trực tiếp với nước láng giềng lớn để thông quan hàng hóa nhanh, hay giữ khổ riêng để phòng ngừa rủi ro an ninh.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 12,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "stateStructure", "in": ["federal", "asymmetricFederal"] }],
+        "text": "Các bang có cảng biển lo ngại tuyến đường sắt xuyên biên giới sẽ hút mất hàng hóa trung chuyển."
+      }
+    ],
+    "options": [
+      {
+        "id": "standard_gauge_eu_spec",
+        "label": "Xây khổ tiêu chuẩn quốc tế kèm trạm chuyển tải tự động và điều khoản kiểm soát chủ quyền",
+        "tag": "lawful",
+        "description": "Tối ưu hóa thương mại dài hạn với chi phí đầu tư chuẩn hóa cao.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.03 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "keep_separate_gauge",
+        "label": "Giữ nguyên khổ đường sắt riêng và buộc mọi đoàn tàu sang toa tại biên giới",
+        "tag": "hardline",
+        "description": "Duy trì rào cản kỹ thuật quốc phòng truyền thống nhưng làm chậm lưu thông hàng hóa.",
+        "effects": [
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 2 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -2 },
+          { "kind": "faction", "id": "military", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "dual_gauge_industrial_spur",
+        "label": "Lắp đường ray lồng ghép hai khổ riêng cho hành lang khu công nghiệp xuất khẩu",
+        "tag": "pragmatic",
+        "description": "Đáp ứng nhu cầu giao hàng nhanh của nhà máy FDI mà không đổi toàn bộ mạng lưới.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  }
+]

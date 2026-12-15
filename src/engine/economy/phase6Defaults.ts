@@ -193,6 +193,9 @@ export function ensurePhase6State(state: GameState): GameState {
     next.economy.digitalCurrency = 'none';
   }
   next.economy.digitalCurrency ??= 'none';
+  if (!Array.isArray(next.economy.infraProjects)) {
+    next.economy.infraProjects = [];
+  }
   if (!next.demographics) {
     next.demographics = defaults.demographics;
   } else {

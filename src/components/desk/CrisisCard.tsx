@@ -77,9 +77,11 @@ export function CrisisCard() {
                         className="rounded-md border border-red-500/30 bg-card/85 p-3 transition-colors hover:border-red-600"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                          <span className="text-xs font-bold">{opt.label}</span>
+                          <span className="text-xs font-bold">
+                            <CodexText text={opt.label} />
+                          </span>
                           {opt.chance && (
-                            <Badge variant="destructive" className="text-[10px]">
+                            <Badge variant="destructive" className="text-[10px] whitespace-nowrap shrink-0">
                               Xác suất thành công {Math.round(opt.chance.p * 100)}%
                             </Badge>
                           )}

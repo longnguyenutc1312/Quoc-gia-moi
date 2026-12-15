@@ -8,6 +8,30 @@ export interface NationRelation {
   recognition: RecognitionLevel;
   tradeOpen: boolean;
   embassy: boolean;
+  partnershipTier?: 'normal' | 'comprehensive' | 'strategic' | 'csp';
+  stateVisitUsed?: boolean;
+}
+
+export type SummitRole = 'outbound' | 'host';
+export type VisitLevel = 'working' | 'official' | 'state' | 'multilateral';
+export type TreatyId = 'regionalFortressFta' | 'greenEconomicPartnership' | 'stealthFighterDeal' | 'rotationalBasePact' | 'cleanNetworkAiDeal' | 'tiedInfraCredit' | 'bilateralCurrencySwap' | 'nuclearLifecycleTreaty';
+export type TreatyStrategy = 'accept' | 'sideLetter' | 'tyingHands';
+export type TreatyStep = 'visit' | 'negotiation' | 'rivalReaction' | 'ratification';
+export interface ActiveTreaty {
+  id: string; templateId: TreatyId; partnerNationId: string; strategy: TreatyStrategy;
+  hasSideLetter: boolean; provisional: boolean; reviewTurnsLeft: number;
+  benefitScale: number; bindingTerms: string[]; turnsActive: number; maintenanceCost?: number; suspended?: boolean;
+}
+export type RivalReactionType = 'counterPackage' | 'warningSanction' | 'twoLevelEcho';
+
+export interface PendingSummit {
+  nationId: string; role: SummitRole; level: VisitLevel; step: TreatyStep;
+  treatyId?: TreatyId; strategy?: TreatyStrategy; ratificationSupport?: number;
+  rivalResponse?: string; expectedSupport?: number;
+  rivalNationId?: string;
+  rivalReactionType?: RivalReactionType;
+  rivalRelationDelta?: number;
+  rivalSupportDelta?: number;
 }
 
 export interface OrgMembership {
@@ -39,4 +63,7 @@ export interface DiplomacyState {
   doctrinePhase?: 'panda' | 'wolf';
   doctrineCooldown?: number;
   doctrineTransitionLag?: number;
+  firstVisitNationId?: string | null;
+  activeTreaties?: ActiveTreaty[];
+  pendingSummit?: PendingSummit | null;
 }

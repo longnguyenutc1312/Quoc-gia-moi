@@ -23,6 +23,7 @@ export interface ActiveStamp {
 const TUTORIAL_DISMISSED_KEY = 'quoc-gia-moi:tutorial-dismissed';
 const SOUND_ENABLED_KEY = 'quoc-gia-moi:sound-enabled';
 const REDUCED_MOTION_KEY = 'quoc-gia-moi:reduced-motion';
+const QUARTERLY_BRIEFING_AUTO_KEY = 'quoc-gia-moi:auto-quarterly-briefing';
 
 function readBoolPref(key: string, fallback: boolean): boolean {
   if (typeof window === 'undefined' || !window.localStorage) return fallback;
@@ -49,6 +50,23 @@ export interface LastTurnSummary {
   highlights: TurnSummaryHighlight[];
 }
 
+export interface QuarterlyBriefingStatDelta {
+  key: string;
+  label: string;
+  valueText: string;
+  delta: number;
+  deltaText: string;
+}
+
+export interface QuarterlyBriefingData {
+  turn: number;
+  quarterLabel: string;
+  deltas: QuarterlyBriefingStatDelta[];
+  activatedPolicies: string[];
+  completedInfra: string[];
+  drawnEvents: string[];
+}
+
 interface UiStoreState {
   deskTab: DeskTab;
   mobileTab: MobileTab;
@@ -59,10 +77,13 @@ interface UiStoreState {
   hoveredOptionEffects: Effect[] | null;
   lastTurnSummary: LastTurnSummary | null;
   annualReportTurn: number | null;
+  autoQuarterlyBriefing: boolean;
+  quarterlyBriefing: QuarterlyBriefingData | null;
   codexOpen: boolean;
   codexSearch: string;
   saveLoadOpen: boolean;
   settingsOpen: boolean;
+  advisorDialogOpen: boolean;
   hallOfFameOpen: boolean;
   tutorialOpen: boolean;
   tutorialDismissed: boolean;
@@ -78,11 +99,15 @@ interface UiStoreState {
   setLastTurnSummary: (summary: LastTurnSummary | null) => void;
   openAnnualReport: (turn: number) => void;
   closeAnnualReport: () => void;
+  setAutoQuarterlyBriefing: (enabled: boolean) => void;
+  openQuarterlyBriefing: (data: QuarterlyBriefingData) => void;
+  closeQuarterlyBriefing: () => void;
   openCodex: (search?: string) => void;
   closeCodex: () => void;
   setCodexSearch: (search: string) => void;
   setSaveLoadOpen: (open: boolean) => void;
   setSettingsOpen: (open: boolean) => void;
+  setAdvisorDialogOpen: (open: boolean) => void;
   setHallOfFameOpen: (open: boolean) => void;
   openTutorial: () => void;
   closeTutorial: (dontShowAgain?: boolean) => void;
@@ -101,10 +126,13 @@ export const useUiStore = create<UiStoreState>((set) => ({
   hoveredOptionEffects: null,
   lastTurnSummary: null,
   annualReportTurn: null,
+  autoQuarterlyBriefing: readBoolPref(QUARTERLY_BRIEFING_AUTO_KEY, true),
+  quarterlyBriefing: null,
   codexOpen: false,
   codexSearch: '',
   saveLoadOpen: false,
   settingsOpen: false,
+  advisorDialogOpen: false,
   hallOfFameOpen: false,
   tutorialOpen: !readBoolPref(TUTORIAL_DISMISSED_KEY, false),
   tutorialDismissed: readBoolPref(TUTORIAL_DISMISSED_KEY, false),
@@ -142,11 +170,18 @@ export const useUiStore = create<UiStoreState>((set) => ({
   setLastTurnSummary: (lastTurnSummary) => set({ lastTurnSummary }),
   openAnnualReport: (annualReportTurn) => set({ annualReportTurn }),
   closeAnnualReport: () => set({ annualReportTurn: null }),
+  setAutoQuarterlyBriefing: (enabled) => {
+    writeBoolPref(QUARTERLY_BRIEFING_AUTO_KEY, enabled);
+    set({ autoQuarterlyBriefing: enabled });
+  },
+  openQuarterlyBriefing: (quarterlyBriefing) => set({ quarterlyBriefing }),
+  closeQuarterlyBriefing: () => set({ quarterlyBriefing: null }),
   openCodex: (search = '') => set({ codexOpen: true, codexSearch: search }),
   closeCodex: () => set({ codexOpen: false }),
   setCodexSearch: (codexSearch) => set({ codexSearch }),
   setSaveLoadOpen: (saveLoadOpen) => set({ saveLoadOpen }),
   setSettingsOpen: (settingsOpen) => set({ settingsOpen }),
+  setAdvisorDialogOpen: (advisorDialogOpen) => set({ advisorDialogOpen }),
   setHallOfFameOpen: (hallOfFameOpen) => set({ hallOfFameOpen }),
   openTutorial: () => set({ tutorialOpen: true }),
   closeTutorial: (dontShowAgain = false) => {

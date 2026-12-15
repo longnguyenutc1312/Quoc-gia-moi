@@ -68,6 +68,13 @@ describe('save/migrations', () => {
     expect(migrated.state?.diplomacy.doctrineTransitionLag).toBe(0);
   });
 
+  it('migrate save cũ bổ sung thang bậc đối tác và trạng thái hội nghị',()=>{
+    const state=createInitialState({...NATION_PRESETS[0].setup,seed:920});const legacy=structuredClone(state) as any;
+    delete legacy.diplomacy.firstVisitNationId;delete legacy.diplomacy.activeTreaties;delete legacy.diplomacy.pendingSummit;
+    for(const relation of Object.values(legacy.diplomacy.nations) as any[]){delete relation.partnershipTier;delete relation.stateVisitUsed;}
+    const result=migrateSaveData(legacy);expect(result.ok).toBe(true);expect(result.state?.diplomacy.firstVisitNationId).toBeNull();expect(result.state?.diplomacy.activeTreaties).toEqual([]);expect(result.state?.diplomacy.pendingSummit).toBeNull();expect(result.state?.diplomacy.nations.valeria.partnershipTier).toBe('normal');expect(result.state?.diplomacy.nations.valeria.stateVisitUsed).toBe(false);
+  });
+
   it('nâng cấp save Phase 5 (v2) lên Phase 6 (v3) và tự điền đủ 4 slice mới', () => {
     const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 456 });
     const v2 = structuredClone(state) as unknown as Record<string, unknown>;
@@ -189,5 +196,15 @@ describe('save/migrations', () => {
     const existing = migrateSaveData(legacy);
     expect(existing.state?.demographics?.housingMultiple).toBe(8.2);
     expect(existing.state?.demographics?.housingPolicy).toBe('tokyoZoning');
+  });
+
+  it('bổ sung mặc định infraProjects = [] cho save cũ thiếu trường hạ tầng PPP', () => {
+    const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 911 });
+    const legacy = structuredClone(state) as unknown as Record<string, unknown>;
+    delete (legacy.economy as Record<string, unknown>).infraProjects;
+
+    const migrated = migrateSaveData(legacy);
+    expect(migrated.ok).toBe(true);
+    expect(migrated.state?.economy.infraProjects).toEqual([]);
   });
 });

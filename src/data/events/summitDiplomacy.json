@@ -1,0 +1,331 @@
+[
+  {
+    "id": "summit_clean_network_ai",
+    "deck": "summitDiplomacy",
+    "title": "Tối hậu thư Mạng sạch tại Thượng đỉnh Công nghệ",
+    "dossierPrefix": "NT-CN #01",
+    "body": "Siêu cường A đề nghị cấp GPU tiên tiến cho trung tâm dữ liệu quốc gia, đổi lại bạn phải loại bỏ thiết bị 5G của Siêu cường B và thoái vốn khỏi liên doanh AI. Điều khoản [[dieu_khoan_thuoc_doc|Thuốc độc]] khiến lựa chọn công nghệ trở thành phép thử về quyền tự chủ.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "accept_clean_network",
+        "label": "Chấp nhận toàn bộ điều kiện để nhận GPU ngay",
+        "tag": "concession",
+        "description": "Nhận lợi ích công nghệ và tăng ủng hộ từ giới công nghệ, nhưng phải trả giá cho việc thay thế hạ tầng và nguy cơ bị đối thủ trả đũa.",
+        "cost": { "pctAnnualRevenue": 3 },
+        "effects": [
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 12 },
+          { "kind": "faction", "id": "oligarchs", "approval": 12 },
+          { "kind": "faction", "id": "middleClass", "approval": 8 },
+          { "kind": "relation", "nation": "korsakov", "delta": -20 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "congress_airgap_compromise",
+        "label": "Viện dẫn Quốc hội, đề xuất trung tâm dữ liệu cách ly",
+        "tag": "lawful",
+        "description": "Vận dụng [[nghich_ly_yeu_the|Nghịch lý của sự yếu thế]]: dùng ràng buộc phê chuẩn nội địa để giữ hợp đồng hiện hữu; nhận một phần GPU, đổi lại chấp nhận kiểm toán chặt và gánh nặng hành chính.",
+        "effects": [
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 7 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -8 },
+          { "kind": "relation", "nation": "korsakov", "delta": -8 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "invite_competing_ai_partner",
+        "label": "Hoãn ký và mời Siêu cường B vào đối thoại AI",
+        "tag": "pragmatic",
+        "description": "Tận dụng lựa chọn thay thế để đòi lộ trình chuyển đổi dài hơn; nếu lòng tin song phương thấp, đàm phán có thể đổ vỡ.",
+        "effects": [
+          { "kind": "relation", "nation": "korsakov", "delta": 10 },
+          { "kind": "relation", "nation": "valeria", "delta": -8 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 5 },
+          { "kind": "stat", "path": "industrial.coreTech", "delta": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "summit_poison_pill_review",
+    "deck": "summitDiplomacy",
+    "title": "Rà soát Hiệp định và Điều khoản Thuốc độc",
+    "dossierPrefix": "NT-TM #02",
+    "body": "Siêu cường A dọa không gia hạn hiệp định thương mại nếu bạn siết quy tắc xuất xứ và ngừng đàm phán FTA với Siêu cường B. Áp lực phê chuẩn làm co hẹp [[tap_thang_win_set|Tập thắng]] của chính phủ.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "accept_origin_rules",
+        "label": "Chấp nhận quy tắc xuất xứ khắt khe và điều khoản cấm",
+        "tag": "concession",
+        "description": "Giữ quyền tiếp cận thị trường lớn, nhưng nhà máy phụ thuộc linh kiện Siêu cường B mất ưu đãi và chịu chi phí điều chỉnh.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.5 },
+          { "kind": "faction", "id": "labor", "approval": 12 },
+          { "kind": "faction", "id": "oligarchs", "approval": -10 },
+          { "kind": "relation", "nation": "valeria", "delta": 10 },
+          { "kind": "relation", "nation": "korsakov", "delta": -16 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "congress_side_letters",
+        "label": "Dùng Quốc hội làm đòn bẩy, chỉ ký thư phụ lục",
+        "tag": "lawful",
+        "description": "Vận dụng [[nghich_ly_yeu_the|Nghịch lý của sự yếu thế]]: khẳng định Quốc hội sẽ không mở lại toàn văn hiệp định; giữ thuế quan hiện tại nhưng chấp nhận rà soát thường niên và bất ổn đầu tư.",
+        "effects": [
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -5 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 4 },
+          { "kind": "relation", "nation": "valeria", "delta": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "open_bricks_trade_dialogue",
+        "label": "Mở đối thoại thương mại với Siêu cường B",
+        "tag": "pragmatic",
+        "description": "Chấp nhận không được gia hạn dài hạn để tăng đòn bẩy cho vòng sau; giới xuất khẩu và nhà đầu tư quốc tế mất niềm tin.",
+        "effects": [
+          { "kind": "relation", "nation": "korsakov", "delta": 12 },
+          { "kind": "relation", "nation": "valeria", "delta": -12 },
+          { "kind": "faction", "id": "oligarchs", "approval": -8 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "summit_mercosur_ratification",
+    "deck": "summitDiplomacy",
+    "title": "Nông dân Bao vây Nghị viện sau Lễ ký FTA",
+    "dossierPrefix": "NT-PL #03",
+    "body": "Nông dân và công đoàn phản đối hạn ngạch nông sản trong FTA; Quốc hội cân nhắc đình chỉ phê chuẩn. Tranh cãi về [[trong_tai_isds|Trọng tài ISDS]] làm gia tăng lo ngại rằng dư địa lập pháp trong nước sẽ bị thu hẹp.",
+    "conditions": [],
+    "weight": 8,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "apply_trade_provisionally",
+        "label": "Áp dụng tạm thời phần thương mại bằng sắc lệnh",
+        "tag": "hardline",
+        "description": "Đẩy nhanh lợi ích xuất khẩu nhưng vượt qua Quốc hội, khiến biểu tình lan rộng và ổn định chính trị suy giảm.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 1.2 },
+          { "kind": "faction", "id": "oligarchs", "approval": 12 },
+          { "kind": "faction", "id": "international", "approval": 10 },
+          { "kind": "faction", "id": "labor", "approval": -15 },
+          { "kind": "stat", "path": "macro.stability", "delta": -12 },
+          { "kind": "stat", "path": "macro.approval", "delta": -6 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "renegotiate_agricultural_safeguard",
+        "label": "Tạm dừng phê chuẩn, mặc cả cơ chế tự vệ nông sản",
+        "tag": "lawful",
+        "description": "Dùng sức ép nghị viện để mở lại đàm phán cấp quốc tế, bồi thường nhóm chịu thiệt và mở rộng [[tap_thang_win_set|Tập thắng]] trong nước; hiệu ứng đối tác gây sức ép lên lá phiếu là [[hoi_am_hai_cap_do|Hồi âm Hai cấp độ]].",
+        "cost": { "pctAnnualRevenue": 3 },
+        "effects": [
+          { "kind": "faction", "id": "labor", "approval": 10 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 },
+          { "kind": "stat", "path": "macro.stability", "delta": 5 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "pivot_to_alternative_market",
+        "label": "Mời đối tác cạnh tranh đầu tư và mua nông sản",
+        "tag": "pragmatic",
+        "description": "Xoa dịu ngành nông nghiệp bằng thị trường thay thế, nhưng quan hệ với khối đồng minh thương mại truyền thống rạn nứt.",
+        "effects": [
+          { "kind": "faction", "id": "labor", "approval": 7 },
+          { "kind": "relation", "nation": "korsakov", "delta": 10 },
+          { "kind": "relation", "nation": "valeria", "delta": -12 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "summit_air_defense_dilemma",
+    "deck": "summitDiplomacy",
+    "title": "Thế Tiến thoái Lưỡng nan của Hệ thống Phòng không",
+    "dossierPrefix": "NT-QP #04",
+    "body": "Siêu cường A đề nghị khôi phục chương trình tiêm kích tàng hình với điều kiện bạn từ bỏ khí tài phòng không mua từ Siêu cường B. Tranh luận xoay quanh [[giam_sat_nguoi_dung_cuoi|Giám sát Người dùng Cuối]] và quyền tự chủ quốc phòng.",
+    "conditions": [],
+    "weight": 8,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "resell_air_defense_system",
+        "label": "Chuyển nhượng hệ thống B để nhận tiêm kích của A",
+        "tag": "concession",
+        "description": "Tăng nhanh năng lực không quân nhưng mất chi phí tích hợp cũ và chịu nguy cơ Siêu cường B trả đũa năng lượng.",
+        "effects": [
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 10 },
+          { "kind": "faction", "id": "military", "approval": -8 },
+          { "kind": "relation", "nation": "valeria", "delta": 12 },
+          { "kind": "relation", "nation": "korsakov", "delta": -18 },
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": -5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "propose_joint_seal_inspection",
+        "label": "Đề xuất niêm phong phần mềm và kiểm tra kỹ thuật chung",
+        "tag": "pragmatic",
+        "description": "Viện dẫn chủ quyền và Quốc hội để bảo vệ khí tài đã thanh toán; giữ cân bằng nhưng không chắc được A chấp thuận.",
+        "effects": [
+          { "kind": "faction", "id": "military", "approval": 8 },
+          { "kind": "relation", "nation": "valeria", "delta": -4 },
+          { "kind": "relation", "nation": "korsakov", "delta": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "develop_independent_defense",
+        "label": "Từ bỏ chương trình A, phát triển năng lực quốc phòng tự chủ",
+        "tag": "hardline",
+        "description": "Bảo toàn quyền tự chủ và mở hợp tác với các nhà cung cấp khác, nhưng chấp nhận khoảng trống công nghệ và sức ép trừng phạt.",
+        "effects": [
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 5 },
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 3 },
+          { "kind": "relation", "nation": "valeria", "delta": -12 },
+          { "kind": "relation", "nation": "korsakov", "delta": 8 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -8 }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "summit_bamboo_state_visit",
+    "deck": "summitDiplomacy",
+    "title": "Đón tiếp Lãnh đạo bị Cấm vận giữa Thế Cây tre",
+    "dossierPrefix": "NT-NG #05",
+    "body": "Nguyên thủ Siêu cường B muốn thăm cấp Nhà nước để ký thỏa thuận năng lượng; Siêu cường A cảnh báo về hệ quả chính trị. Bạn phải cân bằng cam kết, giữ [[rui_ro_cuon_vao_xung_dot|rủi ro bị cuốn vào xung đột]] ở mức thấp và bảo vệ quan hệ đa phương.",
+    "conditions": [],
+    "weight": 8,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "downgrade_visit_protocol",
+        "label": "Hạ cấp chuyến thăm xuống hình thức làm việc kín",
+        "tag": "concession",
+        "description": "Giảm sức ép từ A và giới đầu tư quốc tế, nhưng B có thể thu hẹp ưu đãi năng lượng và quân đội bất mãn.",
+        "effects": [
+          { "kind": "relation", "nation": "valeria", "delta": 12 },
+          { "kind": "relation", "nation": "korsakov", "delta": -14 },
+          { "kind": "faction", "id": "international", "approval": 8 },
+          { "kind": "faction", "id": "military", "approval": -6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "limit_visit_to_civilian_agenda",
+        "label": "Đón tiếp có điều kiện, giới hạn tuyên bố vào hợp tác dân sự",
+        "tag": "lawful",
+        "description": "Khóa nội dung trong khuôn khổ chính sách quốc phòng và cử phái viên giải trình song song; giữ cân bằng nhưng tốn uy tín ngoại giao.",
+        "effects": [
+          { "kind": "relation", "nation": "korsakov", "delta": 7 },
+          { "kind": "relation", "nation": "valeria", "delta": 4 },
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -2 },
+          { "kind": "faction", "id": "military", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "state_visit_and_parallel_partnership",
+        "label": "Giữ nghi thức cấp Nhà nước và mở đối thoại với đối tác thứ ba",
+        "tag": "pragmatic",
+        "description": "Phát tín hiệu đa phương hóa, song đòi hỏi năng lực cân bằng để tránh bị cả hai siêu cường nghi kỵ.",
+        "effects": [
+          { "kind": "relation", "nation": "korsakov", "delta": 14 },
+          { "kind": "relation", "nation": "valeria", "delta": 5 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 6 },
+          { "kind": "stat", "path": "security.military.combatPower", "delta": 2 },
+          { "kind": "faction", "id": "international", "approval": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "summit_mineral_corridor_bids",
+    "deck": "summitDiplomacy",
+    "title": "Đấu thầu Hành lang Khoáng sản Chiến lược",
+    "dossierPrefix": "NT-HT #06",
+    "body": "Siêu cường B chào khoản vay nhanh kèm nhà thầu chỉ định; Siêu cường A đề xuất tài trợ theo chuẩn minh bạch nhưng giải ngân chậm. Lựa chọn giữa [[vien_tro_rang_buoc|Viện trợ Ràng buộc]] và đấu thầu cạnh tranh sẽ định hình quyền kiểm soát chuỗi giá trị.",
+    "conditions": [],
+    "weight": 8,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "choose_fast_tied_loan",
+        "label": "Chọn khoản vay nhanh với nhà thầu do B chỉ định",
+        "tag": "pragmatic",
+        "description": "Đẩy nhanh xuất khẩu và tạo việc làm trước bầu cử, nhưng tăng lệ thuộc nợ và làm doanh nghiệp nội địa mất hợp đồng chính.",
+        "effects": [
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 7 },
+          { "kind": "faction", "id": "labor", "approval": 8 },
+          { "kind": "faction", "id": "oligarchs", "approval": -10 },
+          { "kind": "relation", "nation": "korsakov", "delta": 12 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -6 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "use_congress_local_processing_law",
+        "label": "Dùng luật Quốc hội về chế biến sâu để mặc cả điều kiện tốt hơn",
+        "tag": "lawful",
+        "description": "Đòi rút ngắn thẩm định của A hoặc giảm lãi suất, chia sẻ cổ phần với doanh nghiệp trong nước; đổi lại dự án chậm và tốn nguồn lực.",
+        "cost": { "pctAnnualRevenue": 2 },
+        "effects": [
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": 6 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "split_corridor_between_competitors",
+        "label": "Chia dự án giữa A và B theo các khâu khác nhau",
+        "tag": "pragmatic",
+        "description": "Tối đa hóa nguồn vốn bằng cách mời cả hai phía, nhưng Quan liêu phải xử lý xung đột tiêu chuẩn và nguy cơ trừng phạt chéo theo [[chien_luoc_chem_nem|Chiến lược Chêm nêm]].",
+        "effects": [
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 10 },
+          { "kind": "relation", "nation": "valeria", "delta": 5 },
+          { "kind": "relation", "nation": "korsakov", "delta": 5 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -8 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 5 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  }
+]

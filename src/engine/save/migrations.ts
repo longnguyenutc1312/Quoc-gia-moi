@@ -91,6 +91,15 @@ export function migrateSaveData(raw: unknown): MigrationResult {
     if (dip.doctrinePhase !== 'panda' && dip.doctrinePhase !== 'wolf') dip.doctrinePhase = 'panda';
     if (typeof dip.doctrineCooldown !== 'number') dip.doctrineCooldown = 0;
     if (typeof dip.doctrineTransitionLag !== 'number') dip.doctrineTransitionLag = 0;
+    if (dip.firstVisitNationId === undefined) dip.firstVisitNationId = null;
+    if (!Array.isArray(dip.activeTreaties)) dip.activeTreaties = [];
+    if (dip.pendingSummit === undefined) dip.pendingSummit = null;
+    if (dip.nations && typeof dip.nations === 'object') {
+      for (const relation of Object.values(dip.nations as Record<string, Record<string, unknown>>)) {
+        if (!['normal','comprehensive','strategic','csp'].includes(String(relation.partnershipTier))) relation.partnershipTier='normal';
+        if (typeof relation.stateVisitUsed !== 'boolean') relation.stateVisitUsed=false;
+      }
+    }
   }
   if (clone.security && typeof clone.security === 'object') {
     const security = clone.security as Record<string, unknown>;
@@ -109,6 +118,12 @@ export function migrateSaveData(raw: unknown): MigrationResult {
   }
   if (!Array.isArray(clone.log)) {
     clone.log = [];
+  }
+  if (clone.economy && typeof clone.economy === 'object') {
+    const econ = clone.economy as Record<string, unknown>;
+    if (!Array.isArray(econ.infraProjects)) {
+      econ.infraProjects = [];
+    }
   }
 
   if (
@@ -148,6 +163,14 @@ export function migrateSaveData(raw: unknown): MigrationResult {
   }
   if (hydrated.asymmetricScenario === undefined) {
     hydrated.asymmetricScenario = hydrated.setup?.asymmetricScenario ?? null;
+  }
+  if (!hydrated.advisor) {
+    hydrated.advisor = {
+      activeAdvisorId: null,
+      hiredTurn: null,
+      tenureTurns: 0,
+      shadowInfluence: 0,
+    };
   }
 
   hydrated.version = CURRENT_SAVE_VERSION;

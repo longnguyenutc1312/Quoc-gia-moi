@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ppp_bot_toll_protest",
+    "deck": "dilemma",
+    "title": "Trạm thu phí BOT đặt sai vị trí — Tài xế dùng tiền lẻ phản đối",
+    "dossierPrefix": "HẠ TẦNG PPP #01",
+    "body": "Hàng trăm tài xế đồng loạt dùng tiền lẻ mệnh giá nhỏ trả phí qua trạm [[du_an_bot|BOT]], gây ùn tắc kéo dài nhiều cây số. Dư luận phẫn nộ cho rằng trạm đặt chắn ngay tuyến đường độc đạo khiến người dân không đi mét đường mới nào vẫn phải nộp phí. Nhà đầu tư dọa khởi kiện nếu Nhà nước đơn phương dỡ trạm.",
+    "conditions": [{ "kind": "infra", "model": "bot", "stage": "operating" }],
+    "weight": 11,
+    "cooldown": 10,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "faction", "id": "oligarchs", "field": "power", "op": ">", "value": 55 }],
+        "text": "Nhóm Tài phiệt đang nắm ảnh hưởng lớn tại nghị trường; việc ép giảm phí trực tiếp có thể vấp phải phản ứng vận động hành lang gay gắt."
+      }
+    ],
+    "options": [
+      {
+        "id": "ppp_bot_buyback_toll",
+        "label": "Dùng ngân sách mua lại trạm thu phí",
+        "tag": "concession",
+        "description": "Chấm dứt ngay điểm nóng giao thông và lấy lại lòng dân, nhưng ngân khố phải chi một khoản lớn để bồi hoàn cho nhà đầu tư [[doi_tac_cong_tu_ppp|PPP]].",
+        "cost": { "pctAnnualRevenue": 0.04 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.04 },
+          { "kind": "stat", "path": "macro.approval", "delta": 5 },
+          { "kind": "faction", "id": "middleClass", "approval": 6 },
+          { "kind": "faction", "id": "labor", "approval": 5 },
+          { "kind": "faction", "id": "oligarchs", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ppp_bot_force_discount",
+        "label": "Ép chủ đầu tư giảm phí & miễn cho dân địa phương",
+        "tag": "lawful",
+        "description": "Thanh tra lại lưu lượng xe thực tế và buộc doanh nghiệp miễn giảm phí cho người dân vùng lân cận. Giữ được kỷ cương ngân sách nhưng khiến giới tài phiệt bất mãn.",
+        "cost": { "politicalCapital": 6 },
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -7 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ppp_bot_police_clear",
+        "label": "Điều lực lượng cưỡng chế thông trạm",
+        "tag": "hardline",
+        "description": "Giải tán đám đông tài xế để bảo vệ hợp đồng [[du_an_bot|BOT]] và dòng thu hoàn vốn, nhưng làm hình ảnh chính quyền tổn hại nặng nề.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": -7 },
+          { "kind": "stat", "path": "macro.stability", "delta": -4 },
+          { "kind": "faction", "id": "labor", "approval": -8 },
+          { "kind": "faction", "id": "middleClass", "approval": -6 },
+          { "kind": "faction", "id": "oligarchs", "approval": 5 }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "ppp_bt_land_valuation_scandal",
+    "deck": "dilemma",
+    "title": "Bê bối Định giá \"Đất vàng\" tại Dự án BT",
+    "dossierPrefix": "HẠ TẦNG PPP #02",
+    "body": "Kiểm toán phát hiện khu đất đối ứng giao cho nhà đầu tư theo hợp đồng [[du_an_bt|BT]] bị định giá thấp hơn giá thị trường tới ba lần, gây thất thoát lớn tài sản công và làm dấy lên nghi vấn [[thau_tom_nha_nuoc|Thâu tóm Nhà nước]]. Báo chí đang đòi công khai toàn bộ phụ lục hợp đồng.",
+    "conditions": [{ "kind": "infra", "model": "bt" }],
+    "weight": 11,
+    "cooldown": 12,
+    "once": false,
+    "options": [
+      {
+        "id": "ppp_bt_audit_clawback",
+        "label": "Thanh tra định giá lại đất & truy thu Tài phiệt",
+        "tag": "lawful",
+        "description": "Thành lập đoàn thanh tra liên ngành, định giá lại theo bảng giá thị trường và buộc nộp bổ sung phần chênh lệch vào ngân khố.",
+        "cost": { "politicalCapital": 8 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.03 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -9, "power": -5 },
+          { "kind": "faction", "id": "middleClass", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ppp_bt_quiet_settlement",
+        "label": "Dàn xếp đóng thêm phí bổ sung kín",
+        "tag": "pragmatic",
+        "description": "Thương lượng kín để nhà đầu tư nộp thêm một phần nghĩa vụ tài chính mà không hủy hợp đồng [[du_an_bt|BT]], tránh kiện tụng kéo dài.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.015 },
+          { "kind": "stat", "path": "macro.corruption", "delta": 2 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 6 },
+          { "kind": "faction", "id": "oligarchs", "approval": -2 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "ppp_bt_ignore_keep_pace",
+        "label": "Bỏ qua sai sót để giữ tiến độ công trình",
+        "tag": "concession",
+        "description": "Khép hồ sơ thanh tra nhằm trấn an giới đầu tư bất động sản, chấp nhận làn sóng bất bình trong xã hội về nạn [[thau_tom_nha_nuoc|thâu tóm đất công]].",
+        "effects": [
+          { "kind": "stat", "path": "macro.corruption", "delta": 6 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 },
+          { "kind": "stat", "path": "macro.approval", "delta": -5 },
+          { "kind": "faction", "id": "oligarchs", "approval": 6, "power": 5 },
+          { "kind": "faction", "id": "labor", "approval": -5 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      }
+    ]
+  },
+  {
+    "id": "ppp_bot_revenue_shortfall_extension",
+    "deck": "dilemma",
+    "title": "Chủ đầu tư BOT đòi tăng phí & kéo dài thời hạn thu vì hụt lưu lượng xe",
+    "dossierPrefix": "HẠ TẦNG PPP #03",
+    "body": "Liên danh nhà đầu tư trình báo cáo doanh thu sụt giảm 30% so với phương án tài chính ban đầu, đề nghị được tăng mức phí qua trạm và kéo dài thời gian thu phí [[du_an_bot|BOT]] thêm nhiều năm để tránh phá sản và nợ xấu ngân hàng.",
+    "conditions": [{ "kind": "infra", "model": "bot", "stage": "operating" }],
+    "weight": 10,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "ppp_bot_extend_concession",
+        "label": "Chấp nhận kéo dài thời hạn BOT cho nhà đầu tư",
+        "tag": "concession",
+        "description": "Không chi tiền ngân sách mà cho phép doanh nghiệp thu phí lâu hơn; người dân và doanh nghiệp vận tải tiếp tục gánh chi phí lưu thông cao.",
+        "effects": [
+          { "kind": "stat", "path": "macro.inflation", "delta": 0.4 },
+          { "kind": "faction", "id": "middleClass", "approval": -4 },
+          { "kind": "faction", "id": "labor", "approval": -4 },
+          { "kind": "faction", "id": "oligarchs", "approval": 5, "power": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ppp_bot_revenue_sharing",
+        "label": "Nhà nước chia sẻ rủi ro doanh thu từ ngân sách",
+        "tag": "pragmatic",
+        "description": "Áp dụng cơ chế chia sẻ phần hụt thu theo chuẩn [[doi_tac_cong_tu_ppp|PPP]] để giữ nguyên giá vé cho người dân và đảm bảo an toàn tín dụng ngân hàng.",
+        "cost": { "pctAnnualRevenue": 0.03 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.03 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": 4 },
+          { "kind": "faction", "id": "international", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ppp_bot_enforce_contract",
+        "label": "Kiên quyết giữ hợp đồng cũ, chấp nhận tranh chấp",
+        "tag": "lawful",
+        "description": "Khẳng định nguyên tắc lời ăn lỗ chịu của kinh tế thị trường, từ chối bảo lãnh doanh thu; uy tín pháp lý nội địa tăng nhưng dòng vốn tư nhân e ngại.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -4 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -6 }
+        ],
+        "stamp": "KHẨN"
+      }
+    ]
+  },
+  {
+    "id": "ppp_boo_strategic_buyback",
+    "deck": "dilemma",
+    "title": "Đề xuất Mua lại Công trình BOO Chiến lược về tay Nhà nước",
+    "dossierPrefix": "HẠ TẦNG PPP #04",
+    "body": "Công trình hạ tầng đầu tư theo hình thức [[du_an_boo|BOO]] đang mang lại lợi nhuận độc quyền khổng lồ cho tập đoàn tư nhân, trong khi chi phí dịch vụ đầu vào của nền kinh tế leo thang. Ủy ban Kinh tế đệ trình phương án thu hồi hoặc điều tiết lại quyền khai thác.",
+    "conditions": [{ "kind": "infra", "model": "boo", "stage": "privateOwned" }],
+    "weight": 10,
+    "cooldown": 12,
+    "once": false,
+    "options": [
+      {
+        "id": "ppp_boo_nationalize_market",
+        "label": "Chi lớn quốc hữu hóa theo giá thị trường",
+        "tag": "pragmatic",
+        "description": "Đàm phán mua lại cổ phần chi phối theo định giá độc lập để tôn trọng quyền tài sản nhưng vẫn đưa hạ tầng chiến lược về tay Nhà nước.",
+        "cost": { "pctAnnualRevenue": 0.06, "politicalCapital": 6 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.06 },
+          { "kind": "stat", "path": "macro.gini", "delta": -2 },
+          { "kind": "faction", "id": "labor", "approval": 6 },
+          { "kind": "faction", "id": "international", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ppp_boo_windfall_tax_cap",
+        "label": "Đánh thuế siêu lợi nhuận & áp trần giá dịch vụ",
+        "tag": "lawful",
+        "description": "Giữ nguyên sở hữu [[du_an_boo|BOO]] của tư nhân nhưng dùng công cụ điều tiết chống độc quyền để bảo vệ người tiêu dùng và tăng thu ngân sách.",
+        "cost": { "politicalCapital": 5 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.025 },
+          { "kind": "stat", "path": "macro.gini", "delta": -1.5 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -7 },
+          { "kind": "faction", "id": "labor", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ppp_boo_keep_private",
+        "label": "Tiếp tục để tư nhân vận hành theo hợp đồng",
+        "tag": "concession",
+        "description": "Bảo vệ tuyệt đối cam kết đầu tư [[doi_tac_cong_tu_ppp|PPP]] dài hạn nhằm giữ chân các định chế tài chính quốc tế, chấp nhận bất bình đẳng gia tăng.",
+        "effects": [
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": 4 },
+          { "kind": "stat", "path": "macro.gini", "delta": 1 },
+          { "kind": "faction", "id": "international", "approval": 5 },
+          { "kind": "faction", "id": "labor", "approval": -5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  }
+]

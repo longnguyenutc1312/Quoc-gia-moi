@@ -53,4 +53,14 @@ describe('turn/endTurn — Vòng lặp Phase 2 & Quyết toán Q4', () => {
     expect(state.events.hand.find((card) => card.eventId === 'eco_black_gold_2')?.drawnTurn).toBe(4);
     expect(state.events.scheduledEvents).toEqual([]);
   });
+
+  it('biên độ biến động treasury mỗi Quý nằm trong ngưỡng hợp lý qua 8 Quý liên tiếp', () => {
+    let state = createInitialState(setup);
+    for (let i = 0; i < 8; i++) {
+      const prevTreasury = state.resources.treasury;
+      state = endTurn(state);
+      const deltaTreasury = state.resources.treasury - prevTreasury;
+      expect(Math.abs(deltaTreasury)).toBeLessThan(150);
+    }
+  });
 });

@@ -192,6 +192,7 @@ export function createInitialState(setup: NationSetup): GameState {
     status: 'playing',
     setup: { ...setup },
     startingTrait,
+    advisor: { activeAdvisorId: null, hiredTurn: null, tenureTurns: 0, shadowInfluence: 0 },
     calendar: {
       turn: 1,
       year: 1,
@@ -255,6 +256,7 @@ export function createInitialState(setup: NationSetup): GameState {
       centralBankIndependent:
         newbornScenario?.startingCurrency === 'dollarized' ? true : !authoritarian,
       currency: newbornScenario ? newbornScenario.startingCurrency : 'national',
+      infraProjects: [],
       deficitStreak: 0,
       highInflationStreak: 0,
       imfProgram: null,

@@ -997,5 +997,109 @@
     "inGame": "Cho phép chốt nhanh các thương vụ vũ khí, chip AI và mặc cả phí bảo hộ với chi phí chuyển hướng thấp, nhưng làm xói mòn vĩnh viễn chỉ số Tin cậy Đồng minh dài hạn.",
     "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Ngoại giao Giao dịch (Transactional Diplomacy)",
     "category": "quocTe"
+  },
+  {
+    "id": "dieu_khoan_thuoc_doc",
+    "term": "Điều khoản Thuốc độc (Poison Pill Clause)",
+    "short": "Điều khoản trong hiệp ước cho phép một bên chấm dứt thỏa thuận nếu đối tác đàm phán hiệp định thương mại tự do với nước thứ ba bị chỉ định.",
+    "inGame": "Tạo bẫy khóa ngoại giao: muốn giữ ưu đãi của một siêu cường, người chơi có thể phải từ bỏ thị trường hoặc đàm phán thương mại với siêu cường còn lại.",
+    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; USMCA Điều 32.10",
+    "category": "quocTe"
+  },
+  {
+    "id": "tap_thang_win_set",
+    "term": "Tập thắng (Win-set)",
+    "short": "Tập hợp các kết quả đàm phán quốc tế có thể vượt qua khâu phê chuẩn của Quốc hội và các nhóm lợi ích trong nước.",
+    "inGame": "Hiệp ước chỉ có thể được thông qua khi tập thắng của hai bên giao nhau; tập thắng càng hẹp, nguy cơ đổ vỡ ở cấp phê chuẩn nội địa càng lớn.",
+    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; lý thuyết Trò chơi Hai cấp độ",
+    "category": "quocTe"
+  },
+  {
+    "id": "nghich_ly_yeu_the",
+    "term": "Nghịch lý của sự yếu thế (Paradox of Weakness / Tying Hands)",
+    "short": "Chiến thuật nguyên thủ viện dẫn Quốc hội khó tính hoặc Hiến pháp khắt khe để chứng minh không thể nhượng bộ thêm trên bàn đàm phán quốc tế.",
+    "inGame": "Khi tỷ lệ ủng hộ Quốc hội thấp, người chơi có thể dùng hạn chế phê chuẩn trong nước làm đòn bẩy để buộc đối tác nhượng bộ điều khoản bất lợi.",
+    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; lý thuyết Trò chơi Hai cấp độ",
+    "category": "quocTe"
+  },
+  {
+    "id": "giam_sat_nguoi_dung_cuoi",
+    "term": "Giám sát Người dùng cuối (End-User Monitoring – EUM)",
+    "short": "Cơ chế thanh tra và cấp phép kiểm soát việc sử dụng vũ khí, công nghệ hoặc chip sau khi bán, bao gồm các chương trình Golden Sentry và Blue Lantern.",
+    "inGame": "Trang bị mua về vẫn chịu điều kiện sử dụng và nguy cơ bị cắt bảo trì hoặc rút giấy phép nếu vi phạm; không mặc nhiên thuộc toàn quyền kiểm soát của bên mua.",
+    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; chương trình EUM Golden Sentry và Blue Lantern",
+    "category": "quocTe"
+  },
+  {
+    "id": "chien_luoc_chem_nem",
+    "term": "Chiến lược Chêm nêm (Wedge Strategy)",
+    "short": "Chiến lược dùng ưu đãi quân sự, năng lượng hoặc miễn thị thực có chọn lọc để khoét sâu rạn nứt trong khối liên minh đối thủ.",
+    "inGame": "Một cường quốc có thể lôi kéo thành viên của khối đối thủ bằng thương vụ hoặc ưu đãi riêng, làm suy yếu đoàn kết mà không cần xung đột vũ trang.",
+    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; Timothy Crawford, nghiên cứu về Wedge Strategies",
+    "category": "quocTe"
+  },
+  {
+    "id": "vien_tro_rang_buoc",
+    "term": "Viện trợ Ràng buộc (Tied Aid)",
+    "short": "Khoản vay ưu đãi hoặc viện trợ phát triển kèm điều kiện buộc nước nhận chỉ định nhà thầu, thiết bị hoặc dịch vụ từ nước cấp vốn.",
+    "inGame": "Gói tài chính có thể giúp xây dựng hạ tầng nhanh nhưng loại doanh nghiệp nội địa khỏi hợp đồng thầu chính, gây bất mãn trong khối tài phiệt.",
+    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; Cách tiếp cận Bộ ba của Nhật Bản",
+    "category": "quocTe"
+  },
+  {
+    "id": "trong_tai_isds",
+    "term": "Trọng tài Nhà đầu tư – Nhà nước (Investor-State Dispute Settlement – ISDS)",
+    "short": "Cơ chế cho phép nhà đầu tư nước ngoài khởi kiện chính phủ nước sở tại ra trọng tài quốc tế khi thay đổi chính sách bị cho là gây thiệt hại cho khoản đầu tư.",
+    "inGame": "Tạo rủi ro pháp lý và thu hẹp dư địa lập pháp về môi trường hoặc thuế khóa; người chơi có thể đàm phán Thư phụ lục để loại trừ ISDS.",
+    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; cơ chế ISDS trong điều ước đầu tư",
+    "category": "quocTe"
+  },
+  {
+    "id": "hoi_am_hai_cap_do",
+    "term": "Hồi âm Hai cấp độ (Two-Level Reverberation)",
+    "short": "Hiện tượng phát ngôn, trừng phạt hoặc ưu đãi từ cường quốc bên ngoài tác động trực tiếp đến dư luận và lá phiếu phê chuẩn trong nước.",
+    "inGame": "Tối hậu thư hoặc gói ưu đãi từ đối thủ có thể làm các nhóm lợi ích đổi lập trường, khiến tỷ lệ ủng hộ Quốc hội đảo chiều và hiệp ước thất bại.",
+    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; lý thuyết Trò chơi Hai cấp độ",
+    "category": "quocTe"
+  },
+  {
+    "id": "rui_ro_cuon_vao_xung_dot",
+    "term": "Rủi ro Bị cuốn vào Xung đột (Entanglement Risk)",
+    "short": "Nguy cơ một quốc gia bị lôi kéo vào cuộc chiến không mong muốn do cam kết phòng thủ chung hoặc cho phép đặt căn cứ quân sự luân phiên.",
+    "inGame": "Ký hiệp ước liên minh hoặc cho đặt căn cứ có thể khiến quốc gia bị kéo vào khủng hoảng khu vực; chính sách quốc phòng 4 Không và từ chối căn cứ nước ngoài giúp phòng ngừa rủi ro.",
+    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; chính sách quốc phòng 4 Không",
+    "category": "quocTe"
+  },
+  {
+    "id": "du_an_bot",
+    "term": "Dự án BOT — Xây dựng, Kinh doanh, Chuyển giao (Build–Operate–Transfer)",
+    "short": "Hình thức hợp đồng đối tác công – tư trong đó nhà đầu tư tư nhân bỏ vốn xây dựng công trình hạ tầng, được quyền thu phí khai thác hoàn vốn trong thời hạn nhất định rồi chuyển giao miễn phí lại cho Nhà nước.",
+    "inGame": "Giúp Nhà nước chỉ cần góp 15% vốn mồi và rút ngắn tiến độ xây dựng, nhưng trong giai đoạn thu phí sẽ gây áp lực lạm phát nhẹ, giảm hài lòng Trung lưu/Công đoàn và dễ phát sinh tranh chấp vị trí trạm thu phí.",
+    "source": "Luật Đầu tư theo phương thức đối tác công tư (PPP) & thực tiễn hạ tầng giao thông",
+    "category": "kinhTe"
+  },
+  {
+    "id": "du_an_bt",
+    "term": "Dự án BT — Đổi đất lấy Hạ tầng (Build–Transfer)",
+    "short": "Hình thức hợp đồng trong đó nhà đầu tư tự bỏ vốn xây dựng công trình hạ tầng rồi bàn giao ngay cho Nhà nước, đổi lại được thanh toán bằng quỹ đất công hoặc quyền phát triển bất động sản đối ứng.",
+    "inGame": "Không tốn tiền mặt ngân sách và không đặt trạm thu phí dân, nhưng đánh đổi bằng việc đẩy mạnh bội số giá nhà đô thị, làm tăng Thâu tóm Nhà nước và phình to quyền lực nhóm Tài phiệt.",
+    "source": "Quản lý tài sản công, định giá đất đối ứng & cải cách hợp đồng BT",
+    "category": "kinhTe"
+  },
+  {
+    "id": "du_an_boo",
+    "term": "Dự án BOO — Xây dựng, Sở hữu, Kinh doanh (Build–Own–Operate)",
+    "short": "Mô hình tư nhân tự thu xếp toàn bộ vốn đầu tư, xây dựng, sở hữu vĩnh viễn và trực tiếp kinh doanh công trình hạ tầng dưới sự điều tiết giá và tiêu chuẩn của Nhà nước.",
+    "inGame": "Tiết kiệm tối đa ngân sách, thi công nhanh và thu hút dòng vốn FDI ngay khi khởi công; nhưng do tư nhân nắm độc quyền dài hạn nên hiệu quả lan tỏa cho nền kinh tế chỉ đạt 75% và làm tăng bất bình đẳng Gini.",
+    "source": "Kinh tế học hạ tầng & cơ chế nhượng quyền sở hữu tư nhân BOO",
+    "category": "kinhTe"
+  },
+  {
+    "id": "doi_tac_cong_tu_ppp",
+    "term": "Đối tác Công – Tư PPP & Hợp đồng BTO (Public–Private Partnership)",
+    "short": "Cơ chế hợp tác dài hạn giữa Nhà nước và khu vực tư nhân nhằm huy động vốn, công nghệ và năng lực quản trị để cung cấp hạ tầng công, bao gồm các biến thể BOT, BTO (Xây dựng – Chuyển giao – Kinh doanh), BT và BOO.",
+    "inGame": "Cho phép lựa chọn linh hoạt giữa Đầu tư Công 100%, BOT, BT hoặc BOO tùy sức khỏe ngân khố và mức độ kiểm soát tham nhũng, tránh bẫy nợ công lẫn bẫy thâu tóm đất công.",
+    "source": "Khung thể chế PPP quốc tế & quản trị rủi ro tài khóa dài hạn",
+    "category": "kinhTe"
   }
 ]

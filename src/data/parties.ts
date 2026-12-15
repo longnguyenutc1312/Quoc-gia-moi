@@ -63,12 +63,18 @@ export const MEDIA_MODEL_MAP: Record<MediaModelId, MediaModelMeta> = Object.from
   MEDIA_MODELS.map((m) => [m.id, m]),
 ) as Record<MediaModelId, MediaModelMeta>;
 
+export interface SpinEffectChip {
+  label: string;
+  tone: 'positive' | 'negative';
+}
+
 export interface SpinOptionMeta {
   id: SpinId;
   name: string;
   pcCost: number;
   description: string;
   effectSummary: string;
+  effectChips: SpinEffectChip[];
 }
 
 export const SPIN_OPTIONS: SpinOptionMeta[] = [
@@ -78,20 +84,33 @@ export const SPIN_OPTIONS: SpinOptionMeta[] = [
     pcCost: 0,
     description: 'Công bố trung thực số liệu và đối thoại thẳng thắn với công chúng.',
     effectSummary: 'Tin cậy báo chí +3, Pháp quyền +1; bê bối không được che chắn',
+    effectChips: [
+      { label: 'Tin cậy báo chí +3', tone: 'positive' },
+      { label: 'Pháp quyền +1', tone: 'positive' },
+      { label: 'Bê bối: Không che chắn', tone: 'negative' },
+    ],
   },
   {
     id: 'framing',
-    name: 'Đóng khung Thông tin (Framing)',
+    name: 'Định khung Truyền thông',
     pcCost: 4,
     description: 'Đổi tên gọi chính sách nhạy cảm thành "kiến thiết", "tối ưu hóa ngân sách".',
-    effectSummary: 'Tín nhiệm +2.5, giảm 30% tác động bất mãn trong Quý',
+    effectSummary: 'Tín nhiệm +2,5, giảm 30% tác động bất mãn trong Quý',
+    effectChips: [
+      { label: 'Tín nhiệm +2,5', tone: 'positive' },
+      { label: 'Giảm 30% bất mãn Quý', tone: 'positive' },
+    ],
   },
   {
     id: 'distraction',
-    name: 'Đánh lạc hướng (Wag the Dog)',
+    name: 'Đánh lạc hướng Dư luận',
     pcCost: 6,
     description: 'Tung chủ đề giải trí hoặc căng thẳng đối ngoại nhỏ để kéo sự chú ý khỏi bê bối.',
-    effectSummary: 'Giảm 12 điểm nóng bê bối (scandalHeat), Tin cậy -3',
+    effectSummary: 'Giảm 12 điểm Bê bối, Tin cậy -3',
+    effectChips: [
+      { label: 'Giảm 12 điểm Bê bối', tone: 'positive' },
+      { label: 'Tin cậy báo chí -3', tone: 'negative' },
+    ],
   },
   {
     id: 'scapegoat',
@@ -99,13 +118,22 @@ export const SPIN_OPTIONS: SpinOptionMeta[] = [
     pcCost: 5,
     description: 'Đổ lỗi khó khăn kinh tế cho quan chức địa phương hoặc thế lực bên ngoài.',
     effectSummary: 'Tín nhiệm +3, Quan chức -5 / Quốc tế -4',
+    effectChips: [
+      { label: 'Tín nhiệm +3', tone: 'positive' },
+      { label: 'Quan chức -5 / Quốc tế -4', tone: 'negative' },
+    ],
   },
   {
     id: 'botNetwork',
-    name: 'Thao túng Thuật toán (Bot Network)',
+    name: 'Định hướng Mạng xã hội',
     pcCost: 7,
     description: 'Huy động mạng lưới dư luận viên đẩy thông điệp có lợi và nhấn chìm chỉ trích.',
-    effectSummary: 'Tín nhiệm +4.5, Phân cực +5, Tin cậy -4',
+    effectSummary: 'Tín nhiệm +4,5, Phân cực +5, Tin cậy -4',
+    effectChips: [
+      { label: 'Tín nhiệm +4,5', tone: 'positive' },
+      { label: 'Phân cực +5', tone: 'negative' },
+      { label: 'Tin cậy báo chí -4', tone: 'negative' },
+    ],
   },
 ];
 

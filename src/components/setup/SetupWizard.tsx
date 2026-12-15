@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Sparkles, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Zap } from 'lucide-react';
 import type { FlagConfig, NationPreset, NationSetup } from '@/types';
+import type { DoctrineGroup } from '@/data/foreignDoctrines';
 import {
   ASYMMETRIC_SCENARIOS,
   CONSTITUTIONAL_REVIEWS,
@@ -51,10 +52,17 @@ function createDefaultSetup(): NationSetup {
 interface SetupWizardProps {
   onPreviewThemeChange?: (setup: NationSetup) => void;
   initialPresetTab?: 'standard' | 'asymmetric';
+  initialStep?: number;
 }
 
-export function SetupWizard({ onPreviewThemeChange, initialPresetTab = 'standard' }: SetupWizardProps) {
-  const [step, setStep] = useState(0);
+const DOCTRINE_GROUPS: DoctrineGroup[] = [
+  'Cân bằng & Trung lập',
+  'Thực dụng & Chuẩn mực',
+  'Cưỡng ép & Quyền lực Siêu cường',
+];
+
+export function SetupWizard({ onPreviewThemeChange, initialPresetTab = 'standard', initialStep = 0 }: SetupWizardProps) {
+  const [step, setStep] = useState(initialStep);
   const [presetTab, setPresetTab] = useState<'standard' | 'asymmetric'>(initialPresetTab);
   const [setup, setSetup] = useState<NationSetup>(createDefaultSetup);
 
@@ -422,22 +430,98 @@ export function SetupWizard({ onPreviewThemeChange, initialPresetTab = 'standard
           )}
 
           {step === 2 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {REGIMES.map((item) => (
-                <OptionCard
-                  key={item.id}
-                  title={item.name}
-                  tagline={item.tagline}
-                  description={item.description}
-                  examples={item.examples}
-                  buffs={item.buffs}
-                  debuffs={item.debuffs}
-                  selected={setup.regime === item.id}
-                  disabled={compat.regimes[item.id].disabled}
-                  disabledReason={compat.regimes[item.id].reason}
-                  onSelect={() => updateSetup({ regime: item.id })}
-                />
-              ))}
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {REGIMES.map((item) => (
+                  <OptionCard
+                    key={item.id}
+                    title={item.name}
+                    tagline={item.tagline}
+                    description={item.description}
+                    examples={item.examples}
+                    buffs={item.buffs}
+                    debuffs={item.debuffs}
+                    selected={setup.regime === item.id}
+                    disabled={compat.regimes[item.id].disabled}
+                    disabledReason={compat.regimes[item.id].reason}
+                    onSelect={() => updateSetup({ regime: item.id })}
+                  />
+                ))}
+              </div>
+
+              <div className="rounded-lg border border-dossier-border bg-dossier/40 p-4 space-y-4">
+                <div>
+                  <h3 className="font-serif text-base font-bold text-foreground">
+                    Đường lối Đối ngoại Khởi đầu
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Định hình cách quốc gia ứng xử với các cường quốc, đàm phán hiệp ước và ứng phó biến động thế giới.
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  {DOCTRINE_GROUPS.map((groupName) => {
+                    const doctrines = FOREIGN_DOCTRINES.filter((d) => d.group === groupName);
+                    return (
+                      <div key={groupName} className="space-y-2">
+                        <div className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                          {groupName}
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {doctrines.map((doctrine) => {
+                            const isSelected = (setup.startingDoctrine ?? 'bamboo') === doctrine.id;
+                            return (
+                              <button
+                                key={doctrine.id}
+                                type="button"
+                                onClick={() => updateSetup({ startingDoctrine: doctrine.id })}
+                                className={cn(
+                                  'w-full text-left rounded-lg border p-4 transition-all flex flex-col gap-2.5',
+                                  isSelected
+                                    ? 'border-2 border-primary bg-primary/5 shadow-sm'
+                                    : 'border-border bg-card hover:border-primary/50',
+                                )}
+                              >
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="space-y-1">
+                                    <div className="font-serif text-base font-bold text-foreground leading-snug">
+                                      {doctrine.name}
+                                    </div>
+                                    <Badge variant="secondary" className="text-[10px]">
+                                      {doctrine.group}
+                                    </Badge>
+                                  </div>
+                                  {isSelected && (
+                                    <CheckCircle2 className="h-5 w-5 shrink-0 text-primary" />
+                                  )}
+                                </div>
+
+                                <p className="text-xs leading-relaxed text-foreground/90">
+                                  {doctrine.philosophy}
+                                </p>
+
+                                <div className="space-y-1 text-[11px]">
+                                  <div className="text-emerald-700 dark:text-emerald-300">
+                                    + {doctrine.advantages}
+                                  </div>
+                                  <div className="text-rose-700 dark:text-rose-300">
+                                    - {doctrine.constraints}
+                                  </div>
+                                </div>
+
+                                <div className="text-[11px] text-muted-foreground border-t pt-2 mt-auto">
+                                  <span className="font-semibold text-foreground/80">Kỹ năng đặc thù:</span>{' '}
+                                  {doctrine.skill}
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           )}
 
@@ -631,7 +715,6 @@ export function SetupWizard({ onPreviewThemeChange, initialPresetTab = 'standard
               onEnact={() => enactConstitution(setup)}
             />
           )}
-          <Card><CardContent className="p-4 space-y-3"><h3 className="font-serif font-bold">Học thuyết Đối ngoại Khởi đầu</h3><p className="text-xs text-muted-foreground">Đã chọn sẵn một đường lối phù hợp; có thể giữ nguyên hoặc thay đổi tùy ý.</p><select aria-label="Học thuyết Đối ngoại Khởi đầu" className="w-full rounded-md border bg-background p-2 text-sm" value={setup.startingDoctrine ?? 'bamboo'} onChange={(e)=>updateSetup({startingDoctrine:e.target.value as NationSetup['startingDoctrine']})}>{FOREIGN_DOCTRINES.map((doctrine)=><option key={doctrine.id} value={doctrine.id}>{doctrine.name}</option>)}</select></CardContent></Card>
         </div>
 
         {/* Điều hướng dưới cùng */}

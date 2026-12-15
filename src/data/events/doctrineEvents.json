@@ -150,7 +150,7 @@
         "effects": [
           { "kind": "stat", "path": "security.military.combatPower", "delta": 4 },
           { "kind": "stat", "path": "core.diplomacy", "delta": -5 },
-          { "kind": "treasury", "pctAnnualRevenue": -3 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.03 },
           { "kind": "flag", "flag": "doctrine_mediation_suspended", "value": true }
         ],
         "stamp": "KHẨN"

@@ -118,6 +118,28 @@ export interface ResourcesClimateState {
   swfRuleBroken?: boolean;
 }
 
+export type PppModelId = 'public' | 'bot' | 'bt' | 'boo';
+
+export type InfraProjectId =
+  | 'northSouthExpressway'
+  | 'mountainTunnel'
+  | 'deepWaterPort'
+  | 'cleanGridHub'
+  | 'metroRail';
+
+export type InfraStage = 'building' | 'operating' | 'transferred' | 'privateOwned';
+
+export interface InfraProjectState {
+  id: InfraProjectId;
+  model: PppModelId;
+  stage: InfraStage;
+  startedTurn: number;
+  buildTurnsLeft: number;
+  totalBuildTurns: number;
+  operateTurnsLeft: number;
+  totalOperateTurns: number;
+}
+
 export interface Economy {
   taxes: TaxRates;
   budget: Record<MinistryId, number>;
@@ -133,6 +155,7 @@ export interface Economy {
   /** OECD-style corporate minimum: no global floor, 15%, or 18%. */
   globalMinTax?: 'none' | 'qdmttOnly' | 'qdmttSbsQti';
   digitalCurrency?: DigitalCurrency;
+  infraProjects?: InfraProjectState[];
 }
 
 export interface EnactedPolicy {

@@ -76,7 +76,7 @@ export function TitleScreen() {
             Hồ sơ Lập quốc &amp; Điều hành Quốc gia
           </Badge>
           <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
-            QUỐC GIA MỚI
+            QUỐC THƯ
           </h1>
           <p className="mx-auto max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
             Thiết kế bản Hiến pháp đầu tiên, cân bằng Tam quyền phân lập, điều hành ngân sách –
@@ -168,7 +168,7 @@ export function TitleScreen() {
               <div className="rounded-md border bg-card/80 p-3.5 space-y-1">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
                   <Landmark className="h-4 w-4" />
-                  Bách khoa Pháp lý (Codex)
+                  Bách khoa Pháp lý
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   {CODEX_LIST.length} mục thuật ngữ luật học &amp; khoa học chính trị – rê chuột vào thuật ngữ gạch chân để tra cứu ngay Công ước Montevideo, UNCLOS 1982, Đường cong Laffer.
@@ -191,7 +191,7 @@ export function TitleScreen() {
                 &bull;
                 <span>{legacyUnlocked}/14 Danh hiệu</span>
                 &bull;
-                <span>{CODEX_LIST.length} mục Codex</span>
+                <span>{CODEX_LIST.length} mục Bách khoa</span>
               </div>
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setSaveLoadOpen(true)}>

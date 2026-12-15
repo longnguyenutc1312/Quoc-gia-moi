@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Award, BookMarked, Lock, Trash2, Trophy } from 'lucide-react';
+import { Trash2, Trophy } from 'lucide-react';
 import { LEGACY_ARCHETYPES } from '@/data/legacyArchetypes';
 import { clearLegacyArchive, loadLegacyArchive } from '@/engine/legacy/archetypes';
 import { useUiStore } from '@/store/useUiStore';
+import { PixelBadgeCanvas } from '@/components/pixel/PixelBadgeCanvas';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -69,12 +70,8 @@ export function HallOfFameDialog() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 font-serif font-semibold text-sm">
-                        {unlocked ? (
-                          <Award className="h-4 w-4 text-amber-600 shrink-0" />
-                        ) : (
-                          <Lock className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-                        )}
+                      <div className="flex items-center gap-2 font-serif font-semibold text-sm">
+                        <PixelBadgeCanvas badgeId={arch.id} size={36} unlocked={unlocked} />
                         <span>{arch.name}</span>
                       </div>
                       <Badge variant={unlocked ? 'default' : 'outline'} className="text-[10px]">
@@ -120,8 +117,8 @@ export function HallOfFameDialog() {
                 {archive.records.map((rec) => (
                   <div key={rec.id} className="rounded-lg border p-3 text-xs space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 font-serif font-semibold text-sm">
-                        <BookMarked className="h-4 w-4 text-primary" />
+                      <div className="flex items-center gap-2 font-serif font-semibold text-sm">
+                        <PixelBadgeCanvas badgeId={rec.archetypeId} size={28} unlocked />
                         <span>
                           {rec.nationName} — {rec.archetypeName}
                         </span>

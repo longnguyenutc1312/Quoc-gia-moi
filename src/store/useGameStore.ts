@@ -13,18 +13,21 @@ import type {
   GameState,
   GameStatus,
   HousingPolicy,
+  InfraProjectId,
   MacroPolicyLevers,
   MediaModelId,
   MilitaryState,
   MinistryId,
   NationSetup,
   PoliceState,
+  PppModelId,
   SpinId,
   TaxRates,
   WelfareModelId,
   Bureaucracy,
 } from '@/types';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
+import { startInfraProject } from '@/engine/economy/infrastructure';
 import { appointMinister, dismissMinister } from '@/engine/cabinet/appoint';
 import { canEnterExile, enterExileMode } from '@/engine/exile/exileInit';
 import { normalizeExileAllocations } from '@/engine/exile/exileTurn';
@@ -37,6 +40,8 @@ import { improveNationRelation, toggleHedging } from '@/engine/diplomacy/relatio
 import { negotiateSanctionRelief } from '@/engine/diplomacy/sanctions';
 import { setSoftPowerProgram, toggleAntiCoercionInstrument, type SoftPowerProgram } from '@/engine/diplomacy/softPower';
 import { activateDoctrineSkill, switchForeignDoctrine } from '@/engine/diplomacy/doctrines';
+import { dismissAdvisor, hireAdvisor } from '@/engine/advisor/advisorEngine';
+import { computeRivalReaction, negotiateTreaty, ratifyTreaty, startSummit } from '@/engine/diplomacy/summits';
 import { resolveEventCard } from '@/engine/events/deck';
 import { chooseCitizenshipPolicy } from '@/engine/newborn/citizenship';
 import {
@@ -164,6 +169,12 @@ interface GameStoreState {
   toggleAntiCoercionInstrument: () => ActionResult;
   switchForeignDoctrine: (doctrine: import('@/types').ForeignDoctrineId) => ActionResult;
   activateDoctrineSkill: () => ActionResult;
+  hireAdvisor: (advisorId: string) => ActionResult;
+  dismissAdvisor: (method: 'amicable' | 'abrupt') => ActionResult;
+  startSummit: (nationId: string, role: import('@/types').SummitRole, level: import('@/types').VisitLevel) => ActionResult;
+  negotiateSummitTreaty: (treatyId: import('@/types').TreatyId, strategy: import('@/types').TreatyStrategy) => ActionResult;
+  resolveSummitRivalReaction: () => ActionResult;
+  ratifySummitTreaty: (opts: Parameters<typeof ratifyTreaty>[1]) => ActionResult;
   toggleCyberDefense: () => ActionResult;
   joinSoftOrg: (orgId: SoftRecognitionOrg['id']) => ActionResult;
   bidUnMembership: () => ActionResult & { admitted?: boolean };
@@ -193,6 +204,7 @@ interface GameStoreState {
   setImmigrationPolicy: (val: number) => void;
   setHousingPolicy: (policy: HousingPolicy) => void;
   setWelfareModel: (model: WelfareModelId) => void;
+  startInfrastructureProject: (projectId: InfraProjectId, model: PppModelId) => ActionResult;
   setResExploit: (val: number) => void;
   setEnergyMix: (mix: EnergyMixId) => void;
   setEnergyImport: (val: number) => void;
@@ -705,6 +717,41 @@ export const useGameStore = create<GameStoreState>()(
         const res=activateDoctrineSkill(current); if(!res.ok)return {ok:false,error:res.error};
         set({game:res.state}); return {ok:true};
       },
+      hireAdvisor: (advisorId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const next = hireAdvisor(current, advisorId);
+        if (next === current) return { ok: false, error: 'Không đủ Vốn Chính trị hoặc cố vấn không hợp lệ.' };
+        set({ game: next });
+        return { ok: true };
+      },
+      dismissAdvisor: (method) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const next = dismissAdvisor(current, method);
+        set({ game: next });
+        return { ok: true };
+      },
+      startSummit: (nationId, role, level) => {
+        const current=get().game;if(!current)return{ok:false,error:'Chưa có dữ liệu quốc gia.'};
+        const result=startSummit(current,nationId,role,level);if(!result.ok)return{ok:false,error:result.error};
+        set((draft)=>{draft.game=result.state;});return{ok:true};
+      },
+      negotiateSummitTreaty: (treatyId,strategy) => {
+        const current=get().game;if(!current)return{ok:false,error:'Chưa có dữ liệu quốc gia.'};
+        const result=negotiateTreaty(current,treatyId,strategy);if(!result.ok)return{ok:false,error:result.error};
+        set((draft)=>{draft.game=result.state;});return{ok:true};
+      },
+      resolveSummitRivalReaction: () => {
+        const current=get().game;if(!current)return{ok:false,error:'Chưa có dữ liệu quốc gia.'};
+        const result=computeRivalReaction(current);if(!result.ok)return{ok:false,error:result.error};
+        set((draft)=>{draft.game=result.state;});return{ok:true};
+      },
+      ratifySummitTreaty: (opts) => {
+        const current=get().game;if(!current)return{ok:false,error:'Chưa có dữ liệu quốc gia.'};
+        const result=ratifyTreaty(current,opts);if(!result.ok)return{ok:false,error:result.error};
+        set((draft)=>{draft.game=result.state;});return{ok:true};
+      },
 
       negotiateSanctionRelief: (sanctionId) => {
         const current = get().game;
@@ -1015,6 +1062,17 @@ export const useGameStore = create<GameStoreState>()(
         const hydrated = ensurePhase6State(current);
         hydrated.demographics!.welfareModel = model;
         set((draft) => { draft.game = hydrated; });
+      },
+
+      startInfrastructureProject: (projectId, model) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có phiên chơi.' };
+        const res = startInfraProject(current, projectId, model);
+        if (!res.ok) return { ok: false, error: res.error };
+        set((draft) => {
+          draft.game = res.state;
+        });
+        return { ok: true };
       },
 
       setResExploit: (val) => {

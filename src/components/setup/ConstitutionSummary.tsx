@@ -3,6 +3,7 @@ import type { NationSetup } from '@/types';
 import {
   CONSTITUTIONAL_REVIEW_MAP,
   ELECTORAL_SYSTEM_MAP,
+  FOREIGN_DOCTRINE_MAP,
   GAME_MODES,
   LEGAL_SYSTEM_MAP,
   NEWBORN_SCENARIO_MAP,
@@ -29,6 +30,7 @@ export function ConstitutionSummary({ setup, validation, onEnact }: Constitution
   const modeMeta = GAME_MODES.find((m) => m.id === setup.gameMode);
   const goalMeta = VICTORY_GOALS.find((g) => g.id === setup.victoryGoal);
   const scenarioMeta = setup.scenario ? NEWBORN_SCENARIO_MAP[setup.scenario] : null;
+  const doctrineMeta = FOREIGN_DOCTRINE_MAP[setup.startingDoctrine ?? 'bamboo'];
 
   return (
     <div className="space-y-5">
@@ -87,6 +89,20 @@ export function ConstitutionSummary({ setup, validation, onEnact }: Constitution
               {scenarioMeta ? ` (${scenarioMeta.name})` : ''}
             </div>
             <div className="text-[11px] text-primary mt-0.5">{goalMeta?.name}</div>
+          </div>
+        </div>
+
+        <div className="rounded border bg-card p-3 text-xs space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-muted-foreground">Đường lối Đối ngoại Khởi đầu</span>
+            <Badge variant="secondary" className="text-[10px]">
+              {doctrineMeta.group}
+            </Badge>
+          </div>
+          <div className="font-semibold">{doctrineMeta.name}</div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+            <div className="text-emerald-700 dark:text-emerald-300">+ {doctrineMeta.advantages}</div>
+            <div className="text-rose-700 dark:text-rose-300">- {doctrineMeta.constraints}</div>
           </div>
         </div>
 

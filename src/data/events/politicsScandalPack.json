@@ -1,0 +1,1401 @@
+[
+  {
+    "id": "pol_minister_audio_1",
+    "deck": "dilemma",
+    "title": "Băng Ghi âm Mật của Bộ trưởng Bị Tung lên Mạng",
+    "dossierPrefix": "CT-01",
+    "body": "Một đoạn ghi âm dài mười phút bị rò rỉ trên mạng xã hội, ghi lại giọng nói được cho là của một Bộ trưởng đang mặc cả tỷ lệ phần trăm với nhà thầu dự án công. Phe đối lập đòi giải tán nội các.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 5,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "mediaModel", "in": ["stateCensorship"] }],
+        "text": "Cơ quan kiểm duyệt có thể gỡ bỏ đoạn ghi âm trên báo chí chính thống, nhưng bản sao vẫn lan truyền qua tin nhắn mã hóa."
+      }
+    ],
+    "options": [
+      {
+        "id": "suspend_and_aca",
+        "label": "Đình chỉ chức vụ Bộ trưởng ngay và chuyển hồ sơ cho cơ quan điều tra độc lập",
+        "tag": "lawful",
+        "description": "Khẳng định nguyên tắc không có vùng cấm trong [[nha_nuoc_phap_quyen|nhà nước pháp quyền]], chấp nhận chấn động nội các ngắn hạn.",
+        "effects": [
+          { "kind": "flag", "flag": "pol_audio_choice", "value": "investigate" },
+          { "kind": "queueEvent", "eventId": "pol_minister_audio_2", "delay": 3 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -2 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 3 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -5 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "claim_ai_forgery_crackdown",
+        "label": "Tuyên bố băng giả mạo và truy tố người phát tán vì tội bôi nhọ lãnh đạo",
+        "tag": "hardline",
+        "description": "Bảo vệ thể diện bộ máy bằng bàn tay sắt, nhưng nguy cơ kích hoạt [[hieu_ung_streisand|Hiệu ứng Streisand]] rất lớn.",
+        "effects": [
+          { "kind": "flag", "flag": "pol_audio_choice", "value": "deny" },
+          { "kind": "queueEvent", "eventId": "pol_minister_audio_2", "delay": 3 },
+          { "kind": "stat", "path": "media.trust", "delta": -6 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 7 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 4 },
+          { "kind": "faction", "id": "middleClass", "approval": -6 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "quiet_health_resignation",
+        "label": "Thu xếp cho Bộ trưởng từ chức vì lý do sức khỏe và khép lại điều tra hình sự",
+        "tag": "pragmatic",
+        "description": "Hạ nhiệt nhanh khủng hoảng chính trị mà không làm rúng động hệ thống công chức.",
+        "effects": [
+          { "kind": "flag", "flag": "pol_audio_choice", "value": "resign" },
+          { "kind": "queueEvent", "eventId": "pol_minister_audio_2", "delay": 3 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 2 },
+          { "kind": "stat", "path": "macro.approval", "delta": -2 },
+          { "kind": "faction", "id": "oligarchs", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_minister_audio_2",
+    "deck": "dilemma",
+    "title": "Phiên Điều trần Hậu Bê bối Ghi âm Mật",
+    "dossierPrefix": "CT-01B",
+    "body": "Ba quý sau vụ rò rỉ đoạn ghi âm, hồ sơ giám định kỹ thuật và lời khai của nhà thầu liên quan được trình ra trước công luận và nghị trường.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "pol_audio_choice", "equals": "investigate" }],
+        "text": "Kết quả điều tra xác nhận băng ghi âm là thật; việc xử lý sớm giúp chính phủ giữ được uy tín chống tham nhũng."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "pol_audio_choice", "equals": "deny" }],
+        "text": "Chuyên gia độc lập nước ngoài chứng minh băng ghi âm không bị cắt ghép, đẩy chính quyền vào khủng hoảng niềm tin sâu sắc."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "pol_audio_choice", "equals": "resign" }],
+        "text": "Dư luận đặt nghi vấn về một thỏa thuận hậu trường để đổi lấy sự im lặng của cựu Bộ trưởng."
+      }
+    ],
+    "options": [
+      {
+        "id": "open_procurement_portal",
+        "label": "Công khai toàn bộ hợp đồng đấu thầu công và bảo vệ người tố cáo",
+        "tag": "lawful",
+        "description": "Biến khủng hoảng thành cải cách thể chế minh bạch dài hạn.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -4 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": -4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ban_unauthorized_recordings",
+        "label": "Siết luật an ninh nội bộ, cấm ghi âm cán bộ không phép tại công sở",
+        "tag": "hardline",
+        "description": "Ngăn chặn rò rỉ tương tự trong tương lai, nhưng báo chí coi đây là che giấu sai phạm.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": -4 },
+          { "kind": "stat", "path": "macro.approval", "delta": -3 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "cabinet_reshuffle_reset",
+        "label": "Cải tổ nhẹ nhân sự nội các và công bố chương trình kinh tế mới để chuyển hướng",
+        "tag": "pragmatic",
+        "description": "Làm mới hình ảnh chính phủ và thu hút sự chú ý của truyền thông sang mục tiêu tăng trưởng.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": -2 },
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_coalition_kingmaker_1",
+    "deck": "dilemma",
+    "title": "Đảng Nhỏ Nắm Lá phiếu Quyết định Đòi Đổi Ghế Phút Chót",
+    "dossierPrefix": "CT-02",
+    "body": "Trước phiên bỏ phiếu thông qua gói ngân sách thường niên, lãnh đạo một đảng nhỏ hoặc nhóm nghị sĩ bản lề bất ngờ ra tối hậu thư đòi thêm hai ghế bộ trưởng và khoản ngân sách địa phương riêng để đổi lấy phiếu thuận.",
+    "conditions": [
+      { "kind": "setup", "field": "regime", "in": ["parliamentary", "semiPresidential", "constitutionalMonarchy", "directorial"] }
+    ],
+    "weight": 5,
+    "cooldown": 0,
+    "once": true,
+    "options": [
+      {
+        "id": "reject_horse_trading",
+        "label": "Từ chối mặc cả ghế bộ trưởng và kêu gọi đối lập ủng hộ dự luật theo lương tâm",
+        "tag": "lawful",
+        "description": "Giữ liêm chính chính trị và kỷ luật ngân sách, chấp nhận rủi ro dự luật bị tắc nghẽn.",
+        "effects": [
+          { "kind": "flag", "flag": "pol_kingmaker_choice", "value": "reject" },
+          { "kind": "queueEvent", "eventId": "pol_coalition_kingmaker_2", "delay": 4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -5 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "snap_dissolve_threat",
+        "label": "Dọa giải tán nghị viện tổ chức bầu cử sớm nếu liên minh bị phá vỡ",
+        "tag": "hardline",
+        "description": "Ép đối tác nhỏ phải chùn bước vì sợ mất ghế, nhưng đẩy chính trường vào trạng thái đối đầu căng thẳng.",
+        "effects": [
+          { "kind": "flag", "flag": "pol_kingmaker_choice", "value": "threat" },
+          { "kind": "queueEvent", "eventId": "pol_coalition_kingmaker_2", "delay": 4 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 5 },
+          { "kind": "stat", "path": "macro.stability", "delta": -3 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "concede_pork_barrel",
+        "label": "Nhượng bộ trao một ghế thứ trưởng và phê duyệt dự án hạ tầng cho khu vực họ",
+        "tag": "pragmatic",
+        "description": "Bảo đảm ngân sách được thông qua êm thấm, nhưng tạo tiền lệ mặc cả quyền lực tốn kém.",
+        "effects": [
+          { "kind": "flag", "flag": "pol_kingmaker_choice", "value": "concede" },
+          { "kind": "queueEvent", "eventId": "pol_coalition_kingmaker_2", "delay": 4 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "macro.corruption", "delta": 3 },
+          { "kind": "stat", "path": "macro.stability", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_coalition_kingmaker_2",
+    "deck": "dilemma",
+    "title": "Hệ quả Liên minh Cầm quyền sau Cuộc Mặc cả Nghị trường",
+    "dossierPrefix": "CT-02B",
+    "body": "Bốn quý sau cuộc thương lượng phút chót với nhóm nghị sĩ bản lề, cán cân quyền lực trong nghị viện và uy tín của chính phủ đã định hình rõ rệt.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "pol_kingmaker_choice", "equals": "reject" }],
+        "text": "Nhờ giữ vững nguyên tắc, chính phủ nhận được sự ủng hộ của cử tri ôn hòa dù phải đàm phán từng điều khoản với đối lập."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "pol_kingmaker_choice", "equals": "threat" }],
+        "text": "Đảng nhỏ tạm thời nhượng bộ nhưng luôn tìm cách ngáng đường các dự luật cải cách của nội các."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "pol_kingmaker_choice", "equals": "concede" }],
+        "text": "Các nhóm nghị sĩ khác thấy tiền lệ dễ dàng và bắt đầu đồng loạt đòi chia phần ngân sách địa phương."
+      }
+    ],
+    "options": [
+      {
+        "id": "institutionalize_coalition",
+        "label": "Công khai thỏa thuận liên minh bằng văn bản và đặt trần chi tiêu địa phương",
+        "tag": "lawful",
+        "description": "Minh bạch hóa luật chơi nghị trường để chấm dứt mặc cả ngầm.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.stability", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "poach_opposition_mps",
+        "label": "Lôi kéo các nghị sĩ độc lập rời bỏ nhóm bản lề để vô hiệu hóa thế mặc cả",
+        "tag": "hardline",
+        "description": "Phá vỡ khối liên kết của đối tác nhỏ bằng đòn chính trị hậu trường.",
+        "effects": [
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": 5 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 4 },
+          { "kind": "stat", "path": "media.trust", "delta": -3 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "bipartisan_committee_share",
+        "label": "Chia sẻ ghế chủ nhiệm ủy ban chuyên môn để ổn định đa số làm việc",
+        "tag": "pragmatic",
+        "description": "Trao quyền giám sát thực chất đổi lấy sự hợp tác ổn định của nghị viện.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_deepfake_election_1",
+    "deck": "dilemma",
+    "title": "Đoạn Phim Giả giọng Nguyên thủ Phát tán trước Ngày Bầu cử",
+    "dossierPrefix": "CT-03",
+    "body": "Bốn mươi tám giờ trước kỳ bỏ phiếu quan trọng, một đoạn video giả mạo giọng nói và hình ảnh Nguyên thủ ra lệnh đàn áp người biểu tình lan truyền với tốc độ chóng mặt trong [[disinformation_campaign|chiến dịch thông tin sai lệch]].",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 5,
+    "cooldown": 0,
+    "once": true,
+    "options": [
+      {
+        "id": "forensic_proof_live_qa",
+        "label": "Công bố giám định kỹ thuật số độc lập và tổ chức đối thoại trực tiếp không kịch bản",
+        "tag": "lawful",
+        "description": "Phản bác tin giả bằng sự minh bạch và chứng cứ khoa học mà không chặn mạng xã hội.",
+        "effects": [
+          { "kind": "flag", "flag": "pol_deepfake_choice", "value": "forensic" },
+          { "kind": "queueEvent", "eventId": "pol_deepfake_election_2", "delay": 3 },
+          { "kind": "stat", "path": "media.trust", "delta": 4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "emergency_internet_throttle",
+        "label": "Cắt băng thông mạng xã hội trên toàn quốc đến khi kết thúc kiểm phiếu",
+        "tag": "hardline",
+        "description": "Ngắt ngay đường truyền của video giả mạo, nhưng làm tê liệt giao dịch số và gây nghi ngờ gian lận.",
+        "effects": [
+          { "kind": "flag", "flag": "pol_deepfake_choice", "value": "shutdown" },
+          { "kind": "queueEvent", "eventId": "pol_deepfake_election_2", "delay": 3 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.3 },
+          { "kind": "stat", "path": "media.trust", "delta": -6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "faction", "id": "international", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "platform_takedown_counter",
+        "label": "Yêu cầu các nền tảng gỡ khẩn cấp và tung chiến dịch phản bác trên truyền hình",
+        "tag": "pragmatic",
+        "description": "Xử lý theo kênh điều phối nền tảng truyền thống kết hợp truyền thông đại chúng.",
+        "effects": [
+          { "kind": "flag", "flag": "pol_deepfake_choice", "value": "takedown" },
+          { "kind": "queueEvent", "eventId": "pol_deepfake_election_2", "delay": 3 },
+          { "kind": "stat", "path": "macro.approval", "delta": -2 },
+          { "kind": "stat", "path": "media.trust", "delta": -1 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_deepfake_election_2",
+    "deck": "dilemma",
+    "title": "Hậu kiểm Chiến dịch Giả mạo và Đạo luật Định danh Nội dung Số",
+    "dossierPrefix": "CT-03B",
+    "body": "Ba quý sau cuộc khủng hoảng video giả mạo, cơ quan an ninh mạng truy tìm được dấu vết mạng lưới phát tán và trình dự luật phòng chống nội dung tổng hợp giả mạo.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "pol_deepfake_choice", "equals": "forensic" }],
+        "text": "Cách ứng phó minh bạch trước đó giúp cử tri nâng cao cảnh giác và củng cố uy tín truyền thông công."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "pol_deepfake_choice", "equals": "shutdown" }],
+        "text": "Việc bóp băng thông trong ngày bầu cử bị phe đối lập dùng làm cái cớ phủ nhận tính chính danh của kết quả."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "pol_deepfake_choice", "equals": "takedown" }],
+        "text": "Video bị gỡ muộn vẫn kịp tác động đến cử tri vùng sâu, đặt ra yêu cầu hành lang pháp lý nhanh hơn."
+      }
+    ],
+    "options": [
+      {
+        "id": "watermark_ai_content",
+        "label": "Bắt buộc gắn nhãn thủy vân kỹ thuật số cho mọi nội dung tổng hợp bằng trí tuệ nhân tạo",
+        "tag": "lawful",
+        "description": "Thiết lập chuẩn mực minh bạch công nghệ mà không xâm phạm quyền tự do ngôn luận.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "media.trust", "delta": 4 },
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "real_name_social_law",
+        "label": "Bắt buộc xác thực danh tính thật gắn căn cước công dân cho mọi tài khoản mạng",
+        "tag": "hardline",
+        "description": "Triệt tiêu tài khoản ẩn danh phát tán tin giả, nhưng làm dấy lên lo ngại giám sát công dân.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -3 },
+          { "kind": "faction", "id": "middleClass", "approval": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "digital_literacy_fund",
+        "label": "Tài trợ chương trình giáo dục nhận diện tin giả và lập đường dây phản ứng nhanh",
+        "tag": "pragmatic",
+        "description": "Tăng sức đề kháng thông tin cho công chúng với chi phí ngân sách vừa phải.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "media.trust", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_supreme_justice_death",
+    "deck": "dilemma",
+    "title": "Thẩm phán Tối cao Đột ngột Qua đời trước Phán quyết Lớn",
+    "dossierPrefix": "CT-04",
+    "body": "Một thẩm phán giữ lá phiếu cân bằng tại [[toa_an_hien_phap|Tòa án Hiến pháp]] đột ngột qua đời ngay trước khi tòa ra phán quyết về quyền hành pháp. Ghế trống này có thể định đoạt cán cân tư pháp trong hai thập niên tới.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 12,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "constitutionalReview", "in": ["independentCourt"] }],
+        "text": "Cơ chế tòa án độc lập đòi hỏi quy trình phê chuẩn khắt khe tại nghị viện và sự đồng thuận của hội đồng thẩm phán."
+      }
+    ],
+    "options": [
+      {
+        "id": "consensus_jurist",
+        "label": "Đề cử một học giả pháp lý ôn hòa được cả hai phe tôn trọng",
+        "tag": "lawful",
+        "description": "Bảo vệ tính chính danh của [[tam_quyen_phan_lap|tam quyền phân lập]], nhưng bạn mất cơ hội định hình đa số có lợi cho hành pháp.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 4 },
+          { "kind": "stat", "path": "macro.polarization", "delta": -3 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ram_through_loyalist",
+        "label": "Dùng đa số sít sao để thông qua gấp một ứng viên trung thành tuyệt đối",
+        "tag": "hardline",
+        "description": "Thâu tóm đa số tòa án, nhưng có nguy cơ bị chặn tại phiên điều trần hoặc làm sụp đổ niềm tin tư pháp.",
+        "cost": { "politicalCapital": 6 },
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -5 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 6 }
+        ],
+        "chance": {
+          "p": 0.65,
+          "scaledBy": "resources.politicalCapital",
+          "success": [
+            { "kind": "stat", "path": "resources.politicalCapital", "delta": 8 },
+            { "kind": "faction", "id": "bureaucracy", "approval": 4 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "macro.approval", "delta": -5 },
+            { "kind": "stat", "path": "hidden.scandalHeat", "delta": 5 }
+          ]
+        },
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "defer_until_election",
+        "label": "Tạm giữ ghế trống và lập ủy ban đề cử liên đảng sau kỳ bầu cử tới",
+        "tag": "pragmatic",
+        "description": "Tránh kích hoạt chiến tranh nghị trường lúc này, nhưng các vụ kiện hiến pháp lớn bị đình trệ.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 2 },
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_opposition_assault",
+    "deck": "dilemma",
+    "title": "Lãnh đạo Đối lập Bị Hành hung Bí ẩn trên Đường Vận động",
+    "dossierPrefix": "CT-05",
+    "body": "Một nhân vật đối lập nổi tiếng bị nhóm người lạ mặt tấn công phải nhập viện cấp cứu. Dù chưa rõ động cơ, truyền thông quốc tế và người ủng hộ lập tức quy trách nhiệm cho bộ máy an ninh.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "special_prosecutor_probe",
+        "label": "Chỉ định công tố viên đặc biệt độc lập điều tra và công khai tiến độ hàng tuần",
+        "tag": "lawful",
+        "description": "Chứng minh sự vô can của chính quyền bằng quy trình điều tra minh bạch.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+        ],
+        "chance": {
+          "p": 0.7,
+          "scaledBy": "bureaucracy.efficiency",
+          "success": [
+            { "kind": "stat", "path": "macro.stability", "delta": 4 },
+            { "kind": "stat", "path": "hidden.scandalHeat", "delta": -4 },
+            { "kind": "faction", "id": "international", "approval": 4 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "hidden.scandalHeat", "delta": 5 },
+            { "kind": "stat", "path": "macro.polarization", "delta": 4 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ban_solidarity_rallies",
+        "label": "Cấm tụ tập biểu tình ủng hộ nạn nhân để phòng bạo loạn lan rộng",
+        "tag": "hardline",
+        "description": "Ngăn chặn đám đông quá khích xuống đường, nhưng làm sâu sắc nghi ngờ che giấu sự thật.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 2 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -5 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 6 },
+          { "kind": "faction", "id": "international", "approval": -6 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "public_condemnation_visit",
+        "label": "Công khai lên án bạo lực chính trị, tăng bảo vệ cho các ứng viên và thăm hỏi",
+        "tag": "pragmatic",
+        "description": "Hạ nhiệt căng thẳng bằng cử chỉ hòa giải chính trị kịp thời.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "stat", "path": "macro.polarization", "delta": -2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_investigative_outlet_raid",
+    "deck": "dilemma",
+    "title": "Tòa soạn Điều tra Chuẩn bị Đăng Loạt bài Tham nhũng Hạ tầng",
+    "dossierPrefix": "CT-06",
+    "body": "Một tờ báo điều tra độc lập thông báo sẽ công bố hồ sơ mật về các hợp đồng đường cao tốc đội vốn liên quan tới nhiều quan chức cấp cao. Cơ quan an ninh đề nghị tịch thu bản thảo vì lý do bí mật nhà nước.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "allow_publish_audit",
+        "label": "Bảo vệ quyền tự do báo chí và mở thanh tra ngay các dự án bị nêu tên",
+        "tag": "lawful",
+        "description": "Khuyến khích giám sát xã hội để làm sạch bộ máy công quyền, dù nội bộ sẽ chịu tổn thất.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": 5 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -3 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "raid_newsroom_seize",
+        "label": "Khám xét tòa soạn và niêm phong tài liệu với cáo buộc tiết lộ bí mật nhà nước",
+        "tag": "hardline",
+        "description": "Ngăn loạt bài lên trang nhất, nhưng rủi ro tài liệu vẫn bị tuồn ra mạng quốc tế qua [[hieu_ung_streisand|Hiệu ứng Streisand]].",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -5 },
+          { "kind": "stat", "path": "media.trust", "delta": -6 }
+        ],
+        "chance": {
+          "p": 0.45,
+          "success": [
+            { "kind": "stat", "path": "hidden.scandalHeat", "delta": -2 },
+            { "kind": "faction", "id": "bureaucracy", "approval": 4 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "hidden.scandalHeat", "delta": 8 },
+            { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+            { "kind": "faction", "id": "international", "approval": -5 }
+          ]
+        },
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "negotiate_redaction",
+        "label": "Thương lượng biên tập lại chi tiết an ninh nhạy cảm, đổi lại công bố phần sai phạm tài chính",
+        "tag": "pragmatic",
+        "description": "Tách bạch giữa bí mật quốc phòng và sai phạm đấu thầu để kiểm soát thiệt hại.",
+        "effects": [
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 2 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -1 },
+          { "kind": "faction", "id": "middleClass", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_tax_boycott_tycoons",
+    "deck": "dilemma",
+    "title": "Phong trào Doanh nhân Trì hoãn Nộp thuế Phản đối Chính sách",
+    "dossierPrefix": "CT-07",
+    "body": "Liên minh nhiều tập đoàn tư nhân lớn đồng loạt tuyên bố tạm giữ các khoản nộp thuế quý để phản đối thanh tra thuế hồi tố và tăng thuế tài sản. Ngân sách đứng trước nguy cơ hụt thanh khoản.",
+    "conditions": [
+      { "kind": "faction", "id": "oligarchs", "field": "approval", "op": "<", "value": 45 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "tax_court_freeze_escrow",
+        "label": "Khởi kiện ra Tòa Hành chính và phong tỏa tài khoản đúng phần thuế tranh chấp",
+        "tag": "lawful",
+        "description": "Giải quyết theo trình tự pháp lý chuẩn mực, hiệu quả phụ thuộc vào năng lực hành pháp thuế.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }
+        ],
+        "chance": {
+          "p": 0.7,
+          "scaledBy": "bureaucracy.efficiency",
+          "success": [
+            { "kind": "treasury", "pctAnnualRevenue": 0.03 },
+            { "kind": "stat", "path": "macro.investmentSafety", "delta": 2 },
+            { "kind": "faction", "id": "labor", "approval": 4 }
+          ],
+          "failure": [
+            { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+            { "kind": "stat", "path": "macro.investmentSafety", "delta": -4 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "criminal_tax_evasion",
+        "label": "Khởi tố hình sự tội trốn thuế đối với ban lãnh đạo các tập đoàn cầm đầu",
+        "tag": "hardline",
+        "description": "Đập tan cuộc đình công thuế tức thì, nhưng gây sốc cho thị trường vốn và [[chay_mau_von|chảy máu vốn]].",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.02 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -6 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": -4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -8 },
+          { "kind": "faction", "id": "labor", "approval": 5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "roundtable_grace_period",
+        "label": "Mở bàn tròn đối thoại, miễn phạt chậm nộp nếu doanh nghiệp giải ngân trong 30 ngày",
+        "tag": "pragmatic",
+        "description": "Thu hồi dòng tiền ngân sách nhanh mà không đẩy giới tài phiệt vào thế đối đầu sinh tử.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.015 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 },
+          { "kind": "faction", "id": "oligarchs", "approval": 5 },
+          { "kind": "faction", "id": "labor", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_lobbying_disclosure",
+    "deck": "dilemma",
+    "title": "Dự luật Công khai Vận động Hành lang và Tài trợ Tranh cử",
+    "dossierPrefix": "CT-08",
+    "body": "Các khoản quyên góp ẩn danh thông qua quỹ tư vấn chính sách đang chi phối mạnh chương trình nghị sự. Nhóm nghị sĩ cải cách đề xuất luật hóa sổ đăng ký vận động hành lang bắt buộc.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": true,
+    "options": [
+      {
+        "id": "full_sunshine_act",
+        "label": "Thông qua đạo luật công khai mọi khoản tài trợ chính trị theo thời gian thực",
+        "tag": "lawful",
+        "description": "Cắt đứt dòng tiền ngầm mua chuộc chính sách, khiến các nhóm lợi ích lớn phản ứng gay gắt.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 4 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -6 },
+          { "kind": "faction", "id": "middleClass", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ban_corporate_donations",
+        "label": "Cấm hoàn toàn doanh nghiệp tài trợ chính trị, thay bằng ngân sách công cố định",
+        "tag": "hardline",
+        "description": "Tách biệt tuyệt đối tiền bạc tư nhân khỏi bầu cử, nhưng tăng chi ngân sách và gây bất lợi cho đảng mới.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -5 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "cap_and_delay_report",
+        "label": "Đặt trần tài trợ cá nhân nhưng chỉ yêu cầu báo cáo tổng hợp cuối năm",
+        "tag": "pragmatic",
+        "description": "Bước đi trung dung giữ hòa khí với các nhà tài trợ lớn.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 1 },
+          { "kind": "faction", "id": "oligarchs", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_gerrymandering_map",
+    "deck": "dilemma",
+    "title": "Tranh cãi Vẽ lại Ranh giới Đơn vị Bầu cử",
+    "dossierPrefix": "CT-09",
+    "body": "Sau tổng điều tra dân số, ranh giới các khu vực bầu cử phải được điều chỉnh lại. Một bản đồ mới bị phe đối lập tố cáo chia cắt khu dân cư đô thị có chủ đích để tạo lợi thế cho phe cầm quyền.",
+    "conditions": [
+      { "kind": "setup", "field": "electoralSystem", "in": ["fptp", "twoRound", "electoralCollege"] }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "independent_boundary_comm",
+        "label": "Giao toàn quyền vẽ bản đồ bầu cử cho Ủy ban Độc lập phi đảng phái",
+        "tag": "lawful",
+        "description": "Bảo vệ sự công bằng của lá phiếu dù có thể làm phe cầm quyền mất một số ghế an toàn.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 4 },
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -4 },
+          { "kind": "faction", "id": "middleClass", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "push_partisan_map",
+        "label": "Phê duyệt bản đồ mới theo đa số hiện có để tối đa hóa ghế kỳ tới",
+        "tag": "hardline",
+        "description": "Củng cố lợi thế bầu cử trước mắt nhưng làm xói mòn nghiêm trọng tính chính danh thể chế.",
+        "effects": [
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": 6 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -5 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 6 },
+          { "kind": "faction", "id": "middleClass", "approval": -5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "algorithmic_compact_map",
+        "label": "Áp dụng tiêu chí hình học tối giản theo ranh giới hành chính huyện sẵn có",
+        "tag": "pragmatic",
+        "description": "Giảm tranh cãi kỹ thuật bằng các khối địa lý liền kề truyền thống.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "macro.polarization", "delta": -1 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_public_broadcaster_bias",
+    "deck": "dilemma",
+    "title": "Đài Truyền hình Quốc gia Bị Tố Thiên vị Đảng Cầm quyền",
+    "dossierPrefix": "CT-10",
+    "body": "Báo cáo giám sát truyền thông chỉ ra thời lượng phát sóng tin tức của Đài Truyền hình Quốc gia dành 80% cho thành tích chính phủ và phớt lờ các cuộc tranh luận phản biện. Khán giả trẻ bắt đầu quay lưng.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "mediaModel", "in": ["free"] }],
+        "text": "Trong môi trường báo chí tự do, các đài tư nhân đang khai thác mạnh uy tín sa sút của đài công."
+      }
+    ],
+    "options": [
+      {
+        "id": "editorial_charter_independence",
+        "label": "Trao quyền tự chủ biên tập theo hiến chương và bảo đảm thời lượng đối lập",
+        "tag": "lawful",
+        "description": "Xây dựng đài truyền hình công phục vụ công dân thực thụ thay vì cơ quan tuyên truyền.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": 6 },
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -3 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "replace_board_tighten",
+        "label": "Thay ban biên tập và giữ vững định hướng truyền thông chính thống",
+        "tag": "hardline",
+        "description": "Kiểm soát chặt thông điệp quốc gia nhưng tiếp tục làm suy giảm lượng người xem và lòng tin.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": -5 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 2 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "split_news_culture_channels",
+        "label": "Tách riêng kênh thời sự chính luận và đầu tư mạnh nội dung giải trí, thể thao",
+        "tag": "pragmatic",
+        "description": "Giữ lượng khán giả đại chúng và doanh thu quảng cáo mà không thay đổi nhiều phần tin tức.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.008 },
+          { "kind": "stat", "path": "media.trust", "delta": -1 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_parliament_filibuster",
+    "deck": "dilemma",
+    "title": "Nghị trường Tê liệt vì Chiến thuật Câu giờ Phát biểu",
+    "dossierPrefix": "CT-11",
+    "body": "Phe thiểu số tại nghị viện sử dụng hàng nghìn kiến nghị sửa đổi vụn vặt và phát biểu kéo dài suốt đêm để chặn đứng dự luật cải cách kinh tế trọng tâm của chính phủ.",
+    "conditions": [
+      { "kind": "setup", "field": "regime", "in": ["parliamentary", "presidential", "semiPresidential", "constitutionalMonarchy"] }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "negotiate_amendments",
+        "label": "Nhượng bộ đưa một số điều khoản an sinh của phe đối lập vào dự luật",
+        "tag": "lawful",
+        "description": "Giải tỏa bế tắc bằng đối thoại nghị trường và tìm kiếm [[tap_thang_win_set|tập thắng]] chung.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "macro.polarization", "delta": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "nuclear_cloture_rule",
+        "label": "Sửa quy chế nghị viện để giới hạn thời gian phát biểu và cắt quyền câu giờ",
+        "tag": "hardline",
+        "description": "Thông qua dự luật nhanh chóng nhưng phá vỡ truyền thống bảo vệ tiếng nói thiểu số.",
+        "effects": [
+          { "kind": "stat", "path": "macro.polarization", "delta": 6 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -3 },
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "split_bill_packages",
+        "label": "Chẻ nhỏ dự luật thành các phần kỹ thuật ít gây tranh cãi để thông qua dần",
+        "tag": "pragmatic",
+        "description": "Đưa các phần đồng thuận cao chạy trước, giữ lại điều khoản nhạy cảm thương lượng sau.",
+        "effects": [
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -3 },
+          { "kind": "stat", "path": "macro.stability", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_youth_boycott_vote",
+    "deck": "dilemma",
+    "title": "Cử tri Trẻ Thờ ơ và Đề xuất Bắt buộc Đi bầu",
+    "dossierPrefix": "CT-12",
+    "body": "Tỷ lệ cử tri dưới 30 tuổi đi bỏ phiếu trong các cuộc bầu cử gần đây rơi xuống dưới 35%. Ủy ban Bầu cử đề xuất áp dụng chế tài phạt hành chính với công dân không đi bầu như một số nền dân chủ khác.",
+    "conditions": [
+      { "kind": "setup", "field": "regime", "in": ["parliamentary", "presidential", "semiPresidential", "constitutionalMonarchy"] }
+    ],
+    "weight": 3,
+    "cooldown": 10,
+    "once": true,
+    "options": [
+      {
+        "id": "civic_education_mail_in",
+        "label": "Mở rộng bỏ phiếu qua bưu điện, ngày bầu cử cuối tuần và giáo dục công dân",
+        "tag": "lawful",
+        "description": "Tạo thuận lợi tối đa cho người trẻ thực hiện quyền công dân một cách tự nguyện.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "compulsory_voting_fine",
+        "label": "Luật hóa nghĩa vụ đi bầu bắt buộc và phạt tiền người vắng mặt không lý do",
+        "tag": "hardline",
+        "description": "Nâng tỷ lệ cử tri tham gia lên trên 90% tức thì, nhưng gây phản ứng về quyền tự do không bỏ phiếu.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.008 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 4 },
+          { "kind": "faction", "id": "labor", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "lower_voting_age_16",
+        "label": "Hạ độ tuổi đi bầu xuống 16 với sự tham gia của hội đồng thanh niên địa phương",
+        "tag": "pragmatic",
+        "description": "Mở rộng tệp cử tri trẻ gắn với đời sống học đường và địa phương.",
+        "effects": [
+          { "kind": "stat", "path": "macro.polarization", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_secret_memoir_aide",
+    "deck": "dilemma",
+    "title": "Cựu Chánh Văn phòng Xuất bản Hồi ký Tiết lộ Hậu trường",
+    "dossierPrefix": "CT-13",
+    "body": "Một cựu trợ lý thân cận vừa rời chức vụ đã ký hợp đồng xuất bản cuốn hồi ký kể chi tiết các cuộc tranh cãi nảy lửa trong phòng họp mật và những thỏa hiệp hậu trường của Phủ Nguyên thủ.",
+    "conditions": [
+      { "kind": "minYear", "value": 3 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "ignore_and_declassify",
+        "label": "Không ngăn cản xuất bản và chủ động công bố biên bản họp đã hết thời hạn mật",
+        "tag": "lawful",
+        "description": "Tỏ rõ sự tự tin và minh bạch, làm giảm sức hút giật gân của cuốn sách.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": 3 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "injunction_nda_suit",
+        "label": "Xin lệnh tòa cấm phát hành và khởi kiện vi phạm cam kết bảo mật công vụ",
+        "tag": "hardline",
+        "description": "Bảo vệ kỷ luật bảo mật nội các nhưng tạo quảng cáo miễn phí cho bản lậu tràn lan trên mạng.",
+        "effects": [
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 6 },
+          { "kind": "stat", "path": "media.trust", "delta": -4 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 3 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "counter_briefing_spin",
+        "label": "Tổ chức họp báo bác bỏ các chi tiết thổi phồng bằng lời chứng của các bộ trưởng khác",
+        "tag": "pragmatic",
+        "description": "Kiểm soát câu chuyện truyền thông mà không dùng biện pháp pháp lý nặng tay.",
+        "effects": [
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 3 },
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_factcheck_platform_law",
+    "deck": "dilemma",
+    "title": "Thành lập Cơ quan Kiểm chứng Thông tin Nhà nước",
+    "dossierPrefix": "CT-14",
+    "body": "Trước nạn tin giả tràn lan về chính sách thuế và y tế, Bộ Thông tin đề xuất lập một trung tâm kiểm chứng sự thật trực thuộc chính phủ có quyền gắn nhãn cảnh báo trên mọi bài đăng mạng xã hội.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "independent_press_council",
+        "label": "Tài trợ hội đồng kiểm chứng độc lập do các trường đại học và hiệp hội báo chí vận hành",
+        "tag": "lawful",
+        "description": "Tránh xung đột lợi ích khi nhà nước vừa là chủ thể chính sách vừa là trọng tài sự thật.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "media.trust", "delta": 4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ministry_truth_agency",
+        "label": "Thành lập cơ quan kiểm chứng trực thuộc Bộ với quyền phạt tiền và gỡ bài",
+        "tag": "hardline",
+        "description": "Kiểm soát thông tin nhanh chóng, nhưng bị chỉ trích là công cụ kiểm duyệt tư tưởng.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "stat", "path": "media.trust", "delta": -5 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -3 },
+          { "kind": "faction", "id": "international", "approval": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "public_official_data_api",
+        "label": "Mở kho dữ liệu thống kê công khai chuẩn xác để báo chí tự đối chiếu",
+        "tag": "pragmatic",
+        "description": "Chống tin giả bằng dữ liệu gốc minh bạch thay vì cơ quan kiểm duyệt.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.008 },
+          { "kind": "stat", "path": "media.trust", "delta": 2 },
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_campaign_silence_breach",
+    "deck": "dilemma",
+    "title": "Lách luật Ngày Im lặng Bầu cử bằng Người nổi tiếng Mạng",
+    "dossierPrefix": "CT-15",
+    "body": "Trong 24 giờ im lặng trước ngày bỏ phiếu, hàng loạt người ảnh hưởng trên mạng đồng loạt đăng tải nội dung ẩn ý vận động cho một liên minh tranh cử, lách qua quy định cấm quảng cáo chính trị.",
+    "conditions": [
+      { "kind": "setup", "field": "regime", "in": ["parliamentary", "presidential", "semiPresidential", "constitutionalMonarchy"] }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "update_electoral_code_ads",
+        "label": "Sửa luật bầu cử buộc gắn nhãn tài trợ chính trị đối với mọi người ảnh hưởng",
+        "tag": "lawful",
+        "description": "Bịt lỗ hổng pháp lý cho các kỳ bầu cử sau mà không gây xáo trộn tức thời.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "media.trust", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "disqualify_candidate_lists",
+        "label": "Đề nghị Ủy ban Bầu cử hủy tư cách các ứng viên hưởng lợi từ chiến dịch lách luật",
+        "tag": "hardline",
+        "description": "Răn đe mạnh mẽ nhưng dễ châm ngòi biểu tình phản đối từ cử tri ủng hộ các ứng viên đó.",
+        "effects": [
+          { "kind": "stat", "path": "macro.polarization", "delta": 6 },
+          { "kind": "stat", "path": "macro.stability", "delta": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "abolish_outdated_silence",
+        "label": "Bãi bỏ quy định ngày im lặng vốn không còn phù hợp kỷ nguyên số",
+        "tag": "pragmatic",
+        "description": "Thừa nhận thực tế mạng xã hội và cho phép tranh luận công khai đến phút chót.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": 1 },
+          { "kind": "faction", "id": "middleClass", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_regional_governor_revolt",
+    "deck": "dilemma",
+    "title": "Thủ hiến Vùng Trọng điểm Công khai Chống đối Chỉ thị Trung ương",
+    "dossierPrefix": "CT-16",
+    "body": "Người đứng đầu vùng kinh tế đầu tàu tổ chức họp báo tuyên bố từ chối thực hiện sắc lệnh điều tiết ngân sách mới của trung ương, cáo buộc chính phủ vắt kiệt địa phương.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "stateStructure", "in": ["federal", "asymmetricFederal", "confederation"] }],
+        "text": "Trong cấu trúc liên bang, thủ hiến có căn cứ hiến định để khởi kiện ra Tòa án Tối cao."
+      },
+      {
+        "when": [{ "kind": "setup", "field": "stateStructure", "in": ["unitary"] }],
+        "text": "Trong nhà nước đơn nhất, hành động công khai bất tuân lệnh trung ương là vi phạm kỷ luật hành chính nghiêm trọng."
+      }
+    ],
+    "options": [
+      {
+        "id": "constitutional_court_ruling",
+        "label": "Đưa tranh chấp thẩm quyền ra Tòa án Hiến pháp phân xử",
+        "tag": "lawful",
+        "description": "Giải quyết mâu thuẫn trung ương – địa phương bằng phán quyết hiến định văn minh.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "region", "target": "event", "discontent": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "suspend_governor_transfers",
+        "label": "Cách chức hoặc đình chỉ chuyển ngân sách đầu tư công về địa phương đó",
+        "tag": "hardline",
+        "description": "Khẳng định uy quyền trung ương tức thì, nhưng kích động chủ nghĩa địa phương ly khai.",
+        "effects": [
+          { "kind": "region", "target": "event", "discontent": 12, "control": 6 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 4 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "revenue_sharing_formula",
+        "label": "Mời các thủ hiến đàm phán lại tỷ lệ giữ lại ngân sách theo hiệu suất thu",
+        "tag": "pragmatic",
+        "description": "Thỏa hiệp tài khóa để giữ ổn định đầu tàu kinh tế quốc gia.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "region", "target": "event", "discontent": -6 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_civil_service_purge",
+    "deck": "dilemma",
+    "title": "Nghi án Thay thế Công chức Chuyên môn bằng Người Thân tín",
+    "dossierPrefix": "CT-17",
+    "body": "Hiệp hội Công chức lên tiếng phản đối việc hàng loạt cục trưởng kỹ thuật giàu kinh nghiệm bị điều chuyển sang vị trí ngồi chơi xơi nước để nhường chỗ cho các cố vấn chính trị thân cận của phe cầm quyền.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "meritocracy_civil_board",
+        "label": "Tái lập Hội đồng Công vụ [[che_do_thuc_tai|Thực tài]] độc lập và khôi phục vị trí chuyên môn",
+        "tag": "lawful",
+        "description": "Bảo vệ bộ máy hành chính chuyên nghiệp khỏi bị chính trị hóa.",
+        "effects": [
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 6 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "loyalty_first_appointments",
+        "label": "Giữ nguyên quyết định bổ nhiệm để bảo đảm bộ máy thực thi tuyệt đối ý chí lãnh đạo",
+        "tag": "hardline",
+        "description": "Tăng tốc độ phục tùng chính trị nhưng làm suy giảm năng lực kỹ trị và nuôi dưỡng [[che_do_than_huu|chế độ thân hữu]].",
+        "effects": [
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": 5 },
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": -5 },
+          { "kind": "stat", "path": "macro.corruption", "delta": 3 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -6 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "political_deputy_cap",
+        "label": "Giới hạn tối đa hai trợ lý chính trị mỗi bộ và giữ nguyên ngạch công chức thường trực",
+        "tag": "pragmatic",
+        "description": "Phân định ranh giới hợp lý giữa định hướng chính trị và điều hành chuyên môn.",
+        "effects": [
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 1 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_bot_farm_smear",
+    "deck": "dilemma",
+    "title": "Phát hiện Trang trại Tài khoản Ảo Bôi nhọ Ứng viên Độc lập",
+    "dossierPrefix": "CT-18",
+    "body": "Báo chí điều tra phanh phui một công ty truyền thông vận hành hàng chục nghìn tài khoản ảo để bôi nhọ đời tư các ứng viên độc lập và nhà hoạt động xã hội. Dấu vết hợp đồng dẫn gần tới một cố vấn tranh cử.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "prosecute_bot_network",
+        "label": "Khởi tố công ty truyền thông và cắt đứt mọi liên hệ với cố vấn liên quan",
+        "tag": "lawful",
+        "description": "Làm sạch môi trường tranh cử dù có thể làm suy yếu bộ máy truyền thông phe mình.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "media.trust", "delta": 4 },
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "quietly_shut_down",
+        "label": "Âm thầm giải thể trang trại tài khoản ảo và không truy cứu trách nhiệm",
+        "tag": "hardline",
+        "description": "Chôn vùi đầu mối trước khi lan tới cấp cao, nhưng nếu bị khui lại sẽ rất nguy hiểm.",
+        "effects": [
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 5 },
+          { "kind": "stat", "path": "media.trust", "delta": -3 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "platform_inauthentic_ban",
+        "label": "Phối hợp nền tảng xóa tài khoản ảo và áp quy định minh bạch quảng cáo số",
+        "tag": "pragmatic",
+        "description": "Xử lý ở tầng kỹ thuật để hạ nhiệt dư luận mà tránh đối đầu hình sự.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": 2 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 1 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_asset_declaration_leak",
+    "deck": "dilemma",
+    "title": "Hồ sơ Kê khai Tài sản Quan chức Bị Rò rỉ Đối chiếu",
+    "dossierPrefix": "CT-19",
+    "body": "Một nhóm tin tặc công bố cơ sở dữ liệu bất động sản và cổ phần đứng tên người thân của hàng trăm quan chức cấp cao, cho thấy sự chênh lệch khổng lồ so với bản kê khai nội bộ.",
+    "conditions": [
+      { "kind": "stat", "path": "macro.corruption", "op": ">", "value": 30 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "public_asset_registry",
+        "label": "Luật hóa công khai bản kê khai tài sản quan chức và giải trình nguồn gốc tăng thêm",
+        "tag": "lawful",
+        "description": "Đáp ứng đòi hỏi minh bạch của xã hội, gây chấn động lớn trong hàng ngũ công chức.",
+        "effects": [
+          { "kind": "stat", "path": "macro.corruption", "delta": -5 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 4 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -7 },
+          { "kind": "faction", "id": "middleClass", "approval": 6 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ban_leaked_data_use",
+        "label": "Cấm báo chí trích dẫn dữ liệu bị đánh cắp trái phép và truy lùng tin tặc",
+        "tag": "hardline",
+        "description": "Bảo vệ nội bộ khỏi cơn bão thanh trừng nhưng làm công chúng phẫn nộ vì sự bao che.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": -6 },
+          { "kind": "stat", "path": "macro.approval", "delta": -5 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 6 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 4 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "internal_tax_settlement",
+        "label": "Cho phép quan chức tự nguyện kê khai bổ sung và nộp truy thu thuế tài sản trong 60 ngày",
+        "tag": "pragmatic",
+        "description": "Thu hồi một phần tài sản bất minh về ngân sách mà không làm vỡ trận bộ máy hành chính.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.025 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -2 },
+          { "kind": "faction", "id": "middleClass", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_defection_mp_scandal",
+    "deck": "dilemma",
+    "title": "Nghị sĩ Đổi phe Ngay trước Phiên Bỏ phiếu Tín nhiệm",
+    "dossierPrefix": "CT-20",
+    "body": "Hai nghị sĩ thuộc liên minh cầm quyền bất ngờ tuyên bố rút khỏi đảng để gia nhập phe đối lập ngay trước thềm phiên bỏ phiếu quan trọng. Cử tri khu vực bầu cử của họ biểu tình đòi bãi nhiệm vì phản bội lá phiếu.",
+    "conditions": [
+      { "kind": "setup", "field": "regime", "in": ["parliamentary", "semiPresidential", "constitutionalMonarchy"] }
+    ],
+    "weight": 3,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "respect_free_mandate",
+        "label": "Tôn trọng quyền tự do lương tâm của nghị sĩ và vận động lại đa số bằng chính sách",
+        "tag": "lawful",
+        "description": "Bảo vệ nguyên tắc đại diện tự do trong [[cong_hoa_dai_nghi|chế độ đại nghị]], chấp nhận mất thế đa số tạm thời.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": -5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "anti_defection_law",
+        "label": "Trình luật chống nhảy đảng: nghị sĩ rời đảng phải mất ghế và bầu bổ sung",
+        "tag": "hardline",
+        "description": "Siết chặt kỷ luật đảng phái, nhưng biến nghị sĩ thành công cụ biểu quyết thuần túy của lãnh đạo đảng.",
+        "effects": [
+          { "kind": "stat", "path": "resources.politicalCapital", "delta": 5 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "recall_petition_threshold",
+        "label": "Cho phép cử tri khu vực đó kích hoạt kiến nghị bãi nhiệm nếu đủ 30% chữ ký",
+        "tag": "pragmatic",
+        "description": "Trả quyền phán quyết cuối cùng về cho chính cử tri đã bầu ra nghị sĩ đó.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 1 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_press_card_revocation",
+    "deck": "dilemma",
+    "title": "Thu hồi Thẻ Nhà báo sau Câu hỏi Gai góc tại Họp báo",
+    "dossierPrefix": "CT-21",
+    "body": "Văn phòng Chính phủ bất ngờ thu hồi thẻ tác nghiệp của một phóng viên thường trú sau khi người này chất vấn gay gắt về chi phí công du của lãnh đạo. Hiệp hội Nhà báo dọa tẩy chay các cuộc họp báo chính thức.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "restore_accreditation_apologize",
+        "label": "Khôi phục ngay thẻ tác nghiệp và cam kết không phân biệt đối xử phóng viên",
+        "tag": "lawful",
+        "description": "Hạ nhiệt khủng hoảng truyền thông và tôn trọng vai trò phản biện của báo chí.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "uphold_ban_decorum",
+        "label": "Giữ nguyên quyết định thu hồi thẻ vì lý do vi phạm quy tắc lễ tân họp báo",
+        "tag": "hardline",
+        "description": "Khẳng định kỷ luật phát ngôn nhưng khiến báo chí quốc tế và trong nước đồng loạt chỉ trích.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": -5 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -3 },
+          { "kind": "faction", "id": "international", "approval": -4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "rotate_press_pool",
+        "label": "Chuyển sang cơ chế luân phiên suất tác nghiệp công bằng giữa các tòa soạn",
+        "tag": "pragmatic",
+        "description": "Xoa dịu tẩy chay bằng quy trình kỹ thuật mới mà không phải xin lỗi công khai.",
+        "effects": [
+          { "kind": "stat", "path": "media.trust", "delta": 1 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "pol_electronic_voting_hack",
+    "deck": "dilemma",
+    "title": "Tranh cãi Bỏ phiếu Điện tử và Nghi ngờ Lỗ hổng Bảo mật",
+    "dossierPrefix": "CT-22",
+    "body": "Đề án chuyển sang máy bỏ phiếu điện tử nhằm công bố kết quả trong một giờ gặp phản ứng dữ dội sau khi nhóm chuyên gia [[critical_infrastructure_cybersecurity|an ninh mạng hạ tầng trọng yếu]] phát hiện lỗ hổng phần mềm thử nghiệm.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "paper_ballot_paper_trail",
+        "label": "Giữ nguyên phiếu giấy truyền thống kèm kiểm phiếu công khai có giám sát",
+        "tag": "lawful",
+        "description": "Bảo đảm tính toàn vẹn không thể chối cãi của lá phiếu dù mất nhiều thời gian kiểm đếm.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "media.trust", "delta": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "deploy_evoting_anyway",
+        "label": "Vẫn triển khai bỏ phiếu điện tử toàn quốc để hiện đại hóa quy trình",
+        "tag": "hardline",
+        "description": "Rút ngắn thời gian công bố kết quả nhưng đặt toàn bộ niềm tin bầu cử vào rủi ro tấn công mạng.",
+        "effects": [
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 3 },
+          { "kind": "stat", "path": "media.trust", "delta": -5 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "optical_scan_paper_backup",
+        "label": "Dùng máy quét quang học kết hợp lưu trữ phiếu giấy gốc để đối chiếu ngẫu nhiên",
+        "tag": "pragmatic",
+        "description": "Kết hợp tốc độ kiểm phiếu tự động với khả năng kiểm tra lại bằng tay khi có khiếu nại.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 2 },
+          { "kind": "stat", "path": "media.trust", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  }
+]

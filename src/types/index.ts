@@ -11,4 +11,5 @@ export * from './cabinet';
 export * from './legacy';
 export * from './world';
 export * from './regimeTransition';
+export * from './advisor';
 export * from './game';

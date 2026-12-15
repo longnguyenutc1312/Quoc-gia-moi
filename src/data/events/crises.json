@@ -89,7 +89,7 @@
         "effects": [
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -22
+            "pctAnnualRevenue": -0.22
           },
           {
             "kind": "debt",
@@ -182,7 +182,7 @@
         "effects": [
           {
             "kind": "treasury",
-            "pctAnnualRevenue": 28
+            "pctAnnualRevenue": 0.28
           },
           {
             "kind": "stat",
@@ -210,7 +210,7 @@
         "effects": [
           {
             "kind": "treasury",
-            "pctAnnualRevenue": 15
+            "pctAnnualRevenue": 0.15
           },
           {
             "kind": "faction",
@@ -238,7 +238,7 @@
         "effects": [
           {
             "kind": "treasury",
-            "pctAnnualRevenue": 22
+            "pctAnnualRevenue": 0.22
           },
           {
             "kind": "stat",
@@ -340,7 +340,7 @@
           },
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -8
+            "pctAnnualRevenue": -0.08
           }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
@@ -435,7 +435,7 @@
           },
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -15
+            "pctAnnualRevenue": -0.15
           },
           {
             "kind": "stat",

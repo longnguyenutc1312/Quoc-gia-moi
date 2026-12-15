@@ -58,7 +58,7 @@
           },
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -8
+            "pctAnnualRevenue": -0.08
           },
           {
             "kind": "region",
@@ -186,7 +186,7 @@
           },
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -10
+            "pctAnnualRevenue": -0.1
           }
         ],
         "stamp": "ĐÃ PHÊ DUYỆT"
@@ -383,7 +383,7 @@
           },
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -12
+            "pctAnnualRevenue": -0.12
           },
           {
             "kind": "popGroup",
@@ -529,7 +529,7 @@
         "effects": [
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -18
+            "pctAnnualRevenue": -0.18
           },
           {
             "kind": "stat",
@@ -788,7 +788,7 @@
           },
           {
             "kind": "treasury",
-            "pctAnnualRevenue": 8
+            "pctAnnualRevenue": 0.08
           },
           {
             "kind": "stat",
@@ -888,7 +888,7 @@
         "effects": [
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -15
+            "pctAnnualRevenue": -0.15
           },
           {
             "kind": "stat",
@@ -1094,7 +1094,7 @@
           },
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -10
+            "pctAnnualRevenue": -0.1
           },
           {
             "kind": "faction",
@@ -1158,7 +1158,7 @@
         "effects": [
           {
             "kind": "treasury",
-            "pctAnnualRevenue": 9
+            "pctAnnualRevenue": 0.09
           },
           {
             "kind": "stat",
@@ -1294,7 +1294,7 @@
         "effects": [
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -9
+            "pctAnnualRevenue": -0.09
           },
           {
             "kind": "faction",
@@ -1363,7 +1363,7 @@
         "effects": [
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -8
+            "pctAnnualRevenue": -0.08
           },
           {
             "kind": "stat",
@@ -1428,7 +1428,7 @@
         "effects": [
           {
             "kind": "treasury",
-            "pctAnnualRevenue": -11
+            "pctAnnualRevenue": -0.11
           },
           {
             "kind": "stat",

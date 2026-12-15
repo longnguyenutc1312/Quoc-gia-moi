@@ -1,0 +1,1449 @@
+[
+  {
+    "id": "dis_super_typhoon_1",
+    "deck": "dilemma",
+    "title": "Siêu bão Cấp Kỷ lục Đổ bộ Vùng Duyên hải",
+    "dossierPrefix": "TN-01",
+    "body": "Một cơn siêu bão với sức gió giật vượt mọi kỷ lục khí tượng đang áp sát vùng duyên hải. Hàng trăm nghìn cư dân ven biển và các khu công nghiệp cảng biển đứng trước nguy cơ ngập lụt và đứt gãy hạ tầng nghiêm trọng.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 5,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "stateStructure", "in": ["federal", "asymmetricFederal", "confederation"] }],
+        "text": "Phân quyền địa phương khiến việc điều phối sơ tán liên tỉnh cần sự đồng thuận nhanh của thống đốc các bang."
+      },
+      {
+        "when": [{ "kind": "setup", "field": "stateStructure", "in": ["unitary"] }],
+        "text": "Chính phủ trung ương có thể trực tiếp kích hoạt lệnh tổng động viên cứu hộ trên toàn tuyến duyên hải."
+      }
+    ],
+    "options": [
+      {
+        "id": "evacuate_and_audit",
+        "label": "Sơ tán dân cư theo quy chuẩn an toàn và lập quỹ cứu trợ minh bạch",
+        "tag": "lawful",
+        "description": "Ưu tiên tuyệt đối sinh mạng người dân và quy trình giải ngân công khai, chấp nhận thiệt hại tạm thời do đóng cửa cảng.",
+        "effects": [
+          { "kind": "flag", "flag": "dis_typhoon_choice", "value": "evacuate" },
+          { "kind": "queueEvent", "eventId": "dis_super_typhoon_2", "delay": 4 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.04 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.3 },
+          { "kind": "stat", "path": "macro.approval", "delta": 4 },
+          { "kind": "faction", "id": "labor", "approval": 5 },
+          { "kind": "faction", "id": "oligarchs", "approval": -3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "military_martial_rescue",
+        "label": "Điều quân đội thiết lập vành đai khẩn cấp và trưng dụng kho vận tư nhân",
+        "tag": "hardline",
+        "description": "Tập trung toàn bộ nguồn lực quốc gia dưới chỉ huy quân sự để bảo vệ đê điều và cảng chiến lược.",
+        "effects": [
+          { "kind": "flag", "flag": "dis_typhoon_choice", "value": "military" },
+          { "kind": "queueEvent", "eventId": "dis_super_typhoon_2", "delay": 4 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.03 },
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 },
+          { "kind": "faction", "id": "military", "approval": 6 },
+          { "kind": "faction", "id": "oligarchs", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "keep_ports_open_late",
+        "label": "Giữ cảng hoạt động đến giờ chót để giảm tổn thất xuất khẩu và kêu gọi viện trợ",
+        "tag": "pragmatic",
+        "description": "Hạn chế đứt gãy chuỗi cung ứng trước bão, nhưng rủi ro thiệt hại nhân mạng và cơ sở vật chất cao hơn.",
+        "effects": [
+          { "kind": "flag", "flag": "dis_typhoon_choice", "value": "ports" },
+          { "kind": "queueEvent", "eventId": "dis_super_typhoon_2", "delay": 4 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "macro.approval", "delta": -3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 },
+          { "kind": "faction", "id": "labor", "approval": -5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_super_typhoon_2",
+    "deck": "dilemma",
+    "title": "Bài toán Tái thiết Duyên hải và Khủng hoảng Bảo hiểm Thiên tai",
+    "dossierPrefix": "TN-01B",
+    "body": "Bốn quý sau siêu bão, các công ty bảo hiểm đồng loạt nâng phí hoặc từ chối tái bảo hiểm cho vùng duyên hải. Các địa phương gửi kiến nghị ngân sách khẩn cấp để nâng cấp hệ thống đê biển.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "dis_typhoon_choice", "equals": "evacuate" }],
+        "text": "Nhờ sơ tán kịp thời, thiệt hại về người ở mức tối thiểu; uy tín chính quyền tăng cao giúp dễ huy động trái phiếu tái thiết."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "dis_typhoon_choice", "equals": "military" }],
+        "text": "Hạ tầng trọng yếu được bảo toàn, nhưng các doanh nghiệp logistics khiếu nại đòi bồi thường vì lệnh trưng dụng."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "dis_typhoon_choice", "equals": "ports" }],
+        "text": "Thiệt hại nặng nề tại cầu cảng và khu dân cư ven biển khiến chi phí khắc phục đội lên gấp đôi dự toán."
+      }
+    ],
+    "options": [
+      {
+        "id": "climate_resilient_bonds",
+        "label": "Phát hành trái phiếu xanh nâng cấp đê biển và quy hoạch lại vùng ngập",
+        "tag": "lawful",
+        "description": "Đầu tư phòng thủ khí hậu dài hạn bằng nợ công có kiểm soát.",
+        "effects": [
+          { "kind": "debt", "pctGdp": 2.5 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -5 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": 3 },
+          { "kind": "faction", "id": "international", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ban_coastal_rebuild",
+        "label": "Cấm xây dựng lại tại vùng xung yếu và cưỡng chế di dời sâu vào nội địa",
+        "tag": "hardline",
+        "description": "Loại bỏ rủi ro tái diễn vĩnh viễn nhưng gây xáo trộn sinh kế hàng vạn hộ dân.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -6 },
+          { "kind": "stat", "path": "macro.approval", "delta": -5 },
+          { "kind": "faction", "id": "labor", "approval": -6 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "public_private_reinsurance",
+        "label": "Lập quỹ đồng bảo hiểm nhà nước – tư nhân để giữ chân nhà đầu tư",
+        "tag": "pragmatic",
+        "description": "Chia sẻ rủi ro thiên tai với thị trường nhằm duy trì hoạt động sản xuất ven biển.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_drought_blackout_1",
+    "deck": "dilemma",
+    "title": "Hạn hán Kỷ lục và Lệnh Cắt điện Luân phiên Toàn quốc",
+    "dossierPrefix": "TN-02",
+    "body": "Nắng nóng kéo dài khiến mực nước các hồ thủy điện xuống mức chết. Nguồn cung năng lượng sụt giảm nghiêm trọng, buộc ngành điện phải cân nhắc cắt điện luân phiên giữa mùa cao điểm sản xuất.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 5,
+    "cooldown": 0,
+    "once": true,
+    "options": [
+      {
+        "id": "transparent_load_shedding",
+        "label": "Công bố lịch cắt điện minh bạch, ưu tiên bệnh viện và hộ dân thiết yếu",
+        "tag": "lawful",
+        "description": "Chia sẻ gánh nặng công bằng và bảo vệ an sinh tối thiểu, nhưng sản lượng công nghiệp sụt giảm.",
+        "effects": [
+          { "kind": "flag", "flag": "dis_blackout_choice", "value": "fair" },
+          { "kind": "queueEvent", "eventId": "dis_drought_blackout_2", "delay": 3 },
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": -6 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.4 },
+          { "kind": "faction", "id": "labor", "approval": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "prioritize_export_zones",
+        "label": "Ưu tiên cấp điện tuyệt đối cho khu công nghiệp xuất khẩu, cắt điện dân sinh",
+        "tag": "hardline",
+        "description": "Bảo vệ chuỗi cung ứng và đơn hàng quốc tế bằng mọi giá, đẩy bức xúc lên người dân.",
+        "effects": [
+          { "kind": "flag", "flag": "dis_blackout_choice", "value": "industry" },
+          { "kind": "queueEvent", "eventId": "dis_drought_blackout_2", "delay": 3 },
+          { "kind": "stat", "path": "macro.approval", "delta": -6 },
+          { "kind": "stat", "path": "macro.stability", "delta": -3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 6 },
+          { "kind": "faction", "id": "labor", "approval": -7 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "emergency_fuel_import",
+        "label": "Chi ngân sách nhập khẩu khẩn cấp điện và nhiên liệu chạy tua-bin khí",
+        "tag": "pragmatic",
+        "description": "Giữ lưới điện không sập bằng ngoại tệ đắt đỏ, gây áp lực trực tiếp lên lạm phát và ngân sách.",
+        "effects": [
+          { "kind": "flag", "flag": "dis_blackout_choice", "value": "import" },
+          { "kind": "queueEvent", "eventId": "dis_drought_blackout_2", "delay": 3 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.045 },
+          { "kind": "stat", "path": "macro.inflation", "delta": 3 },
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_drought_blackout_2",
+    "deck": "dilemma",
+    "title": "Hóa đơn Khủng hoảng Điện năng và Cải tổ Thị trường Điện",
+    "dossierPrefix": "TN-02B",
+    "body": "Ba quý sau đợt hạn hán, Tập đoàn Điện lực báo lỗ kỷ lục và đề xuất tăng giá điện bán lẻ 15% để có vốn đầu tư nguồn điện nền mới.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "dis_blackout_choice", "equals": "fair" }],
+        "text": "Các doanh nghiệp sản xuất phàn nàn đơn hàng bị hủy do cắt điện và dọa chuyển nhà máy sang nước láng giềng."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "dis_blackout_choice", "equals": "industry" }],
+        "text": "Đơn hàng xuất khẩu được giữ vững, nhưng phong trào tẩy chay hóa đơn điện tại đô thị đang lan rộng."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "dis_blackout_choice", "equals": "import" }],
+        "text": "Khoản chi nhập khẩu nhiên liệu khẩn cấp đã khoét sâu thâm hụt ngân sách và đẩy giá sinh hoạt leo thang."
+      }
+    ],
+    "options": [
+      {
+        "id": "competitive_power_market",
+        "label": "Tách bạch khâu phát điện, mở thị trường điện bán buôn cạnh tranh",
+        "tag": "lawful",
+        "description": "Phá thế độc quyền để thu hút vốn tư nhân vào hạ tầng năng lượng, chấp nhận giá điện biến động theo thị trường.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": 6 },
+          { "kind": "stat", "path": "macro.inflation", "delta": 2 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -4 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "freeze_tariff_state_debt",
+        "label": "Giữ nguyên giá điện dân sinh và dùng nợ công bù lỗ cho tập đoàn nhà nước",
+        "tag": "hardline",
+        "description": "Ổn định tâm lý xã hội ngắn hạn nhưng biến doanh nghiệp điện lực thành gánh nặng nợ dài hạn.",
+        "effects": [
+          { "kind": "debt", "pctGdp": 2 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "faction", "id": "labor", "approval": 4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "tiered_price_hike",
+        "label": "Tăng giá điện bậc thang với hộ tiêu thụ lớn và trợ giá cho hộ nghèo",
+        "tag": "pragmatic",
+        "description": "Cân bằng tài chính ngành điện mà vẫn che chắn nhóm thu nhập thấp.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.015 },
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": 4 },
+          { "kind": "faction", "id": "middleClass", "approval": -3 },
+          { "kind": "faction", "id": "labor", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_nuclear_plant_1",
+    "deck": "dilemma",
+    "title": "Biểu tình Phản đối Dự án Nhà máy Điện Hạt nhân Đầu tiên",
+    "dossierPrefix": "TN-03",
+    "body": "Để giải quyết bài toán thiếu điện nền và giảm phát thải, Bộ Công Thương đề xuất xây dựng tổ hợp điện hạt nhân tại vùng ven biển. Ngay lập tức, làn sóng phản đối về an toàn phóng xạ và chất thải bùng lên.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "regime", "in": ["parliamentary", "presidential", "semiPresidential", "constitutionalMonarchy"] }],
+        "text": "Các đảng đối lập yêu cầu đưa dự án điện hạt nhân ra trưng cầu dân ý toàn quốc."
+      }
+    ],
+    "options": [
+      {
+        "id": "iaea_referendum",
+        "label": "Mời Cơ quan Năng lượng Nguyên tử Quốc tế thẩm định và tổ chức tham vấn địa phương",
+        "tag": "lawful",
+        "description": "Xây dựng đồng thuận khoa học và pháp lý vững chắc, dù làm chậm tiến độ khởi công ít nhất một năm.",
+        "effects": [
+          { "kind": "flag", "flag": "dis_nuclear_choice", "value": "iaea" },
+          { "kind": "queueEvent", "eventId": "dis_nuclear_plant_2", "delay": 5 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "fast_track_security",
+        "label": "Phê duyệt đặc cách vì an ninh năng lượng và thiết lập vùng cấm biểu tình",
+        "tag": "hardline",
+        "description": "Đẩy nhanh tiến độ bằng mọi giá để bảo đảm điện nền cho công nghiệp nặng.",
+        "effects": [
+          { "kind": "flag", "flag": "dis_nuclear_choice", "value": "fast" },
+          { "kind": "queueEvent", "eventId": "dis_nuclear_plant_2", "delay": 5 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.04 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 6 },
+          { "kind": "stat", "path": "macro.approval", "delta": -5 },
+          { "kind": "faction", "id": "military", "approval": 4 },
+          { "kind": "faction", "id": "middleClass", "approval": -6 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "pivot_lng_renewables",
+        "label": "Tạm hoãn điện hạt nhân, chuyển hướng sang điện khí và lưu trữ pin",
+        "tag": "pragmatic",
+        "description": "Tránh xung đột xã hội gay gắt nhưng khiến chi phí phát điện dài hạn cao hơn và phụ thuộc khí nhập khẩu.",
+        "effects": [
+          { "kind": "flag", "flag": "dis_nuclear_choice", "value": "pivot" },
+          { "kind": "queueEvent", "eventId": "dis_nuclear_plant_2", "delay": 5 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.03 },
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 4 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_nuclear_plant_2",
+    "deck": "dilemma",
+    "title": "Nghiệm thu Chiến lược Năng lượng Hạt nhân",
+    "dossierPrefix": "TN-03B",
+    "body": "Hơn một năm sau quyết định về dự án điện hạt nhân, báo cáo tiến độ hạ tầng năng lượng và mức độ chấp thuận của công chúng đặt ra bước ngoặt mới.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "dis_nuclear_choice", "equals": "iaea" }],
+        "text": "Báo cáo thẩm định quốc tế tích cực giúp dự án nhận được đồng thuận từ đa số cử tri, dù chi phí an toàn đội thêm."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "dis_nuclear_choice", "equals": "fast" }],
+        "text": "Công trường khởi công nhanh nhưng vấp phải các vụ kiện môi trường và làn sóng tẩy chay từ các tổ chức xanh."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "dis_nuclear_choice", "equals": "pivot" }],
+        "text": "Việc hoãn điện hạt nhân làm dịu đường phố nhưng giá khí đốt thế giới tăng đang đe dọa an ninh năng lượng."
+      }
+    ],
+    "options": [
+      {
+        "id": "nuclear_waste_treaty",
+        "label": "Ký thỏa thuận xử lý nhiên liệu hạt nhân và công khai dữ liệu bức xạ trực tuyến",
+        "tag": "lawful",
+        "description": "Củng cố chuẩn mực an toàn cao nhất để duy trì niềm tin công chúng.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": 7 },
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 5 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "classify_safety_reports",
+        "label": "Xếp hồ sơ kỹ thuật vào diện mật quốc gia để tránh bị khai thác truyền thông",
+        "tag": "hardline",
+        "description": "Bảo vệ tiến độ thi công khỏi các chiến dịch phá hoại dư luận, nhưng làm suy giảm lòng tin báo chí.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": 6 },
+          { "kind": "stat", "path": "media.trust", "delta": -5 },
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 4 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "local_dividend_zone",
+        "label": "Giảm 50% giá điện cho cư dân trong bán kính 30 cây số quanh nhà máy",
+        "tag": "pragmatic",
+        "description": "Dùng lợi ích kinh tế trực tiếp để biến cộng đồng địa phương thành người ủng hộ dự án.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": 5 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_eez_oil_spill",
+    "deck": "dilemma",
+    "title": "Sự cố Tràn dầu Nghiêm trọng trong Vùng Đặc quyền Kinh tế",
+    "dossierPrefix": "TN-04",
+    "body": "Một tàu chở dầu cỡ lớn va chạm và vỡ khoang chứa ngay trong [[vung_dac_quyen_kinh_te|Vùng Đặc quyền Kinh tế]], tạo vệt dầu loang hàng chục cây số tiến sát các bãi nuôi trồng thủy sản và khu du lịch biển.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "international_salvage_sue",
+        "label": "Thuê đội ứng cứu chuyên nghiệp quốc tế và khởi kiện chủ tàu đòi bồi thường",
+        "tag": "lawful",
+        "description": "Tuân thủ công ước hàng hải quốc tế và tối ưu hóa khả năng làm sạch sinh thái biển.",
+        "cost": { "pctAnnualRevenue": 0.025 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+        ],
+        "chance": {
+          "p": 0.75,
+          "scaledBy": "bureaucracy.efficiency",
+          "success": [
+            { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -3 },
+            { "kind": "stat", "path": "macro.approval", "delta": 4 },
+            { "kind": "faction", "id": "international", "approval": 4 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 4 },
+            { "kind": "stat", "path": "macro.approval", "delta": -3 }
+          ]
+        },
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "detain_crew_local_mobilize",
+        "label": "Bắt giữ toàn bộ thủy thủ đoàn và huy động ngư dân, quân đội vớt dầu thủ công",
+        "tag": "hardline",
+        "description": "Phản ứng quyết liệt để xoa dịu ngư dân, nhưng dễ gây tranh chấp ngoại giao với nước treo cờ tàu.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+          { "kind": "faction", "id": "military", "approval": 4 },
+          { "kind": "faction", "id": "international", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "quiet_insurer_settlement",
+        "label": "Đàm phán nhanh với hãng bảo hiểm tàu để nhận tiền bồi thường lập tức",
+        "tag": "pragmatic",
+        "description": "Có nguồn tiền hỗ trợ ngư dân ngay mà không mất nhiều năm theo kiện quốc tế, nhưng mức đền bù thấp hơn thiệt hại thực.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.01 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 2 },
+          { "kind": "faction", "id": "labor", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_capital_smog_red_alert",
+    "deck": "dilemma",
+    "title": "Ô nhiễm Không khí Thủ đô Chạm Ngưỡng Báo động Đỏ",
+    "dossierPrefix": "TN-05",
+    "body": "Chỉ số bụi mịn tại thủ đô vượt ngưỡng nguy hại suốt hai tuần liền. Bệnh viện quá tải ca hô hấp, còn các chuyên gia nước ngoài cảnh báo rút khỏi văn phòng đại diện nếu tình trạng kéo dài.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "low_emission_zone",
+        "label": "Lập vùng phát thải thấp, miễn phí giao thông công cộng trong ngày báo động",
+        "tag": "lawful",
+        "description": "Giải pháp bền vững theo chuẩn đô thị hiện đại, hiệu quả phụ thuộc vào năng lực thực thi của chính quyền đô thị.",
+        "cost": { "pctAnnualRevenue": 0.02 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 }
+        ],
+        "chance": {
+          "p": 0.7,
+          "scaledBy": "bureaucracy.efficiency",
+          "success": [
+            { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -4 },
+            { "kind": "stat", "path": "macro.approval", "delta": 4 },
+            { "kind": "faction", "id": "middleClass", "approval": 5 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "macro.approval", "delta": -3 },
+            { "kind": "stat", "path": "industrial.fdiStock", "delta": -2 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "halt_factories_odd_even",
+        "label": "Đóng cửa ngay nhà máy quanh vành đai và cấm xe cá nhân theo ngày chẵn lẻ",
+        "tag": "hardline",
+        "description": "Hạ nồng độ bụi tức thì nhưng làm tê liệt giao thương và sản xuất vùng thủ đô.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -5 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -6 },
+          { "kind": "faction", "id": "labor", "approval": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "subsidize_masks_purifiers",
+        "label": "Phát khẩu trang lọc bụi và lắp máy lọc khí tại trường học công",
+        "tag": "pragmatic",
+        "description": "Bảo vệ nhóm dễ tổn thương trước mắt với chi phí vừa phải, nhưng không giải quyết gốc rễ phát thải.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 1 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_rare_earth_tailings",
+    "deck": "dilemma",
+    "title": "Nguy cơ Vỡ Đập Bùn thải Khai thác Đất hiếm",
+    "dossierPrefix": "TN-06",
+    "body": "Mưa lớn kéo dài làm nứt thân đập chứa bùn thải hóa chất tại mỏ đất hiếm chiến lược ở vùng cao. Nếu vỡ đập, kim loại nặng sẽ tràn xuống lưu vực sông cung cấp nước sinh hoạt cho ba tỉnh.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "halt_mine_reinforce",
+        "label": "Đình chỉ khai thác vô thời hạn để gia cố đập theo chuẩn an toàn quốc tế",
+        "tag": "lawful",
+        "description": "Đặt an toàn nguồn nước lên trên doanh thu xuất khẩu khoáng sản.",
+        "cost": { "pctAnnualRevenue": 0.02 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.2 }
+        ],
+        "chance": {
+          "p": 0.8,
+          "success": [
+            { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -3 },
+            { "kind": "stat", "path": "macro.approval", "delta": 4 },
+            { "kind": "faction", "id": "middleClass", "approval": 4 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 5 },
+            { "kind": "stat", "path": "macro.stability", "delta": -4 }
+          ]
+        },
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "emergency_discharge_classify",
+        "label": "Xả bớt nước mặt có kiểm soát và phong tỏa thông tin để tránh hoảng loạn",
+        "tag": "hardline",
+        "description": "Giữ mỏ hoạt động liên tục, nhưng nếu rò rỉ bị phát giác sẽ bùng nổ bê bối môi trường.",
+        "effects": [
+          { "kind": "stat", "path": "hidden.scandalHeat", "delta": 6 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": 5 }
+        ],
+        "stamp": "TỐI MẬT"
+      },
+      {
+        "id": "escrow_bond_operator",
+        "label": "Buộc chủ mỏ ký quỹ khẩn cấp và thuê chuyên gia gia cố song song khai thác",
+        "tag": "pragmatic",
+        "description": "Duy trì sản lượng xuất khẩu đồng thời chuyển trách nhiệm tài chính sang doanh nghiệp.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 1 },
+          { "kind": "faction", "id": "oligarchs", "approval": -2 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_locust_crop_blight",
+    "deck": "dilemma",
+    "title": "Dịch Sâu bệnh Xuyên biên giới Tàn phá Vùng Lúa Trọng điểm",
+    "dossierPrefix": "TN-07",
+    "body": "Đàn côn trùng và nấm đạo ôn lan từ vùng biên vào đồng bằng trọng điểm, đe dọa mất trắng 30% sản lượng lương thực vụ này và đẩy giá gạo tăng vọt.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "bio_control_insurance",
+        "label": "Phòng trừ sinh học kết hợp kích hoạt quỹ bảo hiểm mùa màng cho nông dân",
+        "tag": "lawful",
+        "description": "Bảo vệ đất canh tác và tiêu chuẩn xuất khẩu nông sản sạch, nhưng tốc độ dập dịch chậm hơn.",
+        "cost": { "pctAnnualRevenue": 0.02 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 }
+        ],
+        "chance": {
+          "p": 0.65,
+          "success": [
+            { "kind": "stat", "path": "macro.approval", "delta": 4 },
+            { "kind": "stat", "path": "core.diplomacy", "delta": 2 },
+            { "kind": "faction", "id": "labor", "approval": 5 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "macro.inflation", "delta": 4 },
+            { "kind": "faction", "id": "labor", "approval": -4 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "aerial_chemical_spray",
+        "label": "Phun thuốc bảo vệ thực vật liều cao bằng máy bay trên toàn vùng dịch",
+        "tag": "hardline",
+        "description": "Dập tắt dịch nhanh chóng để cứu sản lượng, nhưng tồn dư hóa chất khiến nhiều thị trường nhập khẩu từ chối.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -3 },
+          { "kind": "faction", "id": "labor", "approval": 3 },
+          { "kind": "faction", "id": "international", "approval": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "release_grain_reserves",
+        "label": "Xả kho dự trữ lương thực quốc gia để bình ổn giá trong lúc khoanh vùng dịch",
+        "tag": "pragmatic",
+        "description": "Ngăn cơn sốt giá thực phẩm đô thị bằng dự trữ chiến lược.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.resStock", "delta": -4 },
+          { "kind": "stat", "path": "macro.inflation", "delta": -2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_agri_price_crash",
+    "deck": "dilemma",
+    "title": "Nông sản Rớt giá Kỷ lục, Nông dân Đổ ra Đường",
+    "dossierPrefix": "TN-08",
+    "body": "Được mùa mất giá cộng với ách tắc cửa khẩu khiến giá nông sản lao dốc dưới giá thành. Hàng nghìn nông dân kéo máy cày chặn các tuyến quốc lộ đòi chính phủ giải cứu.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 5,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "electoralSystem", "in": ["fptp", "electoralCollege"] }],
+        "text": "Các khu vực bầu cử nông thôn có trọng số lớn đang gây sức ép dữ dội lên các nghị sĩ."
+      }
+    ],
+    "options": [
+      {
+        "id": "floor_price_warehouse",
+        "label": "Mua tạm trữ theo giá sàn và đầu tư kho lạnh chế biến sâu",
+        "tag": "lawful",
+        "description": "Ổn định thu nhập nông dân theo cơ chế minh bạch và giải quyết bài toán bảo quản dài hạn.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.03 },
+          { "kind": "stat", "path": "macro.approval", "delta": 4 },
+          { "kind": "faction", "id": "labor", "approval": 6 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "clear_highways_force",
+        "label": "Giải tỏa cưỡng chế các điểm chặn quốc lộ để bảo đảm lưu thông hàng hóa",
+        "tag": "hardline",
+        "description": "Lập lại trật tự giao thông tức thì nhưng đẩy xung đột giữa nông thôn và chính quyền lên cao.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 2 },
+          { "kind": "stat", "path": "macro.approval", "delta": -6 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 5 },
+          { "kind": "faction", "id": "labor", "approval": -8 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "supermarket_quota_deal",
+        "label": "Thỏa thuận với các tập đoàn bán lẻ thu mua giải cứu đổi lấy ưu đãi thuế",
+        "tag": "pragmatic",
+        "description": "Huy động kênh phân phối tư nhân tiêu thụ nhanh nông sản ứ đọng.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 },
+          { "kind": "faction", "id": "labor", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_upstream_dam_dispute",
+    "deck": "dilemma",
+    "title": "Quốc gia Thượng nguồn Tích nước Đập Thủy điện Gây Hạn mặn",
+    "dossierPrefix": "TN-09",
+    "body": "Các đập thủy điện mới ở thượng nguồn giữ nước mùa khô khiến đồng bằng hạ lưu bị xâm nhập mặn sâu kỷ lục, đe dọa nguồn nước ngọt và vựa lúa của hàng triệu dân.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "basin_commission_arbitration",
+        "label": "Đưa tranh chấp ra Ủy hội Lưu vực Sông quốc tế và đòi chia sẻ dữ liệu thủy văn",
+        "tag": "lawful",
+        "description": "Sử dụng luật pháp quốc tế về nguồn nước xuyên biên giới để tạo sức ép chính danh.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "faction", "id": "international", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "retaliate_transit_trade",
+        "label": "Hạn chế thông quan hàng hóa quá cảnh của nước thượng nguồn",
+        "tag": "hardline",
+        "description": "Dùng đòn bẩy kinh tế ép đối phương xả nước khẩn cấp, chấp nhận leo thang căng thẳng biên giới.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 4 },
+          { "kind": "faction", "id": "military", "approval": 4 },
+          { "kind": "faction", "id": "international", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "buy_water_release_power",
+        "label": "Đàm phán mua điện từ đập thượng nguồn đổi lấy cam kết xả nước theo mùa",
+        "tag": "pragmatic",
+        "description": "Biến xung đột tài nguyên nước thành giao dịch năng lượng hai bên cùng có lợi.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": 3 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_coal_phaseout_cbam",
+    "deck": "dilemma",
+    "title": "Áp lực Thuế Carbon Đẩy nhanh Đóng cửa Nhiệt điện Than",
+    "dossierPrefix": "TN-10",
+    "body": "Cơ chế [[cbam|Thuế Biên giới Carbon (CBAM)]] của các thị trường xuất khẩu lớn khiến hàng hóa sản xuất bằng điện than mất sức cạnh tranh. Bộ Tài nguyên đề xuất đóng cửa sớm các nhà máy nhiệt điện than cũ.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "just_transition_fund",
+        "label": "Lập lộ trình đóng cửa theo giai đoạn gắn với quỹ chuyển đổi nghề cho thợ mỏ",
+        "tag": "lawful",
+        "description": "Chuyển dịch xanh công bằng để giữ thị trường xuất khẩu mà không bỏ rơi lao động ngành than.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.03 },
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 4 },
+          { "kind": "faction", "id": "international", "approval": 5 },
+          { "kind": "faction", "id": "labor", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "defy_carbon_tax",
+        "label": "Giữ nguyên nhiệt điện than giá rẻ và kiện thuế carbon ra tổ chức thương mại",
+        "tag": "hardline",
+        "description": "Bảo vệ việc làm ngành than và giá điện rẻ trước mắt, nhưng xuất khẩu chịu thuế phạt nặng.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": 3 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 4 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.3 },
+          { "kind": "faction", "id": "international", "approval": -6 },
+          { "kind": "faction", "id": "labor", "approval": 4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "direct_ppa_renewables",
+        "label": "Cho phép doanh nghiệp xuất khẩu mua điện tái tạo trực tiếp từ tư nhân",
+        "tag": "pragmatic",
+        "description": "Tạo đường ray xanh riêng cho khối xuất khẩu trong khi lưới chung vẫn chạy than.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 4 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_plastic_ban_backlash",
+    "deck": "dilemma",
+    "title": "Lệnh Cấm Nhựa Dùng Một Lần và Phản ứng Ngành Bán lẻ",
+    "dossierPrefix": "TN-11",
+    "body": "Dự luật cấm túi nilon và hộp xốp dùng một lần khiến chi phí đóng gói của tiểu thương và chuỗi giao đồ ăn tăng gấp ba. Hàng nghìn hộ kinh doanh nhỏ kêu cứu.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "extended_producer_resp",
+        "label": "Áp dụng trách nhiệm tái chế mở rộng của nhà sản xuất và lộ trình 2 năm",
+        "tag": "lawful",
+        "description": "Buộc doanh nghiệp lớn thu hồi bao bì thay vì đẩy chi phí đột ngột lên tiểu thương.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 3 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "faction", "id": "labor", "approval": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "enforce_immediate_ban",
+        "label": "Thực thi lệnh cấm ngay lập tức và phạt nặng cơ sở vi phạm",
+        "tag": "hardline",
+        "description": "Giảm rác thải nhựa nhanh chóng nhưng đẩy giá thực phẩm đường phố và bán lẻ tăng theo.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 5 },
+          { "kind": "stat", "path": "macro.inflation", "delta": 2 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 },
+          { "kind": "faction", "id": "labor", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "plastic_fee_subsidy",
+        "label": "Thu phí túi nhựa nhỏ để trợ giá bao bì phân hủy sinh học nội địa",
+        "tag": "pragmatic",
+        "description": "Điều chỉnh hành vi tiêu dùng bằng giá cả thay vì cấm đoán đột ngột.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.01 },
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_flash_flood_deforestation",
+    "deck": "dilemma",
+    "title": "Lũ quét Miền núi Phơi bày Nạn Phá rừng Đầu nguồn",
+    "dossierPrefix": "TN-12",
+    "body": "Trận lũ quét kinh hoàng cuốn trôi nhiều bản làng miền núi, để lộ hàng nghìn khối gỗ lậu trôi theo dòng lũ. Báo chí đặt nghi vấn về sự bảo kê của kiểm lâm và chính quyền địa phương.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "independent_forest_audit",
+        "label": "Kiểm toán rừng bằng ảnh vệ tinh công khai và truy tố cán bộ bảo kê",
+        "tag": "lawful",
+        "description": "Làm sạch bộ máy quản lý rừng và khôi phục niềm tin công chúng, dù đụng chạm lợi ích nhóm địa phương.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -3 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -3 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "close_all_natural_forests",
+        "label": "Đóng cửa toàn bộ rừng tự nhiên và giao lực lượng vũ trang tuần tra",
+        "tag": "hardline",
+        "description": "Chấm dứt khai thác gỗ triệt để nhưng làm mất sinh kế lâm nghiệp của cư dân vùng cao.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -4 },
+          { "kind": "region", "target": "northMountain", "discontent": 8 },
+          { "kind": "faction", "id": "military", "approval": 4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "payment_forest_services",
+        "label": "Khoán bảo vệ rừng kèm chi trả dịch vụ môi trường cho hộ dân bản địa",
+        "tag": "pragmatic",
+        "description": "Biến người dân địa phương thành lực lượng giữ rừng thông qua lợi ích kinh tế trực tiếp.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "region", "target": "northMountain", "discontent": -6 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_groundwater_subsidence",
+    "deck": "dilemma",
+    "title": "Sụt lún Đồng bằng Châu thổ do Khai thác Nước ngầm",
+    "dossierPrefix": "TN-13",
+    "body": "Khảo sát địa chất cho thấy vùng đồng bằng phía Nam đang lún nhanh gấp ba lần tốc độ nước biển dâng do hàng chục nghìn giếng khoan công nghiệp và nuôi trồng thủy sản hút nước ngầm quá mức.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "meter_and_surface_water",
+        "label": "Lắp đồng hồ đo bắt buộc và đầu tư mạng lưới cấp nước mặt liên tỉnh",
+        "tag": "lawful",
+        "description": "Giải quyết căn cơ tình trạng sụt lún bằng hạ tầng nước sạch thay thế, đòi hỏi vốn đầu tư công lớn.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.03 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -4 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "seal_industrial_wells",
+        "label": "Trám lấp ngay toàn bộ giếng khoan công nghiệp không phép",
+        "tag": "hardline",
+        "description": "Ngăn sụt lún tức thì nhưng gây gián đoạn sản xuất tại các khu chế xuất và trang trại.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -5 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -5 },
+          { "kind": "faction", "id": "labor", "approval": -3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "progressive_water_tax",
+        "label": "Áp thuế tài nguyên nước ngầm lũy tiến theo khối lượng khai thác",
+        "tag": "pragmatic",
+        "description": "Buộc doanh nghiệp chuyển sang tuần hoàn nước bằng đòn bẩy chi phí.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.015 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -2 },
+          { "kind": "faction", "id": "oligarchs", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_solar_grid_curtailment",
+    "deck": "dilemma",
+    "title": "Bùng nổ Điện Mặt trời Gây Quá tải Lưới Truyền tải",
+    "dossierPrefix": "TN-14",
+    "body": "Chính sách giá mua ưu đãi khiến điện mặt trời tăng nóng vượt công suất đường dây truyền tải. Nhà nước buộc phải cắt giảm phát công suất, khiến nhiều nhà đầu tư năng lượng sạch đứng trước nguy cơ phá sản.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "private_grid_investment",
+        "label": "Sửa luật cho phép tư nhân đầu tư đường dây truyền tải và đấu thầu giá minh bạch",
+        "tag": "lawful",
+        "description": "Phá bỏ nút thắt hạ tầng bằng khung pháp lý mở, dù mất thế độc quyền truyền tải của nhà nước.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 5 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": 5 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "cut_feed_in_tariff",
+        "label": "Hủy cam kết giá mua ưu đãi hồi tố để bảo vệ cân đối tài chính tập đoàn điện lực",
+        "tag": "hardline",
+        "description": "Cắt lỗ ngân sách nhanh chóng nhưng làm sụp đổ niềm tin nhà đầu tư và nguy cơ bị kiện [[trong_tai_isds|trọng tài ISDS]].",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.02 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -7 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": -4 },
+          { "kind": "faction", "id": "international", "approval": -6 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "battery_storage_incentive",
+        "label": "Miễn thuế nhập khẩu pin lưu trữ cho các trang trại điện mặt trời tự cân bằng",
+        "tag": "pragmatic",
+        "description": "Khuyến khích chủ đầu tư tự giải quyết độ ổn định nguồn phát trước khi hòa lưới.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 3 },
+          { "kind": "stat", "path": "resourcesClimate.energySupply", "delta": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_fertilizer_import_shock",
+    "deck": "dilemma",
+    "title": "Cú sốc Giá Phân bón Nhập khẩu Đe dọa Vụ mùa",
+    "dossierPrefix": "TN-15",
+    "body": "Xung đột địa chính trị làm giá phân bón và thuốc bảo vệ thực vật nhập khẩu tăng 80%. Nông dân bỏ ruộng vì chi phí đầu vào vượt quá lợi nhuận thu hoạch.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "fertilizer_voucher_organic",
+        "label": "Trợ cấp trực tiếp cho nông dân nhỏ và chuyển sang phân bón hữu cơ nội địa",
+        "tag": "lawful",
+        "description": "Giảm phụ thuộc nhập khẩu dài hạn và hỗ trợ đúng đối tượng dễ tổn thương.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 2 },
+          { "kind": "faction", "id": "labor", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "export_ban_price_cap",
+        "label": "Cấm xuất khẩu phân bón nội địa và áp trần giá bán lẻ",
+        "tag": "hardline",
+        "description": "Giữ nguồn cung trong nước ngay lập tức nhưng làm các nhà máy phân bón thua lỗ và giảm công suất.",
+        "effects": [
+          { "kind": "stat", "path": "macro.inflation", "delta": -1 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -5 },
+          { "kind": "faction", "id": "labor", "approval": 4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "barter_trade_deal",
+        "label": "Ký thỏa thuận đổi hàng nông sản lấy phân bón với đối tác sản xuất",
+        "tag": "pragmatic",
+        "description": "Tiết kiệm dự trữ ngoại tệ và giải quyết đầu ra nông sản song song.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 },
+          { "kind": "faction", "id": "labor", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_illegal_sand_mining",
+    "deck": "dilemma",
+    "title": "Nạn Khai thác Cát Trái phép Gây Sạt lở Bờ sông",
+    "dossierPrefix": "TN-16",
+    "body": "Cơn khát vật liệu san lấp cho các dự án cao tốc đẩy nạn hút cát lậu bùng phát dữ dội. Nhiều đoạn bờ sông sạt lở cuốn trôi nhà dân trong đêm.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "gps_dredge_crushed_sand",
+        "label": "Gắn định vị bắt buộc mọi tàu hút cát và trợ giá cát nhân tạo từ đá nghiền",
+        "tag": "lawful",
+        "description": "Quản lý minh bạch bằng công nghệ và thay thế dần nguồn cát tự nhiên.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "confiscate_all_barges",
+        "label": "Tịch thu toàn bộ sà lan không phép và tạm dừng cấp cát cho công trình",
+        "tag": "hardline",
+        "description": "Chặn đứng sạt lở nhưng làm chậm tiến độ các dự án giao thông trọng điểm.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.2 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 },
+          { "kind": "faction", "id": "labor", "approval": 3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "import_sea_sand",
+        "label": "Nhập khẩu cát biển đã rửa mặn cho các dự án hạ tầng lớn",
+        "tag": "pragmatic",
+        "description": "Giảm áp lực lên dòng sông nội địa nhưng chi phí vật liệu xây dựng tăng cao.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.1 },
+          { "kind": "faction", "id": "oligarchs", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_wildfire_peatland",
+    "deck": "dilemma",
+    "title": "Cháy Rừng Than bùn Tạo Khói mù Xuyên biên giới",
+    "dossierPrefix": "TN-17",
+    "body": "Đám cháy ngầm tại vùng rừng ngập phèn than bùn lan rộng không thể dập bằng cách thông thường, đẩy cột khói dày đặc sang các nước láng giềng và gây phản đối ngoại giao gay gắt.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 3,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "joint_asean_firefighting",
+        "label": "Chấp nhận hỗ trợ máy bay chữa cháy khu vực và công khai bản đồ điểm cháy",
+        "tag": "lawful",
+        "description": "Hợp tác minh bạch với láng giềng để dập tắt thảm họa sinh thái sớm nhất.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 4 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -3 },
+          { "kind": "faction", "id": "international", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "refuse_foreign_planes",
+        "label": "Từ chối lực lượng nước ngoài vào không phận và tự huy động quân đội dập lửa",
+        "tag": "hardline",
+        "description": "Giữ vững chủ quyền an ninh tuyệt đối nhưng tiến độ dập cháy ngầm chậm chạp.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 3 },
+          { "kind": "faction", "id": "military", "approval": 4 },
+          { "kind": "faction", "id": "international", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "rewet_canal_flooding",
+        "label": "Đào kênh dẫn nước ngập lại vùng than bùn và phạt chủ rừng đốt rẫy",
+        "tag": "pragmatic",
+        "description": "Giải pháp kỹ thuật thủy lợi trực tiếp để cắt nguồn cháy ngầm.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_gmo_seed_monopoly",
+    "deck": "dilemma",
+    "title": "Tranh cãi Giống Cây trồng Biến đổi Gen và Độc quyền Hạt giống",
+    "dossierPrefix": "TN-18",
+    "body": "Một tập đoàn nông nghiệp đa quốc gia đề nghị cung cấp giống ngô và đậu tương biến đổi gen chịu hạn, nhưng điều khoản hợp đồng cấm nông dân tự giữ giống cho vụ sau.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "public_seed_bank_law",
+        "label": "Từ chối điều khoản độc quyền và tài trợ viện nghiên cứu tạo giống chịu hạn nội địa",
+        "tag": "lawful",
+        "description": "Bảo vệ chủ quyền lương thực quốc gia nhưng mất thêm thời gian để có giống mới.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 2 },
+          { "kind": "faction", "id": "labor", "approval": 4 },
+          { "kind": "faction", "id": "international", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ban_gmo_imports",
+        "label": "Cấm hoàn toàn giống biến đổi gen để bảo vệ nông sản sạch xuất khẩu",
+        "tag": "hardline",
+        "description": "Giữ thương hiệu nông nghiệp hữu cơ nhưng nông dân dễ tổn thương trước hạn hán.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 2 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "licensed_gmo_zones",
+        "label": "Cho phép trồng giống chịu hạn tại vùng khô cằn làm thức ăn chăn nuôi",
+        "tag": "pragmatic",
+        "description": "Tận dụng năng suất công nghệ sinh học mà vẫn tách biệt vùng nông sản sạch xuất khẩu.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 },
+          { "kind": "faction", "id": "labor", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_fish_stock_collapse",
+    "deck": "dilemma",
+    "title": "Cạn kiệt Nguồn lợi Thủy sản Ven bờ",
+    "dossierPrefix": "TN-19",
+    "body": "Sản lượng đánh bắt ven bờ giảm một nửa trong năm năm do tàu giã cào và lưới mắt nhỏ. Các nhà sinh học biển kêu gọi lệnh cấm đánh bắt theo mùa sinh sản trên toàn vùng biển.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "seasonal_moratorium_stipend",
+        "label": "Cấm đánh bắt mùa sinh sản 3 tháng kèm trợ cấp chuyển đổi ngư cụ cho ngư dân",
+        "tag": "lawful",
+        "description": "Phục hồi hệ sinh thái biển bền vững và bảo đảm thu nhập tối thiểu cho làng chài.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -3 },
+          { "kind": "faction", "id": "labor", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ban_trawlers_immediately",
+        "label": "Tịch thu toàn bộ tàu giã cào ven bờ không đền bù",
+        "tag": "hardline",
+        "description": "Chấm dứt tận diệt nguồn cá nhưng đẩy hàng nghìn ngư dân nghèo vào cảnh mất kế sinh nhai.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": -4 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 },
+          { "kind": "faction", "id": "labor", "approval": -6 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "offshore_aquaculture_loans",
+        "label": "Cấp tín dụng ưu đãi cho ngư dân chuyển sang nuôi biển xa bờ",
+        "tag": "pragmatic",
+        "description": "Giảm áp lực khai thác tự nhiên bằng cách mở rộng ngành nuôi trồng công nghiệp.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 },
+          { "kind": "faction", "id": "oligarchs", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_ev_battery_mining",
+    "deck": "dilemma",
+    "title": "Khai thác Khoáng sản Pin Xe điện Xung đột Khu Bảo tồn",
+    "dossierPrefix": "TN-20",
+    "body": "Phát hiện trữ lượng lớn khoáng sản chiến lược dùng cho pin xe điện nằm ngay dưới cánh rừng nguyên sinh quốc gia. Các hãng xe toàn cầu hối thúc cấp phép khai thác nhanh.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "strict_eia_deep_shaft",
+        "label": "Yêu cầu đánh giá tác động môi trường độc lập và chỉ cho phép khai thác hầm lò khép kín",
+        "tag": "lawful",
+        "description": "Hạn chế tối đa phá rừng mặt đất, dù chi phí khai thác cao khiến nhà đầu tư do dự.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "open_pit_fast_track",
+        "label": "Thu hẹp ranh giới khu bảo tồn để khai thác lộ thiên quy mô lớn",
+        "tag": "hardline",
+        "description": "Thu ngoại tệ và tăng trưởng nhanh chóng, đối mặt làn sóng phản đối môi trường mạnh mẽ.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.04 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.4 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 5 },
+          { "kind": "faction", "id": "oligarchs", "approval": 6 },
+          { "kind": "faction", "id": "middleClass", "approval": -6 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "battery_refining_condition",
+        "label": "Chỉ cấp phép nếu đối tác xây nhà máy tinh chế và tái chế pin ngay trong nước",
+        "tag": "pragmatic",
+        "description": "Tránh xuất thô tài nguyên và giữ lại giá trị gia tăng công nghệ cao.",
+        "effects": [
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 3 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 3 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_heatwave_labor_hours",
+    "deck": "dilemma",
+    "title": "Sóng nhiệt Kỷ lục và Quy định Giờ Làm việc Ngoài trời",
+    "dossierPrefix": "TN-21",
+    "body": "Nhiệt độ ngoài trời vượt 43 độ C nhiều ngày liên tiếp khiến hàng loạt công nhân xây dựng và giao hàng đột quỵ vì sốc nhiệt. Công đoàn đòi cấm làm việc ngoài trời vào khung giờ trưa.",
+    "conditions": [
+      { "kind": "stat", "path": "resourcesClimate.climateRisk", "op": ">", "value": 35 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "heat_index_labor_code",
+        "label": "Bổ sung ngưỡng nhiệt độ an toàn vào Bộ luật Lao động và bắt buộc nghỉ trưa",
+        "tag": "lawful",
+        "description": "Bảo vệ sức khỏe người lao động bằng chuẩn mực pháp lý rõ ràng.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.2 },
+          { "kind": "faction", "id": "labor", "approval": 6 },
+          { "kind": "faction", "id": "oligarchs", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "voluntary_employer_guideline",
+        "label": "Chỉ ban hành khuyến nghị tự nguyện để không làm chậm tiến độ công trình",
+        "tag": "hardline",
+        "description": "Giữ nhịp độ xây dựng và giao vận nhưng đẩy rủi ro tính mạng về phía người lao động.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": -4 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 },
+          { "kind": "faction", "id": "labor", "approval": -6 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "night_shift_noise_waiver",
+        "label": "Cho phép công trình thi công ban đêm kèm phụ cấp làm đêm",
+        "tag": "pragmatic",
+        "description": "Tránh nắng nóng ban ngày mà vẫn giữ tiến độ, nhưng cư dân đô thị phàn nàn về tiếng ồn.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": -1 },
+          { "kind": "faction", "id": "labor", "approval": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "dis_carbon_market_launch",
+    "deck": "dilemma",
+    "title": "Vận hành Sàn Giao dịch Tín chỉ Carbon Nội địa",
+    "dossierPrefix": "TN-22",
+    "body": "Bộ Tài chính và Bộ Tài nguyên đề xuất lập sàn giao dịch hạn ngạch phát thải bắt buộc cho 200 tập đoàn công nghiệp lớn nhất nhằm đáp ứng cam kết khí hậu quốc tế.",
+    "conditions": [
+      { "kind": "minYear", "value": 3 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "regime", "in": ["oneParty", "militaryJunta", "absoluteMonarchy"] }],
+        "text": "Các tập đoàn nhà nước lớn lo ngại bị cắt giảm lợi nhuận nếu hạn ngạch phát thải miễn phí bị thu hẹp."
+      }
+    ],
+    "options": [
+      {
+        "id": "auction_cap_trade",
+        "label": "Đấu giá hạn ngạch phát thải minh bạch và giảm dần trần hàng năm",
+        "tag": "lawful",
+        "description": "Tạo nguồn thu xanh cho ngân sách và buộc doanh nghiệp đầu tư công nghệ sạch.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.025 },
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 5 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -5 },
+          { "kind": "faction", "id": "international", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "delay_protect_heavy_ind",
+        "label": "Hoãn áp dụng hạn ngạch bắt buộc để bảo vệ ngành thép và xi măng nội địa",
+        "tag": "hardline",
+        "description": "Tránh tăng chi phí sản xuất trong nước nhưng bỏ lỡ dòng vốn tài chính xanh quốc tế.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 },
+          { "kind": "stat", "path": "resourcesClimate.climateRisk", "delta": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 5 },
+          { "kind": "faction", "id": "international", "approval": -5 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "free_baseline_forestry",
+        "label": "Cấp hạn ngạch miễn phí năm đầu và cho phép bù trừ bằng tín chỉ trồng rừng",
+        "tag": "pragmatic",
+        "description": "Giảm sốc chi phí cho công nghiệp nặng đồng thời tạo dòng tiền về vùng nông lâm nghiệp.",
+        "effects": [
+          { "kind": "stat", "path": "resourcesClimate.greenRatio", "delta": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 2 },
+          { "kind": "faction", "id": "labor", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  }
+]

@@ -1,6 +1,8 @@
 import { AlertCircle, ArrowRightCircle, BarChart3, Coins, Flag, GitBranch, Globe2, Scale, Shield, Users } from 'lucide-react';
 import { toast } from 'sonner';
-import { POLICY_MAP } from '@/data';
+import { EVENT_MAP, POLICY_MAP } from '@/data';
+import { INFRA_PROJECT_MAP } from '@/data/infrastructure';
+import { getQuarterLabel } from '@/engine/core/calendar';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore, type DeskTab, type TurnSummaryHighlight } from '@/store/useUiStore';
 import { usePreviewImpact } from '@/hooks/usePreviewImpact';
@@ -10,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AnnualReport } from './AnnualReport';
+import { QuarterlyBriefingDialog } from './QuarterlyBriefingDialog';
 import { BillCard } from './BillCard';
 import { BriefingReport } from './BriefingReport';
 import { BudgetPanel } from './BudgetPanel';
@@ -33,6 +36,8 @@ export function Desk() {
   const setDeskTab = useUiStore((s) => s.setDeskTab);
   const setLastTurnSummary = useUiStore((s) => s.setLastTurnSummary);
   const openAnnualReport = useUiStore((s) => s.openAnnualReport);
+  const autoQuarterlyBriefing = useUiStore((s) => s.autoQuarterlyBriefing);
+  const openQuarterlyBriefing = useUiStore((s) => s.openQuarterlyBriefing);
   const { stamp } = useStampSound();
   const { coreDeltas, macroDeltas, pendingChanges } = usePreviewImpact();
 
@@ -110,9 +115,84 @@ export function Desk() {
         highlights,
       });
 
+      const prevInfraStages = new Map(
+        (prev.economy.infraProjects ?? []).map((p) => [p.id, p.stage]),
+      );
+      const completedInfra = (next.economy.infraProjects ?? [])
+        .filter((p) => {
+          const prevStage = prevInfraStages.get(p.id);
+          return (
+            (prevStage === 'building' && p.stage !== 'building') ||
+            (prevStage === 'operating' && p.stage === 'transferred')
+          );
+        })
+        .map((p) => INFRA_PROJECT_MAP[p.id]?.name ?? p.id);
+
+      const prevEventIds = new Set(prev.events.hand.map((e) => `${e.eventId}:${e.drawnTurn}`));
+      const drawnEvents = next.events.hand
+        .filter((e) => e.drawnTurn === next.calendar.turn && !prevEventIds.has(`${e.eventId}:${e.drawnTurn}`))
+        .map((e) => EVENT_MAP[e.eventId]?.title ?? e.eventId);
+
+      const fmtDelta = (d: number, digits = 1) => `${d > 0 ? '+' : ''}${d.toFixed(digits)}`;
+      const treasuryDelta = next.resources.treasury - prev.resources.treasury;
+      const briefingDeltas = [
+        {
+          key: 'population',
+          label: 'Lòng dân',
+          valueText: next.core.population.toFixed(1),
+          delta: next.core.population - prev.core.population,
+          deltaText: fmtDelta(next.core.population - prev.core.population),
+        },
+        {
+          key: 'ruleOfLaw',
+          label: 'Pháp quyền',
+          valueText: next.core.ruleOfLaw.toFixed(1),
+          delta: next.core.ruleOfLaw - prev.core.ruleOfLaw,
+          deltaText: fmtDelta(next.core.ruleOfLaw - prev.core.ruleOfLaw),
+        },
+        {
+          key: 'territory',
+          label: 'Lãnh thổ',
+          valueText: next.core.territory.toFixed(1),
+          delta: next.core.territory - prev.core.territory,
+          deltaText: fmtDelta(next.core.territory - prev.core.territory),
+        },
+        {
+          key: 'diplomacy',
+          label: 'Quốc tế',
+          valueText: next.core.diplomacy.toFixed(1),
+          delta: next.core.diplomacy - prev.core.diplomacy,
+          deltaText: fmtDelta(next.core.diplomacy - prev.core.diplomacy),
+        },
+        {
+          key: 'stability',
+          label: 'Ổn định',
+          valueText: next.macro.stability.toFixed(1),
+          delta: next.macro.stability - prev.macro.stability,
+          deltaText: fmtDelta(next.macro.stability - prev.macro.stability),
+        },
+        {
+          key: 'treasury',
+          label: 'Ngân sách',
+          valueText: formatBillion(next.resources.treasury),
+          delta: treasuryDelta,
+          deltaText: `${treasuryDelta > 0 ? '+' : ''}${formatBillion(treasuryDelta)}`,
+        },
+      ];
+
       if (completedYear !== null) {
         openAnnualReport(completedYear);
       } else {
+        if (next.calendar.turn >= 2 && !next.outcome && autoQuarterlyBriefing) {
+          openQuarterlyBriefing({
+            turn: next.calendar.turn,
+            quarterLabel: getQuarterLabel(next.calendar),
+            deltas: briefingDeltas,
+            activatedPolicies,
+            completedInfra,
+            drawnEvents,
+          });
+        }
         const parts: string[] = [];
         if (activatedPolicies.length > 0) {
           parts.push(`Hiệu lực: ${activatedPolicies.join(', ')}`);
@@ -129,7 +209,7 @@ export function Desk() {
 
   return (
     <div className="flex flex-col lg:min-h-full justify-between gap-3">
-      <Tabs value={effectiveTab} onValueChange={(v) => setDeskTab(v as DeskTab)} className="pb-24">
+      <Tabs value={effectiveTab} onValueChange={(v) => setDeskTab(v as DeskTab)} className="pb-32">
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-1 h-auto p-1">
           <TabsTrigger value="urgent" className="gap-1.5 py-1.5 px-2 text-xs">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" />
@@ -292,6 +372,7 @@ export function Desk() {
       </div>
 
       <AnnualReport />
+      <QuarterlyBriefingDialog />
     </div>
   );
 }

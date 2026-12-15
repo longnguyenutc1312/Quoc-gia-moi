@@ -1,6 +1,7 @@
 import type { GameState, Sanction } from '@/types';
 import { clamp, round1 } from '@/engine/core/math';
 import { getDoctrineModifiers } from './doctrines';
+import { getPartnershipSanctionReduction } from './summits';
 
 export function imposeSanction(
   state: GameState,
@@ -46,8 +47,12 @@ export function tickSanctions(state: GameState): GameState {
   const unicornResilience = Math.min(0.25, (next.industrial?.unicorns ?? 0) * 0.05);
   const aciScale = next.diplomacy.antiCoercionInstrument ? 0.7 : 1;
   const doctrineScale = getDoctrineModifiers(next).sanctionMultiplier;
+  const partnershipReduction = getPartnershipSanctionReduction(next);
   const currencyScale = next.economy.digitalCurrency === 'surveillanceCbdc' ? 0.75 : 1;
-  const dmgScale = Math.max(0.25, shieldScale * (1 - unicornResilience) * currencyScale * doctrineScale);
+  const dmgScale = Math.max(
+    0.25,
+    shieldScale * (1 - unicornResilience) * (1 - partnershipReduction) * currencyScale * doctrineScale,
+  );
 
   for (const s of next.diplomacy.sanctions) {
     switch (s.type) {

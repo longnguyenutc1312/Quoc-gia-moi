@@ -9,6 +9,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { FOREIGN_DOCTRINE_MAP, FOREIGN_DOCTRINES } from '@/data/foreignDoctrines';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { SummitDialog } from './SummitDialog';
+import { TREATY_MAP } from '@/data/treaties';
+import { PARTNERSHIP_TIER_BENEFITS } from '@/engine/diplomacy/summits';
 
 const RECOGNITION_LABELS = {
   unrecognized: 'Chưa công nhận',
@@ -67,8 +70,10 @@ export function DiplomacyPanel() {
               </DialogContent>
             </Dialog>
           </div>
+          <div className="border-t pt-3"><SummitDialog /></div>
         </CardContent>
       </Card>
+      {(diplomacy.activeTreaties?.length ?? 0)>0&&<Card><CardHeader className="pb-2"><CardTitle className="text-sm font-serif">Các Hiệp ước Đang Hiệu lực</CardTitle></CardHeader><CardContent className="space-y-2">{diplomacy.activeTreaties!.map((active)=><div key={active.id} className="rounded border p-3 text-xs"><b>{TREATY_MAP[active.templateId].name}</b><p className="mt-1">{TREATY_MAP[active.templateId].periodicBenefit}</p><p className="text-orange-700">Ràng buộc: {active.bindingTerms.join(' · ')||'Đã gỡ bằng Thư phụ lục'} · Rà soát sau {active.reviewTurnsLeft} Quý{active.provisional?' · Áp dụng tạm thời':''}</p></div>)}</CardContent></Card>}
       {/* Tổng quan Vị thế & Chiến lược */}
       <Card>
         <CardHeader className="pb-2">
@@ -189,9 +194,18 @@ export function DiplomacyPanel() {
                     <div className="font-semibold">{meta.name}</div>
                     <div className="text-[11px] text-muted-foreground">{meta.role}</div>
                   </div>
-                  <Badge variant="outline" className="text-[10px] whitespace-nowrap shrink-0">
-                    {RECOGNITION_LABELS[rel.recognition]}
-                  </Badge>
+                    <Badge variant="outline" className="text-[10px] whitespace-nowrap shrink-0">
+                      {RECOGNITION_LABELS[rel.recognition]}
+                    </Badge>
+                    {rel.partnershipTier && rel.partnershipTier !== 'normal' && (
+                      <Badge
+                        variant="secondary"
+                        className="text-[10px] cursor-help"
+                        title={PARTNERSHIP_TIER_BENEFITS[rel.partnershipTier].summary}
+                      >
+                        {PARTNERSHIP_TIER_BENEFITS[rel.partnershipTier].label}
+                      </Badge>
+                    )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 rounded bg-muted/40 p-2 text-[11px]">

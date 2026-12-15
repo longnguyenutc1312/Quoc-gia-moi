@@ -1,0 +1,1513 @@
+[
+  {
+    "id": "soc_textbook_reform_1",
+    "deck": "dilemma",
+    "title": "Cải cách Sách giáo khoa Lịch sử Gây Tranh cãi",
+    "dossierPrefix": "XH-01",
+    "body": "Bộ Giáo dục trình bộ sách giáo khoa thống nhất mới với cách diễn giải lại nhiều giai đoạn lịch sử lập quốc. Giới sử học chia rẽ sâu sắc, còn phụ huynh phản đối việc thay sách tốn kém khi [[do_tre_trien_khai|độ trễ triển khai]] chương trình cũ còn chưa kịp đánh giá.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 5,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "stateStructure", "in": ["federal", "asymmetricFederal", "confederation"] }],
+        "text": "Cấu trúc phân quyền cho phép các bang tự chọn bộ sách riêng, làm giảm nguy cơ phản ứng dây chuyền toàn quốc."
+      },
+      {
+        "when": [{ "kind": "setup", "field": "stateStructure", "in": ["unitary"] }],
+        "text": "Trong nhà nước đơn nhất, quyết định của Bộ Giáo dục áp dụng đồng loạt lên mọi trường công lập."
+      }
+    ],
+    "options": [
+      {
+        "id": "independent_review",
+        "label": "Thành lập Hội đồng Thẩm định Độc lập và giữ song song sách cũ",
+        "tag": "lawful",
+        "description": "Mời giới học thuật độc lập phản biện công khai và cho phép các trường tự chọn giáo trình trong giai đoạn chuyển tiếp.",
+        "cost": { "politicalCapital": 6 },
+        "effects": [
+          { "kind": "flag", "flag": "soc_textbook_choice", "value": "review" },
+          { "kind": "queueEvent", "eventId": "soc_textbook_reform_2", "delay": 4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "mandate_unified",
+        "label": "Ban hành bắt buộc bộ sách thống nhất trên toàn quốc",
+        "tag": "hardline",
+        "description": "Khẳng định quyền định hướng tư tưởng của nhà nước, chấm dứt tranh cãi học đường bằng mệnh lệnh hành chính.",
+        "effects": [
+          { "kind": "flag", "flag": "soc_textbook_choice", "value": "mandate" },
+          { "kind": "queueEvent", "eventId": "soc_textbook_reform_2", "delay": 4 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 4 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 6 },
+          { "kind": "stat", "path": "media.trust", "delta": -4 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 5 },
+          { "kind": "faction", "id": "middleClass", "approval": -6 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "pilot_subsidy",
+        "label": "Thí điểm tại một số tỉnh và cấp miễn phí sách cho hộ nghèo",
+        "tag": "pragmatic",
+        "description": "Hạ nhiệt dư luận bằng ngân sách trợ giá sách giáo khoa và thu hẹp phạm vi áp dụng trong năm đầu.",
+        "cost": { "pctAnnualRevenue": 0.02 },
+        "effects": [
+          { "kind": "flag", "flag": "soc_textbook_choice", "value": "pilot" },
+          { "kind": "queueEvent", "eventId": "soc_textbook_reform_2", "delay": 4 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "faction", "id": "labor", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_textbook_reform_2",
+    "deck": "dilemma",
+    "title": "Dư chấn Cải cách Giáo trình sau Một Năm Áp dụng",
+    "dossierPrefix": "XH-01B",
+    "body": "Kỳ thi quốc gia đầu tiên sau cải cách sách giáo khoa vừa kết thúc. Kết quả khảo sát chất lượng học sinh và phản hồi từ các trường đại học cho thấy hệ quả rõ rệt từ lựa chọn năm trước.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "soc_textbook_choice", "equals": "review" }],
+        "text": "Hội đồng thẩm định đã lọc bỏ nhiều sai sót chuyên môn, nâng cao uy tín học thuật nhưng tiến độ đổi mới bị chậm lại."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "soc_textbook_choice", "equals": "mandate" }],
+        "text": "Áp đặt bộ sách duy nhất làm bùng phát làn sóng học sinh chuyển sang trường quốc tế và gây chia rẽ vùng miền."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "soc_textbook_choice", "equals": "pilot" }],
+        "text": "Chính sách thí điểm giảm xung đột nhưng tạo ra sự chênh lệch kiến thức giữa nhóm tỉnh thí điểm và phần còn lại."
+      }
+    ],
+    "options": [
+      {
+        "id": "standardize_exam",
+        "label": "Công khai dữ liệu đánh giá và chuẩn hóa ngân hàng đề thi mở",
+        "tag": "lawful",
+        "description": "Cho phép đánh giá năng lực tư duy phản biện thay vì học thuộc lòng một bộ sách duy nhất.",
+        "effects": [
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": 4 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 5 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "suppress_critics",
+        "label": "Kỷ luật hiệu trưởng phản đối và giữ nguyên bộ sách",
+        "tag": "hardline",
+        "description": "Bảo vệ thể diện cơ quan soạn thảo bằng biện pháp hành chính cứng rắn.",
+        "effects": [
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": -4 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 5 },
+          { "kind": "stat", "path": "media.trust", "delta": -4 },
+          { "kind": "faction", "id": "middleClass", "approval": -6 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "voucher_compromise",
+        "label": "Cấp phiếu hỗ trợ học liệu cho gia đình có con chuyển cấp",
+        "tag": "pragmatic",
+        "description": "Dùng hỗ trợ tài chính để xoa dịu phụ huynh trong khi âm thầm chỉnh sửa các chương gây tranh cãi.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": 1 },
+          { "kind": "faction", "id": "labor", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_medical_strike_1",
+    "deck": "dilemma",
+    "title": "Đình công Tập thể của Y bác sĩ Bệnh viện Công",
+    "dossierPrefix": "XH-02",
+    "body": "Hàng nghìn bác sĩ nội trú và điều dưỡng tại các bệnh viện tuyến cuối đồng loạt ngừng tiếp nhận ca không khẩn cấp, phản đối mức trực 36 giờ liên tục và phụ cấp y tế tụt hậu so với lạm phát.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 5,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "regime", "in": ["parliamentary", "presidential", "semiPresidential", "constitutionalMonarchy"] }],
+        "text": "Các nghiệp đoàn y tế có quyền đình công được Hiến pháp bảo hộ nếu duy trì trực cấp cứu tối thiểu."
+      },
+      {
+        "when": [{ "kind": "setup", "field": "regime", "in": ["oneParty", "militaryJunta", "absoluteMonarchy"] }],
+        "text": "Chính quyền có thể viện dẫn an ninh y tế quốc gia để cưỡng chế quay lại làm việc, nhưng nguy cơ ngầm đình trệ rất cao."
+      }
+    ],
+    "options": [
+      {
+        "id": "negotiate_shift_law",
+        "label": "Đàm phán với Công đoàn Y tế, giới hạn giờ trực và tăng phụ cấp",
+        "tag": "lawful",
+        "description": "Chấp nhận yêu sách cốt lõi về an toàn nghề nghiệp và điều chỉnh quỹ bảo hiểm y tế.",
+        "effects": [
+          { "kind": "flag", "flag": "soc_medical_strike_choice", "value": "negotiate" },
+          { "kind": "queueEvent", "eventId": "soc_medical_strike_2", "delay": 3 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.04 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "faction", "id": "labor", "approval": 7 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "essential_service_order",
+        "label": "Ban lệnh trưng dụng y tế khẩn cấp và tước giấy phép người cầm đầu",
+        "tag": "hardline",
+        "description": "Buộc các khoa phòng mở cửa ngay lập tức để tránh khủng hoảng bệnh nhân, bất chấp phẫn nộ trong ngành.",
+        "effects": [
+          { "kind": "flag", "flag": "soc_medical_strike_choice", "value": "force" },
+          { "kind": "queueEvent", "eventId": "soc_medical_strike_2", "delay": 3 },
+          { "kind": "stat", "path": "macro.stability", "delta": 2 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 },
+          { "kind": "stat", "path": "macro.approval", "delta": -5 },
+          { "kind": "faction", "id": "labor", "approval": -9 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "private_contract_bridge",
+        "label": "Thuê bệnh viện tư tiếp nhận bệnh nhân và thưởng nóng ca trực",
+        "tag": "pragmatic",
+        "description": "Dùng ngân sách thuê dịch vụ tư nhân giải tỏa ùn ứ tạm thời trong khi đàm phán từng phần.",
+        "effects": [
+          { "kind": "flag", "flag": "soc_medical_strike_choice", "value": "private" },
+          { "kind": "queueEvent", "eventId": "soc_medical_strike_2", "delay": 3 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.03 },
+          { "kind": "stat", "path": "macro.corruption", "delta": 2 },
+          { "kind": "faction", "id": "oligarchs", "approval": 6 },
+          { "kind": "faction", "id": "labor", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_medical_strike_2",
+    "deck": "dilemma",
+    "title": "Làn sóng Nghỉ việc tại Hệ thống Y tế Công",
+    "dossierPrefix": "XH-02B",
+    "body": "Ba quý sau cuộc đình công, báo cáo nhân lực y tế cho thấy tình trạng [[brain_drain|chảy máu chất xám]] sang khu vực tư nhân và nước ngoài đang diễn biến theo hướng trực tiếp từ cách xử lý trước đó.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "soc_medical_strike_choice", "equals": "negotiate" }],
+        "text": "Nhờ cải thiện giờ trực, tỷ lệ bác sĩ bỏ việc giảm mạnh nhưng quỹ bảo hiểm y tế bắt đầu bội chi."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "soc_medical_strike_choice", "equals": "force" }],
+        "text": "Lệnh trưng dụng khiến hàng trăm bác sĩ giàu kinh nghiệm đồng loạt xin nghỉ hưu sớm hoặc ra nước ngoài hành nghề."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "soc_medical_strike_choice", "equals": "private" }],
+        "text": "Các chuỗi bệnh viện tư mở rộng nhanh nhờ hợp đồng công, hút mất đội ngũ bác sĩ đầu ngành khỏi khu vực công."
+      }
+    ],
+    "options": [
+      {
+        "id": "reform_health_fund",
+        "label": "Tăng mức đóng bảo hiểm y tế theo thu nhập và minh bạch đấu thầu thuốc",
+        "tag": "lawful",
+        "description": "Tái cân bằng tài chính y tế công bằng, nhưng người lao động và doanh nghiệp phải gánh thêm chi phí.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.03 },
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": -3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "bond_graduates",
+        "label": "Buộc sinh viên y khoa trường công phục vụ bắt buộc 5 năm ở tuyến dưới",
+        "tag": "hardline",
+        "description": "Giữ chân nhân lực trẻ bằng nghĩa vụ pháp lý, đổi lại sự bất mãn của giới trí thức trẻ.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 2 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -3 },
+          { "kind": "faction", "id": "middleClass", "approval": -5 },
+          { "kind": "faction", "id": "labor", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "import_doctors",
+        "label": "Nới lỏng công nhận bằng cấp để tuyển bác sĩ nước ngoài và mở rộng y tế từ xa",
+        "tag": "pragmatic",
+        "description": "Bù đắp thiếu hụt nhân sự nhanh chóng, nhưng hiệp hội y khoa nội địa lo ngại về chuẩn mực chuyên môn.",
+        "effects": [
+          { "kind": "popGroup", "id": "foreigners", "satisfaction": 5 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": -3 },
+          { "kind": "faction", "id": "international", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_casino_resort_1",
+    "deck": "dilemma",
+    "title": "Đề án Hợp pháp hóa Khu Nghỉ dưỡng – Sòng bạc Tích hợp",
+    "dossierPrefix": "XH-03",
+    "body": "Một liên danh tài chính đề xuất đầu tư tổ hợp nghỉ dưỡng kết hợp sòng bạc trị giá hàng tỷ đô tại vùng duyên hải. Họ hứa hẹn nguồn thu thuế khổng lồ, nhưng các tổ chức tôn giáo và gia đình cảnh báo làn sóng nợ nần và rửa tiền.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "regime", "in": ["theocracy"] }],
+        "text": "Trong chính thể thần quyền, mọi hình thức cờ bạc hợp pháp đều vấp phải rào cản giáo lý nghiêm ngặt."
+      }
+    ],
+    "options": [
+      {
+        "id": "foreigners_only",
+        "label": "Cấp phép có điều kiện: chỉ phục vụ người nước ngoài và kiểm toán độc lập",
+        "tag": "lawful",
+        "description": "Thu hút ngoại tệ du lịch đồng thời cách ly công dân trong nước khỏi rủi ro nghiện cờ bạc.",
+        "effects": [
+          { "kind": "flag", "flag": "soc_casino_choice", "value": "foreigners_only" },
+          { "kind": "queueEvent", "eventId": "soc_casino_resort_2", "delay": 5 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 4 },
+          { "kind": "treasury", "pctAnnualRevenue": 0.03 },
+          { "kind": "faction", "id": "oligarchs", "approval": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "reject_project",
+        "label": "Bác bỏ đề án để bảo vệ thuần phong mỹ tục và an ninh xã hội",
+        "tag": "hardline",
+        "description": "Khẳng định không đánh đổi đạo đức công cộng lấy nguồn thu sòng bạc, nhưng mất cơ hội đầu tư lớn.",
+        "effects": [
+          { "kind": "flag", "flag": "soc_casino_choice", "value": "reject" },
+          { "kind": "queueEvent", "eventId": "soc_casino_resort_2", "delay": 5 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": -3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -7 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "full_open_tax",
+        "label": "Mở cửa cho cả công dân thu nhập cao kèm thuế tiêu thụ đặc biệt 35%",
+        "tag": "pragmatic",
+        "description": "Tối đa hóa nguồn thu ngân sách và việc làm địa phương ngay lập tức, chấp nhận rủi ro xã hội về sau.",
+        "effects": [
+          { "kind": "flag", "flag": "soc_casino_choice", "value": "full_open" },
+          { "kind": "queueEvent", "eventId": "soc_casino_resort_2", "delay": 5 },
+          { "kind": "treasury", "pctAnnualRevenue": 0.07 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.4 },
+          { "kind": "stat", "path": "macro.corruption", "delta": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": 8 },
+          { "kind": "faction", "id": "labor", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_casino_resort_2",
+    "deck": "dilemma",
+    "title": "Hệ lụy Hậu kiểm Tổ hợp Nghỉ dưỡng – Sòng bạc",
+    "dossierPrefix": "XH-03B",
+    "body": "Hơn một năm sau quyết định về khu nghỉ dưỡng sòng bạc, cơ quan thanh tra tài chính và công an địa phương gửi báo cáo tổng hợp về dòng tiền, việc làm và trật tự xã hội quanh đặc khu.",
+    "conditions": [],
+    "weight": 1,
+    "cooldown": 0,
+    "once": true,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "flag", "flag": "soc_casino_choice", "equals": "foreigners_only" }],
+        "text": "Mô hình chỉ dành cho khách quốc tế vận hành ổn định, nhưng doanh thu thấp hơn dự kiến và xuất hiện sòng bạc chui ăn theo."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "soc_casino_choice", "equals": "reject" }],
+        "text": "Không có sòng bạc hợp pháp, dòng tiền đánh bạc vẫn chảy ngầm qua các trang mạng xuyên biên giới không thu được thuế."
+      },
+      {
+        "when": [{ "kind": "flag", "flag": "soc_casino_choice", "equals": "full_open" }],
+        "text": "Doanh thu thuế tăng vọt nhưng tín dụng đen và các vụ vỡ nợ gia đình quanh khu vực tăng gấp ba lần."
+      }
+    ],
+    "options": [
+      {
+        "id": "aml_crackdown",
+        "label": "Lập lực lượng chống rửa tiền chuyên trách và giới hạn mức cược cá nhân",
+        "tag": "lawful",
+        "description": "Siết chặt quản trị dòng tiền theo chuẩn quốc tế để giữ uy tín hệ thống ngân hàng.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": 3 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "faction", "id": "international", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "police_sweep",
+        "label": "Mở chiến dịch truy quét tín dụng đen và đóng cửa các cơ sở vi phạm",
+        "tag": "hardline",
+        "description": "Dùng bàn tay sắt lập lại trật tự trị an ngay lập tức.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 4 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.2 },
+          { "kind": "faction", "id": "military", "approval": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "social_rehab_levy",
+        "label": "Trích 10% thuế sòng bạc lập Quỹ Hỗ trợ Tái hòa nhập và Du lịch Xanh",
+        "tag": "pragmatic",
+        "description": "Duy trì nguồn thu lớn đồng thời dùng một phần tiền để xoa dịu dư luận xã hội.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.02 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "stat", "path": "macro.gini", "delta": -1 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_tainted_food_scandal",
+    "deck": "dilemma",
+    "title": "Bê bối Thực phẩm Bẩn trong Chuỗi Bếp ăn Học đường",
+    "dossierPrefix": "XH-04",
+    "body": "Hàng trăm học sinh tiểu học nhập viện vì ngộ độc thực phẩm. Điều tra sơ bộ phát hiện nhà thầu cung cấp suất ăn có liên hệ với một số cán bộ thanh tra địa phương nhằm qua mặt kiểm dịch.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 5,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "prosecute_and_trace",
+        "label": "Khởi tố hình sự nhà thầu, thanh tra toàn bộ chuỗi và công khai kết quả",
+        "tag": "lawful",
+        "description": "Thực thi pháp luật triệt để; quá trình tổng kiểm tra có thể làm gián đoạn chuỗi cung ứng thực phẩm ngắn hạn.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -3 }
+        ],
+        "chance": {
+          "p": 0.72,
+          "scaledBy": "bureaucracy.efficiency",
+          "success": [
+            { "kind": "stat", "path": "macro.approval", "delta": 5 },
+            { "kind": "stat", "path": "media.trust", "delta": 4 },
+            { "kind": "faction", "id": "middleClass", "approval": 5 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "macro.approval", "delta": -3 },
+            { "kind": "stat", "path": "hidden.scandalHeat", "delta": 6 },
+            { "kind": "faction", "id": "bureaucracy", "approval": -5 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "state_takeover_kitchens",
+        "label": "Đóng cửa ngay nhà thầu tư, giao cơ quan công ích tiếp quản bếp ăn",
+        "tag": "hardline",
+        "description": "Chấm dứt khoán ngoài bữa ăn học đường bằng biện pháp hành chính mạnh, tăng gánh nặng ngân sách.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "faction", "id": "labor", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "fine_and_settle",
+        "label": "Phạt nặng hành chính, buộc bồi thường và giữ ổn định dư luận",
+        "tag": "pragmatic",
+        "description": "Tránh xáo trộn lớn trong hệ thống cung ứng, nhưng phụ huynh có thể coi đây là xử lý nhẹ tay.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.01 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 },
+          { "kind": "stat", "path": "media.trust", "delta": -3 },
+          { "kind": "faction", "id": "middleClass", "approval": -5 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_national_football_host",
+    "deck": "dilemma",
+    "title": "Đội tuyển Bóng đá Quốc gia vào Tứ kết Giải Châu lục",
+    "dossierPrefix": "XH-05",
+    "body": "Đội tuyển quốc gia bất ngờ lập kỳ tích tiến sâu tại giải đấu lớn nhất châu lục. Người hâm mộ đổ ra đường ăn mừng suốt đêm, trong khi Liên đoàn Bóng đá xin ngân sách khẩn cấp để thưởng nóng và nâng cấp sân vận động.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "transparent_bonus",
+        "label": "Thưởng theo quy chế công khai và đầu tư học viện bóng đá trẻ",
+        "tag": "lawful",
+        "description": "Tận dụng cú hích tinh thần để xây dựng nền tảng thể thao dài hạn thay vì chi tiêu bề nổi.",
+        "cost": { "pctAnnualRevenue": 0.015 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 4 }
+        ],
+        "chance": {
+          "p": 0.55,
+          "success": [
+            { "kind": "stat", "path": "macro.nationalSpirit", "delta": 5 },
+            { "kind": "stat", "path": "macro.approval", "delta": 5 },
+            { "kind": "stat", "path": "core.diplomacy", "delta": 2 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "macro.approval", "delta": 1 },
+            { "kind": "stat", "path": "macro.nationalSpirit", "delta": 1 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "curfew_celebration",
+        "label": "Siết an ninh đường phố và không chi ngân sách thưởng ngoài định mức",
+        "tag": "hardline",
+        "description": "Ưu tiên trật tự giao thông và kỷ luật tài khóa, bất chấp sự hụt hẫng của người hâm mộ.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 2 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -2 },
+          { "kind": "faction", "id": "labor", "approval": -4 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "mega_parade_sponsor",
+        "label": "Tổ chức lễ đón rước quy mô lớn và kêu gọi doanh nghiệp tài trợ thưởng",
+        "tag": "pragmatic",
+        "description": "Tạo hiệu ứng đoàn kết dân tộc rầm rộ, nhưng các tập đoàn tài trợ sẽ kỳ vọng ưu đãi tương ứng.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 6 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 5 },
+          { "kind": "stat", "path": "macro.corruption", "delta": 2 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 },
+          { "kind": "faction", "id": "labor", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_vaccine_hesitancy",
+    "deck": "dilemma",
+    "title": "Làn sóng Bài trừ Tiêm chủng và Tin đồn Y tế",
+    "dossierPrefix": "XH-06",
+    "body": "Các chiến dịch tin đồn trên mạng xã hội khiến tỷ lệ tiêm chủng mở rộng cho trẻ em sụt giảm dưới ngưỡng miễn dịch cộng đồng tại nhiều tỉnh. Nguy cơ tái bùng phát dịch sởi và ho gà đang hiện hữu.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "transparent_science_campaign",
+        "label": "Công bố dữ liệu lâm sàng minh bạch và đối thoại cùng bác sĩ cơ sở",
+        "tag": "lawful",
+        "description": "Củng cố niềm tin tự nguyện thông qua khoa học và bác sĩ gia đình, hiệu quả phụ thuộc vào uy tín truyền thông.",
+        "cost": { "pctAnnualRevenue": 0.015 },
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 }
+        ],
+        "chance": {
+          "p": 0.65,
+          "scaledBy": "media.trust",
+          "success": [
+            { "kind": "stat", "path": "media.trust", "delta": 5 },
+            { "kind": "stat", "path": "macro.stability", "delta": 4 },
+            { "kind": "faction", "id": "middleClass", "approval": 4 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "macro.stability", "delta": -4 },
+            { "kind": "stat", "path": "macro.approval", "delta": -3 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "mandatory_school_ban",
+        "label": "Cấm trẻ chưa tiêm chủng nhập học công lập và xử phạt tin giả y tế",
+        "tag": "hardline",
+        "description": "Đẩy nhanh tỷ lệ bao phủ bằng chế tài hành chính cứng rắn, nhưng dễ kích hoạt phản ứng về quyền tự do cá nhân.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 5 },
+          { "kind": "faction", "id": "middleClass", "approval": -4 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "mobile_clinic_incentive",
+        "label": "Triển khai xe tiêm lưu động kèm gói dinh dưỡng miễn phí",
+        "tag": "pragmatic",
+        "description": "Khuyến khích phụ huynh vùng khó khăn bằng lợi ích vật chất trực tiếp.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "faction", "id": "labor", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_heritage_demolition",
+    "deck": "dilemma",
+    "title": "Tranh cãi Giải tỏa Phố cổ Mở Đại lộ Trung tâm",
+    "dossierPrefix": "XH-07",
+    "body": "Quy hoạch trục giao thông mới tại [[do_thi_nen_tod|đô thị nén]] buộc phải san phẳng một khu phố cổ hơn 200 năm tuổi. Giới kiến trúc sư và cư dân lâu năm tổ chức thỉnh nguyện bảo tồn di sản.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "legalSystem", "in": ["commonLaw"] }],
+        "text": "Hệ thống thông luật cho phép các hội bảo tồn dễ dàng xin lệnh tòa tạm dừng thi công."
+      }
+    ],
+    "options": [
+      {
+        "id": "tunnel_bypass",
+        "label": "Điều chỉnh quy hoạch làm hầm chui để bảo tồn nguyên vẹn khu phố cổ",
+        "tag": "lawful",
+        "description": "Tốn kém ngân sách hơn nhiều nhưng bảo vệ di sản lịch sử và nhận được sự ủng hộ của giới trí thức.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.04 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": 5 },
+          { "kind": "faction", "id": "oligarchs", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "expropriate_now",
+        "label": "Cưỡng chế thu hồi mặt bằng đúng tiến độ dự án hạ tầng trọng điểm",
+        "tag": "hardline",
+        "description": "Ưu tiên giải quyết ùn tắc và giải ngân đầu tư công, chấp nhận đối đầu với người dân.",
+        "effects": [
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.3 },
+          { "kind": "stat", "path": "macro.investmentSafety", "delta": 2 }
+        ],
+        "chance": {
+          "p": 0.5,
+          "success": [
+            { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 2 },
+            { "kind": "faction", "id": "oligarchs", "approval": 5 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "macro.stability", "delta": -6 },
+            { "kind": "stat", "path": "macro.approval", "delta": -5 },
+            { "kind": "faction", "id": "middleClass", "approval": -6 }
+          ]
+        },
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "relocate_facade",
+        "label": "Giữ lại mặt tiền di sản và đền bù tái định cư giá thị trường",
+        "tag": "pragmatic",
+        "description": "Thỏa hiệp giữa bảo tồn biểu tượng và phát triển thương mại hiện đại.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": 0.2 },
+          { "kind": "faction", "id": "oligarchs", "approval": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_university_autonomy",
+    "deck": "dilemma",
+    "title": "Tự chủ Đại học và Làn sóng Tăng Học phí",
+    "dossierPrefix": "XH-08",
+    "body": "Các trường đại học công lập đồng loạt tăng học phí gấp rưỡi sau khi được giao quyền tự chủ tài chính. Sinh viên xuất thân nông thôn và gia đình thu nhập thấp kêu gọi chính phủ can thiệp.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "student_loan_cap",
+        "label": "Thiết lập Quỹ Tín dụng Sinh viên lãi suất ưu đãi và kiểm toán học phí",
+        "tag": "lawful",
+        "description": "Giữ quyền tự chủ học thuật nhưng ràng buộc trách nhiệm giải trình chi phí và hỗ trợ người nghèo.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": 3 },
+          { "kind": "stat", "path": "macro.gini", "delta": -2 },
+          { "kind": "faction", "id": "labor", "approval": 4 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "freeze_tuition_decree",
+        "label": "Áp trần học phí hành chính và siết lại quyền tự chủ tài chính",
+        "tag": "hardline",
+        "description": "Ngăn tăng giá ngay lập tức, nhưng các trường thiếu kinh phí nâng cấp phòng thí nghiệm và giữ giảng viên giỏi.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 4 },
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": -3 },
+          { "kind": "faction", "id": "labor", "approval": 5 },
+          { "kind": "faction", "id": "middleClass", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "corporate_scholarship",
+        "label": "Khuyến khích doanh nghiệp đặt hàng đào tạo kèm học bổng gắn việc làm",
+        "tag": "pragmatic",
+        "description": "Chuyển một phần gánh nặng tài chính sang khu vực tư nhân, đổi lại chương trình học thiên về nhu cầu doanh nghiệp.",
+        "effects": [
+          { "kind": "stat", "path": "industrial.coreTech", "delta": 2 },
+          { "kind": "stat", "path": "macro.unemployment", "delta": -1 },
+          { "kind": "faction", "id": "oligarchs", "approval": 5 },
+          { "kind": "faction", "id": "middleClass", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_xenophobia_migrants",
+    "deck": "dilemma",
+    "title": "Làn sóng Bài ngoại đối với Lao động Nhập cư",
+    "dossierPrefix": "XH-09",
+    "body": "Tỷ lệ thất nghiệp cục bộ tại các khu công nghiệp làm bùng phát tâm lý bài ngoại nhắm vào lao động nước ngoài. Một số cuộc xô xát đã xảy ra quanh khu nhà trọ công nhân.",
+    "conditions": [
+      { "kind": "stat", "path": "macro.unemployment", "op": ">", "value": 6 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "equal_labor_enforcement",
+        "label": "Trừng trị hành vi kích động thù hận và kiểm tra ngang bằng lương tối thiểu",
+        "tag": "lawful",
+        "description": "Bảo vệ an toàn cho người lao động nước ngoài đồng thời ngăn doanh nghiệp ép giá nhân công bản địa.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "popGroup", "id": "foreigners", "satisfaction": 6 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 },
+          { "kind": "faction", "id": "labor", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "strict_work_quota",
+        "label": "Cắt giảm hạn ngạch lao động nước ngoài để ưu tiên việc làm nội địa",
+        "tag": "hardline",
+        "description": "Xoa dịu cử tri bản địa nhanh chóng nhưng gây thiếu hụt kỹ sư và công nhân lành nghề cho các nhà máy FDI.",
+        "effects": [
+          { "kind": "popGroup", "id": "foreigners", "satisfaction": -8, "sizePct": -2 },
+          { "kind": "popGroup", "id": "citizens", "satisfaction": 4 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": -4 },
+          { "kind": "faction", "id": "labor", "approval": 5 },
+          { "kind": "faction", "id": "international", "approval": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "reskilling_levy",
+        "label": "Thu phí tuyển dụng lao động ngoại để tài trợ đào tạo nghề cho lao động nội",
+        "tag": "pragmatic",
+        "description": "Dung hòa lợi ích giữa doanh nghiệp cần nhân lực và công nhân bản địa cần chuyển đổi kỹ năng.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.02 },
+          { "kind": "stat", "path": "macro.unemployment", "delta": -1 },
+          { "kind": "popGroup", "id": "foreigners", "satisfaction": -2 },
+          { "kind": "faction", "id": "oligarchs", "approval": -2 },
+          { "kind": "faction", "id": "labor", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_religious_cult_ban",
+    "deck": "dilemma",
+    "title": "Giáo phái Mới Lan rộng và Tranh cãi Tự do Tín ngưỡng",
+    "dossierPrefix": "XH-10",
+    "body": "Một giáo phái tự xưng có khả năng chữa bệnh không cần thuốc thu hút hàng chục nghìn tín đồ, nhiều người bán hết tài sản dâng hiến. Các gia đình nạn nhân yêu cầu giải tán tổ chức này ngay lập tức.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 3,
+    "cooldown": 10,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "regime", "in": ["theocracy"] }],
+        "text": "Tòa án tôn giáo coi đây là tà thuyết dị giáo cần triệt phá ngay không cần xét xử dân sự."
+      }
+    ],
+    "options": [
+      {
+        "id": "fraud_prosecution_only",
+        "label": "Chỉ truy tố hành vi lừa đảo tài sản và hành nghề y trái phép theo luật",
+        "tag": "lawful",
+        "description": "Tôn trọng nguyên tắc tự do tín ngưỡng trong [[nha_nuoc_phap_quyen|nhà nước pháp quyền]], tránh biến kẻ cầm đầu thành người tử vì đạo.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 },
+          { "kind": "faction", "id": "bureaucracy", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ban_and_freeze_assets",
+        "label": "Đặt tổ chức ngoài vòng pháp luật và phong tỏa toàn bộ tài sản",
+        "tag": "hardline",
+        "description": "Ngăn chặn nhanh sự lây lan của giáo phái, nhưng dễ bị các tổ chức nhân quyền quốc tế chỉ trích.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "faction", "id": "international", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "tax_audit_mediation",
+        "label": "Thanh tra thuế tổ chức và mở đường dây hỗ trợ tâm lý cho gia đình tín đồ",
+        "tag": "pragmatic",
+        "description": "Siết nguồn tiền bằng công cụ tài chính thay vì đối đầu trực diện về đức tin.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "macro.stability", "delta": 2 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_private_tutoring_ban",
+    "deck": "dilemma",
+    "title": "Lạm phát Học thêm và Thị trường Gia sư Ngầm",
+    "dossierPrefix": "XH-11",
+    "body": "Chi phí học thêm chiếm tới một phần tư thu nhập của các gia đình thành thị, làm trầm trọng thêm [[gini_coefficient|bất bình đẳng]] cơ hội và khiến tỷ lệ sinh sụt giảm vì áp lực nuôi con.",
+    "conditions": [
+      { "kind": "stat", "path": "demographics.tfr", "op": "<", "value": 1.8 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "school_afterhours_public",
+        "label": "Mở lớp phụ đạo miễn phí tại trường công và cấm giáo viên dạy thêm học sinh chính khóa",
+        "tag": "lawful",
+        "description": "Cắt xung đột lợi ích trong nhà trường đồng thời đảm bảo học sinh nghèo được hỗ trợ.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "macro.gini", "delta": -3 },
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": 2 },
+          { "kind": "faction", "id": "labor", "approval": 5 },
+          { "kind": "faction", "id": "middleClass", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "ban_for_profit_cram",
+        "label": "Cấm toàn bộ trung tâm luyện thi vì lợi nhuận",
+        "tag": "hardline",
+        "description": "Đóng cửa ngành công nghiệp luyện thi ngay lập tức, nhưng thị trường gia sư chui giá cao hơn sẽ mọc lên.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "stat", "path": "macro.gini", "delta": 2 },
+          { "kind": "stat", "path": "macro.unemployment", "delta": 1 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "voucher_and_tax",
+        "label": "Đánh thuế cao trung tâm luyện thi để trợ cấp học bổng cho vùng khó khăn",
+        "tag": "pragmatic",
+        "description": "Chấp nhận nhu cầu thị trường nhưng tái phân phối nguồn thu về giáo dục công lập.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.02 },
+          { "kind": "stat", "path": "macro.gini", "delta": -1 },
+          { "kind": "faction", "id": "middleClass", "approval": 2 },
+          { "kind": "faction", "id": "oligarchs", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_organ_donation_law",
+    "deck": "dilemma",
+    "title": "Dự luật Mặc định Hiến tạng sau Khi Qua đời",
+    "dossierPrefix": "XH-12",
+    "body": "Danh sách chờ ghép tạng kéo dài khiến hàng nghìn bệnh nhân tử vong mỗi năm. Bộ Y tế đề xuất chuyển từ cơ chế tự nguyện đăng ký sang mặc định đồng ý hiến tạng nếu công dân không từ chối trước.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 3,
+    "cooldown": 12,
+    "once": true,
+    "options": [
+      {
+        "id": "opt_in_registry",
+        "label": "Giữ nguyên tắc tự nguyện đồng thuận và tích hợp đăng ký vào căn cước số",
+        "tag": "lawful",
+        "description": "Tôn trọng tuyệt đối quyền tự quyết thân thể và niềm tin văn hóa của gia đình người mất.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "opt_out_mandatory",
+        "label": "Thông qua cơ chế mặc định hiến tạng trên toàn quốc",
+        "tag": "hardline",
+        "description": "Tăng mạnh nguồn tạng cứu người nhưng gây sốc văn hóa và tranh cãi dữ dội về quyền thân thể.",
+        "effects": [
+          { "kind": "stat", "path": "macro.polarization", "delta": 6 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 4 },
+          { "kind": "faction", "id": "labor", "approval": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "pilot_family_veto",
+        "label": "Áp dụng mặc định hiến tạng nhưng giữ quyền phủ quyết của thân nhân",
+        "tag": "pragmatic",
+        "description": "Dung hòa tiến bộ y học với phong tục gia đình để giảm phản kháng xã hội.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 1 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_cultural_quota_cinema",
+    "deck": "dilemma",
+    "title": "Hạn ngạch Phim Nội địa và Bảo hộ Công nghiệp Văn hóa",
+    "dossierPrefix": "XH-13",
+    "body": "Các nền tảng phát trực tuyến xuyên biên giới chiếm tới 85% thị phần giải trí trong nước. Hiệp hội Điện ảnh đề nghị áp hạn ngạch tối thiểu 40% suất chiếu và nội dung bản địa.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "content_fund_levy",
+        "label": "Áp dụng [[hieu_ung_brussels|quy chuẩn minh bạch]]: thu phí tái đầu tư văn hóa 5% doanh thu nền tảng",
+        "tag": "lawful",
+        "description": "Không ép hạn ngạch thô bạo nhưng buộc nền tảng ngoại tài trợ sản xuất phim và nghệ thuật nội địa.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.015 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 },
+          { "kind": "faction", "id": "international", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "strict_screen_quota",
+        "label": "Áp hạn ngạch cứng 40% nội dung nội địa tại rạp và truyền hình",
+        "tag": "hardline",
+        "description": "Bảo hộ quyết liệt bản sắc văn hóa, nhưng có nguy cơ bị đối tác thương mại trả đũa thuế quan.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 5 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -3 },
+          { "kind": "stat", "path": "macro.approval", "delta": -2 },
+          { "kind": "faction", "id": "international", "approval": -5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "tax_rebate_coprod",
+        "label": "Hoàn thuế cho phim hợp tác quốc tế quay bối cảnh trong nước",
+        "tag": "pragmatic",
+        "description": "Kéo dòng vốn sản xuất và du lịch điện ảnh thay vì dựng hàng rào bảo hộ.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "industrial.fdiStock", "delta": 2 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 2 },
+          { "kind": "faction", "id": "oligarchs", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_youth_mental_health",
+    "deck": "dilemma",
+    "title": "Khủng hoảng Sức khỏe Tâm thần Học đường",
+    "dossierPrefix": "XH-14",
+    "body": "Báo cáo y tế học đường ghi nhận tỷ lệ trầm cảm và kiệt sức ở thanh thiếu niên tăng vọt do áp lực thi cử và mạng xã hội. Phụ huynh đòi giảm tải chương trình ngay lập tức.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "school_counselors",
+        "label": "Bố trí chuyên viên tâm lý tại mọi trường trung học và giảm tải thi cử",
+        "tag": "lawful",
+        "description": "Đầu tư bài bản vào chăm sóc sức khỏe tinh thần thế hệ trẻ với chi phí ngân sách định kỳ.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": 3 },
+          { "kind": "stat", "path": "macro.approval", "delta": 4 },
+          { "kind": "faction", "id": "middleClass", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "curfew_social_minors",
+        "label": "Giới nghiêm giờ dùng mạng xã hội và trò chơi trực tuyến với người dưới 18 tuổi",
+        "tag": "hardline",
+        "description": "Can thiệp trực tiếp vào thói quen số của thanh thiếu niên bằng kiểm soát định danh.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 2 },
+          { "kind": "stat", "path": "macro.polarization", "delta": 3 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 3 },
+          { "kind": "faction", "id": "middleClass", "approval": -3 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "ngo_hotline_grant",
+        "label": "Tài trợ các tổ chức xã hội vận hành đường dây nóng tư vấn tâm lý",
+        "tag": "pragmatic",
+        "description": "Triển khai nhanh với chi phí thấp thông qua mạng lưới tình nguyện viên.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "faction", "id": "labor", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_rural_hospital_closure",
+    "deck": "dilemma",
+    "title": "Đóng cửa Các Bệnh viện Tuyến Huyện Thua lỗ",
+    "dossierPrefix": "XH-15",
+    "body": "Kiểm toán ngân sách đề xuất sáp nhập hoặc đóng cửa 40 cơ sở y tế vùng sâu hoạt động dưới 30% công suất để tiết kiệm chi thường xuyên. Cư dân nông thôn phản đối vì phải đi hàng trăm cây số mới tới bệnh viện tỉnh.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "stateStructure", "in": ["federal", "asymmetricFederal", "confederation"] }],
+        "text": "Chính quyền địa phương phản đối trung ương cắt trợ cấp y tế cơ sở, đe dọa kiện lên tòa án liên bang."
+      }
+    ],
+    "options": [
+      {
+        "id": "cross_subsidy_keep",
+        "label": "Duy trì mạng lưới y tế cơ sở bằng ngân sách bù lỗ công cộng",
+        "tag": "lawful",
+        "description": "Đảm bảo quyền tiếp cận y tế công bằng cho vùng sâu vùng xa bất chấp áp lực thâm hụt.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.03 },
+          { "kind": "stat", "path": "macro.gini", "delta": -2 },
+          { "kind": "stat", "path": "macro.approval", "delta": 4 },
+          { "kind": "faction", "id": "labor", "approval": 6 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "consolidate_regional",
+        "label": "Kiên quyết giải thể các cơ sở kém hiệu quả, tập trung nguồn lực về tuyến tỉnh",
+        "tag": "hardline",
+        "description": "Cắt giảm triệt để chi tiêu công lãng phí, nhưng làm gia tăng bất mãn tại các vùng nông thôn.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": 0.025 },
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 3 },
+          { "kind": "stat", "path": "macro.approval", "delta": -5 },
+          { "kind": "faction", "id": "labor", "approval": -6 },
+          { "kind": "faction", "id": "oligarchs", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "telemedicine_hubs",
+        "label": "Chuyển đổi thành trạm cấp cứu vệ tinh kết hợp khám bệnh từ xa",
+        "tag": "pragmatic",
+        "description": "Cắt giảm biên chế nội trú nhưng giữ lại điểm sơ cứu và kết nối bác sĩ tuyến trên qua mạng.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 2 },
+          { "kind": "faction", "id": "labor", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_language_minority_school",
+    "deck": "dilemma",
+    "title": "Ngôn ngữ Giảng dạy tại Các Vùng Dân tộc Thiểu số",
+    "dossierPrefix": "XH-16",
+    "body": "Cộng đồng bản địa tại các vùng biên viễn yêu cầu được giảng dạy song ngữ và thi tốt nghiệp bằng tiếng mẹ đẻ. Phe dân tộc chủ nghĩa cho rằng điều này làm suy yếu sự thống nhất quốc gia.",
+    "conditions": [
+      { "kind": "region", "anyIdentityDiscontentAbove": 25 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "systemNotes": [
+      {
+        "when": [{ "kind": "setup", "field": "stateStructure", "in": ["devolved", "asymmetricFederal", "federal"] }],
+        "text": "Hiến pháp phân quyền vốn đã mở đường cho giáo dục song ngữ ở cấp vùng."
+      }
+    ],
+    "options": [
+      {
+        "id": "bilingual_curriculum",
+        "label": "Công nhận giáo dục song ngữ chính thức tại các vùng có nhu cầu",
+        "tag": "lawful",
+        "description": "Giảm căng thẳng bản sắc và tôn trọng đa dạng văn hóa, đổi lại chi phí biên soạn giáo trình riêng.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "region", "target": "event", "discontent": -10 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+          { "kind": "faction", "id": "military", "approval": -3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "single_national_language",
+        "label": "Quy định ngôn ngữ quốc gia là ngôn ngữ giảng dạy duy nhất trong trường công",
+        "tag": "hardline",
+        "description": "Thống nhất chuẩn mực hành chính và thị trường lao động, nhưng làm sâu sắc bất mãn vùng miền.",
+        "effects": [
+          { "kind": "region", "target": "event", "discontent": 12 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -3 },
+          { "kind": "faction", "id": "military", "approval": 4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "extracurricular_heritage",
+        "label": "Dạy môn chính bằng quốc ngữ nhưng tài trợ lớp văn hóa bản địa ngoại khóa",
+        "tag": "pragmatic",
+        "description": "Dung hòa mục tiêu hội nhập kinh tế với bảo tồn tiếng nói địa phương.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "region", "target": "event", "discontent": -4 },
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": 1 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_elderly_digital_divide",
+    "deck": "dilemma",
+    "title": "Khoảng cách Số của Người Cao tuổi khi Bỏ Tiền mặt",
+    "dossierPrefix": "XH-17",
+    "body": "Việc số hóa toàn bộ dịch vụ công và thanh toán không tiền mặt khiến hàng trăm nghìn người cao tuổi gặp khó khăn khi nhận lương hưu, khám bệnh và mua nhu yếu phẩm. Nhiều điểm giao dịch từ chối tiền mặt.",
+    "conditions": [
+      { "kind": "stat", "path": "demographics.elderlyShare", "op": ">", "value": 12 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "right_to_cash_law",
+        "label": "Luật hóa quyền thanh toán tiền mặt và duy trì quầy dịch vụ công trực tiếp",
+        "tag": "lawful",
+        "description": "Bảo vệ nhóm dân số dễ tổn thương trong [[chinh_phu_dien_tu|chính phủ điện tử]], chấp nhận chi phí vận hành kép.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.015 },
+          { "kind": "stat", "path": "macro.approval", "delta": 4 },
+          { "kind": "faction", "id": "labor", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "push_full_digital",
+        "label": "Giữ lộ trình số hóa hoàn toàn để tối ưu hóa hiệu suất hành chính",
+        "tag": "hardline",
+        "description": "Tiết kiệm chi phí quản lý nhà nước, nhưng đẩy người cao tuổi vào thế bị gạt ra bên lề.",
+        "effects": [
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 3 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 },
+          { "kind": "faction", "id": "labor", "approval": -5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "community_digital_aides",
+        "label": "Đào tạo mạng lưới tình nguyện viên hỗ trợ số hóa tại khu dân cư",
+        "tag": "pragmatic",
+        "description": "Giúp người cao tuổi thích nghi dần mà không đảo ngược tiến trình hiện đại hóa.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.008 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "stat", "path": "bureaucracy.efficiency", "delta": 1 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_sports_doping_scandal",
+    "deck": "dilemma",
+    "title": "Bê bối Chất cấm tại Đoàn Thể thao Quốc gia",
+    "dossierPrefix": "XH-18",
+    "body": "Cơ quan phòng chống chất cấm quốc tế phát hiện nhiều vận động viên giành huy chương của nước ta dương tính với chất kích thích. Nguy cơ bị tước huy chương và cấm thi đấu 4 năm đang treo lơ lửng.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 3,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "full_cooperation_wada",
+        "label": "Hợp tác minh bạch toàn bộ, trả lại huy chương và cách chức lãnh đạo liên quan",
+        "tag": "lawful",
+        "description": "Chấp nhận nỗi đau mất thành tích trước mắt để giữ thể diện quốc gia và tránh án cấm dài hạn.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": 4 },
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -4 },
+          { "kind": "faction", "id": "international", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "deny_conspiracy",
+        "label": "Bác bỏ kết quả xét nghiệm và tố cáo âm mưu chính trị nhắm vào thể thao nước nhà",
+        "tag": "hardline",
+        "description": "Kích thích tinh thần tự tôn ngắn hạn nhưng đối mặt án phạt cô lập thể thao quốc tế.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 3 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -5 },
+          { "kind": "faction", "id": "international", "approval": -7 }
+        ],
+        "stamp": "PHỦ QUYẾT"
+      },
+      {
+        "id": "scapegoat_doctor",
+        "label": "Quy trách nhiệm cho bác sĩ đội tuyển để xin giảm nhẹ án phạt tập thể",
+        "tag": "pragmatic",
+        "description": "Đàm phán hậu trường nhằm giữ quyền tham dự giải đấu tiếp theo cho các vận động viên khác.",
+        "effects": [
+          { "kind": "stat", "path": "core.diplomacy", "delta": -1 },
+          { "kind": "stat", "path": "media.trust", "delta": -3 },
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": -1 }
+        ],
+        "stamp": "TỐI MẬT"
+      }
+    ]
+  },
+  {
+    "id": "soc_museum_restitution",
+    "deck": "dilemma",
+    "title": "Đòi Hồi hương Cổ vật Quốc gia từ Bảo tàng Nước ngoài",
+    "dossierPrefix": "XH-19",
+    "body": "Một báu vật hoàng triều bị thất lạc từ thế kỷ trước vừa xuất hiện trong danh mục đấu giá quốc tế. Công chúng sục sôi đòi chính phủ mua lại hoặc kiện đòi vô điều kiện.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 3,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      {
+        "id": "unesco_legal_claim",
+        "label": "Khởi kiện theo công ước bảo vệ di sản quốc tế để đòi hồi hương pháp lý",
+        "tag": "lawful",
+        "description": "Khẳng định chủ quyền văn hóa bằng luật pháp quốc tế, kết quả phụ thuộc vào bằng chứng lịch sử và ngoại giao.",
+        "cost": { "politicalCapital": 4 },
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 }
+        ],
+        "chance": {
+          "p": 0.6,
+          "scaledBy": "core.diplomacy",
+          "success": [
+            { "kind": "stat", "path": "macro.nationalSpirit", "delta": 6 },
+            { "kind": "stat", "path": "core.diplomacy", "delta": 3 },
+            { "kind": "stat", "path": "macro.approval", "delta": 4 }
+          ],
+          "failure": [
+            { "kind": "stat", "path": "macro.nationalSpirit", "delta": -3 },
+            { "kind": "stat", "path": "macro.approval", "delta": -2 }
+          ]
+        },
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "diplomatic_pressure_boycott",
+        "label": "Đóng băng hợp tác văn hóa với quốc gia sở tại nếu không đình chỉ đấu giá",
+        "tag": "hardline",
+        "description": "Thể hiện thái độ cứng rắn trước cử tri, nhưng làm rạn nứt quan hệ song phương.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 4 },
+          { "kind": "stat", "path": "core.diplomacy", "delta": -4 },
+          { "kind": "faction", "id": "international", "approval": -4 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "patron_buyback_fund",
+        "label": "Vận động doanh nhân yêu nước góp tiền mua lại và tặng Bảo tàng Quốc gia",
+        "tag": "pragmatic",
+        "description": "Đưa cổ vật về nước nhanh chóng mà không tốn ngân sách công hay gây căng thẳng ngoại giao.",
+        "effects": [
+          { "kind": "stat", "path": "macro.nationalSpirit", "delta": 4 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_alcohol_zero_tolerance",
+    "deck": "dilemma",
+    "title": "Quy định Nồng độ Cồn Bằng Không và Phản ứng Ngành Dịch vụ",
+    "dossierPrefix": "XH-20",
+    "body": "Đề xuất áp dụng mức phạt tuyệt đối nồng độ cồn bằng không đối với mọi người điều khiển phương tiện giúp giảm tai nạn giao thông, nhưng ngành nhà hàng, đồ uống và du lịch cảnh báo doanh thu sụt giảm 30%.",
+    "conditions": [
+      { "kind": "minYear", "value": 1 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "tiered_threshold_law",
+        "label": "Áp dụng ngưỡng tối thiểu theo chuẩn quốc tế và phạt lũy tiến nặng khi vượt mức",
+        "tag": "lawful",
+        "description": "Cân bằng giữa an toàn giao thông và sinh kế ngành dịch vụ dựa trên bằng chứng y khoa.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 2 },
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 3 },
+          { "kind": "faction", "id": "oligarchs", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "zero_tolerance_strict",
+        "label": "Thực thi tuyệt đối nồng độ cồn bằng không và tịch thu bằng lái tại chỗ",
+        "tag": "hardline",
+        "description": "Giảm mạnh tai nạn giao thông nhưng kéo tụt tiêu dùng dịch vụ ban đêm và gây tranh cãi về sai số máy đo.",
+        "effects": [
+          { "kind": "stat", "path": "macro.stability", "delta": 3 },
+          { "kind": "stat", "path": "macro.gdpGrowth", "delta": -0.2 },
+          { "kind": "stat", "path": "macro.approval", "delta": -3 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": -4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "night_transit_subsidy",
+        "label": "Siết kiểm tra vào cuối tuần đồng thời mở rộng xe buýt đêm giá rẻ",
+        "tag": "pragmatic",
+        "description": "Giải quyết bài toán đi lại an toàn mà không bóp nghẹt kinh tế đêm.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.01 },
+          { "kind": "stat", "path": "macro.approval", "delta": 3 },
+          { "kind": "faction", "id": "labor", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_charitable_fund_audit",
+    "deck": "dilemma",
+    "title": "Bê bối Minh bạch Quỹ Từ thiện Xã hội Dân sự",
+    "dossierPrefix": "XH-21",
+    "body": "Một quỹ từ thiện tư nhân lớn bị tố cáo giữ lại phần lớn tiền quyên góp cứu trợ thiên tai và chi trả lương điều hành cao bất thường. Dư luận chia rẽ giữa việc siết chặt quản lý hay bảo vệ không gian thiện nguyện.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      {
+        "id": "mandatory_audit_law",
+        "label": "Ban hành chuẩn mực kiểm toán công khai bắt buộc với mọi quỹ từ thiện lớn",
+        "tag": "lawful",
+        "description": "Khôi phục niềm tin xã hội bằng minh bạch tài chính thay vì cấm đoán hoạt động thiện nguyện.",
+        "effects": [
+          { "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 },
+          { "kind": "stat", "path": "macro.corruption", "delta": -2 },
+          { "kind": "faction", "id": "middleClass", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "state_monopoly_relief",
+        "label": "Cấm cá nhân tự quyên góp, tập trung toàn bộ tiền cứu trợ về quỹ nhà nước",
+        "tag": "hardline",
+        "description": "Chấm dứt trục lợi cá nhân nhưng làm triệt tiêu tính linh hoạt và lòng tin vào bộ máy công.",
+        "effects": [
+          { "kind": "stat", "path": "macro.polarization", "delta": 4 },
+          { "kind": "stat", "path": "media.trust", "delta": -4 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 5 },
+          { "kind": "faction", "id": "middleClass", "approval": -5 }
+        ],
+        "stamp": "KHẨN"
+      },
+      {
+        "id": "self_regulation_board",
+        "label": "Thành lập liên minh tự quản các quỹ uy tín và gắn nhãn xếp hạng minh bạch",
+        "tag": "pragmatic",
+        "description": "Để người đóng góp tự lựa chọn dựa trên bảng xếp hạng công khai của cơ quan kiểm toán.",
+        "effects": [
+          { "kind": "stat", "path": "macro.approval", "delta": 2 },
+          { "kind": "faction", "id": "middleClass", "approval": 2 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  },
+  {
+    "id": "soc_vocational_stigma",
+    "deck": "dilemma",
+    "title": "Thừa Cử nhân Thiếu Thợ Lành nghề",
+    "dossierPrefix": "XH-22",
+    "body": "Hàng vạn sinh viên tốt nghiệp đại học không tìm được việc làm đúng ngành, trong khi các nhà máy công nghệ cao phải nhập khẩu kỹ thuật viên. Đề án phân luồng bắt buộc 40% học sinh sang học nghề vấp phải tâm lý sính bằng cấp.",
+    "conditions": [
+      { "kind": "minYear", "value": 2 }
+    ],
+    "weight": 4,
+    "cooldown": 9,
+    "once": false,
+    "options": [
+      {
+        "id": "dual_apprenticeship",
+        "label": "Xây dựng hệ thống đào tạo nghề kép liên thông đại học kỹ thuật",
+        "tag": "lawful",
+        "description": "Xóa bỏ mặc cảm bằng cấp bằng lộ trình liên thông rõ ràng và chuẩn nghề quốc gia.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.02 },
+          { "kind": "stat", "path": "demographics.eduQuality", "delta": 3 },
+          { "kind": "stat", "path": "macro.unemployment", "delta": -2 },
+          { "kind": "faction", "id": "labor", "approval": 4 },
+          { "kind": "faction", "id": "oligarchs", "approval": 4 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "quota_university_seats",
+        "label": "Cắt giảm mạnh chỉ tiêu tuyển sinh đại học khoa học xã hội",
+        "tag": "hardline",
+        "description": "Ép nguồn nhân lực chuyển hướng sang trường nghề bằng mệnh lệnh chỉ tiêu.",
+        "effects": [
+          { "kind": "stat", "path": "macro.unemployment", "delta": -1 },
+          { "kind": "stat", "path": "macro.approval", "delta": -4 },
+          { "kind": "faction", "id": "middleClass", "approval": -6 },
+          { "kind": "faction", "id": "bureaucracy", "approval": 3 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      },
+      {
+        "id": "wage_parity_campaign",
+        "label": "Miễn học phí trường nghề và nâng bậc lương khởi điểm kỹ thuật viên",
+        "tag": "pragmatic",
+        "description": "Dùng đòn bẩy thu nhập thực tế để thay đổi lựa chọn nghề nghiệp của gia đình.",
+        "effects": [
+          { "kind": "treasury", "pctAnnualRevenue": -0.025 },
+          { "kind": "stat", "path": "macro.unemployment", "delta": -2 },
+          { "kind": "faction", "id": "labor", "approval": 5 }
+        ],
+        "stamp": "ĐÃ PHÊ DUYỆT"
+      }
+    ]
+  }
+]

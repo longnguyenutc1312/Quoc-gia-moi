@@ -29,7 +29,7 @@ const STEPS = [
   },
   {
     icon: BookOpen,
-    title: '4. Bách khoa Pháp lý (Codex) & Lưu trữ',
+    title: '4. Bách khoa Pháp lý & Lưu trữ',
     body: 'Rê chuột hoặc bấm vào các thuật ngữ gạch chân nét đứt để tra cứu luật quốc tế. Dùng nút Lưu/Tải trên thanh công cụ để giữ nhiều mốc thời gian an toàn.',
   },
 ];

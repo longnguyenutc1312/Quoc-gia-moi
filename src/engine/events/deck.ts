@@ -6,6 +6,7 @@ import {
   CONSTITUTIONAL_CRISIS_EVENTS,
   DILEMMAS,
   DOCTRINE_EVENTS,
+  SUMMIT_DIPLOMACY_EVENTS,
   ECONOMIC_MIRACLES_TRAPS_EVENTS,
   DIPLOMACY_EVENTS,
   EVENT_MAP,
@@ -15,6 +16,11 @@ import {
   NEWBORN_EVENTS,
   PHASE6_EVENTS,
   SHADOW_STATE_CAPTURE_EVENTS,
+  SOCIETY_CULTURE_EVENTS,
+  DISASTER_ENV_AGRI_EVENTS,
+  POLITICS_SCANDAL_EVENTS,
+  BORDER_GLOBAL_LIFE_EVENTS,
+  PPP_INFRA_EVENTS,
 } from '@/data';
 import { round1 } from '@/engine/core/math';
 import { nextFloat } from '@/engine/core/rng';
@@ -35,8 +41,9 @@ function pickWeightedEvents(
   );
 
   const eligible = cards.filter((card) => {
-    // The six second-stage cards are exclusively delivered by their scheduled chain.
+    // The second-stage cards are exclusively delivered by their scheduled chain.
     if (/^eco_(black_gold|industrial_model|middle_income|currency_crisis|inflation|soe_reform)_2$/.test(card.id)) return false;
+    if (/^(soc|dis|pol|bor)_.*_2$/.test(card.id)) return false;
     if (card.deck === 'constitutional' && card.conditions.some((condition) => condition.kind === 'setup' && condition.field === 'regime' && !condition.in.includes(state.setup.regime))) return false;
     if (existingIds.has(card.id)) return false;
     if (resolvedOnceIds.has(card.id)) return false;
@@ -100,10 +107,16 @@ export function drawTurnEvents(
     ...SHADOW_STATE_CAPTURE_EVENTS,
     ...AI_DIGITAL_ERA_EVENTS,
     ...DOCTRINE_EVENTS,
+    ...SUMMIT_DIPLOMACY_EVENTS,
     ...DIPLOMACY_EVENTS,
     ...CONFLICT_MEMOS,
     ...NEWBORN_EVENTS,
     ...PHASE6_EVENTS,
+    ...SOCIETY_CULTURE_EVENTS,
+    ...DISASTER_ENV_AGRI_EVENTS,
+    ...POLITICS_SCANDAL_EVENTS,
+    ...BORDER_GLOBAL_LIFE_EVENTS,
+    ...PPP_INFRA_EVENTS,
     ...(state.globalOrder?.enabled ? MULTIPOLAR_EVENTS : []),
   ];
   return pickWeightedEvents(state, toDraw, combinedPool);

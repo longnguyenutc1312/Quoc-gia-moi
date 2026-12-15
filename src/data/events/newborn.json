@@ -18,7 +18,7 @@
         "tag": "pragmatic",
         "description": "Thu ngoại tệ qua trung gian nước thứ ba để nuôi bộ máy, nhưng làm tăng tham nhũng và xói mòn pháp quyền.",
         "effects": [
-          { "kind": "treasury", "pctAnnualRevenue": 10 },
+          { "kind": "treasury", "pctAnnualRevenue": 0.1 },
           { "kind": "flag", "flag": "grayEconomyActive", "value": true },
           { "kind": "stat", "path": "macro.corruption", "delta": 6 },
           { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 }
@@ -31,7 +31,7 @@
         "tag": "lawful",
         "description": "Chấp nhận thiếu hụt thanh khoản ngắn hạn để tích lũy uy tín pháp lý cho hồ sơ công nhận chính thức.",
         "effects": [
-          { "kind": "treasury", "pctAnnualRevenue": -6 },
+          { "kind": "treasury", "pctAnnualRevenue": -0.06 },
           { "kind": "stat", "path": "core.diplomacy", "delta": 5 },
           { "kind": "stat", "path": "core.ruleOfLaw", "delta": 4 }
         ],
@@ -256,7 +256,7 @@
         "description": "Đổi lấy lá chắn an ninh vững chắc và viện trợ, nhưng làm suy giảm tự chủ quốc gia.",
         "effects": [
           { "kind": "relation", "nation": "valeria", "delta": 16, "recognition": "deFacto" },
-          { "kind": "treasury", "pctAnnualRevenue": 8 },
+          { "kind": "treasury", "pctAnnualRevenue": 0.08 },
           { "kind": "stat", "path": "macro.nationalSpirit", "delta": -7 },
           { "kind": "stat", "path": "core.ruleOfLaw", "delta": -3 }
         ],

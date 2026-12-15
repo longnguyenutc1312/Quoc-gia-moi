@@ -1,10 +1,12 @@
 import { Award, Infinity as InfinityIcon, RotateCcw } from 'lucide-react';
+import { buildLegacyRecord } from '@/engine/legacy/archetypes';
 import { useGameStore } from '@/store/useGameStore';
 import { formatBillion } from '@/lib/format';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { NationDioramaCanvas } from '@/components/pixel/NationDioramaCanvas';
 import { AuditScorecard } from './AuditScorecard';
 import { LegacyScreen } from './LegacyScreen';
 
@@ -39,6 +41,12 @@ export function VictoryScreen() {
         <CardContent className="space-y-4">
           <p className="text-sm text-center text-muted-foreground">{game.outcome.summary}</p>
 
+          <NationDioramaCanvas
+            game={game}
+            legacyRecord={game.legacy ?? buildLegacyRecord(game)}
+            showExportActions
+          />
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             <div className="rounded border bg-muted/30 p-2.5 text-center">
               <div className="text-[10px] text-muted-foreground">Lòng dân</div>
@@ -64,7 +72,7 @@ export function VictoryScreen() {
               <TabsTrigger value="audit">Kiểm toán Nhiệm kỳ</TabsTrigger>
             </TabsList>
             <TabsContent value="legacy" className="mt-3">
-              <LegacyScreen game={game} />
+              <LegacyScreen game={game} hideDiorama />
             </TabsContent>
             <TabsContent value="audit" className="mt-3">
               <AuditScorecard game={game} />

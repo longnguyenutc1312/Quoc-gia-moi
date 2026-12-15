@@ -2,12 +2,13 @@ import type { GameState, TurnSnapshot } from '@/types';
 import { BALANCE } from '@/data/balance';
 import { applyBureaucracyTick } from '@/engine/bureaucracy';
 import { advanceCalendar, getQuarterLabel } from '@/engine/core/calendar';
-import { clamp, round1 } from '@/engine/core/math';
+import { clamp, round1, round2 } from '@/engine/core/math';
 import { calculateBudgetSummary } from '@/engine/economy/budget';
 import { applyFiscalResolution } from '@/engine/economy/debt';
 import { tickDemographics } from '@/engine/economy/demographics';
 import { computeNextGdp } from '@/engine/economy/gdp';
 import { tickIndustrial } from '@/engine/economy/industrial';
+import { tickInfrastructure } from '@/engine/economy/infrastructure';
 import { computeNextInflation } from '@/engine/economy/inflation';
 import { tickMacroExtended } from '@/engine/economy/macroExtended';
 import { tickResourcesClimate } from '@/engine/economy/resourcesClimate';
@@ -16,6 +17,7 @@ import { tickRelations } from '@/engine/diplomacy/relations';
 import { tickSanctions } from '@/engine/diplomacy/sanctions';
 import { tickSoftPower } from '@/engine/diplomacy/softPower';
 import { tickDoctrine } from '@/engine/diplomacy/doctrines';
+import { tickActiveTreaties } from '@/engine/diplomacy/summits';
 import { checkAndTriggerCrises, tickActiveCrises } from '@/engine/events/crises';
 import { deliverScheduledEvents, drawTurnEvents } from '@/engine/events/deck';
 import {
@@ -41,6 +43,7 @@ import { tickMotherState } from '@/engine/newborn/motherState';
 import { tickGlobalOrder } from '@/engine/world/globalOrder';
 import { checkOutcome } from '@/engine/victory';
 import { tickRegimeTransition } from '@/engine/legislature/regimeTransition';
+import { tickAdvisor } from '@/engine/advisor/advisorEngine';
 
 /**
  * Pipeline endTurn hoàn chỉnh cho Phase 3:
@@ -101,13 +104,19 @@ export function endTurn(state: GameState): GameState {
   const indRes = tickIndustrial(next, rcRes.dutchDiseaseTechPenalty);
   next = indRes.state;
 
+  const infraRes = tickInfrastructure(next);
+  next = infraRes.state;
+
   // 2. Lạm phát, GDP & Vĩ mô mở rộng (PPP, Phillips/Okun, Gini, Đình lạm)
   const infRes = computeNextInflation(next);
-  next.macro.inflation = infRes.inflation;
+  next.macro.inflation = round2(clamp(infRes.inflation + infraRes.inflationDelta, -5, 150));
   next.economy.highInflationStreak = infRes.highInflationStreak;
 
   const extraGrowthPct =
-    indRes.gdpGrowthBonus + demoRes.gdpGrowthDelta + rcRes.energyGdpPenalty;
+    indRes.gdpGrowthBonus +
+    demoRes.gdpGrowthDelta +
+    rcRes.energyGdpPenalty +
+    infraRes.gdpGrowthBonus;
   const gdpRes = computeNextGdp(next, budgetSummary.taxResult, derived, extraGrowthPct);
   next.macro.gdp = gdpRes.gdp;
   next.macro.gdpGrowth = gdpRes.gdpGrowth;
@@ -142,6 +151,7 @@ export function endTurn(state: GameState): GameState {
   next = cabinetRes.state;
   next = applyMediaTick(next);
   next = tickRegimeTransition(next);
+  next = tickAdvisor(next);
 
   // 6. Vùng miền, An ninh/Quốc phòng, Đối ngoại & Chỉ số cốt lõi
   next = updateRegions(next, derived);
@@ -156,6 +166,7 @@ export function endTurn(state: GameState): GameState {
   next = tickSanctions(next);
   next = tickSoftPower(next);
   next = tickDoctrine(next);
+  next = tickActiveTreaties(next);
   next = tickCyberDefense(next);
   next = tickGlobalOrder(next);
 

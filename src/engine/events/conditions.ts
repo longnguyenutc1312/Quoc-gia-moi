@@ -159,6 +159,14 @@ export function evaluateCondition(state: GameState, cond: Condition): boolean {
       return Boolean(state.globalOrder?.enabled && cond.in.includes(state.globalOrder.worldOrder));
     case 'doctrine':
       return cond.in.some((id) => (FOREIGN_DOCTRINE_EVENT_ALIASES[id] ?? id) === (state.diplomacy.doctrine ?? 'bamboo'));
+    case 'infra': {
+      const projects = state.economy.infraProjects ?? [];
+      return projects.some(
+        (p) =>
+          (!cond.model || p.model === cond.model) &&
+          (!cond.stage || p.stage === cond.stage),
+      );
+    }
   }
 }
 

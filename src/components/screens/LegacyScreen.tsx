@@ -1,14 +1,18 @@
-import { Award, BookOpenCheck, Compass, FastForward, History, Quote, Scale, Sparkles } from 'lucide-react';
+import { BookOpenCheck, Compass, FastForward, History, Quote, Scale, Sparkles } from 'lucide-react';
 import type { ExitType, FutureOutcome, GameState } from '@/types';
 import { buildLegacyRecord } from '@/engine/legacy/archetypes';
+import { deriveNationVisuals } from '@/lib/pixelArt/sceneState';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { NationDioramaCanvas } from '@/components/pixel/NationDioramaCanvas';
+import { PixelBadgeCanvas } from '@/components/pixel/PixelBadgeCanvas';
 
 interface LegacyScreenProps {
   game: GameState;
+  hideDiorama?: boolean;
 }
 
 const FUTURE_META: Record<
@@ -38,15 +42,19 @@ const EXIT_LABELS: Record<ExitType, string> = {
   COUP_OR_REVOLT: 'Rời ghế do đảo chính / biến động thể chế',
 };
 
-export function LegacyScreen({ game }: LegacyScreenProps) {
+export function LegacyScreen({ game, hideDiorama = false }: LegacyScreenProps) {
   const setHallOfFameOpen = useUiStore((s) => s.setHallOfFameOpen);
   const startDynasty = useGameStore((s) => s.startDynasty);
   const record = game.legacy ?? buildLegacyRecord(game);
+  const visuals = deriveNationVisuals(game);
   const future = FUTURE_META[record.futureOutcome];
   const isRegimeShock = record.exitType === 'COUP_OR_REVOLT';
 
   return (
     <div className="space-y-4">
+      {!hideDiorama && (
+        <NationDioramaCanvas game={game} legacyRecord={record} showExportActions />
+      )}
       <Card className="border-2 border-amber-700/30 bg-amber-50/40 dark:bg-amber-950/15">
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -58,9 +66,9 @@ export function LegacyScreen({ game }: LegacyScreenProps) {
               {future.label}
             </Badge>
           </div>
-          <CardTitle className="font-serif text-xl sm:text-2xl pt-1 flex items-center gap-2">
-            <Award className="h-5 w-5 text-amber-600 shrink-0" />
-            Danh hiệu Sử học: {record.archetypeName}
+          <CardTitle className="font-serif text-xl sm:text-2xl pt-1 flex items-center gap-2.5">
+            <PixelBadgeCanvas badgeId={record.archetypeId} size={44} unlocked />
+            <span>Danh hiệu Sử học: {record.archetypeName}</span>
           </CardTitle>
           <p className="text-xs text-muted-foreground">
             {EXIT_LABELS[record.exitType]} • Thời gian cầm quyền: {record.yearsInPower} năm •
@@ -117,6 +125,30 @@ export function LegacyScreen({ game }: LegacyScreenProps) {
               </div>
             </div>
           </div>
+
+          {visuals.unlockedMilestones.length > 0 && (
+            <div className="rounded-md border bg-background/70 p-3 space-y-2">
+              <div className="text-xs font-semibold text-foreground">
+                Thành tựu Quốc gia đạt được ({visuals.unlockedMilestones.length})
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {visuals.unlockedMilestones.map((m) => (
+                  <div
+                    key={m.id}
+                    className="flex items-center gap-2 rounded border bg-card/70 p-2 text-xs"
+                  >
+                    <PixelBadgeCanvas badgeId={m.badgeId} size={28} unlocked />
+                    <div className="min-w-0">
+                      <div className="font-semibold truncate">{m.label}</div>
+                      <div className="text-[10px] text-muted-foreground line-clamp-2">
+                        {m.description}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-end gap-2">
             <Button

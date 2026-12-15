@@ -97,14 +97,16 @@ export function EventCard() {
                       className="rounded-md border bg-card/80 p-3 transition-colors hover:border-primary/60"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold">{opt.label}</span>
-                          <Badge variant="outline" className="text-[10px]">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-xs font-bold">
+                            <CodexText text={opt.label} />
+                          </span>
+                          <Badge variant="outline" className="text-[10px] whitespace-nowrap shrink-0">
                             {TAG_LABELS[opt.tag] ?? opt.tag}
                           </Badge>
                         </div>
                         {pcCost > 0 && (
-                          <Badge variant="secondary" className="text-[10px]">
+                          <Badge variant="secondary" className="text-[10px] whitespace-nowrap shrink-0">
                             -{pcCost} Vốn CT
                           </Badge>
                         )}

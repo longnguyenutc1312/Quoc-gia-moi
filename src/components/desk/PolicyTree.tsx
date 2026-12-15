@@ -32,28 +32,28 @@ export function PolicyTree() {
     const eligibility = canEnactPolicy(game, node.id);
 
     let statusBadge = (
-      <Badge variant="outline" className="text-[10px]">
+      <Badge variant="outline" className="text-[10px] whitespace-nowrap shrink-0">
         Cấp {node.tier}
       </Badge>
     );
 
     if (enacted?.active) {
       statusBadge = (
-        <Badge variant="success" className="text-[10px] gap-1">
+        <Badge variant="success" className="text-[10px] gap-1 whitespace-nowrap shrink-0">
           <CheckCircle2 className="h-3 w-3" />
           Đang hiệu lực
         </Badge>
       );
     } else if (enacted && !enacted.active) {
       statusBadge = (
-        <Badge variant="warning" className="text-[10px] gap-1">
+        <Badge variant="warning" className="text-[10px] gap-1 whitespace-nowrap shrink-0">
           <Clock className="h-3 w-3" />
           Còn {enacted.lagRemaining} Quý
         </Badge>
       );
     } else if (isLocked) {
       statusBadge = (
-        <Badge variant="destructive" className="text-[10px] gap-1">
+        <Badge variant="destructive" className="text-[10px] gap-1 whitespace-nowrap shrink-0">
           <Lock className="h-3 w-3" />
           Khóa chéo
         </Badge>
@@ -77,7 +77,7 @@ export function PolicyTree() {
       <div
         key={node.id}
         className={cn(
-          'rounded-md border p-3 space-y-2 transition-colors',
+          'flex flex-col h-full rounded-md border p-3 gap-2 transition-colors',
           enacted?.active
             ? 'border-emerald-500/50 bg-emerald-500/5'
             : enacted
@@ -141,7 +141,7 @@ export function PolicyTree() {
         )}
 
         {!enacted && !isLocked && (
-          <div className="pt-1 space-y-1.5">
+          <div className="mt-auto pt-3 space-y-1.5">
             {!eligibility.ok && eligibility.reasons[0] && (
               <div className="text-[10px] text-amber-700 dark:text-amber-400">
                 • {eligibility.reasons[0]}
@@ -266,20 +266,22 @@ export function PolicyTree() {
 
             return (
               <TabsContent key={m.id} value={m.id} className="mt-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2.5">
-                    <div className="rounded bg-primary/10 px-2.5 py-1.5 text-xs font-bold text-primary">
-                      Nhánh 1: {m.branch1Name}
-                    </div>
-                    {branch1.map(renderPolicyCard)}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+                  <div className="rounded bg-primary/10 px-2.5 py-1.5 text-xs font-bold text-primary">
+                    Nhánh 1: {m.branch1Name}
                   </div>
-
-                  <div className="space-y-2.5">
-                    <div className="rounded bg-amber-500/10 px-2.5 py-1.5 text-xs font-bold text-amber-800 dark:text-amber-300">
-                      Nhánh 2: {m.branch2Name}
-                    </div>
-                    {branch2.map(renderPolicyCard)}
+                  <div className="hidden md:block rounded bg-amber-500/10 px-2.5 py-1.5 text-xs font-bold text-amber-800 dark:text-amber-300">
+                    Nhánh 2: {m.branch2Name}
                   </div>
+                  {branch1.map((b1Node, idx) => {
+                    const b2Node = branch2[idx];
+                    return (
+                      <div key={`${b1Node.id}-pair`} className="contents">
+                        {renderPolicyCard(b1Node)}
+                        {b2Node ? renderPolicyCard(b2Node) : null}
+                      </div>
+                    );
+                  })}
                 </div>
               </TabsContent>
             );

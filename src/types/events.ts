@@ -1,5 +1,5 @@
 import type { RecognitionLevel, Sanction } from './diplomacy';
-import type { MinistryId } from './economy';
+import type { InfraStage, MinistryId, PppModelId } from './economy';
 import type { GameOverReason } from './game';
 import type { Capability } from './modifiers';
 import type { FactionId, MediaModelId } from './politics';
@@ -52,7 +52,8 @@ export type Condition =
   | { kind: 'mediaModel'; in: MediaModelId[] }
   | { kind: 'region'; anyIdentityDiscontentAbove: number }
   | { kind: 'worldOrder'; in: WorldOrderId[] }
-  | { kind: 'doctrine'; in: string[] };
+  | { kind: 'doctrine'; in: string[] }
+  | { kind: 'infra'; model?: PppModelId; stage?: InfraStage };
 
 export type Effect =
   | { kind: 'stat'; path: StatPath; delta: number }
@@ -108,7 +109,7 @@ export interface EventOption {
 
 export interface EventCard {
   id: string;
-  deck: 'conflictMemo' | 'dilemma' | 'crisis' | 'diplomacy' | 'newborn' | 'exile' | 'multipolar' | 'constitutional' | 'aiDigitalEra' | 'doctrine';
+  deck: 'conflictMemo' | 'dilemma' | 'crisis' | 'diplomacy' | 'newborn' | 'exile' | 'multipolar' | 'constitutional' | 'aiDigitalEra' | 'doctrine' | 'summitDiplomacy';
   title: string;
   dossierPrefix: string;
   body: string;

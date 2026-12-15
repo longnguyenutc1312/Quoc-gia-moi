@@ -486,21 +486,139 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
                 <div className="text-xs font-semibold">Khung quản lý AI</div>
                 <div className="grid grid-cols-1 gap-1.5">
                   {[
-                    { id: 'laissezFaire', label: 'Laissez-faire', desc: 'Ưu tiên tự do đổi mới và chi phí tuân thủ thấp; đổi lại rủi ro về thiên lệch, quyền riêng tư và trách nhiệm giải trình cao hơn.' },
-                    { id: 'balanced', label: 'Cân bằng', desc: 'Đặt nghĩa vụ tương xứng với rủi ro, giữ không gian thử nghiệm; cần năng lực giám sát và thực thi ổn định.' },
-                    { id: 'strictEu', label: 'Nghiêm ngặt kiểu EU', desc: 'Kiểm soát chặt hệ thống rủi ro cao, tăng minh bạch và bảo vệ quyền; đổi lại chi phí tuân thủ lớn, có thể làm chậm triển khai và gây bất lợi cho doanh nghiệp nhỏ.' },
-                  ].map((option) => <button key={option.id} type="button" aria-pressed={(ind.aiRegulation ?? 'balanced') === option.id} onClick={() => setAiRegulation(option.id as 'laissezFaire' | 'balanced' | 'strictEu')} className={`rounded border p-2 text-left transition ${(ind.aiRegulation ?? 'balanced') === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}><div className="text-[11px] font-semibold">{option.label}</div><p className="mt-1 text-[10px] leading-snug text-muted-foreground">{option.desc}</p></button>)}
+                    {
+                      id: 'laissezFaire' as const,
+                      label: 'Tự do Đổi mới',
+                      desc: 'Ưu tiên tự do đổi mới và chi phí tuân thủ thấp; đổi lại rủi ro về thiên lệch, quyền riêng tư và trách nhiệm giải trình cao hơn.',
+                      chips: [
+                        { label: 'Sức hút FDI +12%', pos: true },
+                        { label: 'Kỳ lân +3,5%/Quý', pos: true },
+                        { label: 'Điện năng AI ×2', pos: false },
+                        { label: 'Pháp quyền +0', pos: false },
+                      ],
+                    },
+                    {
+                      id: 'balanced' as const,
+                      label: 'Cân bằng',
+                      desc: 'Đặt nghĩa vụ tương xứng với rủi ro, giữ không gian thử nghiệm; cần năng lực giám sát và thực thi ổn định.',
+                      chips: [
+                        { label: 'Sức hút FDI: Chuẩn', pos: true },
+                        { label: 'Công nghệ lõi: Không phạt', pos: true },
+                        { label: 'Pháp quyền: Ổn định', pos: true },
+                      ],
+                    },
+                    {
+                      id: 'strictEu' as const,
+                      label: 'Nghiêm ngặt kiểu EU',
+                      desc: 'Kiểm soát chặt hệ thống rủi ro cao, tăng minh bạch và bảo vệ quyền; đổi lại chi phí tuân thủ lớn, có thể làm chậm triển khai và gây bất lợi cho doanh nghiệp nhỏ.',
+                      chips: [
+                        { label: 'Pháp quyền +0,15/Quý', pos: true },
+                        { label: 'Sức hút FDI -10%', pos: false },
+                        { label: 'Kỳ lân -4%/Quý', pos: false },
+                        { label: 'Công nghệ lõi -0,18/Quý', pos: false },
+                      ],
+                    },
+                  ].map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={(ind.aiRegulation ?? 'balanced') === option.id}
+                      onClick={() => setAiRegulation(option.id)}
+                      className={`rounded border p-2 text-left transition ${(ind.aiRegulation ?? 'balanced') === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}
+                    >
+                      <div className="text-[11px] font-semibold">{option.label}</div>
+                      <p className="mt-1 text-[10px] leading-snug text-muted-foreground">{option.desc}</p>
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {option.chips.map((c) => (
+                          <span
+                            key={c.label}
+                            className={`rounded px-1.5 py-0.5 text-[10px] font-medium border ${
+                              c.pos
+                                ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                                : 'border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                            }`}
+                          >
+                            {c.label}
+                          </span>
+                        ))}
+                      </div>
+                    </button>
+                  ))}
                 </div>
               </div>
               <div className="space-y-1.5">
                 <div className="text-xs font-semibold">Chính sách chuyển dịch lao động</div>
                 <div className="grid grid-cols-1 gap-1.5">
                   {[
-                    { id: 'none', label: 'Không hỗ trợ riêng', desc: 'Không phát sinh chương trình mới; ngân sách được dành cho ưu tiên khác, nhưng người lao động bị tự động hóa thay thế dễ chịu tổn thất kéo dài.' },
-                    { id: 'reskilling', label: 'Đào tạo lại', desc: 'Đầu tư kỹ năng giúp người lao động dịch chuyển sang việc làm mới; hiệu quả đến chậm và phụ thuộc chất lượng đào tạo, nhu cầu tuyển dụng.' },
-                    { id: 'robotTax', label: 'Thuế robot', desc: 'Thu một phần lợi ích tự động hóa để tài trợ chuyển đổi; có thể làm chậm đầu tư năng suất và khó xác định chính xác cơ sở chịu thuế.' },
-                    { id: 'ubi', label: 'Thu nhập cơ bản phổ quát', desc: 'Tạo sàn thu nhập và khả năng chống chịu rộng; chi phí ngân sách thường xuyên lớn, cần nguồn thu bền vững và thiết kế phù hợp với trợ cấp hiện hữu.' },
-                  ].map((option) => <button key={option.id} type="button" aria-pressed={(ind.aiLaborPolicy ?? 'none') === option.id} onClick={() => setAiLaborPolicy(option.id as 'none' | 'reskilling' | 'robotTax' | 'ubi')} className={`rounded border p-2 text-left transition ${(ind.aiLaborPolicy ?? 'none') === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}><div className="text-[11px] font-semibold">{option.label}</div><p className="mt-1 text-[10px] leading-snug text-muted-foreground">{option.desc}</p></button>)}
+                    {
+                      id: 'none' as const,
+                      label: 'Không hỗ trợ riêng',
+                      desc: 'Không phát sinh chương trình mới; ngân sách được dành cho ưu tiên khác, nhưng người lao động bị tự động hóa thay thế dễ chịu tổn thất kéo dài.',
+                      chips: [
+                        { label: 'Chi ngân sách: 0 tỷ/Quý', pos: true },
+                        { label: 'Thất nghiệp AI: Không giảm', pos: false },
+                        { label: 'Gini +0,5×AI/Quý', pos: false },
+                      ],
+                    },
+                    {
+                      id: 'reskilling' as const,
+                      label: 'Đào tạo lại',
+                      desc: 'Đầu tư kỹ năng giúp người lao động dịch chuyển sang việc làm mới; hiệu quả đến chậm và phụ thuộc chất lượng đào tạo, nhu cầu tuyển dụng.',
+                      chips: [
+                        { label: 'Sức hút FDI +3%', pos: true },
+                        { label: 'Kỳ lân +1,5%/Quý', pos: true },
+                        { label: 'Công nghệ lõi +0,10/Quý', pos: true },
+                        { label: 'Thất nghiệp AI -35%', pos: true },
+                        { label: 'Gini -0,2×AI/Quý', pos: true },
+                      ],
+                    },
+                    {
+                      id: 'robotTax' as const,
+                      label: 'Thuế robot',
+                      desc: 'Thu một phần lợi ích tự động hóa để tài trợ chuyển đổi; có thể làm chậm đầu tư năng suất và khó xác định chính xác cơ sở chịu thuế.',
+                      chips: [
+                        { label: 'Thất nghiệp AI -45%', pos: true },
+                        { label: 'Sức hút FDI -8%', pos: false },
+                        { label: 'Kỳ lân -3,5%/Quý', pos: false },
+                        { label: 'Công nghệ lõi -0,25/Quý', pos: false },
+                      ],
+                    },
+                    {
+                      id: 'ubi' as const,
+                      label: 'Thu nhập cơ bản phổ quát',
+                      desc: 'Tạo sàn thu nhập và khả năng chống chịu rộng; chi phí ngân sách thường xuyên lớn, cần nguồn thu bền vững và thiết kế phù hợp với trợ cấp hiện hữu.',
+                      chips: [
+                        { label: 'Gini -0,45×AI/Quý', pos: true },
+                        { label: 'Thất nghiệp AI -20%', pos: true },
+                        { label: 'Chi ngân sách: Tăng cao', pos: false },
+                      ],
+                    },
+                  ].map((option) => (
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={(ind.aiLaborPolicy ?? 'none') === option.id}
+                      onClick={() => setAiLaborPolicy(option.id)}
+                      className={`rounded border p-2 text-left transition ${(ind.aiLaborPolicy ?? 'none') === option.id ? 'border-primary bg-primary/10' : 'hover:bg-muted/50'}`}
+                    >
+                      <div className="text-[11px] font-semibold">{option.label}</div>
+                      <p className="mt-1 text-[10px] leading-snug text-muted-foreground">{option.desc}</p>
+                      <div className="mt-1.5 flex flex-wrap gap-1">
+                        {option.chips.map((c) => (
+                          <span
+                            key={c.label}
+                            className={`rounded px-1.5 py-0.5 text-[10px] font-medium border ${
+                              c.pos
+                                ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                                : 'border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                            }`}
+                          >
+                            {c.label}
+                          </span>
+                        ))}
+                      </div>
+                    </button>
+                  ))}
                 </div>
               </div>
             </CardContent>

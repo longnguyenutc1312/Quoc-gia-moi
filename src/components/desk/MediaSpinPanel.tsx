@@ -70,20 +70,34 @@ export function MediaSpinPanel() {
           </div>
 
           <div>
-            <div className="font-semibold mb-1.5">Chiến thuật Spin trong Quý</div>
+            <div className="font-semibold mb-1.5">Định hướng Dư luận trong Quý</div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {SPIN_OPTIONS.map((sp) => {
                 const selected = media.lastSpin === sp.id;
                 return (
                   <div key={sp.id} className="rounded-md border p-2.5 flex flex-col justify-between gap-2">
                     <div>
-                      <div className="flex items-center justify-between font-semibold">
+                      <div className="flex items-center justify-between gap-2 font-semibold">
                         <span>{sp.name}</span>
-                        <Badge variant="secondary" className="text-[10px]">
+                        <Badge variant="secondary" className="text-[10px] whitespace-nowrap shrink-0">
                           {sp.pcCost} PC
                         </Badge>
                       </div>
-                      <p className="text-[11px] text-muted-foreground mt-1">{sp.effectSummary}</p>
+                      <p className="text-[11px] text-muted-foreground mt-1">{sp.description}</p>
+                      <div className="flex flex-wrap gap-1 mt-1.5">
+                        {sp.effectChips.map((chip) => (
+                          <span
+                            key={chip.label}
+                            className={`rounded px-1.5 py-0.5 text-[10px] font-medium border ${
+                              chip.tone === 'positive'
+                                ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                                : 'border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                            }`}
+                          >
+                            {chip.label}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                     <Button
                       size="sm"

@@ -208,41 +208,85 @@ export function TaxPanel() {
             </p>
           </div>
           <div role="group" aria-label="Mức thuế tối thiểu toàn cầu" className="grid grid-cols-1 md:grid-cols-3 gap-2">
-            {([
-              {
-                id: 'none',
-                title: 'Chưa áp dụng',
-                subtitle: 'Giữ luật cũ; dễ mất phần thuế chênh lệch về nước ngoài nếu thuế DN thấp.',
-              },
-              {
-                id: 'qdmttOnly',
-                title: 'Thu tối thiểu nội địa (15%)',
-                subtitle: 'Giữ phần thuế bổ sung cho ngân sách, nhưng giảm nhẹ sức hút FDI.',
-              },
-              {
-                id: 'qdmttSbsQti',
-                title: 'Thu 15% + Ưu đãi R&D thực chất',
-                subtitle: 'Vừa thu đủ 15% vừa hoàn tín dụng R&D (kiểu Singapore) để giữ chân FDI & tránh thuế trả đũa.',
-              },
-            ] as const).map((option) => {
-              const selected = globalMinTax === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setGlobalMinTax(option.id)}
-                  className={`flex flex-col items-start gap-1 rounded-md border p-2.5 text-left transition-colors ${
-                    selected
-                      ? 'border-emerald-500/70 bg-emerald-500/10 ring-1 ring-emerald-500/40'
-                      : 'border-border bg-card/70 hover:bg-accent/50'
-                  }`}
-                >
-                  <span className="text-xs font-semibold text-foreground">{option.title}</span>
-                  <span className="text-[10px] leading-snug text-muted-foreground">{option.subtitle}</span>
-                </button>
-              );
-            })}
+            {(() => {
+              const quarterlyGdp = game.macro.gdp / BALANCE.QUARTERS_PER_YEAR;
+              const topUpRate = Math.max(0, 0.15 - game.economy.taxes.corporate);
+              const estimatedTopUp = Math.round(
+                quarterlyGdp * BALANCE.TAX_BASE_SHARE.corporate * topUpRate * 10,
+              ) / 10;
+              const topUpText =
+                estimatedTopUp > 0
+                  ? `+${formatBillion(estimatedTopUp)}/Quý`
+                  : '+0 tỷ (TNDN ≥ 15%)';
+
+              const chipClass = (tone: 'pos' | 'neg' | 'warn') =>
+                tone === 'pos'
+                  ? 'rounded px-1.5 py-0.5 text-[10px] font-medium border border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                  : tone === 'neg'
+                    ? 'rounded px-1.5 py-0.5 text-[10px] font-medium border border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300'
+                    : 'rounded px-1.5 py-0.5 text-[10px] font-medium border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300';
+
+              return ([
+                {
+                  id: 'none' as const,
+                  title: 'Chưa áp dụng',
+                  subtitle: 'Giữ luật cũ; dễ mất phần thuế chênh lệch về nước ngoài nếu thuế DN thấp.',
+                  chips: [
+                    { label: 'Thu bổ sung: +0 tỷ/Quý', tone: estimatedTopUp > 0 ? ('neg' as const) : ('warn' as const) },
+                    { label: 'Sức hút FDI: Giữ nguyên', tone: 'pos' as const },
+                    { label: 'Chi ưu đãi/Quý: 0 tỷ', tone: 'pos' as const },
+                    { label: 'Chống thuế trả đũa: Không', tone: 'neg' as const },
+                  ],
+                },
+                {
+                  id: 'qdmttOnly' as const,
+                  title: 'Thu tối thiểu nội địa (15%)',
+                  subtitle: 'Giữ phần thuế bổ sung cho ngân sách, nhưng giảm nhẹ sức hút FDI.',
+                  chips: [
+                    { label: `Thu bổ sung: ${topUpText}`, tone: estimatedTopUp > 0 ? ('pos' as const) : ('warn' as const) },
+                    { label: 'Sức hút FDI: Giảm nhẹ', tone: 'neg' as const },
+                    { label: 'Chi ưu đãi/Quý: 0 tỷ', tone: 'pos' as const },
+                    { label: 'Chống thuế trả đũa: Một phần', tone: 'warn' as const },
+                  ],
+                },
+                {
+                  id: 'qdmttSbsQti' as const,
+                  title: 'Thu 15% + Ưu đãi R&D thực chất',
+                  subtitle: 'Vừa thu đủ 15% vừa hoàn tín dụng R&D (kiểu Singapore) để giữ chân FDI & tránh thuế trả đũa.',
+                  chips: [
+                    { label: `Thu bổ sung: ${topUpText}`, tone: estimatedTopUp > 0 ? ('pos' as const) : ('warn' as const) },
+                    { label: 'Sức hút FDI: Giữ ổn định', tone: 'pos' as const },
+                    { label: 'Chi ưu đãi/Quý: Tín dụng R&D', tone: 'warn' as const },
+                    { label: 'Chống thuế trả đũa: Toàn diện', tone: 'pos' as const },
+                  ],
+                },
+              ]).map((option) => {
+                const selected = globalMinTax === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setGlobalMinTax(option.id)}
+                    className={`flex flex-col items-start gap-1.5 rounded-md border p-2.5 text-left transition-colors ${
+                      selected
+                        ? 'border-emerald-500/70 bg-emerald-500/10 ring-1 ring-emerald-500/40'
+                        : 'border-border bg-card/70 hover:bg-accent/50'
+                    }`}
+                  >
+                    <span className="text-xs font-semibold text-foreground">{option.title}</span>
+                    <span className="text-[10px] leading-snug text-muted-foreground">{option.subtitle}</span>
+                    <div className="mt-auto flex flex-wrap gap-1 pt-1">
+                      {option.chips.map((c) => (
+                        <span key={c.label} className={chipClass(c.tone)}>
+                          {c.label}
+                        </span>
+                      ))}
+                    </div>
+                  </button>
+                );
+              });
+            })()}
           </div>
           <p className="text-[10px] leading-snug text-muted-foreground">
             <CodexText text="Giải thích thuật ngữ: [[qdmtt|QDMTT]] (thu tối thiểu nội địa 15%), [[goi_thoa_thuan_song_hanh_2026|SbS]] (cơ chế song hành tránh thuế trả đũa) và [[uu_dai_thue_dua_tren_thuc_chat|QTI & QRTC]] (ưu đãi R&D thực chất)." />

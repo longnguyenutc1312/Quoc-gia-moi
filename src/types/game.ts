@@ -1,5 +1,6 @@
 import type { CabinetState } from './cabinet';
 import type { RegimeTransitionState } from './regimeTransition';
+import type { AdvisorState } from './advisor';
 import type { DiplomacyState } from './diplomacy';
 import type {
   DemographicsState,
@@ -117,6 +118,7 @@ export interface GameState {
   status: GameStatus;
   setup: NationSetup;
   startingTrait?: string;
+  advisor?: AdvisorState | null;
   calendar: Calendar;
   rngState: number;
   resources: Resources;

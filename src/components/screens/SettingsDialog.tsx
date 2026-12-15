@@ -17,6 +17,8 @@ export function SettingsDialog() {
   const setSoundEnabled = useUiStore((s) => s.setSoundEnabled);
   const reducedMotion = useUiStore((s) => s.reducedMotion);
   const setReducedMotion = useUiStore((s) => s.setReducedMotion);
+  const autoQuarterlyBriefing = useUiStore((s) => s.autoQuarterlyBriefing);
+  const setAutoQuarterlyBriefing = useUiStore((s) => s.setAutoQuarterlyBriefing);
   const resetTutorialPref = useUiStore((s) => s.resetTutorialPref);
 
   return (
@@ -77,6 +79,23 @@ export function SettingsDialog() {
               onClick={() => setReducedMotion(!reducedMotion)}
             >
               {reducedMotion ? 'Đang bật' : 'Đang tắt'}
+            </Button>
+          </div>
+
+          <div className="rounded-lg border p-3 flex items-center justify-between gap-3">
+            <div>
+              <div className="font-semibold text-sm">Báo cáo Đầu Quý tự động</div>
+              <div className="text-[11px] text-muted-foreground">
+                Tự động mở bảng tóm tắt biến động và tham mưu mỗi khi bước sang Quý mới.
+              </div>
+            </div>
+            <Button
+              size="sm"
+              variant={autoQuarterlyBriefing ? 'default' : 'outline'}
+              className="h-7 text-[11px]"
+              onClick={() => setAutoQuarterlyBriefing(!autoQuarterlyBriefing)}
+            >
+              {autoQuarterlyBriefing ? 'Đang bật' : 'Đang tắt'}
             </Button>
           </div>
 

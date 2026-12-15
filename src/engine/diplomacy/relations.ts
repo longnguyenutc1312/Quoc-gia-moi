@@ -51,6 +51,8 @@ export function createInitialDiplomacyState(setup: NationSetup): DiplomacyState 
       recognition: nationRecognition,
       tradeOpen,
       embassy,
+      partnershipTier: 'normal',
+      stateVisitUsed: false,
     };
   }
 
@@ -80,6 +82,9 @@ export function createInitialDiplomacyState(setup: NationSetup): DiplomacyState 
     doctrinePhase: 'panda',
     doctrineCooldown: 0,
     doctrineTransitionLag: 0,
+    firstVisitNationId: null,
+    activeTreaties: [],
+    pendingSummit: null,
   };
 }
 

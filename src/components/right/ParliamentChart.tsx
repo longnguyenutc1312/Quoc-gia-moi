@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Crown, Handshake } from 'lucide-react';
+import { Crown, Handshake, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { ELECTORAL_SYSTEM_MAP, PARTY_IDEOLOGY_LABELS } from '@/data';
 import { useGameStore } from '@/store/useGameStore';
@@ -158,36 +158,55 @@ export function ParliamentChart() {
             return (
               <div
                 key={party.id}
-                className="flex items-center justify-between gap-1.5 rounded border px-2 py-1 text-[11px]"
+                className="rounded border px-2.5 py-1.5 text-[11px] space-y-1"
               >
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <span
-                    className="h-2.5 w-2.5 rounded-full shrink-0"
-                    style={{ backgroundColor: party.color }}
-                  />
-                  <span className="font-medium truncate">{party.name}</span>
-                  {party.inGovernment && (
-                    <Crown className="h-3 w-3 text-amber-500 shrink-0" />
-                  )}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-1.5 min-w-0">
+                    <span
+                      className="mt-1 h-2.5 w-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: party.color }}
+                    />
+                    <span className="font-medium leading-snug text-foreground" title={party.name}>
+                      {party.name}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    <Badge variant="secondary" className="text-[10px] px-1.5 py-0 whitespace-nowrap shrink-0">
+                      {party.seats} ghế
+                    </Badge>
+                    {isKingmaker && game.setup.electoralSystem !== 'none' && (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="h-5 px-1.5 text-[10px]"
+                        onClick={() => handleInvite(party.id)}
+                        title="Mời vào liên minh (10 PC)"
+                      >
+                        <Handshake className="h-3 w-3" />
+                      </Button>
+                    )}
+                  </div>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className="text-[10px] text-muted-foreground">
-                    {PARTY_IDEOLOGY_LABELS[party.ideology]}
+                <div className="flex items-center justify-between gap-2 pl-4 text-[10px] text-muted-foreground">
+                  <span>{PARTY_IDEOLOGY_LABELS[party.ideology]}</span>
+                  <span className="flex items-center gap-1 shrink-0">
+                    {party.isPlayer ? (
+                      <>
+                        <Crown className="h-3 w-3 text-amber-500 shrink-0" />
+                        <span>Cầm quyền</span>
+                      </>
+                    ) : party.inGovernment ? (
+                      <>
+                        <Handshake className="h-3 w-3 text-emerald-500 shrink-0" />
+                        <span>Liên minh</span>
+                      </>
+                    ) : (
+                      <>
+                        <Users className="h-3 w-3 text-muted-foreground shrink-0" />
+                        <span>Đối lập</span>
+                      </>
+                    )}
                   </span>
-                  <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
-                    {party.seats}
-                  </Badge>
-                  {isKingmaker && game.setup.electoralSystem !== 'none' && (
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="h-5 px-1.5 text-[10px]"
-                      onClick={() => handleInvite(party.id)}
-                      title="Mời vào liên minh (10 PC)"
-                    >
-                      <Handshake className="h-3 w-3" />
-                    </Button>
-                  )}
                 </div>
               </div>
             );

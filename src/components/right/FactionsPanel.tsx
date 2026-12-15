@@ -37,8 +37,11 @@ export function FactionsPanel() {
                       Bất mãn
                     </Badge>
                   )}
-                  <span className="text-[11px] text-muted-foreground">
-                    {Math.round(st.approval)}% • Lực {Math.round(st.power)}
+                  <span
+                    className="text-[11px] text-muted-foreground"
+                    title="Nếu Ủng hộ < 25% và Ảnh hưởng > 60, nhóm lợi ích này sẽ tung đòn trừng phạt."
+                  >
+                    Ủng hộ {Math.round(st.approval)}% • Ảnh hưởng {Math.round(st.power)}
                   </span>
                   {st.approval < 45 && (
                     <Button

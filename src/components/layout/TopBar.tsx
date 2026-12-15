@@ -7,6 +7,7 @@ import {
   PlusCircle,
   Settings,
   Trophy,
+  UserCheck,
   Volume2,
   VolumeX,
   Zap,
@@ -19,6 +20,8 @@ import { formatBillion, formatQuarterYear } from '@/lib/format';
 import { CodexBrowser } from '@/components/codex/CodexBrowser';
 import { SaveLoadDialog } from '@/components/screens/SaveLoadDialog';
 import { SettingsDialog } from '@/components/screens/SettingsDialog';
+import { AdvisorDialog } from '@/components/desk/AdvisorDialog';
+import { generateAdvisorBriefing } from '@/engine/advisor/advisorEngine';
 import { TutorialOverlay } from '@/components/screens/TutorialOverlay';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -35,12 +38,16 @@ export function TopBar() {
   const openCodex = useUiStore((s) => s.openCodex);
   const setSaveLoadOpen = useUiStore((s) => s.setSaveLoadOpen);
   const setSettingsOpen = useUiStore((s) => s.setSettingsOpen);
+  const setAdvisorDialogOpen = useUiStore((s) => s.setAdvisorDialogOpen);
   const setHallOfFameOpen = useUiStore((s) => s.setHallOfFameOpen);
   const openTutorial = useUiStore((s) => s.openTutorial);
 
   if (!game) return null;
 
   const theme = selectTheme(game);
+  const advisorInsights = generateAdvisorBriefing(game);
+  const criticalAdvisorCount = advisorInsights.filter((i) => i.severity === 'critical').length;
+  const warningAdvisorCount = advisorInsights.filter((i) => i.severity === 'warning').length;
 
   return (
     <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur px-3 sm:px-5 py-2.5">
@@ -78,6 +85,32 @@ export function TopBar() {
             <span className="hidden sm:inline text-muted-foreground">Ngân sách:</span>
             <span className="font-bold">{formatBillion(game.resources.treasury)}</span>
           </div>
+
+          <Button
+            variant="outline"
+            size="sm"
+            className={
+              criticalAdvisorCount > 0
+                ? 'h-8 gap-1 text-xs border-rose-500/60 bg-rose-500/10 hover:bg-rose-500/15'
+                : warningAdvisorCount > 0
+                  ? 'h-8 gap-1 text-xs border-amber-500/60 bg-amber-500/10 hover:bg-amber-500/15'
+                  : 'h-8 gap-1 text-xs border-primary/40 bg-primary/5 hover:bg-primary/10'
+            }
+            onClick={() => setAdvisorDialogOpen(true)}
+            title="Mở Phòng Cố vấn Chiến lược"
+          >
+            <UserCheck className="h-3.5 w-3.5 text-primary" />
+            <span className="hidden md:inline font-medium">Phòng Cố vấn</span>
+            {criticalAdvisorCount > 0 ? (
+              <Badge variant="destructive" className="h-4 px-1 text-[10px]">
+                {criticalAdvisorCount}
+              </Badge>
+            ) : warningAdvisorCount > 0 ? (
+              <Badge variant="warning" className="h-4 px-1 text-[10px]">
+                {warningAdvisorCount}
+              </Badge>
+            ) : null}
+          </Button>
 
           <Button
             variant="outline"
@@ -161,6 +194,7 @@ export function TopBar() {
       <CodexBrowser />
       <SaveLoadDialog />
       <SettingsDialog />
+      <AdvisorDialog />
       <TutorialOverlay />
     </header>
   );

@@ -5,6 +5,7 @@ import {
   ALL_EVENTS,
   AI_DIGITAL_ERA_EVENTS,
   DOCTRINE_EVENTS,
+  SUMMIT_DIPLOMACY_EVENTS,
   ASYMMETRIC_SCENARIOS,
   CABINET_EVENTS,
   CODEX_LIST,
@@ -35,6 +36,11 @@ import {
   STATE_STRUCTURES,
   SHADOW_STATE_CAPTURE_EVENTS,
   URBAN_HOUSING_WELFARE_EVENTS,
+  SOCIETY_CULTURE_EVENTS,
+  DISASTER_ENV_AGRI_EVENTS,
+  POLITICS_SCANDAL_EVENTS,
+  BORDER_GLOBAL_LIFE_EVENTS,
+  PPP_INFRA_EVENTS,
 } from '@/data';
 import {
   CabinetEventListSchema,
@@ -56,6 +62,12 @@ import {
   ShadowStateCapturePackSchema,
   AiDigitalEraPackSchema,
   DoctrineEventListSchema,
+  SummitDiplomacyEventListSchema,
+  SocietyCulturePackSchema,
+  DisasterEnvAgriPackSchema,
+  PoliticsScandalPackSchema,
+  BorderGlobalLifePackSchema,
+  PppInfraEventListSchema,
 } from '@/data/schemas';
 import { validateSetup } from '@/engine/setup/validateSetup';
 
@@ -93,6 +105,16 @@ describe('data integrity', () => {
     expect(links.length).toBeGreaterThan(0);
     for(const {id} of links)expect(CODEX_MAP[id],`Thiếu Codex ${id}`).toBeDefined();
   });
+  it('6 thẻ Ngoại giao Thượng đỉnh hợp lệ, đủ 9 Codex mới và không trùng mã Codex',()=>{
+    expect(SummitDiplomacyEventListSchema.safeParse(SUMMIT_DIPLOMACY_EVENTS).success).toBe(true);
+    expect(SUMMIT_DIPLOMACY_EVENTS).toHaveLength(6);
+    expect(SUMMIT_DIPLOMACY_EVENTS.every(card=>card.options.length===3)).toBe(true);
+    const required=['dieu_khoan_thuoc_doc','tap_thang_win_set','nghich_ly_yeu_the','giam_sat_nguoi_dung_cuoi','chien_luoc_chem_nem','vien_tro_rang_buoc','trong_tai_isds','hoi_am_hai_cap_do','rui_ro_cuon_vao_xung_dot'];
+    for(const id of required)expect(CODEX_MAP[id],`Thiếu Codex ${id}`).toBeDefined();
+    const ids=CODEX_LIST.map(item=>item.id);expect(new Set(ids).size).toBe(ids.length);
+    const links=SUMMIT_DIPLOMACY_EVENTS.flatMap(card=>[card.body,...card.options.map(option=>option.description)]).flatMap(extractCodexLinks);
+    expect(links.length).toBeGreaterThan(0);for(const {id} of links)expect(CODEX_MAP[id],`Thiếu liên kết Codex ${id}`).toBeDefined();
+  });
   it('codex.json hợp lệ theo Zod schema và có tối thiểu 45 mục', () => {
     const parsed = CodexListSchema.safeParse(CODEX_LIST);
     expect(parsed.success).toBe(true);
@@ -113,10 +135,29 @@ describe('data integrity', () => {
       ...POLICIES.map((p) => p.description),
       ...ALL_EVENTS.flatMap((ev) => [
         ev.body,
+        ...ev.options.map((o) => o.label),
         ...ev.options.map((o) => o.description),
         ...(ev.systemNotes ?? []).map((n) => n.text),
       ]),
     ];
+
+    for (const ev of ALL_EVENTS) {
+      for (const opt of ev.options) {
+        const allEffects = [
+          ...opt.effects,
+          ...(opt.chance ? [...opt.chance.success, ...opt.chance.failure] : []),
+          ...(opt.setupModifiers ?? []).flatMap((m) => m.effects),
+        ];
+        for (const eff of allEffects) {
+          if (eff.kind === 'treasury') {
+            expect(
+              Math.abs(eff.pctAnnualRevenue),
+              `Sự kiện ${ev.id}/${opt.id} có pctAnnualRevenue=${eff.pctAnnualRevenue} vượt thang thập phân [-1, 1]`,
+            ).toBeLessThanOrEqual(1);
+          }
+        }
+      }
+    }
 
     const files = collectSourceFiles(path.resolve(__dirname, '..'));
     for (const file of files) {
@@ -324,6 +365,48 @@ describe('data integrity', () => {
     for (const preset of NATION_PRESETS) {
       const res = validateSetup({ ...preset.setup, seed: 1234 });
       expect(res.valid, `Preset ${preset.id} không hợp lệ`).toBe(true);
+    }
+  });
+
+  it('4 gói sự kiện mở rộng (100 thẻ) hợp lệ theo Zod, đủ cơ chế và mã Codex', () => {
+    const packs = [
+      { name: 'societyCulturePack', schema: SocietyCulturePackSchema, cards: SOCIETY_CULTURE_EVENTS },
+      { name: 'disasterEnvAgriPack', schema: DisasterEnvAgriPackSchema, cards: DISASTER_ENV_AGRI_EVENTS },
+      { name: 'politicsScandalPack', schema: PoliticsScandalPackSchema, cards: POLITICS_SCANDAL_EVENTS },
+      { name: 'borderGlobalLifePack', schema: BorderGlobalLifePackSchema, cards: BORDER_GLOBAL_LIFE_EVENTS },
+    ];
+    for (const pack of packs) {
+      expect(pack.schema.safeParse(pack.cards).success, `${pack.name} sai schema`).toBe(true);
+      expect(pack.cards, `${pack.name} không đủ 25 thẻ`).toHaveLength(25);
+      expect(pack.cards.every((c) => c.options.length === 3), `${pack.name} có thẻ không đủ 3 phương án`).toBe(true);
+      const chanceCount = pack.cards.filter((c) => c.options.some((o) => Boolean(o.chance))).length;
+      const queueCount = pack.cards.filter((c) =>
+        c.options.some((o) => o.effects.some((e) => e.kind === 'queueEvent')),
+      ).length;
+      const sysNotesCount = pack.cards.filter((c) => (c.systemNotes?.length ?? 0) > 0).length;
+      expect(chanceCount, `${pack.name} thiếu thẻ chance`).toBeGreaterThanOrEqual(4);
+      expect(queueCount, `${pack.name} thiếu chuỗi queueEvent`).toBeGreaterThanOrEqual(3);
+      expect(sysNotesCount, `${pack.name} thiếu systemNotes`).toBeGreaterThanOrEqual(6);
+    }
+    expect(new Set(ALL_EVENTS.map((e) => e.id)).size).toBe(ALL_EVENTS.length);
+  });
+
+  it('gói 4 thẻ sự kiện Hạ tầng PPP (BOT/BT/BOO) hợp lệ theo Zod và đủ 4 mã Codex mới', () => {
+    expect(PppInfraEventListSchema.safeParse(PPP_INFRA_EVENTS).success).toBe(true);
+    expect(PPP_INFRA_EVENTS).toHaveLength(4);
+    const requiredCodex = ['du_an_bot', 'du_an_bt', 'du_an_boo', 'doi_tac_cong_tu_ppp'];
+    for (const id of requiredCodex) {
+      expect(CODEX_MAP[id], `Thiếu Codex ${id}`).toBeDefined();
+      expect(CODEX_MAP[id].category).toBe('kinhTe');
+    }
+    const texts = PPP_INFRA_EVENTS.flatMap((c) => [
+      c.body,
+      ...c.options.map((o) => o.description),
+    ]);
+    const links = texts.flatMap((t) => extractCodexLinks(t));
+    expect(links.length).toBeGreaterThan(0);
+    for (const { id } of links) {
+      expect(CODEX_MAP[id], `Thiếu liên kết Codex ${id}`).toBeDefined();
     }
   });
 });
