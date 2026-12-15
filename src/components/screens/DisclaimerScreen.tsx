@@ -61,17 +61,38 @@ export function DisclaimerScreen({
           </CardHeader>
 
           <CardContent className="pt-6 space-y-4 text-sm sm:text-base text-foreground/90 leading-relaxed">
-            <p>
-              Mọi nội dung, nhân vật, tổ chức, thể chế, sự kiện và số liệu xuất hiện trong trò chơi{' '}
-              <strong className="font-serif font-semibold text-foreground">QUỐC THƯ</strong> đều là sản phẩm{' '}
-              <strong className="font-semibold text-foreground">mô phỏng hư cấu</strong>, được xây dựng thuần túy
-              phục vụ mục đích <strong className="font-semibold text-foreground">giải trí</strong>.
-            </p>
-            <p className="text-muted-foreground">
-              Trò chơi không đại diện, không phản ánh, không ám chỉ và không có bất kỳ mối liên hệ nào với
-              cá nhân, tổ chức, quốc gia hay sự kiện có thật nào trong quá khứ hoặc hiện tại. Mọi sự trùng hợp
-              (nếu có) đều hoàn toàn ngẫu nhiên.
-            </p>
+            <div className="rounded-md border border-border/70 bg-card/70 p-3.5 space-y-1.5">
+              <div className="text-xs font-semibold uppercase tracking-wide text-primary">
+                1. Dự án cá nhân phi lợi nhuận
+              </div>
+              <p className="text-sm text-foreground/90">
+                <strong className="font-serif font-semibold text-foreground">QUỐC THƯ</strong> là dự án cá nhân
+                được xây dựng vì mục đích <strong className="font-semibold text-foreground">học tập và giải trí</strong>,
+                hoàn toàn <strong className="font-semibold text-foreground">miễn phí</strong>, không thu tiền, không
+                quảng cáo và không thu thập dữ liệu cá nhân.
+              </p>
+            </div>
+
+            <div className="rounded-md border border-border/70 bg-card/70 p-3.5 space-y-1.5">
+              <div className="text-xs font-semibold uppercase tracking-wide text-primary">
+                2. Tính hư cấu tuyệt đối
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Mọi quốc gia, bản đồ, thể chế, nhân vật, tổ chức, sự kiện và số liệu xuất hiện trong trò chơi
+                đều là sản phẩm tưởng tượng. Trò chơi không đại diện, không phản ánh và không liên hệ tới bất
+                kỳ cá nhân, tổ chức hay quốc gia có thật nào; mọi sự trùng hợp (nếu có) đều hoàn toàn ngẫu nhiên.
+              </p>
+            </div>
+
+            <div className="rounded-md border border-amber-500/40 bg-amber-500/5 p-3.5 space-y-1.5">
+              <div className="text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+                3. Cảnh báo nội dung (Content Warning)
+              </div>
+              <p className="text-sm text-muted-foreground">
+                Trò chơi có mô phỏng các tình huống khủng hoảng chính trị, xung đột, bạo loạn và biến động kinh
+                tế dưới dạng văn bản giả tưởng; không mang tính kích động bạo lực hay phản ánh thực tế.
+              </p>
+            </div>
 
             <div className="pt-2 space-y-2">
               <div className="flex items-center justify-between text-xs text-muted-foreground">

@@ -14,3 +14,4 @@
   1. Chạy kiểm tra lỗi biên dịch TypeScript & build (`npm run build` hoặc tương đương) đảm bảo 0 lỗi.
   2. Viết và chạy unit test cho các công thức tính toán cốt lõi (ngân sách, bầu cử, chỉ số, kiểm tra hợp hiến).
   3. Mở ứng dụng trên trình duyệt để kiểm tra trực quan giao diện không bị vỡ layout, không có lỗi Console.
+  4. Mọi phiên làm việc sau khi chỉnh sửa code/dữ liệu và chạy test pass bắt buộc phải cập nhật lại `AI_CONTEXT.md` (các phần kiến trúc/số liệu bị ảnh hưởng và mục Nhật ký thay đổi) để tài liệu luôn đồng bộ 100% với codebase.

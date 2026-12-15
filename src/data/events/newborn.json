@@ -2,9 +2,9 @@
   {
     "id": "nb_swift_isolation",
     "deck": "newborn",
-    "title": "Cô lập SWIFT & Hộ chiếu không giá trị",
+    "title": "Cô lập khỏi Hệ thống Thanh toán Liên ngân hàng Toàn cầu (IBN) & Hộ chiếu không giá trị",
     "dossierPrefix": "ĐL-KT",
-    "body": "Vì chưa đạt công nhận [[de_jure|De jure]] đầy đủ, các ngân hàng thương mại bị ngắt khỏi hệ thống thanh toán SWIFT và hộ chiếu quốc gia bị từ chối tại nhiều sân bay quốc tế. Bộ Tài chính đề xuất mở kênh Kinh tế xám để duy trì ngoại tệ.",
+    "body": "Vì chưa đạt công nhận [[de_jure|De jure]] đầy đủ, các ngân hàng thương mại bị ngắt khỏi Hệ thống Thanh toán Liên ngân hàng Toàn cầu (IBN) và hộ chiếu quốc gia bị từ chối tại nhiều sân bay quốc tế. Bộ Tài chính đề xuất mở kênh Kinh tế xám để duy trì ngoại tệ.",
     "conditions": [
       { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
     ],
@@ -202,7 +202,7 @@
     "deck": "newborn",
     "title": "Ngoại giao Đường vòng: Cánh cửa FIFA & Olympic",
     "dossierPrefix": "ĐL-NG",
-    "body": "Khi cửa vào Liên Hợp Quốc bị kẹt bởi quyền phủ quyết, Bộ Ngoại giao đề xuất chiến thuật 'tằm ăn dâu': vận động gia nhập FIFA và Ủy ban Olympic để nâng vị thế [[ad_hoc|Ad hoc]] lên [[de_facto|De facto]].",
+    "body": "Khi cửa vào Hội đồng Liên quốc gia bị kẹt bởi quyền phủ quyết, Bộ Ngoại giao đề xuất chiến thuật 'tằm ăn dâu': vận động gia nhập FIFA và Ủy ban Olympic để nâng vị thế [[ad_hoc|Ad hoc]] lên [[de_facto|De facto]].",
     "conditions": [
       { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
     ],
@@ -318,9 +318,9 @@
   {
     "id": "nb_un_veto_lobby",
     "deck": "newborn",
-    "title": "Vận động Hành lang tại Hội đồng Bảo an LHQ",
+    "title": "Vận động Hành lang tại Hội đồng Bảo an HĐLQG",
     "dossierPrefix": "ĐL-NG",
-    "body": "Đơn xin gia nhập Liên Hợp Quốc để hoàn tất tư cách [[de_jure|De jure]] chuẩn bị được đưa ra biểu quyết. Cần giải tỏa sức ép phủ quyết bằng nhượng bộ ngoại giao hoặc cam kết nhân quyền.",
+    "body": "Đơn xin gia nhập Hội đồng Liên quốc gia để hoàn tất tư cách [[de_jure|De jure]] chuẩn bị được đưa ra biểu quyết. Cần giải tỏa sức ép phủ quyết bằng nhượng bộ ngoại giao hoặc cam kết nhân quyền.",
     "conditions": [
       { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
     ],
@@ -332,7 +332,7 @@
         "id": "human_rights_charter",
         "label": "Ký Công ước Nhân quyền & cam kết bảo vệ thiểu số",
         "tag": "lawful",
-        "description": "Thuyết phục các thành viên dân chủ ủng hộ lá phiếu vào LHQ.",
+        "description": "Thuyết phục các thành viên dân chủ ủng hộ lá phiếu vào HĐLQG.",
         "cost": { "politicalCapital": 6 },
         "effects": [
           { "kind": "stat", "path": "core.ruleOfLaw", "delta": 5 },

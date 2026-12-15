@@ -252,7 +252,7 @@ export function TaxPanel() {
                 {
                   id: 'qdmttSbsQti' as const,
                   title: 'Thu 15% + Ưu đãi R&D thực chất',
-                  subtitle: 'Vừa thu đủ 15% vừa hoàn tín dụng R&D (kiểu Singapore) để giữ chân FDI & tránh thuế trả đũa.',
+                  subtitle: 'Vừa thu đủ 15% vừa hoàn tín dụng R&D (mô hình ưu đãi công nghệ cao) để giữ chân FDI & tránh thuế trả đũa.',
                   chips: [
                     { label: `Thu bổ sung: ${topUpText}`, tone: estimatedTopUp > 0 ? ('pos' as const) : ('warn' as const) },
                     { label: 'Sức hút FDI: Giữ ổn định', tone: 'pos' as const },

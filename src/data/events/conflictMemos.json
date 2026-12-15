@@ -213,9 +213,9 @@
   {
     "id": "memo_vertical_tax",
     "deck": "conflictMemo",
-    "title": "Xung đột Ngành dọc: Sức ép Nới lỏng Thanh tra Thuế",
+    "title": "Xung đột Chuyên ngành Trung ương: Sức ép Nới lỏng Thanh tra Thuế",
     "dossierPrefix": "TT-TH",
-    "body": "Lãnh đạo vùng công nghiệp và doanh nghiệp sân sau gây sức ép buộc Cục Thuế địa phương (cơ quan \"[[nganh_doc|Ngành dọc]]\") hoãn truy thu nợ thuế để giữ tăng trưởng GDP quý.",
+    "body": "Lãnh đạo vùng công nghiệp và doanh nghiệp sân sau gây sức ép buộc Cục Thuế địa phương (cơ quan \"[[nganh_doc|Quản lý chuyên ngành trung ương]]\") hoãn truy thu nợ thuế để giữ tăng trưởng GDP quý.",
     "conditions": [],
     "weight": 12,
     "cooldown": 4,
@@ -223,7 +223,7 @@
     "options": [
       {
         "id": "defend_vertical_tax",
-        "label": "Bảo vệ Ngành dọc — Kiên quyết Truy thu",
+        "label": "Bảo vệ Cơ quan Chuyên ngành — Kiên quyết Truy thu",
         "tag": "lawful",
         "description": "Giữ vững Pháp quyền và bảo toàn nguồn thu Ngân sách, nhưng tiêu tốn Vốn chính trị và khiến Tài phiệt bất mãn.",
         "cost": {
@@ -280,9 +280,9 @@
   {
     "id": "memo_vertical_customs",
     "deck": "conflictMemo",
-    "title": "Xung đột Ngành dọc: Kiểm soát Thông quan Cửa khẩu",
+    "title": "Xung đột Chuyên ngành Trung ương: Kiểm soát Thông quan Cửa khẩu",
     "dossierPrefix": "TT-HQ",
-    "body": "Thương lái và chính quyền vùng biên kêu ca lực lượng Hải quan (\"[[nganh_doc|Ngành dọc]]\") kiểm tra quá gắt gây ùn tắc hàng hóa, đề nghị giao bớt quyền kiểm soát cửa khẩu về cho tỉnh.",
+    "body": "Thương lái và chính quyền vùng biên kêu ca lực lượng Hải quan (\"[[nganh_doc|Quản lý chuyên ngành trung ương]]\") kiểm tra quá gắt gây ùn tắc hàng hóa, đề nghị giao bớt quyền kiểm soát cửa khẩu về cho vùng.",
     "conditions": [],
     "weight": 10,
     "cooldown": 4,
@@ -344,9 +344,9 @@
   {
     "id": "memo_vertical_police",
     "deck": "conflictMemo",
-    "title": "Xung đột Ngành dọc: Điều động Công an Địa bàn",
+    "title": "Xung đột Chuyên ngành Trung ương: Điều động Cảnh sát Địa bàn",
     "dossierPrefix": "TT-CA",
-    "body": "Thống đốc/Chủ tịch tỉnh muốn trực tiếp chỉ huy lực lượng Công an địa phương để dẹp các cuộc biểu tình phản đối dự án, trong khi Bộ yêu cầu giữ nguyên cơ chế chỉ huy \"[[nganh_doc|Ngành dọc]]\".",
+    "body": "Thống đốc vùng muốn trực tiếp chỉ huy lực lượng Cảnh sát địa phương để dẹp các cuộc biểu tình phản đối dự án, trong khi Bộ yêu cầu giữ nguyên cơ chế chỉ huy \"[[nganh_doc|Quản lý chuyên ngành trung ương]]\".",
     "conditions": [],
     "weight": 10,
     "cooldown": 5,

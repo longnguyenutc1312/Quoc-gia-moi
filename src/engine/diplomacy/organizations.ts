@@ -84,10 +84,10 @@ export function requestImfBailout(
 ): { ok: boolean; error?: string; state: GameState } {
   const imfStatus = state.diplomacy.organizations.imf?.status;
   if (imfStatus !== 'member') {
-    return { ok: false, error: 'Cần gia nhập IMF trước khi xin gói vay cứu trợ.', state };
+    return { ok: false, error: 'Cần gia nhập ISF trước khi xin gói vay cứu trợ.', state };
   }
   if (state.events.flags.imfAusterityActive) {
-    return { ok: false, error: 'Đang trong thời gian thực thi điều kiện Thắt lưng buộc bụng của IMF.', state };
+    return { ok: false, error: 'Đang trong thời gian thực thi điều kiện Thắt lưng buộc bụng của ISF.', state };
   }
 
   const next = structuredClone(state);
@@ -100,7 +100,7 @@ export function requestImfBailout(
 
   next.events.timedEffects.push({
     id: `imf_austerity_${next.calendar.turn}`,
-    source: 'Điều kiện Thắt lưng buộc bụng IMF',
+    source: 'Điều kiện Thắt lưng buộc bụng ISF',
     turnsLeft: 4,
     effects: [
       { kind: 'faction', id: 'labor', approval: -3 },
@@ -112,7 +112,7 @@ export function requestImfBailout(
     {
       turn: next.calendar.turn,
       category: 'diplomacy' as const,
-      text: `Nhận gói cứu trợ IMF (+${bailoutAmount} tỷ) kèm điều kiện Thắt lưng buộc bụng trong 4 Quý.`,
+      text: `Nhận gói cứu trợ ISF (+${bailoutAmount} tỷ) kèm điều kiện Thắt lưng buộc bụng trong 4 Quý.`,
     },
     ...next.log,
   ].slice(0, 50);

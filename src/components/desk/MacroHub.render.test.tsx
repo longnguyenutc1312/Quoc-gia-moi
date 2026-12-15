@@ -25,7 +25,7 @@ describe('MacroHub v2.7 server rendering', () => {
     expect(html).toContain('5.2×');
     expect(html).toContain('Thâm hụt');
     expect(html).toContain('Quy hoạch kiểu Tokyo');
-    expect(html).toContain('Bắc Âu');
+    expect(html).toContain('Mô hình Phúc lợi Toàn dân');
   }, 15000);
 
   it('renders v3.0 industrial AI choices and tradeoffs', async () => {
@@ -40,7 +40,7 @@ describe('MacroHub v2.7 server rendering', () => {
     const html = renderToStaticMarkup(<MacroHub initialSubTab="industrial" />);
 
     expect(html).toContain('Quản trị trí tuệ nhân tạo');
-    expect(html).toContain('Nghiêm ngặt kiểu EU');
+    expect(html).toContain('Chuẩn kiểm soát Dữ liệu Nghiêm ngặt');
     expect(html).toContain('Đào tạo lại');
     expect(html).toContain('Thuế robot');
     expect(html).toContain('chi phí tuân thủ lớn');

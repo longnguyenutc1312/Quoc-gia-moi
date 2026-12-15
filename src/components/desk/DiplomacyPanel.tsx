@@ -24,7 +24,7 @@ const SANCTION_LABELS = {
   targeted: 'Cấm vận mục tiêu',
   economic: 'Cấm vận kinh tế',
   technology: 'Cấm vận công nghệ',
-  swiftCutoff: 'Ngắt SWIFT',
+  swiftCutoff: 'Ngắt kết nối IBN',
 };
 
 export function DiplomacyPanel() {
@@ -61,7 +61,7 @@ export function DiplomacyPanel() {
           <p><b>Phù hợp với {orderLabel}:</b> {doctrine.orders[order]}</p>
           <p className="text-muted-foreground"><b>Kỹ năng:</b> {doctrine.skill} · <b>Bị động:</b> {doctrine.passive} · Hồi chiêu {diplomacy.doctrineCooldown ?? 0} Quý · Độ trễ tích hợp {diplomacy.doctrineTransitionLag ?? 0} Quý</p>
           <div className="flex flex-wrap gap-2">
-            <Button size="sm" onClick={() => { const result=activateDoctrineSkill(); if(!result.ok)toast.error(result.error); else toast.success('Đã thi hành kỹ năng học thuyết.'); }}>{doctrineId==='pandaWolf'?'Chuyển pha Gấu trúc / Sói chiến':'Kích hoạt Kỹ năng Đặc thù'}</Button>
+            <Button size="sm" onClick={() => { const result=activateDoctrineSkill(); if(!result.ok)toast.error(result.error); else toast.success('Đã thi hành kỹ năng học thuyết.'); }}>{doctrineId==='pandaWolf'?'Chuyển pha Hòa dịu / Cứng rắn':'Kích hoạt Kỹ năng Đặc thù'}</Button>
             <Dialog>
               <DialogTrigger asChild><Button size="sm" variant="outline">Chuyển đổi Học thuyết Đối ngoại</Button></DialogTrigger>
               <DialogContent className="max-h-[85vh] overflow-y-auto">
@@ -128,7 +128,7 @@ export function DiplomacyPanel() {
           <Button size="sm" variant={diplomacy.softPowerProgram === 'coolJapan' ? 'default' : 'outline'} onClick={() => { const res = setSoftPowerProgram(diplomacy.softPowerProgram === 'coolJapan' ? null : 'coolJapan'); if (!res.ok) toast.error(res.error); else toast.success('Đã cập nhật Quỹ Cool Japan.'); }}>
             Cool Japan (+4 vị thế; duy trì 0,4% thu ngân sách/quý)
           </Button>
-          <Button size="sm" variant={diplomacy.antiCoercionInstrument ? 'default' : 'outline'} onClick={() => { const res = toggleAntiCoercionInstrument(); if (!res.ok) toast.error(res.error); else toast.success(diplomacy.antiCoercionInstrument ? 'Đã tắt Công cụ Chống Cưỡng ép.' : 'Đã kích hoạt Công cụ Chống Cưỡng ép; giảm 30% thiệt hại cấm vận kinh tế, công nghệ và SWIFT.'); }}>
+          <Button size="sm" variant={diplomacy.antiCoercionInstrument ? 'default' : 'outline'} onClick={() => { const res = toggleAntiCoercionInstrument(); if (!res.ok) toast.error(res.error); else toast.success(diplomacy.antiCoercionInstrument ? 'Đã tắt Công cụ Chống Cưỡng ép.' : 'Đã kích hoạt Công cụ Chống Cưỡng ép; giảm 30% thiệt hại cấm vận kinh tế, công nghệ và IBN.'); }}>
             {diplomacy.antiCoercionInstrument ? 'Tắt Công cụ Chống Cưỡng ép' : 'Kích hoạt Công cụ Chống Cưỡng ép (-8 PC)'}
           </Button>
           <p className="w-full text-muted-foreground">Hallyu hiện {diplomacy.softPowerProgram === 'hallyu' ? 'đang hoạt động' : 'chưa hoạt động'}; Công cụ Chống Cưỡng ép {diplomacy.antiCoercionInstrument ? 'đang có hiệu lực' : 'đang tắt'}.</p>
@@ -306,10 +306,10 @@ export function DiplomacyPanel() {
                     onClick={() => {
                       const res = requestImfBailout();
                       if (!res.ok) toast.error(res.error);
-                      else toast.warning('Đã nhận gói cứu trợ IMF kèm Thắt lưng buộc bụng.');
+                      else toast.warning('Đã nhận gói cứu trợ ISF kèm Thắt lưng buộc bụng.');
                     }}
                   >
-                    Vay cứu trợ IMF (Thắt lưng buộc bụng)
+                    Vay cứu trợ ISF (Thắt lưng buộc bụng)
                   </Button>
                 ) : null}
               </div>

@@ -21,7 +21,7 @@ export const LEGAL_SYSTEMS: LegalSystemOption[] = [
     tagline: 'Án lệ là nguồn luật quan trọng; thẩm phán đóng vai trò sáng tạo pháp luật',
     description:
       'Theo truyền thống [[thong_luat|Thông luật]], tòa án giải thích luật linh hoạt theo thực tiễn kinh doanh và công nghệ mới.',
-    examples: 'Anh Quốc, Hoa Kỳ, Singapore, Úc',
+    examples: 'Các hệ thống tiền lệ án đương đại',
     buffs: [
       'Môi trường kinh doanh linh hoạt, thu hút FDI (+10%)',
       'Thích nghi nhanh với đổi mới công nghệ',

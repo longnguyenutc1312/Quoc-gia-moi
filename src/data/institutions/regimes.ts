@@ -5,6 +5,7 @@ export interface RegimeOption {
   name: string;
   shortName: string;
   isAuthoritarian: boolean;
+  hidden?: boolean;
   tagline: string;
   description: string;
   examples: string;
@@ -109,6 +110,7 @@ export const REGIMES: RegimeOption[] = [
     name: 'Quân chủ Chuyên chế',
     shortName: 'Quân chủ CC',
     isAuthoritarian: true,
+    hidden: true,
     tagline: 'Quyền lực tối thượng tập trung trong tay Quân chủ và Hoàng gia',
     description:
       'Không có bầu cử cạnh tranh; Quốc vương trực tiếp ban hành luật và quyết định nhân sự chủ chốt, gắn liền với bài toán kế vị.',
@@ -133,6 +135,7 @@ export const REGIMES: RegimeOption[] = [
     name: 'Chính thể Độc đảng',
     shortName: 'Độc đảng',
     isAuthoritarian: true,
+    hidden: true,
     tagline: 'Đảng cầm quyền duy nhất lãnh đạo nhà nước và định hướng xã hội',
     description:
       'Bộ máy nhà nước hợp nhất với cơ cấu Đảng; quyết sách lớn thông qua Hội đồng nội bộ và kiểm soát chặt chẽ truyền thông.',
@@ -157,6 +160,7 @@ export const REGIMES: RegimeOption[] = [
     name: 'Chính quyền Quân sự',
     shortName: 'Quân sự',
     isAuthoritarian: true,
+    hidden: true,
     tagline: 'Hội đồng Quân nhân nắm quyền điều hành trực tiếp quốc gia',
     description:
       'Quân đội trực tiếp kiểm soát hành pháp, đặt an ninh và kỷ luật lên trên các thủ tục nghị trường dân sự.',
@@ -206,6 +210,7 @@ export const REGIMES: RegimeOption[] = [
     name: 'Chính thể Thần quyền',
     shortName: 'Thần quyền',
     isAuthoritarian: true,
+    hidden: true,
     tagline: 'Giáo luật tối cao song hành cùng Hội đồng Giáo sĩ giám sát nhà nước',
     description:
       'Tính chính danh nhà nước bắt nguồn từ giáo lý tôn giáo; mọi dự luật quan trọng phải qua sự phê chuẩn của Hội đồng Giáo sĩ.',
@@ -225,6 +230,8 @@ export const REGIMES: RegimeOption[] = [
     capabilities: ['clericalCouncil', 'stateOfEmergency'],
   },
 ];
+
+export const VISIBLE_REGIMES = REGIMES.filter((item) => !item.hidden);
 
 export const REGIME_MAP = Object.fromEntries(
   REGIMES.map((item) => [item.id, item]),

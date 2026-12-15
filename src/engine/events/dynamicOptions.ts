@@ -89,7 +89,7 @@ export function getContextualEventOptions(state: GameState, card: EventCard): Co
       effects: [{ kind: 'stat', path: 'core.diplomacy', delta: 2 }, { kind: 'stat', path: 'macro.approval', delta: -1 }], stamp: 'ĐÃ PHÊ DUYỆT',
       unlocked: ['bamboo', 'multiAlignment', 'mediation'].includes(state.diplomacy.doctrine ?? ''),
       decision: 'doctrineBargaining',
-      ... (!['bamboo', 'multiAlignment', 'mediation'].includes(state.diplomacy.doctrine ?? '') ? { lockReason: 'Cần học thuyết Cây tre, Đa liên kết hoặc Trung gian Hòa giải.' } : {}),
+      ... (!['bamboo', 'multiAlignment', 'mediation'].includes(state.diplomacy.doctrine ?? '') ? { lockReason: 'Cần học thuyết Cân bằng Linh hoạt, Đa liên kết hoặc Trung gian Hòa giải.' } : {}),
     });
   } else if (isEconomic) {
     institutionalChoices.push({

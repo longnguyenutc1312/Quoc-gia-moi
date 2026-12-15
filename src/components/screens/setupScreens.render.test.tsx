@@ -125,8 +125,9 @@ describe('render màn hình khởi tạo quốc gia trên server', () => {
       await act(async () => hideBtn?.click());
       expect(host.textContent).not.toContain('Việc cần làm Quý này');
 
-      // Kiểm tra ghi chú Dân luật cho Việt Nam
-      expect(LEGAL_SYSTEM_MAP.civilLaw.examples).toContain('Án lệ từ năm 2015');
+      // Kiểm tra ví dụ Dân luật hiện hành, có ghi nhận khả năng giao thoa án lệ
+      expect(LEGAL_SYSTEM_MAP.civilLaw.examples).toContain('Pháp, Đức, Nhật Bản');
+      expect(LEGAL_SYSTEM_MAP.civilLaw.examples).toContain('có thể giao thoa Án lệ');
     } finally {
       await act(async () => root.unmount());
       host.remove();

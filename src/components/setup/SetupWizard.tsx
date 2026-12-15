@@ -11,10 +11,10 @@ import {
   NATION_PRESETS,
   NEWBORN_SCENARIOS,
   NATIONS,
-  REGIMES,
   STATE_STRUCTURES,
   VICTORY_GOALS,
   FOREIGN_DOCTRINES,
+  VISIBLE_REGIMES,
 } from '@/data';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getCompatibilityMap, reconcileSetup, validateSetup } from '@/engine/setup/validateSetup';
@@ -432,7 +432,7 @@ export function SetupWizard({ onPreviewThemeChange, initialPresetTab = 'standard
           {step === 2 && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {REGIMES.map((item) => (
+                {VISIBLE_REGIMES.map((item) => (
                   <OptionCard
                     key={item.id}
                     title={item.name}

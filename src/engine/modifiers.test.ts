@@ -29,6 +29,8 @@ describe('computeDerivedModifiers', () => {
   it('mở khóa lawfare và stateOfEmergency cho chính quyền quân sự', () => {
     const setup: NationSetup = {
       ...NATION_PRESETS[2].setup, // militaryJunta + dependentCourt
+      regime: 'militaryJunta',
+      electoralSystem: 'none',
       seed: 2,
     };
     const derived = computeDerivedModifiers(setup);

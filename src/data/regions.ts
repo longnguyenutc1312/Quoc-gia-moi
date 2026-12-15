@@ -59,7 +59,7 @@ export const REGIONS: RegionDefinition[] = [
   },
   {
     id: 'eastCoast',
-    name: 'Duyên hải Đông Hải',
+    name: 'Duyên hải Vịnh Lam',
     role: 'Cụm cảng biển quốc tế & kinh tế hàng hải',
     hasIdentity: false,
     baseControl: 86,

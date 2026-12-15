@@ -20,14 +20,14 @@ export const GAME_MODES: GameModeOption[] = [
     name: 'Quốc gia Tiêu chuẩn',
     tagline: 'Quản trị quốc gia đã có chủ quyền và vị thế quốc tế đầy đủ',
     description:
-      'Khởi đầu với tư cách một quốc gia thành viên Liên Hợp Quốc, tập trung vào cải cách thể chế, phát triển kinh tế, cân bằng tam quyền và đối ngoại trong 32 Quý (8 năm).',
+      'Khởi đầu với tư cách một quốc gia thành viên Hội đồng Liên quốc gia, tập trung vào cải cách thể chế, phát triển kinh tế, cân bằng tam quyền và đối ngoại trong 32 Quý (8 năm).',
   },
   {
     id: 'newborn',
     name: 'Quốc gia Mới nổi',
     tagline: 'Sinh tồn từ vùng ly khai non trẻ đến khi được công nhận chính thức',
     description:
-      'Vừa tuyên bố độc lập, phải đáp ứng 4 tiêu chí [[montevideo_1933|Công ước Montevideo 1933]], xử lý [[ke_thua_quoc_gia|Kế thừa quốc gia]] và vượt qua [[hoc_thuyet_hallstein|Học thuyết Hallstein]] để gia nhập Liên Hợp Quốc.',
+      'Vừa tuyên bố độc lập, phải đáp ứng 4 tiêu chí [[montevideo_1933|Công ước Montevideo 1933]], xử lý [[ke_thua_quoc_gia|Kế thừa quốc gia]] và vượt qua [[hoc_thuyet_hallstein|Học thuyết Hallstein]] để gia nhập Hội đồng Liên quốc gia.',
   },
 ];
 
@@ -49,6 +49,6 @@ export const VICTORY_GOALS: VictoryGoalOption[] = [
     id: 'survival',
     name: 'Sinh tồn & Công nhận',
     tagline: 'Đưa quốc gia non trẻ bước vào hàng ngũ cộng đồng quốc tế',
-    requirementText: 'Đạt mức công nhận De jure và gia nhập thành công Liên Hợp Quốc.',
+    requirementText: 'Đạt mức công nhận De jure và gia nhập thành công Hội đồng Liên quốc gia.',
   },
 ];

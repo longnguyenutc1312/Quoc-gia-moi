@@ -53,11 +53,11 @@ export const NATION_PRESETS: NationPreset[] = [
   },
   {
     id: 'martialRegime',
-    name: 'Chế độ Tập quyền Thiết quân luật',
-    tagline: 'Đơn nhất • Quân sự • Không bầu cử • Tư pháp lệ thuộc',
+    name: 'Cộng hòa Tổng thống Tập quyền',
+    tagline: 'Đơn nhất • Tổng thống • Hai vòng • Tư pháp lệ thuộc',
     difficultyLabel: 'Quyền lực tập trung',
     description:
-      'Ban hành quyết sách tức thì không qua nghị trường, nhưng phải kiềm chế đảo chính quân sự, tham nhũng và áp lực cấm vận.',
+      'Hành pháp tập trung quyết đoán, nhưng phải kiềm chế tham nhũng, đối đầu nghị trường và áp lực từ các phe phái.',
     setup: {
       name: 'Cộng hòa Thiết Đỉnh',
       capital: 'Trấn Quốc',
@@ -67,8 +67,8 @@ export const NATION_PRESETS: NationPreset[] = [
         emblem: 'eagle',
       },
       stateStructure: 'unitary',
-      regime: 'militaryJunta',
-      electoralSystem: 'none',
+      regime: 'presidential',
+      electoralSystem: 'twoRound',
       constitutionalReview: 'dependentCourt',
       legalSystem: 'civilLaw',
       gameMode: 'standard',
@@ -82,7 +82,7 @@ export const NATION_PRESETS: NationPreset[] = [
     tagline: 'Quốc gia Mới nổi • Đại nghị • Hỗn hợp • Tòa độc lập',
     difficultyLabel: 'Thử thách sinh tồn',
     description:
-      'Tách ra từ Cộng hòa Liên hiệp Austrava trong hòa bình; bắt đầu De facto để đàm phán nợ công và gia nhập Liên Hợp Quốc.',
+      'Tách ra từ Cộng hòa Liên hiệp Austrava trong hòa bình; bắt đầu De facto để đàm phán nợ công và gia nhập Hội đồng Liên quốc gia.',
     setup: {
       name: 'Cộng hòa Đông Ánh',
       capital: 'Tân Lập',

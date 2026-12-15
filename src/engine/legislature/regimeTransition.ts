@@ -19,7 +19,7 @@ export function canBeginRegimeTransition(state: GameState, direction: RegimeTran
     return { ok: false, reason: 'Chính thể hiện tại đã tập quyền hoặc không thuộc nhóm dân chủ chuyển đổi.' };
   }
   if (direction === 'democratization' && !authoritarian) {
-    return { ok: false, reason: 'Chỉ có thể khởi xướng chuyển giao dân chủ từ chính thể chuyên chế, quân sự, độc đảng hoặc thần quyền.' };
+    return { ok: false, reason: 'Chỉ có thể khởi xướng chuyển giao dân chủ từ chính thể tập quyền cao.' };
   }
   if (state.regimeTransition?.active) return { ok: false, reason: 'Một tiến trình chuyển hóa thể chế đang diễn ra.' };
   if (state.resources.politicalCapital < 8) return { ok: false, reason: 'Cần ít nhất 8 Vốn Chính trị để triệu tập Hội nghị Quốc sự.' };
@@ -116,9 +116,9 @@ export function applyRegimeTransitionStep(state: GameState, step: 2 | 3 | 4, str
     const finalRisk = clamp(tx.risk + militaryRisk - (next.core.ruleOfLaw - 50) * (backsliding ? 0.12 : 0.08), 0, 100);
     const succeeds = finalRisk < 68;
     if (succeeds) {
-      next.setup.regime = backsliding ? (oldRegime === 'parliamentary' ? 'oneParty' : 'presidential') : 'parliamentary';
+      next.setup.regime = backsliding ? (oldRegime === 'parliamentary' ? 'semiPresidential' : 'presidential') : 'parliamentary';
       next.setup.constitutionalReview = backsliding ? 'dependentCourt' : 'independentCourt';
-      next.setup.electoralSystem = backsliding ? (next.setup.regime === 'oneParty' ? 'none' : 'twoRound') : 'pr';
+      next.setup.electoralSystem = backsliding ? 'twoRound' : 'pr';
       if (backsliding) {
         next.media.model = 'stateCensorship';
         next.media.censorship = Math.max(65, next.media.censorship);

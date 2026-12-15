@@ -30,10 +30,10 @@ export function getAvailableRestorationPaths(exile: ExileState): RestorationPath
     },
     {
       id: 'internationalMediation',
-      name: 'Hòa giải Dân tộc & Bầu cử Giám sát LHQ',
+      name: 'Hòa giải Dân tộc & Bầu cử Giám sát HĐLQG',
       requirementLabel: 'Chính danh Quốc tế ≥ 80% VÀ Bất ổn Địch ≥ 70%',
       consequenceLabel:
-        'Liên Hợp Quốc bảo trợ Chính phủ Liên minh lâm thời và tổ chức bầu cử lại với vị thế quốc tế cao.',
+        'Hội đồng Liên quốc gia bảo trợ Chính phủ Liên minh lâm thời và tổ chức bầu cử lại với vị thế quốc tế cao.',
       unlocked: exile.legitimacy >= 80 && exile.enemyInstability >= 70,
     },
   ];

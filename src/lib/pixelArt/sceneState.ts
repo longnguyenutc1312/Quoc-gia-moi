@@ -167,7 +167,7 @@ export function deriveNationVisuals(state: GameState): NationVisualState {
   if (state.diplomacy.organizations.un?.status === 'member') {
     unlockedMilestones.push({
       id: 'un_member',
-      label: 'Gia nhập Liên Hợp Quốc',
+      label: 'Gia nhập Hội đồng Liên quốc gia',
       description: 'Quốc gia được công nhận chính thức tại diễn đàn đa phương cao nhất thế giới.',
       badgeId: 'milestone_un',
     });

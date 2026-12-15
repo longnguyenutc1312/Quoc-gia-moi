@@ -362,7 +362,7 @@ export function SummitDialogBody({
                     {isFirstVisit ? (
                       game.diplomacy.doctrine === 'bamboo' ? (
                         <div className="rounded border border-emerald-500/35 bg-emerald-500/10 px-2 py-1 text-[10px] text-emerald-700 dark:text-emerald-300">
-                          Chính sách 4 Không giúp tránh phản ứng trừ quan hệ từ {rivalName} trong chuyến công du đầu tiên.
+                          Học thuyết Tự chủ Không liên kết giúp tránh phản ứng trừ quan hệ từ {rivalName} trong chuyến công du đầu tiên.
                         </div>
                       ) : (
                         <div className="rounded border border-rose-500/35 bg-rose-500/10 px-2 py-1 text-[10px] text-rose-700 dark:text-rose-300">

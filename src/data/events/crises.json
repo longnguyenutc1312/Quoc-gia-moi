@@ -176,7 +176,7 @@
     "options": [
       {
         "id": "meltdown_imf",
-        "label": "Vay cứu trợ IMF (Chấp nhận Thắt lưng buộc bụng)",
+        "label": "Vay cứu trợ ISF (Chấp nhận Thắt lưng buộc bụng)",
         "tag": "pragmatic",
         "description": "Nhận ngay khoản tiền mặt lớn thoát vỡ nợ nhưng phải thực thi [[that_lung_buoc_bung|Thắt lưng buộc bụng]].",
         "effects": [
@@ -447,7 +447,7 @@
       },
       {
         "id": "war_un_ceasefire",
-        "label": "Nhượng bộ Nhỏ để Cầu viện Hội đồng Bảo an LHQ",
+        "label": "Nhượng bộ Nhỏ để Cầu viện Hội đồng Bảo an HĐLQG",
         "tag": "lawful",
         "description": "Tránh sa lầy chiến tranh tiêu hao nhưng phe cứng rắn và Quân đội phản đối gay gắt.",
         "effects": [

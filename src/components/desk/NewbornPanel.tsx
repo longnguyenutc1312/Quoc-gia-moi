@@ -66,11 +66,11 @@ export function NewbornPanel() {
       return;
     }
     if (res.admitted) {
-      stamp('GIA NHẬP LHQ', 'blue', 1000);
-      toast.success('Lịch sử! Quốc gia đã gia nhập Liên Hợp Quốc!');
+      stamp('GIA NHẬP HĐLQG', 'blue', 1000);
+      toast.success('Lịch sử! Quốc gia đã gia nhập Hội đồng Liên quốc gia!');
     } else {
       stamp('BỊ VETO', 'red');
-      toast.warning('Đơn gia nhập Liên Hợp Quốc bị phủ quyết tại Hội đồng Bảo an.');
+      toast.warning('Đơn gia nhập Hội đồng Liên quốc gia bị phủ quyết tại Hội đồng Bảo an.');
     }
   };
 
@@ -138,10 +138,10 @@ export function NewbornPanel() {
             {!unMember ? (
               <Button size="sm" className="gap-1.5" onClick={handleUnBid}>
                 <Award className="h-3.5 w-3.5" />
-                Nộp đơn Gia nhập Liên Hợp Quốc (12 PC)
+                Nộp đơn Gia nhập Hội đồng Liên quốc gia (12 PC)
               </Button>
             ) : (
-              <Badge variant="success">Đã là thành viên chính thức LHQ</Badge>
+              <Badge variant="success">Đã là thành viên chính thức HĐLQG</Badge>
             )}
           </div>
         </CardContent>
@@ -260,7 +260,7 @@ export function NewbornPanel() {
 
             <div className="pt-1 flex items-center justify-between rounded border bg-muted/30 p-2">
               <div>
-                <div className="font-semibold">Kênh Kinh tế Xám (Lách SWIFT)</div>
+                <div className="font-semibold">Kênh Kinh tế Xám (Lách cô lập IBN)</div>
                 <div className="text-[11px] text-muted-foreground">
                   +4% thu ngân sách/lượt nhưng tăng tham nhũng và giảm pháp quyền.
                 </div>

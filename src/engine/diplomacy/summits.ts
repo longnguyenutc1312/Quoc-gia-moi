@@ -109,7 +109,7 @@ export function startSummit(state: GameState, nationId: string, role: SummitRole
     return { ok: false, state, error: 'Đã thực hiện thăm cấp Nhà nước với quốc gia này trong nhiệm kỳ hiện tại.' };
   }
   if (level === 'state' && state.diplomacy.doctrine === 'bamboo' && state.diplomacy.alliance) {
-    return { ok: false, state, error: 'Chính sách 4 Không không cho phép gắn chuyến thăm với liên minh quân sự.' };
+    return { ok: false, state, error: 'Học thuyết Tự chủ Không liên kết không cho phép gắn chuyến thăm với liên minh quân sự.' };
   }
 
   const pcCost = getVisitPcCost(level);

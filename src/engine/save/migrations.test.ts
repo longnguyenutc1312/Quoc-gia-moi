@@ -207,4 +207,19 @@ describe('save/migrations', () => {
     expect(migrated.ok).toBe(true);
     expect(migrated.state?.economy.infraProjects).toEqual([]);
   });
+
+  it('chuyển đổi an toàn các chính thể ẩn trong save cũ về chính thể công khai hợp lệ', () => {
+    for (const hiddenRegime of ['oneParty', 'militaryJunta', 'theocracy', 'absoluteMonarchy'] as const) {
+      const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 955 });
+      const legacy = structuredClone(state) as unknown as Record<string, unknown>;
+      const setupObj = legacy.setup as Record<string, unknown>;
+      setupObj.regime = hiddenRegime;
+      setupObj.electoralSystem = 'none';
+
+      const migrated = migrateSaveData(legacy);
+      expect(migrated.ok).toBe(true);
+      expect(migrated.state?.setup.regime).toBe('presidential');
+      expect(migrated.state?.setup.electoralSystem).toBe('twoRound');
+    }
+  });
 });

@@ -40,7 +40,7 @@ export const INFRA_PROJECTS: InfraProjectDefinition[] = [
   {
     id: 'northSouthExpressway',
     name: 'Tuyến Cao tốc Xuyên quốc gia',
-    subtitle: 'Trục huyết mạch Bắc – Nam',
+    subtitle: 'Trục Cao tốc Xuyên lục địa',
     description:
       'Xây dựng tuyến cao tốc đa làn xuyên suốt lãnh thổ, cắt giảm mạnh chi phí vận tải hậu cần và tăng năng lực cơ động hành chính tới các vùng xa.',
     baseCost: 42,

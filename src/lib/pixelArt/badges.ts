@@ -435,10 +435,10 @@ export const PIXEL_BADGES: Record<PixelBadgeId, PixelBadgeDefinition> = {
     ],
   },
 
-  // Thành tựu 3: Gia nhập Liên Hợp Quốc
+  // Thành tựu 3: Gia nhập Hội đồng Liên quốc gia
   milestone_un: {
     id: 'milestone_un',
-    label: 'Gia nhập Liên Hợp Quốc',
+    label: 'Gia nhập Hội đồng Liên quốc gia',
     pixels: [
       '................',
       '.....KKKKKK.....',

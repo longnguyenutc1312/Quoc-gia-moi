@@ -44,9 +44,9 @@
   {
     "id": "doctrine_four_nos_superpower_ultimatum",
     "deck": "doctrine",
-    "title": "Tối hậu thư chọn phe — Sức ép phá vỡ chính sách 4 Không",
+    "title": "Tối hậu thư chọn phe — Sức ép phá vỡ nguyên tắc Tự chủ Không liên kết",
     "dossierPrefix": "HỌC THUYẾT #02",
-    "body": "Xuất khẩu tăng nhờ làn sóng dịch chuyển chuỗi cung ứng, nhưng một siêu cường áp thuế đối ứng vì nghi ngờ hàng hóa bị trung chuyển. Cùng lúc, một cường quốc khác gia tăng hiện diện hải cảnh tại vùng biển tranh chấp. [[ngoai_giao_cay_tre|Ngoại giao Cây tre]] và [[bebas_aktif|Bebas Aktif]] phải tìm cách ứng phó mà không đánh mất quyền tự chủ.",
+    "body": "Xuất khẩu tăng nhờ làn sóng dịch chuyển chuỗi cung ứng, nhưng một siêu cường áp thuế đối ứng vì nghi ngờ hàng hóa bị trung chuyển. Cùng lúc, một cường quốc khác gia tăng hiện diện hải cảnh tại vùng biển tranh chấp. [[ngoai_giao_cay_tre|Học thuyết Cân bằng Linh hoạt]] và [[bebas_aktif|Tự chủ Đa phương Chủ động]] phải tìm cách ứng phó mà không đánh mất quyền tự chủ.",
     "conditions": [
       { "kind": "doctrine", "in": ["ngoai_giao_cay_tre", "bebas_aktif"] }
     ],
@@ -88,9 +88,9 @@
   {
     "id": "doctrine_wolf_warrior_backlash",
     "deck": "doctrine",
-    "title": "Phản ứng ngược từ Sói chiến — Tẩy chay chuỗi cung ứng",
+    "title": "Phản ứng ngược từ Ngoại giao Cứng rắn — Tẩy chay chuỗi cung ứng",
     "dossierPrefix": "HỌC THUYẾT #03",
-    "body": "Các tuyên bố ngoại giao đe dọa và hạn chế xuất khẩu khoáng sản chiến lược khiến đối thủ cùng các đối tác thương mại đáp trả. [[ngoai_giao_soi_chien|Ngoại giao Sói chiến]] đang làm tăng nguy cơ tẩy chay, thuế quan và liên kết phòng vệ của các nước láng giềng.",
+    "body": "Các tuyên bố ngoại giao đe dọa và hạn chế xuất khẩu khoáng sản chiến lược khiến đối thủ cùng các đối tác thương mại đáp trả. [[ngoai_giao_soi_chien|Ngoại giao Lưỡng cực Mềm – Cứng]] đang làm tăng nguy cơ tẩy chay, thuế quan và liên kết phòng vệ của các nước láng giềng.",
     "conditions": [
       { "kind": "doctrine", "in": ["ngoai_giao_soi_chien"] }
     ],
@@ -175,9 +175,9 @@
   {
     "id": "doctrine_brussels_effect_backlash",
     "deck": "doctrine",
-    "title": "Cú sốc Hiệu ứng Brussels — Chuẩn mực hay năng lực cạnh tranh?",
+    "title": "Cú sốc Lan tỏa Quy tắc — Chuẩn mực hay năng lực cạnh tranh?",
     "dossierPrefix": "HỌC THUYẾT #05",
-    "body": "Quy định về trí tuệ nhân tạo và cơ chế điều chỉnh carbon biên giới bắt đầu tạo chi phí tuân thủ lớn. Doanh nghiệp trong nước lo mất sức cạnh tranh, trong khi các đối tác đang phát triển phản đối điều họ coi là hàng rào thương mại. [[hieu_ung_brussels|Hiệu ứng Brussels]] đứng trước phép thử về tính chính danh và hiệu quả.",
+    "body": "Quy định về trí tuệ nhân tạo và cơ chế điều chỉnh carbon biên giới bắt đầu tạo chi phí tuân thủ lớn. Doanh nghiệp trong nước lo mất sức cạnh tranh, trong khi các đối tác đang phát triển phản đối điều họ coi là hàng rào thương mại. [[hieu_ung_brussels|Quyền lực Chuẩn mực]] đứng trước phép thử về tính chính danh và hiệu quả.",
     "conditions": [
       { "kind": "doctrine", "in": ["hieu_ung_brussels"] }
     ],

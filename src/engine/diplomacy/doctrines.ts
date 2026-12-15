@@ -38,8 +38,8 @@ export function switchForeignDoctrine(state: GameState, newDoctrine: ForeignDoct
   const old=state.diplomacy.doctrine??inferForeignDoctrine(state); if(old===newDoctrine)return {ok:false,error:'Học thuyết này đang được áp dụng.',state};
   const cost=FOREIGN_DOCTRINE_MAP[newDoctrine].switchCost;
   if(state.resources.politicalCapital<cost)return {ok:false,error:`Cần ${cost} Vốn Chính trị để chuyển học thuyết.`,state};
-  if(old==='bamboo' && state.diplomacy.alliance && newDoctrine!=='bamboo')return {ok:false,error:'Cần chấm dứt liên minh quân sự trước khi chuyển khỏi Chính sách 4 Không.',state};
-  if(newDoctrine==='bamboo'&&state.diplomacy.alliance)return {ok:false,error:'Chính sách 4 Không cấm tham gia liên minh quân sự cứng.',state};
+  if(old==='bamboo' && state.diplomacy.alliance && newDoctrine!=='bamboo')return {ok:false,error:'Cần chấm dứt liên minh quân sự trước khi chuyển khỏi Học thuyết Tự chủ Không liên kết.',state};
+  if(newDoctrine==='bamboo'&&state.diplomacy.alliance)return {ok:false,error:'Học thuyết Tự chủ Không liên kết cấm tham gia liên minh quân sự cứng.',state};
   if(newDoctrine==='armedNeutrality'&&state.diplomacy.alliance)return {ok:false,error:'Phải tổ chức Trưng cầu Dân ý Sửa luật trước khi duy trì liên minh quân sự.',state};
   if(old==='armedNeutrality' && newDoctrine!=='armedNeutrality' && state.globalOrder?.worldOrder!=='anarchy' && !state.events.flags['doctrine_neutrality_relaxed'])return {ok:false,error:'Chỉ được từ bỏ trung lập khi có khủng hoảng an ninh hoặc đã thông qua trưng cầu dân ý sửa luật.',state};
   const next=structuredClone(state); next.resources.politicalCapital=round1(next.resources.politicalCapital-cost);

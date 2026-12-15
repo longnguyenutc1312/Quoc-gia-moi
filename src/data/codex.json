@@ -9,7 +9,7 @@
   {
     "id": "unclos_1982",
     "term": "UNCLOS 1982",
-    "short": "Công ước Liên Hợp Quốc về Luật Biển quy định lãnh hải 12 hải lý, vùng đặc quyền kinh tế (EEZ) 200 hải lý và thềm lục địa.",
+    "short": "Công ước Luật Biển Đa phương quy định lãnh hải 12 hải lý, vùng đặc quyền kinh tế (EEZ) 200 hải lý và thềm lục địa.",
     "source": "Công ước Luật Biển 1982",
     "category": "quocTe",
     "inGame": "Quyết định phạm vi Vùng Đặc quyền Kinh tế (EEZ) 200 hải lý, quyền khai thác tài nguyên biển và điểm tựa pháp lý khi có tranh chấp hàng hải."
@@ -39,14 +39,14 @@
     "id": "hoc_thuyet_estrada",
     "term": "Học thuyết Estrada",
     "short": "Nguyên tắc không ra tuyên bố công nhận chính phủ mới sau đảo chính/cách mạng, chỉ duy trì hoặc rút đại sứ để tránh can thiệp nội bộ.",
-    "source": "Genaro Estrada (Mexico, 1930)",
+    "source": "Học thuyết Luật Quốc tế (1930)",
     "category": "quocTe"
   },
   {
     "id": "hoc_thuyet_hallstein",
     "term": "Học thuyết Hallstein",
     "short": "Chính sách cắt đứt quan hệ ngoại giao với bất kỳ nước thứ ba nào thiết lập quan hệ chính thức với vùng lãnh thổ ly khai.",
-    "source": "Walter Hallstein (CHLB Đức, 1955)",
+    "source": "Học thuyết Ngoại giao Cổ điển (1955)",
     "category": "quocTe"
   },
   {
@@ -60,7 +60,7 @@
     "id": "quyen_tu_quyet",
     "term": "Quyền dân tộc tự quyết",
     "short": "Quyền tự do xác định quy chế chính trị và phát triển kinh tế; tách rời hoàn toàn khỏi quốc gia cũ chỉ áp dụng trong trường hợp đặc biệt.",
-    "source": "Hiến chương LHQ & Nghị quyết 2625 (1970)",
+    "source": "Hiến chương Hội đồng Liên quốc gia & Nghị quyết 2625",
     "category": "quocTe"
   },
   {
@@ -166,7 +166,7 @@
     "id": "cu_tri_doan",
     "term": "Đại cử tri đoàn",
     "short": "Cơ chế bầu cử gián tiếp trong đó cử tri từng bang chọn ra các đại cử tri đại diện bang để bầu Nguyên thủ quốc gia.",
-    "source": "Luật Hiến pháp Hoa Kỳ",
+    "source": "Luật Hiến pháp So sánh",
     "category": "chinhTri"
   },
   {
@@ -179,11 +179,11 @@
   },
   {
     "id": "nganh_doc",
-    "term": "Quản lý theo Ngành dọc",
-    "short": "Cơ quan ngành dọc (như Thuế, Hải quan, Công an, Thống kê) đặt tại địa phương nhưng chỉ nhận lệnh trực tiếp từ Bộ trưởng ở trung ương, không phụ thuộc chính quyền tỉnh.",
+    "term": "Quản lý chuyên ngành trung ương",
+    "short": "Cơ quan chuyên ngành trung ương (như Thuế, Hải quan, Cảnh sát địa phương, Thống kê) đặt tại địa phương nhưng chỉ nhận lệnh trực tiếp từ Bộ trưởng ở trung ương, không phụ thuộc thống đốc vùng.",
     "source": "Luật Hành chính",
     "category": "hanhChinh",
-    "inGame": "Giúp chống tham nhũng và thực thi chính sách xuyên suốt, nhưng dễ làm tăng bất mãn tại các địa phương đòi quyền tự chủ."
+    "inGame": "Giúp chống tham nhũng và thực thi chính sách xuyên suốt, nhưng dễ làm tăng bất mãn tại các vùng đòi quyền tự chủ."
   },
   {
     "id": "duong_cong_laffer",
@@ -301,9 +301,9 @@
   },
   {
     "id": "dieu_51_lhq",
-    "term": "Điều 51 Hiến chương LHQ (Quyền Tự vệ)",
+    "term": "Điều 51 Hiến chương HĐLQG (Quyền Tự vệ)",
     "short": "Cho phép quốc gia sử dụng vũ lực để tự vệ chính đáng khi bị tấn công vũ trang, nhưng phải báo cáo ngay cho Hội đồng Bảo an và tuân thủ nguyên tắc tương xứng.",
-    "source": "Hiến chương Liên Hợp Quốc",
+    "source": "Hiến chương Hội đồng Liên quốc gia",
     "category": "quocTe"
   },
   {
@@ -365,8 +365,8 @@
   {
     "id": "that_lung_buoc_bung",
     "term": "Thắt lưng buộc bụng (Austerity)",
-    "short": "Gói điều kiện kinh tế do chủ nợ (như IMF) áp đặt khi cho vay cứu trợ: buộc chính phủ cắt giảm chi tiêu công, giảm phúc lợi và tăng thuế để thu hẹp thâm hụt.",
-    "source": "Kinh tế Vĩ mô & IMF",
+    "short": "Gói điều kiện kinh tế do chủ nợ (như ISF) áp đặt khi cho vay cứu trợ: buộc chính phủ cắt giảm chi tiêu công, giảm phúc lợi và tăng thuế để thu hẹp thâm hụt.",
+    "source": "Kinh tế Vĩ mô & Quỹ Ổn định Tiền tệ Quốc tế (ISF)",
     "category": "kinhTe"
   },
   {
@@ -459,10 +459,10 @@
   },
   {
     "id": "chaebol_than_huu",
-    "term": "Chaebol & Chủ nghĩa Tư bản Thân hữu",
-    "short": "Các tập đoàn gia đình đa ngành Hàn Quốc phát triển nhờ tín dụng ưu đãi và bảo hộ xuất khẩu; mặt trái là tập trung quyền lực, sở hữu chéo, đòn bẩy cao và cấu kết chính trị.",
+    "term": "Tập đoàn Đa ngành & Chủ nghĩa Tư bản Thân hữu",
+    "short": "Các tập đoàn gia đình đa ngành phát triển nhờ tín dụng ưu đãi và bảo hộ xuất khẩu; mặt trái là tập trung quyền lực, sở hữu chéo, đòn bẩy cao và cấu kết chính trị.",
     "inGame": "Trong game: Nuôi dưỡng tập đoàn lớn có thể tăng GDP và công nghệ nhanh, nhưng làm nợ doanh nghiệp, tham nhũng và bất bình đẳng tăng; SME và cạnh tranh bị chèn ép.",
-    "source": "Kinh nghiệm công nghiệp hóa Hàn Quốc và khủng hoảng châu Á 1997",
+    "source": "Kinh tế học Công nghiệp hóa & Khủng hoảng Tài chính Khu vực",
     "category": "kinhTe"
   },
   {
@@ -470,7 +470,7 @@
     "term": "Bẫy Thu nhập Trung bình",
     "short": "Tăng trưởng dựa vào lao động rẻ chững lại khi tiền lương tăng, trước khi năng suất, nghiên cứu và công nghệ đủ sức đưa nền kinh tế lên nấc giá trị cao.",
     "inGame": "Trong game: Nếu R&D, giáo dục STEM và công nghệ lõi thấp, FDI gia công rời đi, GDP giảm tốc và lao động chuyển sang dịch vụ năng suất thấp.",
-    "source": "World Bank, World Development Report 2024; IMF và ADB",
+    "source": "Báo cáo Phát triển Toàn cầu; Quỹ Ổn định Tiền tệ Quốc tế (ISF)",
     "category": "kinhTe"
   },
   {
@@ -486,7 +486,7 @@
     "term": "Doanh nghiệp “Xác sống”",
     "short": "Doanh nghiệp không tạo đủ lợi nhuận để trả lãi nhưng tiếp tục tồn tại nhờ ngân hàng đảo nợ, che giấu nợ xấu.",
     "inGame": "Trong game: Khoanh nợ vô điều kiện giữ việc làm và tập đoàn trước mắt nhưng làm nợ công tăng, tín dụng bị hút khỏi doanh nghiệp hiệu quả và đầu tư đổi mới.",
-    "source": "Kinh nghiệm Nhật Bản sau bong bóng tài sản thập niên 1990",
+    "source": "Kinh tế học Hậu bong bóng Tài sản",
     "category": "kinhTe"
   },
   {
@@ -494,7 +494,7 @@
     "term": "Suy thoái Bảng cân đối",
     "short": "Sau khi bong bóng vỡ, doanh nghiệp và hộ gia đình ưu tiên trả nợ thay vì vay vốn, đầu tư hay tiêu dùng; lãi suất thấp khó khôi phục cầu.",
     "inGame": "Trong game: Tái cấp vốn có điều kiện và xử lý nợ minh bạch giúp phục hồi tín dụng; kéo dài đảo nợ khiến tăng trưởng và đầu tư công nghệ trì trệ.",
-    "source": "Kinh nghiệm Nhật Bản sau bong bóng tài sản; Richard Koo",
+    "source": "Kinh tế học Hậu bong bóng Tài sản; Richard Koo",
     "category": "kinhTe"
   },
   {
@@ -502,15 +502,15 @@
     "term": "Sự lệch pha Tiền tệ",
     "short": "Chính phủ hoặc doanh nghiệp thu nội tệ nhưng vay ngoại tệ không phòng hộ; khi nội tệ mất giá, nghĩa vụ nợ tính bằng nội tệ tăng đột biến.",
     "inGame": "Trong game: Tỷ giá neo cứng có thể khuyến khích vay ngoại tệ ngắn hạn; phá giá sau đó làm bảng cân đối xấu đi, gây phá sản và rút vốn.",
-    "source": "Khủng hoảng Tài chính châu Á 1997; IMF",
+    "source": "Lý thuyết Khủng hoảng Tiền tệ & ISF",
     "category": "kinhTe"
   },
   {
     "id": "lieu_phap_soc_doi_no",
     "term": "Liệu pháp Sốc & Đổi nợ lấy Cổ phần",
-    "short": "Tự do hóa và tư nhân hóa nhanh khi thiếu pháp quyền có thể làm lạm phát xóa tiết kiệm, còn tài sản chiến lược bị chuyển nhượng rẻ qua cơ chế đổi nợ lấy cổ phần.",
+    "short": "Giải phóng giá cả, tư nhân hóa nhanh và đổi nợ công lấy cổ phần doanh nghiệp chiến lược để cân đối ngân sách khẩn cấp.",
     "inGame": "Trong game: Tư nhân hóa sốc khi pháp quyền yếu làm tài phiệt thâu tóm, bất bình đẳng và tham nhũng tăng; củng cố tư pháp và minh bạch đấu giá giúp giảm rủi ro.",
-    "source": "Nga thập niên 1990; chương trình loans-for-shares 1995–1996",
+    "source": "Kinh tế học Chuyển đổi & Tái cơ cấu Nợ",
     "category": "kinhTe"
   },
   {
@@ -568,7 +568,7 @@
     "term": "Vốn đầu tư trực tiếp nước ngoài (FDI)",
     "short": "Dòng vốn dài hạn từ tập đoàn nước ngoài đổ vào xây dựng nhà máy, khu công nghiệp và trung tâm R&D trong nước, mang theo việc làm, ngoại tệ và công nghệ.",
     "inGame": "Phụ thuộc vào Pháp quyền, thuế doanh nghiệp, hạ tầng và thủ tục hành chính. FDI cao giúp tăng GDP và tích lũy Công nghệ lõi.",
-    "source": "Kinh tế học Quốc tế (IMF / UNCTAD)",
+    "source": "Kinh tế học Quốc tế (ISF / Diễn đàn Thương mại Toàn cầu)",
     "category": "kinhTe"
   },
   {
@@ -616,7 +616,7 @@
     "term": "Sống chung Chính trị & Lĩnh vực Bảo lưu",
     "short": "Trong chế độ bán tổng thống, tổng thống và đa số nghị viện khác phe chia sẻ quyền lực; hành pháp thường do thủ tướng điều hành còn quốc phòng, đối ngoại có thể thuộc phạm vi tổng thống.",
     "inGame": "Trong game: Khi hai nhánh khác phe, chính phủ cần thương lượng dự luật và phân định quyền hạn để tránh đình trệ hoặc lạm quyền.",
-    "source": "Các giai đoạn sống chung chính trị tại Pháp, 1986–2002",
+    "source": "Khoa học Chính trị So sánh về Chế độ Bán tổng thống",
     "category": "hienPhap"
   },
   {
@@ -629,34 +629,34 @@
   },
   {
     "id": "dieu_49_3",
-    "term": "Điều 49.3 & Kiến nghị Bất tín nhiệm",
-    "short": "Cơ chế cho phép chính phủ Pháp gắn trách nhiệm của mình vào dự luật; dự luật được thông qua nếu nghị viện không lật đổ nội các bằng kiến nghị bất tín nhiệm.",
+    "term": "Cơ chế Gắn trách nhiệm Dự luật & Kiến nghị Bất tín nhiệm",
+    "short": "Cơ chế cho phép chính phủ gắn trách nhiệm của mình vào dự luật; dự luật được thông qua nếu nghị viện không lật đổ nội các bằng kiến nghị bất tín nhiệm.",
     "inGame": "Trong game: Có thể thông qua ngân sách khi thiếu đa số, nhưng nếu đối lập phối hợp đủ phiếu, chính phủ sụp đổ; lạm dụng làm giảm tính chính danh.",
-    "source": "Hiến pháp Pháp, Điều 49.2 và 49.3; khủng hoảng ngân sách 2022–2026",
+    "source": "Luật Nghị viện & Thủ tục Lập pháp So sánh",
     "category": "hienPhap"
   },
   {
     "id": "luat_chong_tham_hut",
     "term": "Luật Chống Thâm hụt & Biện pháp Đặc biệt",
-    "short": "Luật Hoa Kỳ cấm cơ quan liên bang chi vượt hoặc trước khi có chuẩn chi; biện pháp đặc biệt của Kho bạc chỉ trì hoãn chạm trần nợ, không cấp quyền chi mới.",
+    "short": "Quy tắc tài khóa giới hạn mức thâm hụt ngân sách hằng năm và kích hoạt cơ chế cắt giảm chi tiêu tự động hoặc thuế bổ sung khi vượt ngưỡng.",
     "inGame": "Trong game: Ngân sách hết hạn buộc đóng cửa một phần dịch vụ công; trần nợ đe dọa khả năng trả nghĩa vụ đã phê chuẩn và có thể làm hạ tín nhiệm.",
-    "source": "U.S. Antideficiency Act; luật trần nợ liên bang",
+    "source": "Luật Tài khóa & Ngân sách Công",
     "category": "hienPhap"
   },
   {
     "id": "da_so_kep_jus_cogens",
     "term": "Đa số Kép & Quy phạm Jus Cogens",
-    "short": "Một số quyết định hiến pháp Thụy Sĩ cần đa số cử tri và đa số bang; quyền dân chủ trực tiếp vẫn bị giới hạn bởi các quy phạm quốc tế bắt buộc tuyệt đối.",
+    "short": "Cơ chế sửa đổi hiến pháp đòi hỏi đồng thời đa số cử tri toàn quốc và đa số các vùng/bang, kết hợp giới hạn không được xâm phạm quy phạm tối cao (jus cogens).",
     "inGame": "Trong game: Sáng kiến dân nguyện có thể tăng tính chính danh nhưng xung đột điều ước quốc tế gây rủi ro đối ngoại; Jus Cogens không thể bị đa số thông thường vô hiệu hóa.",
-    "source": "Hiến pháp Liên bang Thụy Sĩ, Điều 139; luật quốc tế về Jus Cogens",
+    "source": "Luật Hiến pháp Liên bang & Luật Quốc tế",
     "category": "hienPhap"
   },
   {
     "id": "dan_chu_giam_ho",
     "term": "Chuyển giao Thỏa hiệp & Dân chủ Giám hộ",
-    "short": "Thỏa thuận chuyển giao quyền lực hòa bình giữa phe cải cách và lực lượng cũ, thường kèm bảo đảm hoặc quyền giám hộ tạm thời cho quân đội.",
+    "short": "Quá trình chuyển giao quyền lực có thương lượng giữa phe cải cách và khối quân sự/cựu quyền lực nhằm giảm nguy cơ đảo chính.",
     "inGame": "Trong game: Nhượng bộ có thể giảm nguy cơ đảo chính khi dân chủ hóa, nhưng quyền miễn trừ và ảnh hưởng quân đội kéo dài làm hạn chế pháp quyền.",
-    "source": "Tây Ban Nha hậu Franco, Hàn Quốc 1987, Đài Loan 1987–1996 và Chile hậu Pinochet",
+    "source": "Khoa học Chính trị về Chuyển đổi Thể chế",
     "category": "hienPhap"
   },
   {
@@ -853,15 +853,15 @@
   {
     "id": "qdmtt",
     "term": "QDMTT (Thuế Tối thiểu Nội địa Đạt chuẩn)",
-    "short": "Cơ chế OECD Pillar Two cho phép quốc gia nơi phát sinh lợi nhuận thu trước phần thuế bổ sung để đưa thuế suất hiệu dụng của tập đoàn đa quốc gia đủ ngưỡng lên tối thiểu 15%.",
-    "source": "Kinh Tế Ngầm, Tham Nhũng – mục 5.3",
+    "short": "Thuế tối thiểu nội địa đạt chuẩn 15% đánh trực tiếp lên lợi nhuận của các tập đoàn đa quốc gia có doanh thu toàn cầu lớn nếu thuế suất hiệu dụng thấp hơn ngưỡng.",
+    "source": "Khung Thuế Tối thiểu Toàn cầu",
     "category": "kinhTe"
   },
   {
     "id": "goi_thoa_thuan_song_hanh_2026",
-    "term": "Gói Thỏa thuận Song hành 2026 (OECD Side-by-Side Package)",
-    "short": "Thỏa hiệp OECD năm 2026 cho phép tập đoàn đủ điều kiện được miễn IIR và UTPR theo cơ chế song hành; công ty con ở nước ngoài vẫn chịu QDMTT tại nước sở tại.",
-    "source": "Kinh Tế Ngầm, Tham Nhũng – mục 5.3",
+    "term": "Gói Thỏa thuận Thuế Song hành Toàn cầu",
+    "short": "Cơ chế phối hợp thuế tối thiểu toàn cầu cho phép công nhận các hệ thống thuế nội địa tương đương và ưu đãi đầu tư dựa trên thực chất.",
+    "source": "Khung Thuế Tối thiểu Toàn cầu",
     "category": "quocTe"
   },
   {
@@ -936,18 +936,18 @@
   },
   {
     "id": "ngoai_giao_cay_tre",
-    "term": "Ngoại giao Cây tre (Bamboo Diplomacy)",
-    "short": "Đường lối giữ vững nguyên tắc độc lập, chủ quyền (“gốc vững, thân chắc”) đồng thời ứng xử linh hoạt (“cành uyển chuyển”) và không liên minh quân sự.",
-    "inGame": "Vô hiệu hóa hình phạt ngoại giao khi kết bạn đồng thời với hai siêu cường đối nghịch, nhưng khóa lựa chọn ký hiệp ước liên minh quân sự chính thức.",
-    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Ngoại giao Cây tre (Bamboo Diplomacy)",
+    "term": "Học thuyết Cân bằng Linh hoạt & Tự chủ Không liên kết",
+    "short": "Đường lối đối ngoại giữ vững tự chủ chiến lược, đa phương hóa quan hệ cân bằng với các cực lớn và không tham gia liên minh quân sự cứng.",
+    "inGame": "Tăng sức hút FDI và giảm nguy cơ bị lôi kéo vào chiến tranh ủy nhiệm, nhưng cấm ký hiệp ước liên minh quân sự cứng.",
+    "source": "Các Trường Phái Đối Ngoại — Nhóm Cân bằng & Trung lập",
     "category": "quocTe"
   },
   {
     "id": "bebas_aktif",
-    "term": "Bebas Aktif (Độc lập – Tích cực; Independent and Active Foreign Policy)",
-    "short": "Học thuyết đối ngoại truyền thống của Indonesia: không đứng về khối quân sự nào nhưng chủ động dẫn dắt diễn đàn đa phương và ghép cặp cân xứng.",
-    "inGame": "Cho phép nhận viện trợ và tập trận cùng mọi phe qua cơ chế ghép cặp đối trọng, nhưng làm tăng mạnh chi phí điều phối hành pháp và nguy cơ chia rẽ nội bộ bộ máy.",
-    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Bebas Aktif (Độc lập – Tích cực)",
+    "term": "Tự chủ Đa phương Chủ động",
+    "short": "Học thuyết đối ngoại chủ động định hình hòa bình khu vực thông qua các diễn đàn đa phương, không gia nhập khối quân sự và giữ quan hệ cân xứng.",
+    "inGame": "Tăng uy tín dẫn dắt khu vực và đa dạng hóa nguồn cung quốc phòng, nhưng tăng chi phí điều phối hành chính.",
+    "source": "Các Trường Phái Đối Ngoại — Nhóm Cân bằng & Trung lập",
     "category": "quocTe"
   },
   {
@@ -960,34 +960,34 @@
   },
   {
     "id": "phan_lan_hoa",
-    "term": "Phần Lan hóa (Finlandization)",
-    "short": "Tình trạng một quốc gia nhỏ nằm sát siêu cường tự kiềm chế chủ quyền đối ngoại và duy trì trung lập bắt buộc để tránh bị nước láng giềng can thiệp quân sự.",
+    "term": "Trung lập Tự chủ Hạn chế",
+    "short": "Chiến lược của một quốc gia nhỏ nằm sát cường quốc lớn: giữ độc lập nội trị và thể chế, nhưng tự kiềm chế chính sách đối ngoại – an ninh để tránh khiêu khích.",
     "inGame": "Giảm xác suất bị siêu cường láng giềng tấn công trong thời bình, nhưng khóa các lựa chọn liên minh phòng thủ tập thể cho đến khi khủng hoảng an ninh buộc phải đổi hướng.",
-    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Phần Lan hóa (Finlandization)",
+    "source": "Các Trường Phái Đối Ngoại — Nhóm Cân bằng & Trung lập",
     "category": "quocTe"
   },
   {
     "id": "con_tom_doc",
-    "term": "Con Tôm Độc (Poison Shrimp)",
-    "short": "Chiến lược răn đe của quốc đảo nhỏ Singapore, xây dựng năng lực quân sự công nghệ cao để khiến kẻ xâm lược phải chịu tổn thất không thể chấp nhận.",
+    "term": "Răn đe Bất đối xứng & Thượng tôn Luật Quốc tế",
+    "short": "Chiến lược của quốc gia nhỏ kết hợp năng lực phòng thủ công nghệ cao (khiến kẻ xâm lược phải chịu tổn thất nặng) với việc bảo vệ luật lệ và tự do hàng hải.",
     "inGame": "Cộng 40% sát thương phòng thủ lãnh thổ trong lượt đầu bị tấn công, giúp bù đắp lãnh thổ hẹp; đòi hỏi ngân sách quốc phòng trên đầu người cao và phụ thuộc mạnh vào tự do thương mại.",
-    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Con Tôm Độc (Poison Shrimp)",
+    "source": "Các Trường Phái Đối Ngoại — Nhóm Cân bằng & Trung lập",
     "category": "quocTe"
   },
   {
     "id": "hieu_ung_brussels",
-    "term": "Hiệu ứng Brussels (Brussels Effect)",
-    "short": "Quyền lực chuẩn mực đơn phương của EU: quy mô Thị trường Chung khiến các tập đoàn toàn cầu áp dụng luật dữ liệu, AI và khí hậu của châu Âu trên toàn thế giới.",
+    "term": "Quyền lực Chuẩn mực & Lan tỏa Quy tắc",
+    "short": "Khả năng một khối thị trường lớn đơn phương định hình tiêu chuẩn toàn cầu về dữ liệu, AI và môi trường khiến các tập đoàn quốc tế buộc phải tuân thủ.",
     "inGame": "Tự động áp đặt chi phí tuân thủ lên đối thủ thương mại và định hình luật chơi toàn cầu trong Trật tự Luật lệ, nhưng có thể gây phản chấn thuế quan và làm suy yếu sức cạnh tranh doanh nghiệp nội khối.",
-    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Hiệu ứng Brussels (Brussels Effect)",
+    "source": "Các Trường Phái Đối Ngoại — Nhóm Thực dụng & Chuẩn mực",
     "category": "quocTe"
   },
   {
     "id": "ngoai_giao_soi_chien",
-    "term": "Ngoại giao Sói chiến (Wolf Warrior Diplomacy)",
-    "short": "Phong cách ngoại giao công kích trực diện, cứng rắn, mang màu sắc dân tộc chủ nghĩa của Trung Quốc nhằm bảo vệ “lợi ích cốt lõi” và định hướng dư luận trong nước.",
-    "inGame": "Tăng nhanh điểm ủng hộ của phe Diều hâu và lực lượng dân tộc chủ nghĩa trong nước, nhưng tích lũy nhanh Mối đe dọa Toàn cầu, khiến các nước xung quanh có động cơ lập liên minh bao vây.",
-    "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Ngoại giao Sói chiến (Wolf Warrior Diplomacy)",
+    "term": "Ngoại giao Lưỡng cực Mềm – Cứng",
+    "short": "Chiến lược luân phiên giữa pha hòa dịu, đầu tư mềm và pha cứng rắn dân tộc chủ nghĩa nhằm bảo vệ lợi ích cốt lõi và định hướng dư luận trong nước.",
+    "inGame": "Pha Hòa dịu tăng quan hệ đối tác; pha Cứng rắn tăng ủng hộ nội địa nhưng tích lũy nhanh Mối đe dọa Toàn cầu.",
+    "source": "Các Trường Phái Đối Ngoại — Nhóm Cưỡng ép & Quyền lực",
     "category": "quocTe"
   },
   {
@@ -1025,9 +1025,9 @@
   {
     "id": "giam_sat_nguoi_dung_cuoi",
     "term": "Giám sát Người dùng cuối (End-User Monitoring – EUM)",
-    "short": "Cơ chế thanh tra và cấp phép kiểm soát việc sử dụng vũ khí, công nghệ hoặc chip sau khi bán, bao gồm các chương trình Golden Sentry và Blue Lantern.",
+    "short": "Cơ chế thanh tra và cấp phép kiểm soát việc sử dụng vũ khí, công nghệ hoặc chip sau khi bán bởi nước xuất khẩu.",
     "inGame": "Trang bị mua về vẫn chịu điều kiện sử dụng và nguy cơ bị cắt bảo trì hoặc rút giấy phép nếu vi phạm; không mặc nhiên thuộc toàn quyền kiểm soát của bên mua.",
-    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; chương trình EUM Golden Sentry và Blue Lantern",
+    "source": "Thiết Kế Ngoại Giao Game — Kiểm soát Công nghệ Lưỡng dụng",
     "category": "quocTe"
   },
   {
@@ -1043,7 +1043,7 @@
     "term": "Viện trợ Ràng buộc (Tied Aid)",
     "short": "Khoản vay ưu đãi hoặc viện trợ phát triển kèm điều kiện buộc nước nhận chỉ định nhà thầu, thiết bị hoặc dịch vụ từ nước cấp vốn.",
     "inGame": "Gói tài chính có thể giúp xây dựng hạ tầng nhanh nhưng loại doanh nghiệp nội địa khỏi hợp đồng thầu chính, gây bất mãn trong khối tài phiệt.",
-    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; Cách tiếp cận Bộ ba của Nhật Bản",
+    "source": "Thiết Kế Ngoại Giao Game — Tài chính Phát triển",
     "category": "quocTe"
   },
   {
@@ -1066,8 +1066,8 @@
     "id": "rui_ro_cuon_vao_xung_dot",
     "term": "Rủi ro Bị cuốn vào Xung đột (Entanglement Risk)",
     "short": "Nguy cơ một quốc gia bị lôi kéo vào cuộc chiến không mong muốn do cam kết phòng thủ chung hoặc cho phép đặt căn cứ quân sự luân phiên.",
-    "inGame": "Ký hiệp ước liên minh hoặc cho đặt căn cứ có thể khiến quốc gia bị kéo vào khủng hoảng khu vực; chính sách quốc phòng 4 Không và từ chối căn cứ nước ngoài giúp phòng ngừa rủi ro.",
-    "source": "Thiết Kế Ngoại Giao Game, mục 5.4; chính sách quốc phòng 4 Không",
+    "inGame": "Ký hiệp ước liên minh hoặc cho đặt căn cứ có thể khiến quốc gia bị kéo vào khủng hoảng khu vực; học thuyết Tự chủ Không liên kết và từ chối căn cứ nước ngoài giúp phòng ngừa rủi ro.",
+    "source": "Thiết Kế Ngoại Giao Game — An ninh Liên minh",
     "category": "quocTe"
   },
   {

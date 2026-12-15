@@ -159,7 +159,7 @@ export function checkOutcome(
     };
   }
 
-  // 5b. Thắng — Quốc gia mới nổi gia nhập Liên Hợp Quốc (Survival)
+  // 5b. Thắng — Quốc gia mới nổi gia nhập Hội đồng Liên quốc gia (Survival)
   if (
     !state.calendar.endlessMode &&
     state.newborn !== null &&
@@ -170,7 +170,7 @@ export function checkOutcome(
       reason: 'survival',
       turn: state.calendar.turn,
       summary:
-        'Vượt qua cô lập quốc tế và quyền phủ quyết, quốc gia mới chính thức trở thành thành viên Liên Hợp Quốc với tư cách De jure.',
+        'Vượt qua cô lập quốc tế và quyền phủ quyết, quốc gia mới chính thức trở thành thành viên Hội đồng Liên quốc gia với tư cách De jure.',
     };
   }
 

@@ -25,9 +25,10 @@ describe('DisclaimerScreen', () => {
         root.render(<DisclaimerScreen onAccept={onAccept} />);
       });
 
-      expect(host.textContent).toContain('mô phỏng hư cấu');
+      expect(host.textContent).toContain('phi lợi nhuận');
+      expect(host.textContent).toContain('Tính hư cấu tuyệt đối');
+      expect(host.textContent).toContain('Cảnh báo nội dung');
       expect(host.textContent).toContain('giải trí');
-      expect(host.textContent).toContain('không có bất kỳ mối liên hệ nào');
 
       const button = host.querySelector('button');
       expect(button).not.toBeNull();

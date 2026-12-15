@@ -88,7 +88,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
     title: 'Chế độ Quốc gia Mới nổi',
     highlights: [
       'Áp dụng Công ước Montevideo, đàm phán Ly hôn Nhung và xử lý nợ công kế thừa.',
-      'Vận động công nhận ngoại giao và gia nhập Liên Hợp Quốc.',
+      'Vận động công nhận ngoại giao và gia nhập Hội đồng Liên quốc gia.',
     ],
   },
   {

@@ -19,7 +19,7 @@ const FRONTS: {
 }[] = [
   {
     key: 'diplomacy',
-    label: 'Ngoại giao & Pháp lý (Giữ ghế LHQ)',
+    label: 'Ngoại giao & Pháp lý (Giữ ghế HĐLQG)',
     hint: '+4.0 Chính danh / tỷ USD • Bảo vệ tư cách De jure',
   },
   {

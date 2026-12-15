@@ -24,16 +24,16 @@ export const UNICORN_TIER_LABELS: Record<UnicornTier, string> = {
 };
 
 const UNICORN_TEMPLATES: Array<{ name: string; sector: UnicornSector }> = [
-  { name: 'Lạc Việt Semi', sector: 'semiconductor' },
-  { name: 'Hồng Hà AI', sector: 'aiCloud' },
+  { name: 'Aurelia Semi', sector: 'semiconductor' },
+  { name: 'Novaris AI', sector: 'aiCloud' },
   { name: 'Bách Thảo Bio', sector: 'biotech' },
-  { name: 'Sông Hồng Pay', sector: 'fintech' },
+  { name: 'Veltro Pay', sector: 'fintech' },
   { name: 'Thái Dương Green', sector: 'cleanEnergy' },
-  { name: 'Trường Sơn Silicon', sector: 'semiconductor' },
-  { name: 'Mê Kông Cloud', sector: 'aiCloud' },
-  { name: 'Vân Đồn Biotech', sector: 'biotech' },
-  { name: 'Cửu Long FinTech', sector: 'fintech' },
-  { name: 'Bạch Đằng Wind', sector: 'cleanEnergy' },
+  { name: 'Kestrel Silicon', sector: 'semiconductor' },
+  { name: 'Solstice Cloud', sector: 'aiCloud' },
+  { name: 'Helixis Biotech', sector: 'biotech' },
+  { name: 'Meridian FinTech', sector: 'fintech' },
+  { name: 'Zephyra Wind', sector: 'cleanEnergy' },
 ];
 
 export function resolveUnicornTier(valuation: number): UnicornTier {

@@ -250,12 +250,12 @@ export function launchUnMembershipBid(
     return { ok: false, admitted: false, error: 'Chỉ áp dụng cho Quốc gia mới nổi.', state };
   }
   if (state.diplomacy.organizations.un?.status === 'member') {
-    return { ok: false, admitted: true, error: 'Quốc gia đã là thành viên Liên Hợp Quốc.', state };
+    return { ok: false, admitted: true, error: 'Quốc gia đã là thành viên Hội đồng Liên quốc gia.', state };
   }
 
   const pcCost = 12;
   if (state.resources.politicalCapital < pcCost) {
-    return { ok: false, admitted: false, error: `Cần ${pcCost} Vốn chính trị để đệ trình hồ sơ LHQ.`, state };
+    return { ok: false, admitted: false, error: `Cần ${pcCost} Vốn chính trị để đệ trình hồ sơ HĐLQG.`, state };
   }
   if (state.newborn.effectiveControl < 70) {
     return { ok: false, admitted: false, error: 'Cần Kiểm soát hiệu quả ≥ 70% theo chuẩn Montevideo.', state };
@@ -280,7 +280,7 @@ export function launchUnMembershipBid(
       {
         turn: next.calendar.turn,
         category: 'diplomacy' as const,
-        text: 'Đơn gia nhập Liên Hợp Quốc bị phủ quyết (Veto) do sức ép Học thuyết Hallstein và thiếu Siêu cường bảo trợ.',
+        text: 'Đơn gia nhập Hội đồng Liên quốc gia bị phủ quyết (Veto) do sức ép Học thuyết Hallstein và thiếu Siêu cường bảo trợ.',
       },
       ...next.log,
     ].slice(0, 50);
@@ -321,7 +321,7 @@ export function launchUnMembershipBid(
       {
         turn: next.calendar.turn,
         category: 'diplomacy' as const,
-        text: 'LỊCH SỬ: Vượt qua quyền Veto, chính thức trở thành thành viên Liên Hợp Quốc (De jure)!',
+        text: 'LỊCH SỬ: Vượt qua quyền Veto, chính thức trở thành thành viên Hội đồng Liên quốc gia (De jure)!',
       },
       ...next.log,
     ].slice(0, 50);
@@ -333,7 +333,7 @@ export function launchUnMembershipBid(
     {
       turn: next.calendar.turn,
       category: 'diplomacy' as const,
-      text: 'Hồ sơ gia nhập Liên Hợp Quốc chưa đủ phiếu vượt Veto tại Hội đồng Bảo an.',
+      text: 'Hồ sơ gia nhập Hội đồng Liên quốc gia chưa đủ phiếu vượt Veto tại Hội đồng Bảo an.',
     },
     ...next.log,
   ].slice(0, 50);

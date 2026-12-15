@@ -122,7 +122,7 @@ export const NEWBORN_SCENARIOS: NewbornScenarioConfig[] = [
       'Đã Đô la hóa sớm, lạm phát ổn định',
     ],
     debuffs: [
-      '0 nước công nhận chính thức (Unrecognized), bị cô lập SWIFT',
+      '0 nước công nhận chính thức (Unrecognized), bị cô lập khỏi Hệ thống Thanh toán Liên ngân hàng Toàn cầu (IBN)',
       'Học thuyết Hallstein: bất kỳ nước nào công nhận sẽ bị Austrava cắt quan hệ',
       'Nguy cơ bị Quốc gia cũ tái chiếm nếu mất Siêu cường bảo trợ',
     ],

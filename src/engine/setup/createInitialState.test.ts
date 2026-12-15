@@ -6,7 +6,7 @@ import { createInitialState } from './createInitialState';
 describe('createInitialState', () => {
   it('khởi tạo chỉ số khác nhau giữa chế độ dân chủ và chuyên chế', () => {
     const democraticSetup: NationSetup = { ...NATION_PRESETS[0].setup, seed: 100 };
-    const martialSetup: NationSetup = { ...NATION_PRESETS[2].setup, seed: 100 };
+    const martialSetup: NationSetup = { ...NATION_PRESETS[2].setup, regime: 'militaryJunta', electoralSystem: 'none', seed: 100 };
 
     const demState = createInitialState(democraticSetup);
     const marState = createInitialState(martialSetup);

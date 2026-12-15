@@ -1,5 +1,6 @@
-import type { GameState } from '@/types';
+import type { GameState, RegimeId } from '@/types';
 import { BALANCE } from '@/data/balance';
+import { REGIME_MAP } from '@/data/institutions/regimes';
 import { ensureCabinetState } from '@/engine/cabinet/appoint';
 import { ensurePhase6State } from '@/engine/economy/phase6Defaults';
 import { inferForeignDoctrine } from '@/engine/diplomacy/doctrines';
@@ -30,6 +31,16 @@ export function migrateSaveData(raw: unknown): MigrationResult {
       ok: false,
       error: `Phiên bản file lưu (v${rawVersion}) mới hơn phiên bản trò chơi hiện tại (v${CURRENT_SAVE_VERSION}).`,
     };
+  }
+
+  if (clone.setup && typeof clone.setup === 'object') {
+    const setupObj = clone.setup as Record<string, unknown>;
+    if (typeof setupObj.regime === 'string' && REGIME_MAP[setupObj.regime as RegimeId]?.hidden) {
+      setupObj.regime = 'presidential';
+      if (setupObj.electoralSystem === 'none') {
+        setupObj.electoralSystem = 'twoRound';
+      }
+    }
   }
 
   if (clone.calendar && typeof clone.calendar === 'object') {

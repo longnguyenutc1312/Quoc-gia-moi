@@ -24,7 +24,7 @@
       },
       {
         "id": "compromise_humanitarian_escrow",
-        "label": "Đề xuất chuyển vào Quỹ Bảo trợ Nhân đạo LHQ",
+        "label": "Đề xuất chuyển vào Quỹ Bảo trợ Nhân đạo HĐLQG",
         "tag": "pragmatic",
         "description": "Không bên nào được rút tiền mặt, nhưng giữ được uy tín ngoại giao và thiện cảm quốc tế.",
         "effects": [
@@ -123,9 +123,9 @@
   {
     "id": "exile_un_credentials_vote",
     "deck": "exile",
-    "title": "Phiên bỏ phiếu Ủy ban Thẩm tra Tư cách LHQ",
+    "title": "Phiên bỏ phiếu Ủy ban Thẩm tra Tư cách HĐLQG",
     "dossierPrefix": "HỒ SƠ LƯU VONG #04",
-    "body": "Đại hội đồng Liên Hợp Quốc sắp bỏ phiếu xem xét trao ghế đại diện quốc gia cho chính quyền thực tế hay tiếp tục công nhận phái đoàn [[chinh_phu_luu_vong|Chính phủ Lưu vong]].",
+    "body": "Đại hội đồng Hội đồng Liên quốc gia sắp bỏ phiếu xem xét trao ghế đại diện quốc gia cho chính quyền thực tế hay tiếp tục công nhận phái đoàn [[chinh_phu_luu_vong|Chính phủ Lưu vong]].",
     "conditions": [],
     "weight": 12,
     "cooldown": 4,
@@ -198,7 +198,7 @@
     "deck": "exile",
     "title": "Đề nghị Cung cấp Vũ khí từ Lái súng Quốc tế",
     "dossierPrefix": "HỒ SƠ LƯU VONG #06",
-    "body": "Một công ty quân sự tư nhân chào bán lô vũ khí hạng nhẹ cho lực lượng nổi dậy vùng biên giới. Nếu chấp nhận, chính quyền địch sẽ chao đảo dữ dội, nhưng bạn có nguy cơ bị LHQ lên án.",
+    "body": "Một công ty quân sự tư nhân chào bán lô vũ khí hạng nhẹ cho lực lượng nổi dậy vùng biên giới. Nếu chấp nhận, chính quyền địch sẽ chao đảo dữ dội, nhưng bạn có nguy cơ bị HĐLQG lên án.",
     "conditions": [],
     "weight": 9,
     "cooldown": 4,

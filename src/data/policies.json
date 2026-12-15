@@ -257,7 +257,7 @@
     "branch": 2,
     "tier": 3,
     "name": "Mạng lưới Kinh tế Xám & Đô la hóa",
-    "description": "Thiết lập kênh thanh toán ngoại tệ song song giúp quốc gia mới nổi duy trì giao thương khi chưa có mã SWIFT hoặc đang chịu cấm vận.",
+    "description": "Thiết lập kênh thanh toán ngoại tệ song song giúp quốc gia mới nổi duy trì giao thương khi chưa có mã Hệ thống Thanh toán Liên ngân hàng Toàn cầu (IBN) hoặc đang chịu cấm vận.",
     "pcCost": 14,
     "budgetCost": 10,
     "upkeep": 1.5,

@@ -231,10 +231,10 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
     { id: 'market' as const, label: 'Thị trường', desc: 'Dựa vào cung cầu và đầu tư tư nhân; linh hoạt nhưng khả năng chi trả phụ thuộc nguồn cung.' },
     { id: 'tokyoZoning' as const, label: 'Quy hoạch kiểu Tokyo', desc: 'Quy hoạch linh hoạt và cho phép mật độ cao; khuyến khích xây dựng, mở rộng nguồn cung.' },
     { id: 'viennaSocial' as const, label: 'Nhà ở xã hội kiểu Vienna', desc: 'Đầu tư nhà ở xã hội và nhà thuê phi lợi nhuận quy mô lớn; tăng khả năng chi trả với chi phí công.' },
-    { id: 'singaporeHdb' as const, label: 'Nhà ở công kiểu Singapore', desc: 'Nhà nước quy hoạch và phát triển nhà ở công quy mô lớn; mở rộng sở hữu nhà nhưng cần năng lực triển khai.' },
+    { id: 'singaporeHdb' as const, label: 'Mô hình Quỹ Nhà ở Công tập trung', desc: 'Nhà nước quy hoạch và phát triển nhà ở công quy mô lớn; mở rộng sở hữu nhà nhưng cần năng lực triển khai.' },
   ];
   const welfareModels = [
-    { id: 'nordic' as const, label: 'Bắc Âu', desc: 'Phúc lợi phổ quát, dịch vụ công rộng và thuế cao; giảm bất bình đẳng nhưng đòi hỏi nguồn thu lớn.' },
+    { id: 'nordic' as const, label: 'Mô hình Phúc lợi Toàn dân', desc: 'Phúc lợi phổ quát, dịch vụ công rộng và thuế cao; giảm bất bình đẳng nhưng đòi hỏi nguồn thu lớn.' },
     { id: 'continental' as const, label: 'Lục địa', desc: 'An sinh gắn với việc làm và đóng góp bảo hiểm xã hội; bảo vệ tốt người lao động chính thức.' },
     { id: 'liberal' as const, label: 'Tự do', desc: 'Nhà nước bảo đảm lưới an sinh cơ bản, khu vực tư nhân giữ vai trò lớn; thuế thấp hơn nhưng bất bình đẳng có thể cao.' },
     { id: 'eastAsian' as const, label: 'Đông Á', desc: 'Kết hợp bảo hiểm xã hội, trách nhiệm gia đình và tích lũy; chú trọng ổn định tài khóa và việc làm.' },
@@ -511,7 +511,7 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
                     },
                     {
                       id: 'strictEu' as const,
-                      label: 'Nghiêm ngặt kiểu EU',
+                      label: 'Chuẩn kiểm soát Dữ liệu Nghiêm ngặt',
                       desc: 'Kiểm soát chặt hệ thống rủi ro cao, tăng minh bạch và bảo vệ quyền; đổi lại chi phí tuân thủ lớn, có thể làm chậm triển khai và gây bất lợi cho doanh nghiệp nhỏ.',
                       chips: [
                         { label: 'Pháp quyền +0,15/Quý', pos: true },

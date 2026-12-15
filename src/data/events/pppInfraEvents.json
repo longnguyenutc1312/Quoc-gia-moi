@@ -2,9 +2,9 @@
   {
     "id": "ppp_bot_toll_protest",
     "deck": "dilemma",
-    "title": "Trạm thu phí BOT đặt sai vị trí — Tài xế dùng tiền lẻ phản đối",
+    "title": "Tranh chấp Vị trí Trạm thu phí BOT — Nghiệp đoàn Vận tải Phong tỏa Làn xe",
     "dossierPrefix": "HẠ TẦNG PPP #01",
-    "body": "Hàng trăm tài xế đồng loạt dùng tiền lẻ mệnh giá nhỏ trả phí qua trạm [[du_an_bot|BOT]], gây ùn tắc kéo dài nhiều cây số. Dư luận phẫn nộ cho rằng trạm đặt chắn ngay tuyến đường độc đạo khiến người dân không đi mét đường mới nào vẫn phải nộp phí. Nhà đầu tư dọa khởi kiện nếu Nhà nước đơn phương dỡ trạm.",
+    "body": "Các hiệp hội vận tải hàng hóa đồng loạt đình công, phong tỏa làn đường trước trạm thu phí [[du_an_bot|BOT]] để phản đối việc đặt trạm trên tuyến đường huyết mạch cũ khiến người dân không sử dụng đoạn tuyến mới vẫn phải nộp phí. Nhà đầu tư dọa khởi kiện nếu Nhà nước đơn phương dỡ trạm.",
     "conditions": [{ "kind": "infra", "model": "bot", "stage": "operating" }],
     "weight": 11,
     "cooldown": 10,
@@ -49,7 +49,7 @@
         "id": "ppp_bot_police_clear",
         "label": "Điều lực lượng cưỡng chế thông trạm",
         "tag": "hardline",
-        "description": "Giải tán đám đông tài xế để bảo vệ hợp đồng [[du_an_bot|BOT]] và dòng thu hoàn vốn, nhưng làm hình ảnh chính quyền tổn hại nặng nề.",
+        "description": "Điều lực lượng chức năng giải tỏa đoàn xe phong tỏa để bảo vệ hợp đồng [[du_an_bot|BOT]] và dòng thu hoàn vốn, nhưng làm hình ảnh chính quyền tổn hại nặng nề.",
         "effects": [
           { "kind": "stat", "path": "macro.approval", "delta": -7 },
           { "kind": "stat", "path": "macro.stability", "delta": -4 },

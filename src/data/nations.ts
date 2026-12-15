@@ -35,7 +35,7 @@ export const NATIONS: NationMeta[] = [
     initialTradeOpen: true,
     initialEmbassy: true,
     description:
-      'Siêu cường dẫn dắt hệ thống thanh toán SWIFT và chuẩn mực nhân quyền phương Tây; sẵn sàng áp đặt cấm vận mục tiêu hoặc hỗ trợ FDI quy mô lớn.',
+      'Siêu cường dẫn dắt Hệ thống Thanh toán Liên ngân hàng Toàn cầu (IBN) và chuẩn mực nhân quyền phương Tây; sẵn sàng áp đặt cấm vận mục tiêu hoặc hỗ trợ FDI quy mô lớn.',
   },
   {
     id: 'korsakov',

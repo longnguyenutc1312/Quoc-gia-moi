@@ -200,9 +200,9 @@
   {
     "id": "dip_wto_tariff_dispute",
     "deck": "diplomacy",
-    "title": "Tranh chấp Thuế quan tại WTO",
+    "title": "Tranh chấp Thuế quan tại GTO",
     "dossierPrefix": "NG-TM",
-    "body": "Hiệp hội doanh nghiệp nội địa yêu cầu áp thuế chống bán phá giá 35% lên hàng nhập khẩu từ Ostria, dù điều này có thể bị kiện lên WTO.",
+    "body": "Hiệp hội doanh nghiệp nội địa yêu cầu áp thuế chống bán phá giá 35% lên hàng nhập khẩu từ Ostria, dù điều này có thể bị kiện lên GTO.",
     "conditions": [],
     "weight": 9,
     "cooldown": 8,
@@ -210,7 +210,7 @@
     "options": [
       {
         "id": "follow_wto_rules",
-        "label": "Giữ thuế suất tự do theo cam kết WTO",
+        "label": "Giữ thuế suất tự do theo cam kết GTO",
         "tag": "lawful",
         "description": "Bảo toàn quan hệ với Ostria và chuỗi cung ứng giá rẻ cho người tiêu dùng.",
         "effects": [
@@ -266,9 +266,9 @@
   {
     "id": "dip_imf_austerity_review",
     "deck": "diplomacy",
-    "title": "Đoàn Thanh tra IMF Đánh giá Kỷ luật Tài khóa",
+    "title": "Đoàn Thanh tra ISF Đánh giá Kỷ luật Tài khóa",
     "dossierPrefix": "NG-TC",
-    "body": "Phái đoàn IMF yêu cầu cắt giảm 15% trợ cấp năng lượng để giải ngân đợt tín dụng tiếp theo theo chương trình [[that_lung_buoc_bung|Thắt lưng buộc bụng]].",
+    "body": "Phái đoàn ISF yêu cầu cắt giảm 15% trợ cấp năng lượng để giải ngân đợt tín dụng tiếp theo theo chương trình [[that_lung_buoc_bung|Thắt lưng buộc bụng]].",
     "conditions": [
       {
         "kind": "flag",
@@ -282,7 +282,7 @@
     "options": [
       {
         "id": "comply_imf_cuts",
-        "label": "Cắt trợ cấp theo cam kết IMF",
+        "label": "Cắt trợ cấp theo cam kết ISF",
         "tag": "pragmatic",
         "description": "Nhận đợt giải ngân mới và giữ tín nhiệm quốc tế nhưng dân lao động chịu giá điện nước tăng.",
         "effects": [
@@ -305,7 +305,7 @@
       },
       {
         "id": "reject_imf_cuts",
-        "label": "Bảo vệ trợ cấp xã hội, đình chỉ thỏa thuận IMF",
+        "label": "Bảo vệ trợ cấp xã hội, đình chỉ thỏa thuận ISF",
         "tag": "concession",
         "description": "Giữ lòng dân nhưng bị cắt dòng vốn ngoại và sụt uy tín tài chính.",
         "effects": [

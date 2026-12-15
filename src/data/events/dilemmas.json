@@ -435,7 +435,7 @@
     "deck": "dilemma",
     "title": "Phiến quân Xuyên biên giới",
     "dossierPrefix": "LN-QP",
-      "body": "Nhóm vũ trang đóng căn cứ bên đất Maravia liên tục tập kích làng mạc biên giới. Cố vấn an ninh đề xuất viện dẫn [[dieu_51_lhq|Điều 51 Hiến chương LHQ]] để đánh phủ đầu vượt biên giới.",
+      "body": "Nhóm vũ trang đóng căn cứ bên đất Maravia liên tục tập kích làng mạc biên giới. Cố vấn an ninh đề xuất viện dẫn [[dieu_51_lhq|Điều 51 Hiến chương HĐLQG]] để đánh phủ đầu vượt biên giới.",
     "conditions": [],
     "weight": 9,
     "cooldown": 9,
@@ -475,7 +475,7 @@
       },
       {
         "id": "defend_and_protest",
-          "label": "Phòng thủ trong biên giới & Gửi công hàm lên LHQ",
+          "label": "Phòng thủ trong biên giới & Gửi công hàm lên HĐLQG",
         "tag": "lawful",
           "description": "Giữ vững nguyên tắc chủ quyền lãnh thổ, nhưng phiến quân vẫn quấy phá trong vài Quý tới.",
         "effects": [
@@ -658,7 +658,7 @@
     "deck": "dilemma",
     "title": "Hợp thức hóa Quy chế Người Không Quốc tịch",
     "dossierPrefix": "LN-DS",
-      "body": "Hơn 120.000 [[nguoi_khong_quoc_tich|Người không quốc tịch]] sinh sống qua ba thế hệ tại vùng biên giới đang không có quyền bầu cử hay bảo hiểm y tế. Cao ủy LHQ thúc giục cải cách luật quốc tịch.",
+      "body": "Hơn 120.000 [[nguoi_khong_quoc_tich|Người không quốc tịch]] sinh sống qua ba thế hệ tại vùng biên giới đang không có quyền bầu cử hay bảo hiểm y tế. Cao ủy HĐLQG thúc giục cải cách luật quốc tịch.",
     "conditions": [],
     "weight": 8,
     "cooldown": 10,

@@ -19,7 +19,7 @@ export const WORLD_ORDER_META: Record<
     label: 'Trật tự Pháp quyền Đa phương',
     shortLabel: 'Pháp quyền Đa phương',
     description:
-      'LHQ, WTO và UNCLOS hoạt động hiệu quả. Pháp quyền hút FDI mạnh (x1.5), chi phí quân sự tăng (x1.2) và vi phạm luật quốc tế bị phạt nặng (x1.5).',
+      'HĐLQG, GTO và UNCLOS hoạt động hiệu quả. Pháp quyền hút FDI mạnh (x1.5), chi phí quân sự tăng (x1.2) và vi phạm luật quốc tế bị phạt nặng (x1.5).',
   },
   coldWar: {
     label: 'Chiến tranh Lạnh Mới (Lưỡng cực)',

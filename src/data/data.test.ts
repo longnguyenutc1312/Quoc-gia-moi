@@ -368,16 +368,16 @@ describe('data integrity', () => {
     }
   });
 
-  it('4 gói sự kiện mở rộng (100 thẻ) hợp lệ theo Zod, đủ cơ chế và mã Codex', () => {
+  it('4 gói sự kiện mở rộng (98 thẻ) hợp lệ theo Zod, đủ cơ chế và mã Codex', () => {
     const packs = [
-      { name: 'societyCulturePack', schema: SocietyCulturePackSchema, cards: SOCIETY_CULTURE_EVENTS },
-      { name: 'disasterEnvAgriPack', schema: DisasterEnvAgriPackSchema, cards: DISASTER_ENV_AGRI_EVENTS },
-      { name: 'politicsScandalPack', schema: PoliticsScandalPackSchema, cards: POLITICS_SCANDAL_EVENTS },
-      { name: 'borderGlobalLifePack', schema: BorderGlobalLifePackSchema, cards: BORDER_GLOBAL_LIFE_EVENTS },
+      { name: 'societyCulturePack', schema: SocietyCulturePackSchema, cards: SOCIETY_CULTURE_EVENTS, expectedLength: 23, minQueue: 2 },
+      { name: 'disasterEnvAgriPack', schema: DisasterEnvAgriPackSchema, cards: DISASTER_ENV_AGRI_EVENTS, expectedLength: 25, minQueue: 3 },
+      { name: 'politicsScandalPack', schema: PoliticsScandalPackSchema, cards: POLITICS_SCANDAL_EVENTS, expectedLength: 25, minQueue: 3 },
+      { name: 'borderGlobalLifePack', schema: BorderGlobalLifePackSchema, cards: BORDER_GLOBAL_LIFE_EVENTS, expectedLength: 25, minQueue: 3 },
     ];
     for (const pack of packs) {
       expect(pack.schema.safeParse(pack.cards).success, `${pack.name} sai schema`).toBe(true);
-      expect(pack.cards, `${pack.name} không đủ 25 thẻ`).toHaveLength(25);
+      expect(pack.cards, `${pack.name} không đủ ${pack.expectedLength} thẻ`).toHaveLength(pack.expectedLength);
       expect(pack.cards.every((c) => c.options.length === 3), `${pack.name} có thẻ không đủ 3 phương án`).toBe(true);
       const chanceCount = pack.cards.filter((c) => c.options.some((o) => Boolean(o.chance))).length;
       const queueCount = pack.cards.filter((c) =>
@@ -385,7 +385,7 @@ describe('data integrity', () => {
       ).length;
       const sysNotesCount = pack.cards.filter((c) => (c.systemNotes?.length ?? 0) > 0).length;
       expect(chanceCount, `${pack.name} thiếu thẻ chance`).toBeGreaterThanOrEqual(4);
-      expect(queueCount, `${pack.name} thiếu chuỗi queueEvent`).toBeGreaterThanOrEqual(3);
+      expect(queueCount, `${pack.name} thiếu chuỗi queueEvent`).toBeGreaterThanOrEqual(pack.minQueue);
       expect(sysNotesCount, `${pack.name} thiếu systemNotes`).toBeGreaterThanOrEqual(6);
     }
     expect(new Set(ALL_EVENTS.map((e) => e.id)).size).toBe(ALL_EVENTS.length);

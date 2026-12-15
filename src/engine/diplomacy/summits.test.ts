@@ -121,7 +121,7 @@ describe('ngoại giao thượng đỉnh & hiệp ước', () => {
     expect(supCsp - supNormal).toBeCloseTo(6, 1);
   });
 
-  it('học thuyết Cây tre và Trung lập khóa hiệp ước căn cứ luân phiên', () => {
+  it('học thuyết Cân bằng Linh hoạt và Trung lập khóa hiệp ước căn cứ luân phiên', () => {
     const s = game();
     s.diplomacy.doctrine = 'bamboo';
     expect(negotiateTreaty(s, 'rotationalBasePact', 'accept').ok).toBe(false);

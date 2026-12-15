@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useGameStore } from '@/store/useGameStore';
+import { isAuthoritarianRegime } from '@/engine/setup/validateSetup';
 import type { GameState, RegimeTransitionDirection, VetoStrategy } from '@/types';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -73,7 +74,9 @@ export function RegimeTransitionPanel() {
             <div className="rounded border bg-muted/40 p-2 text-[11px]">Điều kiện sơ bộ: ≥8 Vốn Chính trị, đa số ghế hoặc áp lực xã hội/tình trạng khẩn cấp. Tiến trình dân chủ hóa còn phụ thuộc vào sức mạnh và sự ủng hộ của Quân đội.</div>
             <div className="flex flex-wrap gap-2">
               <Button size="sm" variant="destructive" disabled={resolvedGame.resources.politicalCapital < 8} onClick={() => handleBegin('backsliding')}>Mở tiến trình Xói mòn Dân chủ</Button>
-              <Button size="sm" variant="outline" disabled={resolvedGame.resources.politicalCapital < 8} onClick={() => handleBegin('democratization')}>Mở tiến trình Chuyển giao Dân chủ hóa</Button>
+              {isAuthoritarianRegime(resolvedGame.setup.regime) && (
+                <Button size="sm" variant="outline" disabled={resolvedGame.resources.politicalCapital < 8} onClick={() => handleBegin('democratization')}>Mở tiến trình Chuyển giao Dân chủ hóa</Button>
+              )}
             </div>
             {transition?.history.slice(-3).map((record, index) => <div key={`${record.turn}-${index}`} className="text-[10px] text-muted-foreground">Quý {record.turn}: {record.fromRegime} → {record.toRegime} ({record.outcome === 'completed' ? 'hoàn tất' : 'thất bại'})</div>)}
           </>

@@ -27,7 +27,7 @@ describe('legislature/regimeTransition — bốn bước chuyển hóa thể ch�
   });
 
   it('hoàn tất chuyển giao dân chủ hóa và giảm rủi ro đảo chính qua thỏa hiệp', () => {
-    const setup = { ...NATION_PRESETS[2].setup, seed: 810, randomizeWorld: false };
+    const setup = { ...NATION_PRESETS[2].setup, regime: 'militaryJunta' as const, electoralSystem: 'none' as const, seed: 810, randomizeWorld: false };
     const state = createInitialState(setup);
     state.factions.military.power = 55;
     state.factions.military.approval = 60;
@@ -47,7 +47,7 @@ describe('legislature/regimeTransition — bốn bước chuyển hóa thể ch�
   });
 
   it('không cho phép bước sai thứ tự và phản ứng trễ làm suy giảm ổn định', () => {
-    const state = createInitialState({ ...NATION_PRESETS[2].setup, seed: 88, randomizeWorld: false });
+    const state = createInitialState({ ...NATION_PRESETS[2].setup, regime: 'militaryJunta', electoralSystem: 'none', seed: 88, randomizeWorld: false });
     const started = beginRegimeTransition(state, 'democratization');
     const wrongStep = applyRegimeTransitionStep(started.state, 3);
     expect(wrongStep.ok).toBe(false);
@@ -61,7 +61,7 @@ describe('legislature/regimeTransition — bốn bước chuyển hóa thể ch�
   });
 
   it('nguy cơ quân sự cao có thể đánh bại chuyển giao và gây đảo chính', () => {
-    const state = createInitialState({ ...NATION_PRESETS[2].setup, seed: 89, randomizeWorld: false });
+    const state = createInitialState({ ...NATION_PRESETS[2].setup, regime: 'militaryJunta', electoralSystem: 'none', seed: 89, randomizeWorld: false });
     state.factions.military.power = 80;
     state.factions.military.approval = 0;
     const started = beginRegimeTransition(state, 'democratization');

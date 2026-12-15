@@ -7,7 +7,7 @@ export const LEGACY_ARCHETYPES: LegacyArchetype[] = [
     subtitle: 'Từ cô lập đến chủ quyền Chính thức',
     category: 'triumph',
     badgeTone: 'emerald',
-    criteriaHint: 'Đưa quốc gia mới nổi gia nhập Liên Hợp Quốc và giữ vững toàn vẹn lãnh thổ.',
+    criteriaHint: 'Đưa quốc gia mới nổi gia nhập Hội đồng Liên quốc gia và giữ vững toàn vẹn lãnh thổ.',
     textbookQuote:
       'Từ đống tro tàn và sự cô lập quốc tế, nhà lãnh đạo đã khai sinh ra một quốc gia có chủ quyền trọn vẹn trên bản đồ thế giới.',
     priority: 100,

@@ -1,6 +1,7 @@
 import {
   FolderOpen,
   History,
+  Info,
   Landmark,
   Play,
   Scale,
@@ -32,9 +33,16 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { loadLegacyArchive } from '@/engine/legacy/archetypes';
-import { CODEX_LIST, CURRENT_APP_VERSION, NATION_PRESETS } from '@/data';
+import { CODEX_LIST, CURRENT_APP_VERSION, NATION_PRESETS, VISIBLE_REGIMES } from '@/data';
 
 const GRID_SVG = `data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3cdefs%3e%3cpattern id='grid' width='40' height='40' patternType='userSpaceOnUse'%3e%3cpath stroke='%230f172a' stroke-opacity='0.045' stroke-width='1' d='M 40 0 L 0 0 0 40'/%3e%3c/pattern%3e%3c/defs%3e%3crect width='100%25' height='100%25' fill='url(%23grid)'/%3e%3c/svg%3e`;
 
@@ -50,6 +58,7 @@ export function TitleScreen() {
 
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
   const [changelogOpen, setChangelogOpen] = useState(false);
+  const [creditsOpen, setCreditsOpen] = useState(false);
   const [legacyUnlocked, setLegacyUnlocked] = useState(0);
 
   useEffect(() => {
@@ -208,7 +217,7 @@ export function TitleScreen() {
                   <span>Hiến pháp &amp; Tam quyền</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  5 cấu trúc nhà nước, 9 chính thể, 6 hệ thống bầu cử và 4 mô hình bảo hiến tương thích chặt chẽ.
+                  5 cấu trúc nhà nước, {VISIBLE_REGIMES.length} chính thể, 6 hệ thống bầu cử và 4 mô hình bảo hiến tương thích chặt chẽ.
                 </p>
               </div>
               <div className="rounded-md border bg-card/80 p-3.5 space-y-1">
@@ -282,10 +291,65 @@ export function TitleScreen() {
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
+          <footer className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-muted-foreground">
+            <span>Dự án cá nhân phi lợi nhuận • Mô phỏng hư cấu 100%</span>
+            <button
+              type="button"
+              onClick={() => setCreditsOpen(true)}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline cursor-pointer"
+            >
+              <Info className="h-3.5 w-3.5" />
+              Giới thiệu / Miễn trừ trách nhiệm &amp; Ghi nguồn (Credits)
+            </button>
+          </footer>
         </div>
         <SaveLoadDialog />
         <SettingsDialog />
         <ChangelogDialog open={changelogOpen} onOpenChange={setChangelogOpen} />
+        <Dialog open={creditsOpen} onOpenChange={setCreditsOpen}>
+          <DialogContent className="max-w-lg max-h-[85vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="font-serif flex items-center gap-2">
+                <Info className="h-4 w-4 text-primary" />
+                Giới thiệu, Miễn trừ trách nhiệm &amp; Ghi nguồn
+              </DialogTitle>
+              <DialogDescription>
+                Thông tin pháp lý, cảnh báo nội dung và bản quyền tài nguyên sử dụng trong Quốc Thư.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-3 text-xs leading-relaxed text-foreground/90">
+              <div className="rounded border bg-muted/30 p-3 space-y-1">
+                <div className="font-semibold text-foreground">Tuyên bố phi lợi nhuận &amp; Tính hư cấu</div>
+                <p className="text-muted-foreground">
+                  Đây là dự án cá nhân phi lợi nhuận phục vụ học tập và giải trí, hoàn toàn miễn phí, không quảng cáo. Mọi quốc gia, bản đồ, thể chế, nhân vật, tổ chức, sự kiện và số liệu đều là sản phẩm tưởng tượng; mọi sự trùng hợp (nếu có) hoàn toàn ngẫu nhiên.
+                </p>
+              </div>
+              <div className="rounded border bg-muted/30 p-3 space-y-1">
+                <div className="font-semibold text-foreground">Cảnh báo nội dung</div>
+                <p className="text-muted-foreground">
+                  Trò chơi mô phỏng các tình huống khủng hoảng chính trị, xung đột, bạo loạn và biến động kinh tế dưới dạng văn bản giả tưởng; không mang tính kích động bạo lực hay phản ánh thực tế.
+                </p>
+              </div>
+              <div className="rounded border bg-muted/30 p-3 space-y-1.5">
+                <div className="font-semibold text-foreground">Ghi nguồn tài nguyên (Credits)</div>
+                <ul className="list-disc pl-4 space-y-1 text-muted-foreground">
+                  <li>
+                    <strong className="text-foreground">Âm thanh (BGM):</strong> 6 bản nhạc nền (<code>bgm-peace</code>, <code>bgm-tension</code>, <code>bgm-exile</code>) được tạo bằng <strong>Suno AI</strong>, sử dụng cho mục đích phi thương mại.
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Font chữ:</strong> Be Vietnam Pro &amp; Noto Serif (<code>@fontsource</code>, giấy phép SIL Open Font License 1.1).
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Biểu tượng:</strong> Lucide Icons (giấy phép ISC).
+                  </li>
+                  <li>
+                    <strong className="text-foreground">Lưu trữ:</strong> Toàn bộ tiến trình lưu cục bộ trên trình duyệt (<code>localStorage</code>), không gửi dữ liệu ra máy chủ ngoài.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </TooltipProvider>
   );

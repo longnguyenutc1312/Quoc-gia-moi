@@ -85,7 +85,7 @@ export function toggleGrayEconomy(state: GameState): { ok: boolean; error?: stri
       turn: next.calendar.turn,
       category: 'economy' as const,
       text: !current
-        ? 'Kích hoạt mạng lưới Kinh tế xám & công ty bình phong để lách cô lập SWIFT.'
+        ? 'Kích hoạt mạng lưới Kinh tế xám & công ty bình phong để lách cô lập khỏi Hệ thống Thanh toán Liên ngân hàng Toàn cầu (IBN).'
         : 'Đóng mạng lưới Kinh tế xám, đưa giao thương về chuẩn minh bạch.',
     },
     ...next.log,

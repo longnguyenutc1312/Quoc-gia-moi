@@ -88,7 +88,7 @@ export function ExileDashboard() {
               </div>
               <Progress value={ex.legitimacy} className="h-2" />
               <p className="text-[11px] text-muted-foreground">
-                Tự giảm -2%/quý. Về 0% sẽ mất ghế LHQ & Game Over.
+                Tự giảm -2%/quý. Về 0% sẽ mất ghế HĐLQG & Game Over.
               </p>
             </CardContent>
           </Card>
@@ -133,7 +133,7 @@ export function ExileDashboard() {
         {ex.legitimacy <= 20 && (
           <div className="rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs flex items-center gap-2 text-rose-700 dark:text-rose-300">
             <AlertTriangle className="h-4 w-4 shrink-0" />
-            Cảnh báo: Tính Chính danh Quốc tế đang ở mức nguy kịch! Hãy tăng chi Ngoại giao để giữ ghế LHQ.
+            Cảnh báo: Tính Chính danh Quốc tế đang ở mức nguy kịch! Hãy tăng chi Ngoại giao để giữ ghế HĐLQG.
           </div>
         )}
 

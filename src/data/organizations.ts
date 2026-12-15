@@ -14,21 +14,21 @@ export interface OrganizationMeta {
 export const ORGANIZATIONS: OrganizationMeta[] = [
   {
     id: 'un',
-    name: 'Liên Hợp Quốc',
-    acronym: 'LHQ',
+    name: 'Hội đồng Liên quốc gia',
+    acronym: 'HĐLQG',
     category: 'political',
     description:
       'Diễn đàn đa phương cao nhất xác lập tư cách thành viên đầy đủ và vị thế pháp lý quốc tế của quốc gia.',
     pcCost: 14,
     minDiplomacy: 55,
     minRuleOfLaw: 40,
-    benefits: '+10 Vị thế Quốc tế, nâng cấp công nhận de jure, mở quyền kêu gọi hòa giải LHQ.',
+    benefits: '+10 Vị thế Quốc tế, nâng cấp công nhận de jure, mở quyền kêu gọi hòa giải HĐLQG.',
     tradeoffs: 'Chịu giám sát trực tiếp từ Hội đồng Bảo an và các nghị quyết nhân quyền.',
   },
   {
     id: 'wto',
-    name: 'Tổ chức Thương mại Thế giới',
-    acronym: 'WTO / FTA',
+    name: 'Tổ chức Giao thương Toàn cầu',
+    acronym: 'GTO / FTA',
     category: 'economic',
     description:
       'Khung pháp lý thương mại đa biên giúp dỡ bỏ hàng rào thuế quan và thu hút dòng vốn FDI dài hạn.',
@@ -40,8 +40,8 @@ export const ORGANIZATIONS: OrganizationMeta[] = [
   },
   {
     id: 'imf',
-    name: 'Quỹ Tiền tệ Quốc tế',
-    acronym: 'IMF',
+    name: 'Quỹ Ổn định Tiền tệ Quốc tế',
+    acronym: 'ISF',
     category: 'economic',
     description:
       'Cơ chế cho vay cứu trợ thanh khoản khẩn cấp khi ngân sách cạn kiệt hoặc nợ công chạm ngưỡng nguy hiểm.',
@@ -53,8 +53,8 @@ export const ORGANIZATIONS: OrganizationMeta[] = [
   },
   {
     id: 'wb',
-    name: 'Ngân hàng Thế giới',
-    acronym: 'WB',
+    name: 'Ngân hàng Tái thiết Toàn cầu',
+    acronym: 'GRB',
     category: 'economic',
     description:
       'Nguồn tín dụng ưu đãi dài hạn cho hạ tầng giao thông, y tế và chuyển đổi Chính phủ điện tử.',

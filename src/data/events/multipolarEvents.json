@@ -4,7 +4,7 @@
     "deck": "multipolar",
     "title": "Hội nghị Cải tổ Hiến chương & Luật Quốc tế",
     "dossierPrefix": "TRẬT TỰ THẾ GIỚI #01",
-    "body": "Các cường quốc nhóm họp nhằm khôi phục cơ chế trọng tài thương mại WTO và thực thi [[unclos_1982|Công ước UNCLOS 1982]]. Quốc gia bạn được mời đóng vai trò đồng bảo trợ nghị quyết.",
+    "body": "Các cường quốc nhóm họp nhằm khôi phục cơ chế trọng tài thương mại GTO và thực thi [[unclos_1982|Công ước UNCLOS 1982]]. Quốc gia bạn được mời đóng vai trò đồng bảo trợ nghị quyết.",
     "conditions": [
       { "kind": "worldOrder", "in": ["coldWar", "anarchy"] }
     ],

@@ -30,7 +30,7 @@ describe('economy/debt — Nợ công, Tín nhiệm & In tiền', () => {
     expect(canPrintMoney(state, derived).ok).toBe(false);
 
     // Nếu tắt độc lập NHTW và bật capability printMoney (preset 1: Cộng hòa Tổng thống hoặc Độc tài)
-    const authSetup = { ...NATION_PRESETS[2].setup, seed: 55 };
+    const authSetup = { ...NATION_PRESETS[2].setup, regime: 'militaryJunta' as const, electoralSystem: 'none' as const, seed: 55 };
     const authDerived = computeDerivedModifiers(authSetup);
     const authState = createInitialState(authSetup);
     authState.economy.centralBankIndependent = false;

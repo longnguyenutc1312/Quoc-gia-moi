@@ -262,7 +262,7 @@ export const MINISTER_POOL: MinisterTemplate[] = [
   {
     id: 'min_for_phat',
     ministry: 'foreign',
-    name: 'Ông Huỳnh Tấn Phát',
+    name: 'Ông Phan Gia Huy',
     title: 'Bộ trưởng Ngoại giao',
     bio: 'Chính trị gia khéo léo giữ cân bằng phe phái trong liên minh. Ít đột phá đối ngoại nhưng giúp giữ ổn định ghế Quốc hội.',
     competence: 5,
