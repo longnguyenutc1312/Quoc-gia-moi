@@ -27,6 +27,7 @@ describe('DisclaimerScreen', () => {
 
       expect(host.textContent).toContain('phi lợi nhuận');
       expect(host.textContent).toContain('Tính hư cấu tuyệt đối');
+      expect(host.textContent).toContain('quốc kỳ');
       expect(host.textContent).toContain('Cảnh báo nội dung');
       expect(host.textContent).toContain('giải trí');
 

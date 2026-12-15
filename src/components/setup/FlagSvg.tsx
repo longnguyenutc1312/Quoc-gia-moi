@@ -10,25 +10,32 @@ function Emblem({ emblem, color }: { emblem: FlagConfig['emblem']; color: string
   if (emblem === 'none') return null;
 
   if (emblem === 'star') {
+    // Ngôi sao la bàn 8 cánh cách điệu (bát giác huy hiệu) để giữ tương thích key 'star' mà không trùng ngôi sao 5 cánh quốc kỳ thật
     return (
-      <polygon
-        points="0,-10 2.9,-3.2 10,-3.1 4.3,1.2 6.4,8.2 0,4.1 -6.4,8.2 -4.3,1.2 -10,-3.1 -2.9,-3.2"
-        fill={color}
-      />
+      <g fill={color}>
+        <polygon points="0,-11 2,-2.5 11,0 2,2.5 0,11 -2,2.5 -11,0 -2,-2.5" />
+        <polygon
+          points="0,-7.5 1.5,-1.5 7.5,0 1.5,1.5 0,7.5 -1.5,1.5 -7.5,0 -1.5,-1.5"
+          transform="rotate(45)"
+          opacity="0.85"
+        />
+        <circle cx="0" cy="0" r="1.8" fill="none" stroke={color} strokeWidth="0.9" opacity="0.6" />
+      </g>
     );
   }
 
   if (emblem === 'sun') {
     return (
       <g fill={color}>
-        <circle cx="0" cy="0" r="5.5" />
+        <circle cx="0" cy="0" r="4.5" />
+        <circle cx="0" cy="0" r="6.8" fill="none" stroke={color} strokeWidth="1" opacity="0.7" />
         {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
           <rect
             key={deg}
             x="-1"
-            y="-10.5"
+            y="-10.8"
             width="2"
-            height="3.5"
+            height="3.2"
             rx="1"
             transform={`rotate(${deg})`}
           />

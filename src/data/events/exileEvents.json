@@ -4,7 +4,7 @@
     "deck": "exile",
     "title": "Vụ kiện Tài sản Dự trữ Đóng băng",
     "dossierPrefix": "HỒ SƠ LƯU VONG #01",
-    "body": "Chính quyền mới trong nước cử phái đoàn luật sư tới London và New York đòi giải tỏa 12 tỷ USD dự trữ vàng quốc gia đang bị đóng băng. Tòa án quốc tế yêu cầu [[chinh_phu_luu_vong|Chính phủ Lưu vong]] chứng minh tư cách [[de_jure|đại diện hợp pháp]] trước khi ra phán quyết.",
+    "body": "Chính quyền mới trong nước cử phái đoàn luật sư tới các trung tâm tài chính quốc tế đòi giải tỏa 12 tỷ USD dự trữ vàng quốc gia đang bị đóng băng. Tòa án quốc tế yêu cầu [[chinh_phu_luu_vong|Chính phủ Lưu vong]] chứng minh tư cách [[de_jure|đại diện hợp pháp]] trước khi ra phán quyết.",
     "conditions": [],
     "weight": 12,
     "cooldown": 4,
@@ -35,9 +35,9 @@
       },
       {
         "id": "leak_embezzlement_dossier",
-        "label": "Tung hồ sơ tham nhũng của tướng lĩnh địch",
+        "label": "Tung hồ sơ tham nhũng của giới lãnh đạo chính quyền thực tế",
         "tag": "hardline",
-        "description": "Tạo áp lực dư luận hải ngoại và mạng lưới nội địa làm suy giảm uy tín phái đoàn địch.",
+        "description": "Tạo áp lực dư luận hải ngoại và mạng lưới nội địa làm suy giảm uy tín phái đoàn đối phương.",
         "effects": [
           { "kind": "stat", "path": "exile.network", "delta": 5 },
           { "kind": "stat", "path": "exile.enemyInstability", "delta": 6 },
@@ -52,7 +52,7 @@
     "deck": "exile",
     "title": "Trái phiếu Tự do & Kiều hối Hải ngoại",
     "dossierPrefix": "HỒ SƠ LƯU VONG #02",
-    "body": "Cộng đồng kiều bào và giới doanh nhân di tản đề xuất phát hành 'Trái phiếu Phục quốc' nhằm gây quỹ cho mạng lưới ngầm. Tuy nhiên, phe cực đoan muốn dùng tiền này mua vũ khí thay vì truyền thông.",
+    "body": "Cộng đồng kiều bào và giới doanh nhân di tản đề xuất phát hành 'Trái phiếu Phục quốc' nhằm gây quỹ cho mạng lưới ngầm. Tuy nhiên, phe cực đoan muốn dùng tiền này tài trợ hoạt động vũ trang thay vì truyền thông.",
     "conditions": [],
     "weight": 11,
     "cooldown": 3,
@@ -97,7 +97,7 @@
     "options": [
       {
         "id": "pay_insider_bribe",
-        "label": "Chuyển 2.5 tỷ USD vào tài khoản mật ở Zurich",
+        "label": "Chuyển 2.5 tỷ USD vào tài khoản mật tại trung tâm tài chính trung lập",
         "tag": "hardline",
         "description": "Thuyết phục sĩ quan nội bộ đứng về phía mình để làm suy yếu bộ máy đối phương.",
         "effects": [
@@ -111,7 +111,7 @@
         "id": "promise_amnesty_and_rank",
         "label": "Cam kết ân xá và giữ quân hàm sau Phục quốc",
         "tag": "concession",
-        "description": "Không tốn tiền mặt ngay, đổi lại sự dao động trong hàng ngũ sĩ quan địch.",
+        "description": "Không tốn tiền mặt ngay, đổi lại sự dao động trong hàng ngũ sĩ quan đối phương.",
         "effects": [
           { "kind": "stat", "path": "exile.enemyInstability", "delta": 7 },
           { "kind": "stat", "path": "exile.legitimacy", "delta": -2 }
@@ -133,7 +133,7 @@
     "options": [
       {
         "id": "diplomatic_marathon",
-        "label": "Vận động hành lang toàn diện tại New York & Geneva",
+        "label": "Vận động hành lang toàn diện tại trụ sở các cơ quan ngoại giao đa phương",
         "tag": "lawful",
         "description": "Dồn ngân sách ngoại giao để giữ vững ghế Đại sứ và duy trì tính chính danh De jure.",
         "effects": [
@@ -196,9 +196,9 @@
   {
     "id": "exile_mercenary_arms_offer",
     "deck": "exile",
-    "title": "Đề nghị Cung cấp Vũ khí từ Lái súng Quốc tế",
+    "title": "Đề nghị Cung ứng Trang bị từ Công ty Quân sự Tư nhân",
     "dossierPrefix": "HỒ SƠ LƯU VONG #06",
-    "body": "Một công ty quân sự tư nhân chào bán lô vũ khí hạng nhẹ cho lực lượng nổi dậy vùng biên giới. Nếu chấp nhận, chính quyền địch sẽ chao đảo dữ dội, nhưng bạn có nguy cơ bị HĐLQG lên án.",
+    "body": "Một công ty quân sự tư nhân chào bán lô vũ khí hạng nhẹ cho lực lượng nổi dậy vùng biên giới. Nếu chấp nhận, áp lực lên chính quyền thực tế sẽ gia tăng mạnh, nhưng bạn có nguy cơ bị HĐLQG lên án.",
     "conditions": [],
     "weight": 9,
     "cooldown": 4,
@@ -219,7 +219,7 @@
         "id": "secretly_fund_rebels",
         "label": "Bật đèn xanh chuyển vũ khí qua biên giới",
         "tag": "hardline",
-        "description": "Đẩy bất ổn của địch lên cao nhưng làm sụt giảm mạnh Tính chính danh quốc tế.",
+        "description": "Đẩy bất ổn của chính quyền thực tế lên cao nhưng làm sụt giảm mạnh Tính chính danh quốc tế.",
         "effects": [
           { "kind": "stat", "path": "exile.exileFund", "delta": -2.2 },
           { "kind": "stat", "path": "exile.enemyInstability", "delta": 14 },
@@ -283,7 +283,7 @@
         "id": "fund_strike_sustenance",
         "label": "Bơm quỹ hỗ trợ tổng đình công 7 ngày",
         "tag": "pragmatic",
-        "description": "Làm tê liệt chuỗi cung ứng của chính quyền địch, đẩy bất ổn lên mức báo động.",
+        "description": "Làm tê liệt chuỗi cung ứng của chính quyền thực tế, đẩy bất ổn lên mức báo động.",
         "effects": [
           { "kind": "stat", "path": "exile.exileFund", "delta": -1.8 },
           { "kind": "stat", "path": "exile.enemyInstability", "delta": 11 },
@@ -295,7 +295,7 @@
         "id": "coordinate_peaceful_boycott",
         "label": "Phát động chiến dịch bất hợp tác tài khóa và làm việc cầm chừng",
         "tag": "lawful",
-        "description": "Giảm rủi ro đổ máu cho người lao động trong khi vẫn bào mòn ngân sách địch.",
+        "description": "Giảm rủi ro xung đột trực diện cho người lao động trong khi vẫn bào mòn ngân sách của chính quyền thực tế.",
         "effects": [
           { "kind": "stat", "path": "exile.exileFund", "delta": -0.6 },
           { "kind": "stat", "path": "exile.enemyInstability", "delta": 6 },

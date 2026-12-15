@@ -18,7 +18,7 @@ const LAYOUTS: Array<{ id: FlagConfig['layout']; label: string }> = [
 ];
 
 const EMBLEMS: Array<{ id: FlagConfig['emblem']; label: string }> = [
-  { id: 'star', label: 'Ngôi sao' },
+  { id: 'star', label: 'Sao la bàn 8 cánh' },
   { id: 'sun', label: 'Mặt trời' },
   { id: 'lotus', label: 'Hoa sen' },
   { id: 'eagle', label: 'Đại bàng' },

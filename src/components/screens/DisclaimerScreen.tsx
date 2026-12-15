@@ -81,6 +81,8 @@ export function DisclaimerScreen({
                 Mọi quốc gia, bản đồ, thể chế, nhân vật, tổ chức, sự kiện và số liệu xuất hiện trong trò chơi
                 đều là sản phẩm tưởng tượng. Trò chơi không đại diện, không phản ánh và không liên hệ tới bất
                 kỳ cá nhân, tổ chức hay quốc gia có thật nào; mọi sự trùng hợp (nếu có) đều hoàn toàn ngẫu nhiên.
+                Hình ảnh quốc kỳ và tên gọi do người chơi tự thiết kế trong trò chơi hoàn toàn mang tính hư cấu,
+                không đại diện cho bất kỳ quốc gia hay tổ chức nào ngoài đời thực.
               </p>
             </div>
 

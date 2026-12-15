@@ -219,6 +219,17 @@ Tùy theo loại tác vụ, hãy đọc theo đúng 3–5 bước sau để khô
 
 ## 8. Nhật ký thay đổi (Change Log)
 
+### 2026-12-16 (Vòng cuối) — Gia cố An toàn & Chuẩn hóa Dữ liệu (Final Hardening)
+- **Phi quốc tịch hóa toàn bộ 29 nhân sự (`src/data/ministers.ts`, `src/data/advisors.ts`):**
+  - Giữ nguyên toàn bộ `id` nội bộ để tương thích 100% với `GameState` và save cũ; đổi toàn bộ 20 Bộ trưởng (`TS. Arthur Vance`, `Bà Claire Moreau`, `Bà Elena Rostova`, `Ông Kenji Sato`, ...) và 9 Cố vấn (`Daniel Kovacs`, `Quân sư Alistair Crowe`, `Cựu Giám đốc Gideon Cross`, ...) sang tên hư cấu mang âm hưởng quốc tế / trung tính.
+  - Cập nhật đồng bộ test tham chiếu tên trong `src/engine/advisor/advisorEngine.test.tsx`.
+- **Chuẩn hóa văn phong học thuật 6 gói sự kiện & 2 panel UI:**
+  - Tinh chỉnh câu chữ ở `src/data/events/constitutionalCrises.json`, `exileEvents.json`, `newborn.json`, `crises.json`, `politicsScandalPack.json`, `borderGlobalLifePack.json` cùng `src/components/desk/NewbornPanel.tsx` và `src/components/exile/ExileDashboard.tsx` sang văn phong phân tích thể chế / khoa học chính trị trung lập, giữ nguyên 100% cơ chế gameplay, `id`, `codexIds` và chỉ số tác động.
+- **Gia cố Quốc kỳ (`FlagSvg.tsx` / `FlagPicker.tsx`) & Miễn trừ Quốc kỳ:**
+  - Giữ nguyên key `emblem: 'star'` để tương thích save cũ, thay hình vẽ SVG ngôi sao 5 cánh bằng **sao la bàn 8 cánh cách điệu** và bổ sung vòng đồng tâm cho biểu tượng mặt trời trong `src/components/setup/FlagSvg.tsx`; cập nhật nhãn `'Sao la bàn 8 cánh'` trong `src/components/setup/FlagPicker.tsx`.
+  - Bổ sung tuyên bố miễn trừ về quốc kỳ và tên gọi do người chơi tự thiết kế vào `src/components/screens/DisclaimerScreen.tsx`, `src/components/screens/TitleScreen.tsx` (Dialog Credits) và `src/components/screens/DisclaimerScreen.test.tsx`.
+- **Kiểm thử & Build:** `npm run build` đạt 0 lỗi; 9 bộ test liên quan (`data.test.ts`, `migrations.test.ts`, `DisclaimerScreen.test.tsx`, `advisorEngine.test.tsx`, `cabinetAi.test.ts`, `cabinetDebate.test.ts`, `dynamicOptions.test.ts`, `dynasty.test.ts`, `uxRefinements.render.test.tsx` — tổng 56 tests) pass 100%.
+
 ### 2026-12-16 — Tuân thủ pháp lý & Hư cấu hóa toàn diện (`COMPLIANCE_AUDIT.md`)
 - **Xóa / Hư cấu hóa yếu tố Việt Nam:**
   - `src/data/ministers.ts`: Đổi `'Ông Huỳnh Tấn Phát'` → `'Ông Phan Gia Huy'`.

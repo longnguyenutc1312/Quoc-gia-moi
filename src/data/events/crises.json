@@ -292,7 +292,7 @@
     "options": [
       {
         "id": "secession_military_crackdown",
-        "label": "Điều Quân đội & Cảnh sát Đàn áp Thẳng tay",
+        "label": "Triển khai Lực lượng An ninh Tái lập Kiểm soát Cứng rắn",
         "tag": "hardline",
         "description": "Tái lập kiểm soát ngay lập tức nhưng kích hoạt [[cam_van_muc_tieu|Cấm vận mục tiêu]] từ siêu cường.",
         "effects": [
@@ -539,7 +539,7 @@
       },
       {
         "id": "dossier_censor_all",
-        "label": "Ra lệnh Phong tỏa Truyền thông & Chụp mũ Thế lực Thù địch",
+        "label": "Áp đặt Kiểm soát Truyền thông & Bác bỏ Tính Xác thực Hồ sơ",
         "tag": "hardline",
         "description": "Ngăn báo chí trong nước đưa tin nhưng kích hoạt [[hieu_ung_streisand|Hiệu ứng Streisand]] và sụp đổ niềm tin.",
         "effects": [

@@ -116,7 +116,7 @@ export function ExileDashboard() {
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span className="flex items-center gap-1.5 font-medium">
                   <Flame className="h-4 w-4 text-rose-600" />
-                  Bất ổn Chính quyền Địch
+                  Bất ổn Chính quyền Thực tế
                 </span>
                 <span className="font-mono font-bold text-foreground">
                   {ex.enemyInstability.toFixed(1)}%
@@ -124,7 +124,7 @@ export function ExileDashboard() {
               </div>
               <Progress value={ex.enemyInstability} className="h-2" />
               <p className="text-[11px] text-muted-foreground">
-                Ngưỡng Đảo chính Ngược: ≥ 90% (cần Quỹ ≥ 5.0 tỷ).
+                Ngưỡng Can thiệp Tái lập: ≥ 90% (cần Quỹ ≥ 5.0 tỷ).
               </p>
             </CardContent>
           </Card>
@@ -150,7 +150,7 @@ export function ExileDashboard() {
 
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="font-serif text-sm">Nhật ký Tình báo Lưu vong</CardTitle>
+                <CardTitle className="font-serif text-sm">Nhật ký Phân tích & Đối ngoại Lưu vong</CardTitle>
               </CardHeader>
               <CardContent className="space-y-1.5 max-h-56 overflow-y-auto text-xs">
                 {game.log.slice(0, 8).map((entry, idx) => (
@@ -167,12 +167,12 @@ export function ExileDashboard() {
 
           <div className="lg:col-span-7 space-y-4">
             <h2 className="font-serif text-lg font-bold">
-              Hồ sơ Mật vụ & Ngoại giao Hải ngoại ({game.events.hand.length})
+              Hồ sơ Chiến lược & Ngoại giao Hải ngoại ({game.events.hand.length})
             </h2>
             {game.events.hand.length === 0 ? (
               <Card>
                 <CardContent className="p-6 text-center text-sm text-muted-foreground">
-                  Đã xử lý xong toàn bộ hồ sơ mật vụ quý này. Nhấn &ldquo;Kết thúc Quý Lưu vong&rdquo; để tiến sang quý tiếp theo.
+                  Đã xử lý xong toàn bộ hồ sơ chiến lược quý này. Nhấn &ldquo;Kết thúc Quý Lưu vong&rdquo; để tiến sang quý tiếp theo.
                 </CardContent>
               </Card>
             ) : (

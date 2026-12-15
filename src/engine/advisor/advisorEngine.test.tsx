@@ -151,7 +151,7 @@ describe('Hệ thống Cố vấn Chiến lược (advisorEngine)', () => {
       });
       expect(host.textContent).toContain('Tham mưu từ Cố vấn');
       expect(host.textContent).toContain('Mở Phòng Cố vấn');
-      expect(host.textContent).toContain('Quân sư Hoàng Trọng Nghĩa');
+      expect(host.textContent).toContain('Quân sư Alistair Crowe');
       expect(document.body.textContent).toContain('Phòng Cố vấn Chiến lược');
     } finally {
       await act(async () => root.unmount());

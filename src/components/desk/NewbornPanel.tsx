@@ -209,7 +209,7 @@ export function NewbornPanel() {
                 {
                   id: 'motherCurrency',
                   label: 'Dùng tiền Quốc gia cũ',
-                  desc: 'Giao dịch ổn định nhưng dễ bị Austrava phá hoại thanh khoản.',
+                  desc: 'Giao dịch ổn định nhưng dễ chịu rủi ro gián đoạn thanh khoản từ Austrava.',
                 },
                 {
                   id: 'dollarized',
@@ -260,7 +260,7 @@ export function NewbornPanel() {
 
             <div className="pt-1 flex items-center justify-between rounded border bg-muted/30 p-2">
               <div>
-                <div className="font-semibold">Kênh Kinh tế Xám (Lách cô lập IBN)</div>
+                <div className="font-semibold">Cơ chế Kinh tế Xám (Ứng phó cô lập IBN)</div>
                 <div className="text-[11px] text-muted-foreground">
                   +4% thu ngân sách/lượt nhưng tăng tham nhũng và giảm pháp quyền.
                 </div>
@@ -360,11 +360,11 @@ export function NewbornPanel() {
                       if (!res.ok) toast.error(res.error);
                       else {
                         stamp('PHÁ HALLSTEIN', 'blue');
-                        toast.success('Đã triển khai chiến dịch phản công Học thuyết Hallstein.');
+                        toast.success('Đã triển khai chiến dịch hóa giải Học thuyết Hallstein.');
                       }
                     }}
                   >
-                    Phản công Hallstein (8 PC • 8 tỷ)
+                    Hóa giải Hallstein (8 PC • 8 tỷ)
                   </Button>
                 )}
                 <Button

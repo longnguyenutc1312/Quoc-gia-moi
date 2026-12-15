@@ -132,7 +132,7 @@
     "options": [
       {
         "id": "iron_fist_disarm",
-        "label": "Ban bố lệnh tước vũ khí bằng bàn tay sắt",
+        "label": "Triển khai biện pháp cưỡng chế giải giáp toàn diện",
         "tag": "hardline",
         "description": "Khôi phục kiểm soát lãnh thổ nhanh chóng nhưng bị quốc tế chỉ trích nặng về nhân quyền.",
         "effects": [
@@ -202,7 +202,7 @@
     "deck": "newborn",
     "title": "Ngoại giao Đường vòng: Cánh cửa FIFA & Olympic",
     "dossierPrefix": "ĐL-NG",
-    "body": "Khi cửa vào Hội đồng Liên quốc gia bị kẹt bởi quyền phủ quyết, Bộ Ngoại giao đề xuất chiến thuật 'tằm ăn dâu': vận động gia nhập FIFA và Ủy ban Olympic để nâng vị thế [[ad_hoc|Ad hoc]] lên [[de_facto|De facto]].",
+    "body": "Khi cửa vào Hội đồng Liên quốc gia bị kẹt bởi quyền phủ quyết, Bộ Ngoại giao đề xuất chiến lược hội nhập từng bước: vận động gia nhập FIFA và Ủy ban Olympic để nâng vị thế [[ad_hoc|Ad hoc]] lên [[de_facto|De facto]].",
     "conditions": [
       { "kind": "setup", "field": "gameMode", "in": ["newborn"] }
     ],

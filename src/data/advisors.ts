@@ -4,7 +4,7 @@ export const ADVISOR_POOL: AdvisorProfile[] = [
   // Cấp 1: Sơ cấp (Rẻ, an toàn, tầm nhìn hạn chế — tối đa 2 cảnh báo bề nổi)
   {
     id: 'adminClerk',
-    name: 'Nguyễn Minh Đức',
+    name: 'Daniel Kovacs',
     title: 'Thư ký Hành chính',
     tier: 1,
     domain: 'general',
@@ -20,7 +20,7 @@ export const ADVISOR_POOL: AdvisorProfile[] = [
   },
   {
     id: 'youthMobilizer',
-    name: 'Trần Thảo Vy',
+    name: 'Maya Lin-Vargas',
     title: 'Cố vấn Dân vận Trẻ',
     tier: 1,
     domain: 'general',
@@ -36,7 +36,7 @@ export const ADVISOR_POOL: AdvisorProfile[] = [
   },
   {
     id: 'generalistSpecialist',
-    name: 'Lê Hoàng Nam',
+    name: 'Tobias Weber',
     title: 'Chuyên viên Tổng hợp',
     tier: 1,
     domain: 'general',
@@ -54,7 +54,7 @@ export const ADVISOR_POOL: AdvisorProfile[] = [
   // Cấp 2: Chuyên ngành (Sâu trong 1 lĩnh vực + 1 cảnh báo tổng quát)
   {
     id: 'macroEconomist',
-    name: 'TS. Phạm Quốc Bảo',
+    name: 'TS. Adrian Sterling',
     title: 'Cố vấn Kinh tế Vĩ mô',
     tier: 2,
     domain: 'economy',
@@ -71,7 +71,7 @@ export const ADVISOR_POOL: AdvisorProfile[] = [
   },
   {
     id: 'securityAdvisor',
-    name: 'Tướng Võ Quang Khải',
+    name: 'Tướng Viktor Morozov',
     title: 'Cố vấn An ninh & Phòng chống Đảo chính',
     tier: 2,
     domain: 'security',
@@ -88,7 +88,7 @@ export const ADVISOR_POOL: AdvisorProfile[] = [
   },
   {
     id: 'parliamentaryDiplomat',
-    name: 'Bà Đặng Ngọc Lan',
+    name: 'Bà Camille Laurent',
     title: 'Cố vấn Nghị trường & Ngoại giao',
     tier: 2,
     domain: 'diplomacy',
@@ -107,7 +107,7 @@ export const ADVISOR_POOL: AdvisorProfile[] = [
   // Cấp 3: Quân sư Toàn năng (Quét sạch mọi vấn đề & chỉ số ẩn + Cái giá Hậu trường nặng)
   {
     id: 'grandStrategist',
-    name: 'Quân sư Hoàng Trọng Nghĩa',
+    name: 'Quân sư Alistair Crowe',
     title: 'Bậc thầy Quyền biến Chính trường',
     tier: 3,
     domain: 'all',
@@ -126,7 +126,7 @@ export const ADVISOR_POOL: AdvisorProfile[] = [
   },
   {
     id: 'shadowFinancier',
-    name: 'Ông Trùm Vũ Bách Tùng',
+    name: 'Ông Trùm Dorian Falk',
     title: 'Trùm Chiến lược Tài chính Hậu trường',
     tier: 3,
     domain: 'all',
@@ -146,7 +146,7 @@ export const ADVISOR_POOL: AdvisorProfile[] = [
   },
   {
     id: 'spymaster',
-    name: 'Cựu Cục trưởng Trần Mạnh Hùng',
+    name: 'Cựu Giám đốc Gideon Cross',
     title: 'Cựu Giám đốc Tình báo Chiến lược',
     tier: 3,
     domain: 'all',

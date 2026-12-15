@@ -321,7 +321,7 @@ export function TitleScreen() {
               <div className="rounded border bg-muted/30 p-3 space-y-1">
                 <div className="font-semibold text-foreground">Tuyên bố phi lợi nhuận &amp; Tính hư cấu</div>
                 <p className="text-muted-foreground">
-                  Đây là dự án cá nhân phi lợi nhuận phục vụ học tập và giải trí, hoàn toàn miễn phí, không quảng cáo. Mọi quốc gia, bản đồ, thể chế, nhân vật, tổ chức, sự kiện và số liệu đều là sản phẩm tưởng tượng; mọi sự trùng hợp (nếu có) hoàn toàn ngẫu nhiên.
+                  Đây là dự án cá nhân phi lợi nhuận phục vụ học tập và giải trí, hoàn toàn miễn phí, không quảng cáo. Mọi quốc gia, bản đồ, thể chế, nhân vật, tổ chức, sự kiện và số liệu đều là sản phẩm tưởng tượng; mọi sự trùng hợp (nếu có) hoàn toàn ngẫu nhiên. Hình ảnh quốc kỳ và tên gọi do người chơi tự thiết kế trong trò chơi hoàn toàn mang tính hư cấu, không đại diện cho bất kỳ quốc gia hay tổ chức nào ngoài đời thực.
                 </p>
               </div>
               <div className="rounded border bg-muted/30 p-3 space-y-1">

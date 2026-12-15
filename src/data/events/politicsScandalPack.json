@@ -38,7 +38,7 @@
         "id": "claim_ai_forgery_crackdown",
         "label": "Tuyên bố băng giả mạo và truy tố người phát tán vì tội bôi nhọ lãnh đạo",
         "tag": "hardline",
-        "description": "Bảo vệ thể diện bộ máy bằng bàn tay sắt, nhưng nguy cơ kích hoạt [[hieu_ung_streisand|Hiệu ứng Streisand]] rất lớn.",
+        "description": "Bảo vệ thể diện bộ máy bằng biện pháp pháp lý cứng rắn, nhưng nguy cơ kích hoạt [[hieu_ung_streisand|Hiệu ứng Streisand]] rất lớn.",
         "effects": [
           { "kind": "flag", "flag": "pol_audio_choice", "value": "deny" },
           { "kind": "queueEvent", "eventId": "pol_minister_audio_2", "delay": 3 },
@@ -253,7 +253,7 @@
     "deck": "dilemma",
     "title": "Đoạn Phim Giả giọng Nguyên thủ Phát tán trước Ngày Bầu cử",
     "dossierPrefix": "CT-03",
-    "body": "Bốn mươi tám giờ trước kỳ bỏ phiếu quan trọng, một đoạn video giả mạo giọng nói và hình ảnh Nguyên thủ ra lệnh đàn áp người biểu tình lan truyền với tốc độ chóng mặt trong [[disinformation_campaign|chiến dịch thông tin sai lệch]].",
+    "body": "Bốn mươi tám giờ trước kỳ bỏ phiếu quan trọng, một đoạn video giả mạo giọng nói và hình ảnh Nguyên thủ ban hành mệnh lệnh an ninh cực đoan đối với người biểu tình lan truyền với tốc độ chóng mặt trong [[disinformation_campaign|chiến dịch thông tin sai lệch]].",
     "conditions": [
       { "kind": "minYear", "value": 2 }
     ],
@@ -440,7 +440,7 @@
     "deck": "dilemma",
     "title": "Lãnh đạo Đối lập Bị Hành hung Bí ẩn trên Đường Vận động",
     "dossierPrefix": "CT-05",
-    "body": "Một nhân vật đối lập nổi tiếng bị nhóm người lạ mặt tấn công phải nhập viện cấp cứu. Dù chưa rõ động cơ, truyền thông quốc tế và người ủng hộ lập tức quy trách nhiệm cho bộ máy an ninh.",
+    "body": "Một nhân vật đối lập nổi tiếng bị một nhóm đối tượng chưa rõ danh tính hành hung trên đường vận động và phải nhập viện điều trị. Dù chưa rõ động cơ, truyền thông quốc tế và người ủng hộ lập tức quy trách nhiệm cho bộ máy an ninh.",
     "conditions": [
       { "kind": "minYear", "value": 2 }
     ],
@@ -1100,7 +1100,7 @@
     "deck": "dilemma",
     "title": "Nghi án Thay thế Công chức Chuyên môn bằng Người Thân tín",
     "dossierPrefix": "CT-17",
-    "body": "Hiệp hội Công chức lên tiếng phản đối việc hàng loạt cục trưởng kỹ thuật giàu kinh nghiệm bị điều chuyển sang vị trí ngồi chơi xơi nước để nhường chỗ cho các cố vấn chính trị thân cận của phe cầm quyền.",
+    "body": "Hiệp hội Công chức lên tiếng phản đối việc hàng loạt cục trưởng kỹ thuật giàu kinh nghiệm bị điều chuyển sang vị trí không thực quyền để nhường chỗ cho các cố vấn chính trị thân cận của phe cầm quyền.",
     "conditions": [
       { "kind": "minYear", "value": 2 }
     ],
@@ -1225,7 +1225,7 @@
         "id": "ban_leaked_data_use",
         "label": "Cấm báo chí trích dẫn dữ liệu bị đánh cắp trái phép và truy lùng tin tặc",
         "tag": "hardline",
-        "description": "Bảo vệ nội bộ khỏi cơn bão thanh trừng nhưng làm công chúng phẫn nộ vì sự bao che.",
+        "description": "Bảo vệ nội bộ khỏi làn sóng điều tra diện rộng nhưng làm công chúng phẫn nộ vì sự bao che.",
         "effects": [
           { "kind": "stat", "path": "media.trust", "delta": -6 },
           { "kind": "stat", "path": "macro.approval", "delta": -5 },

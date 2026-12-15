@@ -1192,7 +1192,7 @@
     "deck": "diplomacy",
     "title": "Giải cứu Nạn nhân Buôn người tại Khu Tự trị Biên giới",
     "dossierPrefix": "BG-19",
-    "body": "Hàng trăm thanh niên bị lừa sang làm việc cưỡng bức tại các tổ hợp lừa đảo trực tuyến ngay sát bên kia biên giới. Gia đình nạn nhân kêu cứu trong tuyệt vọng còn tội phạm mạng vẫn tiếp tục gọi điện đe dọa.",
+    "body": "Hàng trăm thanh niên bị lừa sang làm việc cưỡng bức tại các tổ hợp lừa đảo trực tuyến ngay sát bên kia biên giới. Gia đình các nạn nhân gửi đơn kiến nghị khẩn cấp tới cơ quan chức năng trong khi mạng lưới tội phạm xuyên biên giới tiếp tục mở rộng hoạt động.",
     "conditions": [
       { "kind": "minYear", "value": 1 }
     ],
@@ -1217,7 +1217,7 @@
         "id": "cut_power_telecom_border",
         "label": "Cắt điện, viễn thông và đóng băng giao dịch ngân hàng qua khu vực biên giới đó",
         "tag": "hardline",
-        "description": "Bóp nghẹt hạ tầng của các tổ hợp lừa đảo tức thì, dù ảnh hưởng tới cư dân lương thiện quanh vùng.",
+        "description": "Cắt đứt hạ tầng vận hành của các tổ hợp lừa đảo tức thì, dù ảnh hưởng tới cư dân lương thiện quanh vùng.",
         "effects": [
           { "kind": "stat", "path": "macro.stability", "delta": 3 },
           { "kind": "stat", "path": "core.diplomacy", "delta": -2 },
@@ -1243,7 +1243,7 @@
     "deck": "diplomacy",
     "title": "Biểu tình Bao vây Đại sứ quán Nước Lớn tại Thủ đô",
     "dossierPrefix": "BG-20",
-    "body": "Phẫn nộ trước một tuyên bố ngoại giao gây tranh cãi, hàng nghìn người biểu tình tập trung bao vây Đại sứ quán nước lớn tại thủ đô, ném sơn và đòi trục xuất đại sứ. Nước bạn gửi công hàm cảnh báo.",
+    "body": "Phản ứng trước một tuyên bố ngoại giao gây tranh cãi, đám đông biểu tình tập trung trước trụ sở Đại sứ quán nước lớn tại thủ đô và yêu cầu triệu hồi đại sứ. Nước bạn gửi công hàm cảnh báo.",
     "conditions": [
       { "kind": "minYear", "value": 1 }
     ],
@@ -1265,7 +1265,7 @@
       },
       {
         "id": "disperse_riot_police",
-        "label": "Điều cảnh sát cơ động giải tán đám đông ngay lập tức và bắt giữ người quá khích",
+        "label": "Triển khai lực lượng giữ gìn trật tự giải tỏa khu vực và xử lý các hành vi vi phạm",
         "tag": "hardline",
         "description": "Bảo vệ tuyệt đối cơ quan ngoại giao nhưng dễ bị dư luận trong nước cho là mềm yếu trước nước lớn.",
         "effects": [
