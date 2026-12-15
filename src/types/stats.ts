@@ -52,6 +52,8 @@ export interface Territory {
 export interface RegionState {
   id: string;
   name: string;
+  shortName?: string;
+  description?: string;
   hasIdentity: boolean;
   control: number;
   discontent: number;

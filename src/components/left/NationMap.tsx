@@ -141,7 +141,9 @@ export function NationMap() {
                 EEZ ({game.territory.waters}%)
               </text>
               {map.regions.map((def) => {
-                const lines = getRegionLabelLines(def.name);
+                const regionState = game.regions[def.id];
+                const labelText = regionState?.shortName ?? regionState?.name ?? def.name;
+                const lines = getRegionLabelLines(labelText);
                 const icon = def.id === 'capitalRegion' ? '★' : def.id === 'northMountain' || def.id === 'westHighland' ? '▲' : def.id === 'eastCoast' ? '⚓' : def.id === 'goldValley' ? '◆' : '●';
                 return (
                   <text
@@ -177,7 +179,11 @@ export function NationMap() {
                 </Badge>
               )}
             </div>
-            {activeMeta && <div className="text-[11px] text-muted-foreground">{activeMeta.role}</div>}
+            {(activeRegion.description ?? activeMeta?.role) && (
+              <div className="text-[11px] text-muted-foreground">
+                {activeRegion.description ?? activeMeta?.role}
+              </div>
+            )}
             <div className="grid grid-cols-3 gap-2 pt-1 text-[11px]">
               <div>
                 <div className="text-muted-foreground">Kiểm soát</div>

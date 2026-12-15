@@ -84,8 +84,15 @@ export const REGIONS: RegionDefinition[] = [
 export const EEZ_SVG_PATH =
   'M 252,58 L 338,44 L 354,238 L 236,226 L 284,186 L 266,124 Z';
 
+export interface RegionNameOverride {
+  name: string;
+  shortName?: string;
+  description?: string;
+}
+
 export function createInitialRegions(
   stateStructure: 'unitary' | 'devolved' | 'federal' | 'asymmetricFederal' | 'confederation',
+  generatedNames?: Record<string, RegionNameOverride>,
 ): Record<string, RegionState> {
   const result: Record<string, RegionState> = {};
   for (const def of REGIONS) {
@@ -98,9 +105,12 @@ export function createInitialRegions(
       autonomy = def.hasIdentity ? 'autonomous' : 'devolved';
     }
 
+    const override = generatedNames?.[def.id];
     result[def.id] = {
       id: def.id,
-      name: def.name,
+      name: override?.name ?? def.name,
+      shortName: override?.shortName,
+      description: override?.description ?? def.role,
       hasIdentity: def.hasIdentity,
       control: def.baseControl,
       discontent: def.baseDiscontent,

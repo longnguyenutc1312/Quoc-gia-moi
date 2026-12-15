@@ -1,4 +1,6 @@
 import type { MediaModelId, NationSetup, Party, SpinId } from '@/types';
+import { createRng } from '@/engine/core/rng';
+import { generatePartyName } from '@/engine/setup/nameGenerator';
 
 export const PARTY_IDEOLOGY_LABELS: Record<Party['ideology'], string> = {
   left: 'Cánh tả',
@@ -141,17 +143,20 @@ export const SPIN_OPTION_MAP: Record<SpinId, SpinOptionMeta> = Object.fromEntrie
   SPIN_OPTIONS.map((s) => [s.id, s]),
 ) as Record<SpinId, SpinOptionMeta>;
 
-export function createPartiesForSystem(setup: NationSetup): Party[] {
+export function createPartiesForSystem(
+  setup: NationSetup,
+  identityRegionRawNames: readonly string[] = [],
+): Party[] {
+  const partyRng = createRng((setup.seed || 1) ^ 0x9a71e5);
+  const usedNames = new Set<string>();
+  const nextName = (ideology: Party['ideology']) =>
+    generatePartyName(ideology, setup.regime, partyRng, usedNames, identityRegionRawNames);
+
   if (setup.electoralSystem === 'none') {
     return [
       {
         id: 'ruling',
-        name:
-          setup.regime === 'theocracy'
-            ? 'Hội đồng Giáo sĩ Thống nhất'
-            : setup.regime === 'militaryJunta'
-              ? 'Hội đồng Quân quản Quốc gia'
-              : 'Khối Cầm quyền Thống nhất',
+        name: nextName('nationalist'),
         color: '#991b1b',
         ideology: 'nationalist',
         seats: 100,
@@ -167,7 +172,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
     return [
       {
         id: 'playerParty',
-        name: 'Liên minh Cải cách Quốc gia',
+        name: nextName('center'),
         color: '#1e40af',
         ideology: 'center',
         seats: 42,
@@ -178,7 +183,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
       },
       {
         id: 'kingmakerParty',
-        name: 'Đảng Tự do & Doanh thương',
+        name: nextName('centerRight'),
         color: '#d97706',
         ideology: 'centerRight',
         seats: 11,
@@ -189,7 +194,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
       },
       {
         id: 'oppositionMain',
-        name: 'Đảng Bảo thủ Truyền thống',
+        name: nextName('right'),
         color: '#b91c1c',
         ideology: 'right',
         seats: 24,
@@ -200,7 +205,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
       },
       {
         id: 'oppositionSocial',
-        name: 'Mặt trận Lao động & Xã hội',
+        name: nextName('centerLeft'),
         color: '#0f766e',
         ideology: 'centerLeft',
         seats: 18,
@@ -211,7 +216,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
       },
       {
         id: 'regionalParty',
-        name: 'Khối Đại diện Vùng miền',
+        name: nextName('regional'),
         color: '#7c3aed',
         ideology: 'regional',
         seats: 5,
@@ -227,7 +232,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
     return [
       {
         id: 'playerParty',
-        name: 'Liên minh Cải cách Quốc gia',
+        name: nextName('center'),
         color: '#1e40af',
         ideology: 'center',
         seats: 48,
@@ -238,7 +243,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
       },
       {
         id: 'kingmakerParty',
-        name: 'Đảng Dân chủ Xã hội',
+        name: nextName('centerLeft'),
         color: '#0f766e',
         ideology: 'centerLeft',
         seats: 14,
@@ -249,7 +254,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
       },
       {
         id: 'oppositionMain',
-        name: 'Đảng Bảo thủ Truyền thống',
+        name: nextName('centerRight'),
         color: '#b91c1c',
         ideology: 'centerRight',
         seats: 27,
@@ -260,7 +265,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
       },
       {
         id: 'nationalistParty',
-        name: 'Phong trào Dân tộc Cứng rắn',
+        name: nextName('nationalist'),
         color: '#6d28d9',
         ideology: 'nationalist',
         seats: 11,
@@ -276,7 +281,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
   return [
     {
       id: 'playerParty',
-      name: 'Liên minh Cải cách Quốc gia',
+      name: nextName('center'),
       color: '#1e40af',
       ideology: 'center',
       seats: 54,
@@ -287,7 +292,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
     },
     {
       id: 'oppositionMain',
-      name: 'Đảng Bảo thủ Truyền thống',
+      name: nextName('centerRight'),
       color: '#b91c1c',
       ideology: 'centerRight',
       seats: 36,
@@ -298,7 +303,7 @@ export function createPartiesForSystem(setup: NationSetup): Party[] {
     },
     {
       id: 'oppositionSocial',
-      name: 'Mặt trận Lao động & Xã hội',
+      name: nextName('centerLeft'),
       color: '#0f766e',
       ideology: 'centerLeft',
       seats: 10,

@@ -3,7 +3,8 @@ import { BALANCE } from '@/data/balance';
 import { createDefaultCabinetState } from '@/engine/cabinet/appoint';
 import { createInitialFactions } from '@/data/factions';
 import { createPartiesForSystem } from '@/data/parties';
-import { createInitialRegions } from '@/data/regions';
+import { createInitialRegions, REGIONS } from '@/data/regions';
+import { generateRegionNames } from './nameGenerator';
 import { NEWBORN_SCENARIO_MAP } from '@/data/scenarios';
 import { clamp, round1 } from '@/engine/core/math';
 import { createDefaultPhase6State } from '@/engine/economy/phase6Defaults';
@@ -129,7 +130,11 @@ export function createInitialState(setup: NationSetup): GameState {
     diplomacy: round1(diplomacy),
   };
 
-  const parties = createPartiesForSystem(setup);
+  const generatedRegions = generateRegionNames(setup.seed, setup.capital);
+  const identityRegionRawNames = REGIONS.filter((r) => r.hasIdentity)
+    .map((r) => generatedRegions[r.id]?.rawName)
+    .filter((name): name is string => Boolean(name));
+  const parties = createPartiesForSystem(setup, identityRegionRawNames);
   const hasElection = setup.electoralSystem !== 'none';
   const startingGdp = randomizeWorld ? round1(randomBetween(850, 1250)) : BALANCE.STARTING_GDP;
   const startingInflation = randomizeWorld ? round1(randomBetween(2, 5)) : BALANCE.STARTING_INFLATION;
@@ -236,7 +241,7 @@ export function createInitialState(setup: NationSetup): GameState {
     },
     population,
     territory,
-    regions: createInitialRegions(setup.stateStructure),
+    regions: createInitialRegions(setup.stateStructure, generatedRegions),
     economy: {
       taxes: {
         corporate: 0.22,
