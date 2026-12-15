@@ -1,5 +1,6 @@
 import {
   FolderOpen,
+  History,
   Landmark,
   Play,
   Scale,
@@ -8,6 +9,7 @@ import {
   Shield,
   Trophy,
   Trash2,
+  Zap,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useGameStore } from '@/store/useGameStore';
@@ -19,6 +21,7 @@ import { Badge } from '@/components/ui/badge';
 import { FlagSvg } from '@/components/setup/FlagSvg';
 import { SaveLoadDialog } from './SaveLoadDialog';
 import { SettingsDialog } from './SettingsDialog';
+import { ChangelogDialog } from './ChangelogDialog';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -31,12 +34,13 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { loadLegacyArchive } from '@/engine/legacy/archetypes';
-import { CODEX_LIST } from '@/data';
+import { CODEX_LIST, CURRENT_APP_VERSION, NATION_PRESETS } from '@/data';
 
 const GRID_SVG = `data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3cdefs%3e%3cpattern id='grid' width='40' height='40' patternType='userSpaceOnUse'%3e%3cpath stroke='%230f172a' stroke-opacity='0.045' stroke-width='1' d='M 40 0 L 0 0 0 40'/%3e%3c/pattern%3e%3c/defs%3e%3crect width='100%25' height='100%25' fill='url(%23grid)'/%3e%3c/svg%3e`;
 
 export function TitleScreen() {
   const game = useGameStore((s) => s.game);
+  const startNewGame = useGameStore((s) => s.startNewGame);
   const openSetup = useGameStore((s) => s.openSetup);
   const resumeSavedGame = useGameStore((s) => s.resumeSavedGame);
   const resetAutosave = useGameStore((s) => s.resetAutosave);
@@ -45,6 +49,7 @@ export function TitleScreen() {
   const setHallOfFameOpen = useUiStore((s) => s.setHallOfFameOpen);
 
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
+  const [changelogOpen, setChangelogOpen] = useState(false);
   const [legacyUnlocked, setLegacyUnlocked] = useState(0);
 
   useEffect(() => {
@@ -59,6 +64,16 @@ export function TitleScreen() {
   const handleResetSave = () => {
     resetAutosave();
     setConfirmResetOpen(false);
+  };
+
+  const handleQuickStart = () => {
+    const preset = NATION_PRESETS[0];
+    const seed = Math.floor(Math.random() * 0x7fffffff) || 1;
+    startNewGame({
+      ...preset.setup,
+      seed,
+      randomizeWorld: true,
+    });
   };
 
   return (
@@ -102,34 +117,28 @@ export function TitleScreen() {
           </CardHeader>
           <CardContent className="pt-5 space-y-5">
             {game ? (
-              <div className="rounded-md border bg-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5">
-                  <FlagSvg flag={game.setup.flag} className="w-16 h-11" />
-                  <div>
-                    <div className="font-serif text-base font-bold text-foreground">
-                      {game.setup.name}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      Thủ đô: {game.setup.capital} • {formatQuarterYear(game.calendar)} (Lượt{' '}
-                      {game.calendar.turn}/{game.calendar.maxTurns})
+              <div className="rounded-md border bg-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="flex items-center justify-between gap-3 rounded-md bg-muted/35 px-3 py-2 border border-border/60 min-w-0">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <FlagSvg flag={game.setup.flag} className="w-14 h-10 shrink-0" />
+                    <div className="min-w-0">
+                      <div className="font-serif text-base font-bold text-foreground truncate">
+                        {game.setup.name}
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        Thủ đô: {game.setup.capital} • {formatQuarterYear(game.calendar)} (Lượt{' '}
+                        {game.calendar.turn}/{game.calendar.maxTurns})
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Button onClick={resumeSavedGame} className="gap-2">
-                    <Play className="h-4 w-4" />
-                    Tiếp tục điều hành
-                  </Button>
-                  <Button variant="outline" onClick={openSetup}>
-                    Lập quốc gia mới
-                  </Button>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <Button
-                        variant="destructive"
+                        variant="ghost"
                         size="icon"
-                        className="h-8 w-8 border-destructive/30 hover:bg-destructive/10"
+                        className="h-8 w-8 shrink-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
                         onClick={() => setConfirmResetOpen(true)}
+                        aria-label="Xóa ván đang lưu"
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -137,47 +146,84 @@ export function TitleScreen() {
                     <TooltipContent>Xóa ván đang lưu</TooltipContent>
                   </Tooltip>
                 </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 shrink-0">
+                  <Button onClick={resumeSavedGame} className="gap-2 h-10">
+                    <Play className="h-4 w-4 shrink-0" />
+                    Tiếp tục điều hành
+                  </Button>
+                  <Button variant="secondary" onClick={handleQuickStart} className="gap-1.5 h-10">
+                    <Zap className="h-4 w-4 text-amber-600 shrink-0" />
+                    Chơi nhanh ngay
+                  </Button>
+                  <Button variant="outline" onClick={openSetup} className="h-10 py-1 px-3 flex-col items-start justify-center gap-0">
+                    <span className="text-xs font-semibold leading-tight">Lập quốc gia mới</span>
+                    <span className="text-[10px] font-normal text-muted-foreground leading-tight">
+                      Tự thiết kế Hiến pháp (7 bước)
+                    </span>
+                  </Button>
+                </div>
               </div>
             ) : (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-md border border-dashed border-dossier-border bg-card/70 p-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-md border border-dashed border-dossier-border bg-card/70 p-5">
                 <div>
                   <div className="font-serif text-base font-semibold">
                     Chưa có hồ sơ quốc gia nào đang mở
                   </div>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Bắt đầu bằng việc soạn thảo Hiến pháp hoặc chọn nhanh 1 trong 4 kịch bản mẫu.
+                    Vào thẳng Quý 1 với kịch bản chuẩn Cộng hòa Pháp quyền Hiện đại hoặc tự soạn thảo Hiến pháp.
                   </p>
                 </div>
-                <Button size="lg" onClick={openSetup} className="shrink-0 gap-2">
-                  <ScrollText className="h-4 w-4" />
-                  Kiến tạo Quốc gia mới
-                </Button>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+                  <Button size="lg" onClick={handleQuickStart} className="gap-2 shadow-sm">
+                    <Zap className="h-4 w-4" />
+                    <span className="flex flex-col items-start text-left leading-tight">
+                      <span>Chơi nhanh ngay</span>
+                      <span className="text-[10px] font-normal opacity-90">
+                        Cộng hòa Pháp quyền Hiện đại • Quý 1
+                      </span>
+                    </span>
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    onClick={openSetup}
+                    className="gap-2"
+                  >
+                    <ScrollText className="h-4 w-4 shrink-0" />
+                    <span className="flex flex-col items-start text-left leading-tight">
+                      <span>Lập quốc gia mới</span>
+                      <span className="text-[10px] font-normal text-muted-foreground">
+                        Tự thiết kế Hiến pháp (7 bước)
+                      </span>
+                    </span>
+                  </Button>
+                </div>
               </div>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
               <div className="rounded-md border bg-card/80 p-3.5 space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
-                  <Scale className="h-4 w-4" />
-                  Hiến pháp &amp; Tam quyền
+                <div className="flex items-start gap-1.5 text-xs font-semibold text-primary">
+                  <Scale className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>Hiến pháp &amp; Tam quyền</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   5 cấu trúc nhà nước, 9 chính thể, 6 hệ thống bầu cử và 4 mô hình bảo hiến tương thích chặt chẽ.
                 </p>
               </div>
               <div className="rounded-md border bg-card/80 p-3.5 space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
-                  <Landmark className="h-4 w-4" />
-                  Bách khoa Pháp lý
+                <div className="flex items-start gap-1.5 text-xs font-semibold text-primary">
+                  <Landmark className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>Bách khoa Pháp lý</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   {CODEX_LIST.length} mục thuật ngữ luật học &amp; khoa học chính trị – rê chuột vào thuật ngữ gạch chân để tra cứu ngay Công ước Montevideo, UNCLOS 1982, Đường cong Laffer.
                 </p>
               </div>
               <div className="rounded-md border bg-card/80 p-3.5 space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-primary">
-                  <Shield className="h-4 w-4" />
-                  Đa chế độ: Mới nổi • Đa cực • Lưu vong
+                <div className="flex items-start gap-1.5 text-xs font-semibold text-primary">
+                  <Shield className="h-4 w-4 shrink-0 mt-0.5" />
+                  <span>Mới nổi • Đa cực • Lưu vong</span>
                 </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Chơi Quốc gia Mới nổi, bật Thế giới Đa cực hoặc thành lập Chính phủ Lưu vong sau thất bại.
@@ -185,9 +231,17 @@ export function TitleScreen() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-dossier-border/60">
-              <div className="flex items-center gap-1 text-xs text-muted-foreground font-serif">
-                <span className="font-semibold text-foreground">Phiên bản v3.0</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-dossier-border/60">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground font-serif">
+                <span className="font-semibold text-foreground">Phiên bản {CURRENT_APP_VERSION}</span>
+                <button
+                  type="button"
+                  onClick={() => setChangelogOpen(true)}
+                  className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-primary/5 px-2.5 py-0.5 font-sans text-[11px] font-medium text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+                >
+                  <History className="h-3 w-3" />
+                  Xem cập nhật
+                </button>
                 &bull;
                 <span>{legacyUnlocked}/14 Danh hiệu</span>
                 &bull;
@@ -231,6 +285,7 @@ export function TitleScreen() {
         </div>
         <SaveLoadDialog />
         <SettingsDialog />
+        <ChangelogDialog open={changelogOpen} onOpenChange={setChangelogOpen} />
       </div>
     </TooltipProvider>
   );

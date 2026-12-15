@@ -59,7 +59,7 @@ export function CoreStatsPanel() {
           subtitle={`Đất ${game.territory.land}% • Biển ${game.territory.waters}% • Trời ${game.territory.airspace}%`}
         />
         <StatBar
-          label="Tính hợp pháp & Pháp quyền"
+          label="Pháp quyền & Hợp pháp"
           value={perceived.core.ruleOfLaw}
           delta={prev ? perceived.core.ruleOfLaw - prev.core.ruleOfLaw : 0}
           previewDelta={coreDeltas.ruleOfLaw}

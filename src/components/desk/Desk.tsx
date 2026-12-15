@@ -1,4 +1,19 @@
-import { AlertCircle, ArrowRightCircle, BarChart3, Coins, Flag, GitBranch, Globe2, Scale, Shield, Users } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRightCircle,
+  BarChart3,
+  CheckCircle2,
+  Circle,
+  Coins,
+  EyeOff,
+  Flag,
+  GitBranch,
+  Globe2,
+  ListChecks,
+  Scale,
+  Shield,
+  Users,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { EVENT_MAP, POLICY_MAP } from '@/data';
 import { INFRA_PROJECT_MAP } from '@/data/infrastructure';
@@ -9,6 +24,7 @@ import { usePreviewImpact } from '@/hooks/usePreviewImpact';
 import { useStampSound } from '@/hooks/useStampSound';
 import { playCrisisAlert, playPageFlip } from '@/lib/sound';
 import { formatBillion } from '@/lib/format';
+import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -39,6 +55,9 @@ export function Desk() {
   const openAnnualReport = useUiStore((s) => s.openAnnualReport);
   const autoQuarterlyBriefing = useUiStore((s) => s.autoQuarterlyBriefing);
   const openQuarterlyBriefing = useUiStore((s) => s.openQuarterlyBriefing);
+  const onboardingChecklistHidden = useUiStore((s) => s.onboardingChecklistHidden);
+  const hideOnboardingChecklist = useUiStore((s) => s.hideOnboardingChecklist);
+  const visitedEconomyOrPolicy = useUiStore((s) => s.visitedEconomyOrPolicy);
   const sfxEnabled = useUiStore((s) => s.sfxEnabled);
   const sfxVolume = useUiStore((s) => s.sfxVolume);
   const { stamp } = useStampSound();
@@ -53,6 +72,12 @@ export function Desk() {
   const pendingBillsCount = game.legislature.bills.filter(
     (b) => b.stage === 'preReview' || b.stage === 'parliament' || b.stage === 'court',
   ).length;
+  const showOnboardingChecklist = game.calendar.turn <= 2 && !onboardingChecklistHidden;
+  const step1Done = pendingMemosCount === 0;
+  const step2Done =
+    visitedEconomyOrPolicy ||
+    pendingChanges.length > 0 ||
+    Object.keys(game.policies.enacted).length > 0;
 
   const handleEndTurn = () => {
     const prev = game;
@@ -228,7 +253,7 @@ export function Desk() {
           if (sfxEnabled) playPageFlip(sfxVolume);
           setDeskTab(v as DeskTab);
         }}
-        className="pb-32"
+        className="pb-44"
       >
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-1 h-auto p-1">
           <TabsTrigger value="urgent" className="gap-1.5 py-1.5 px-2 text-xs">
@@ -315,6 +340,94 @@ export function Desk() {
         </TabsList>
 
         <TabsContent value="urgent" className="space-y-4">
+          {showOnboardingChecklist && (
+            <div className="rounded-lg border-2 border-primary/40 bg-primary/5 p-3.5 shadow-sm space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <ListChecks className="h-4 w-4 text-primary shrink-0" />
+                  <span className="font-serif text-sm font-bold text-foreground">
+                    Việc cần làm Quý này
+                  </span>
+                  <Badge variant="outline" className="h-5 px-1.5 text-[10px] font-semibold">
+                    Quý {game.calendar.turn}
+                  </Badge>
+                </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={hideOnboardingChecklist}
+                  className="h-6 px-2 text-[11px] text-muted-foreground hover:text-foreground gap-1"
+                >
+                  <EyeOff className="h-3 w-3" />
+                  Ẩn hướng dẫn
+                </Button>
+              </div>
+
+              <ol className="space-y-2 text-xs">
+                <li className="flex items-start gap-2">
+                  {step1Done ? (
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <Circle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                  )}
+                  <div className={cn('leading-snug', step1Done && 'text-muted-foreground line-through')}>
+                    <span className="font-medium text-foreground">
+                      Xử lý các Hồ sơ sự kiện đang chờ
+                    </span>{' '}
+                    <span className="text-muted-foreground no-underline">
+                      {pendingMemosCount > 0 ? `(còn ${pendingMemosCount} hồ sơ)` : '(đã xong ✓)'}
+                    </span>
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-2">
+                  {step2Done ? (
+                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <Circle className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
+                  )}
+                  <div className="flex flex-wrap items-center gap-1.5 leading-snug">
+                    <span className={cn('font-medium', step2Done && 'text-muted-foreground line-through')}>
+                      Xem Thuế &amp; Ngân sách hoặc Chính sách (tùy chọn)
+                    </span>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-5 px-1.5 text-[10px]"
+                      onClick={() => setDeskTab('economy')}
+                    >
+                      Kinh tế
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-5 px-1.5 text-[10px]"
+                      onClick={() => setDeskTab('policies')}
+                    >
+                      Chính sách
+                    </Button>
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-2">
+                  <Circle className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                  <div className="flex flex-wrap items-center gap-1.5 leading-snug">
+                    <span className="font-medium text-foreground">
+                      Bấm nút &quot;Kết thúc Quý&quot; ở thanh dưới cùng để qua lượt
+                    </span>
+                    {step1Done && (
+                      <Badge variant="success" className="h-4 px-1.5 text-[10px]">
+                        Sẵn sàng!
+                      </Badge>
+                    )}
+                  </div>
+                </li>
+              </ol>
+            </div>
+          )}
           <CrisisCard />
           <EventCard />
           <ConflictMemo />
@@ -361,16 +474,23 @@ export function Desk() {
 
       {/* Thanh tổng hợp gọn nhẹ & Nút Kết thúc Quý */}
       <div className="lg:sticky lg:bottom-0 z-20 rounded-lg border bg-card/95 backdrop-blur px-3 py-2 shadow-md space-y-1.5">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] min-w-0">
-            <span className="font-semibold text-foreground shrink-0">Dự báo Quý:</span>
-            <span className="text-muted-foreground truncate">
-              Quỹ {macroDeltas.treasury >= 0 ? '+' : ''}
-              {formatBillion(macroDeltas.treasury)} • Lòng dân {coreDeltas.population >= 0 ? '+' : ''}
-              {coreDeltas.population} • Pháp quyền {coreDeltas.ruleOfLaw >= 0 ? '+' : ''}
-              {coreDeltas.ruleOfLaw} • Lãnh thổ {coreDeltas.territory >= 0 ? '+' : ''}
-              {coreDeltas.territory} • Quốc tế {coreDeltas.diplomacy >= 0 ? '+' : ''}
-              {coreDeltas.diplomacy}
+        <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] min-w-0">
+            <span className="font-semibold text-foreground shrink-0">Dự báo:</span>
+            <span className="text-muted-foreground whitespace-nowrap" title="Dự báo Ngân sách">
+              Quỹ <strong className="text-foreground">{macroDeltas.treasury >= 0 ? '+' : ''}{formatBillion(macroDeltas.treasury)}</strong>
+            </span>
+            <span className="text-muted-foreground whitespace-nowrap" title="Dự báo Lòng dân">
+              Dân <strong className="text-foreground">{coreDeltas.population >= 0 ? '+' : ''}{coreDeltas.population}</strong>
+            </span>
+            <span className="text-muted-foreground whitespace-nowrap" title="Dự báo Pháp quyền">
+              Luật <strong className="text-foreground">{coreDeltas.ruleOfLaw >= 0 ? '+' : ''}{coreDeltas.ruleOfLaw}</strong>
+            </span>
+            <span className="text-muted-foreground whitespace-nowrap" title="Dự báo Lãnh thổ">
+              Đất <strong className="text-foreground">{coreDeltas.territory >= 0 ? '+' : ''}{coreDeltas.territory}</strong>
+            </span>
+            <span className="text-muted-foreground whitespace-nowrap" title="Dự báo Vị thế Quốc tế">
+              Quốc tế <strong className="text-foreground">{coreDeltas.diplomacy >= 0 ? '+' : ''}{coreDeltas.diplomacy}</strong>
             </span>
           </div>
           <Button onClick={handleEndTurn} size="sm" className="gap-1.5 font-serif shrink-0 h-8 px-3">

@@ -36,8 +36,10 @@ vi.hoisted(() => {
 });
 
 import { TitleScreen } from './TitleScreen';
+import { ChangelogDialog } from './ChangelogDialog';
 import { SetupWizard } from '@/components/setup/SetupWizard';
-import { ASYMMETRIC_SCENARIOS, FOREIGN_DOCTRINES, NATION_PRESETS } from '@/data';
+import { ASYMMETRIC_SCENARIOS, FOREIGN_DOCTRINES, LEGAL_SYSTEM_MAP, NATION_PRESETS } from '@/data';
+import { Desk } from '@/components/desk/Desk';
 import { MacroHub } from '@/components/desk/MacroHub';
 import { TopBar } from '@/components/layout/TopBar';
 import { DiplomacyPanel } from '@/components/desk/DiplomacyPanel';
@@ -45,16 +47,90 @@ import { TaxPanel } from '@/components/desk/TaxPanel';
 import { BudgetPanel } from '@/components/desk/BudgetPanel';
 import { RegimeTransitionPanel } from '@/components/desk/RegimeTransitionPanel';
 import { useGameStore } from '@/store/useGameStore';
+import { useUiStore } from '@/store/useUiStore';
 
 (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 describe('render màn hình khởi tạo quốc gia trên server', () => {
   it('render TitleScreen không phát sinh lỗi runtime', () => {
+    useGameStore.setState({ game: null, screen: 'title' });
     const html = renderToStaticMarkup(<TitleScreen />);
     expect(html).toContain('QUỐC THƯ');
-    expect(html).toContain('Kiến tạo Quốc gia mới');
-    expect(html).toContain('Phiên bản v3.0');
+    expect(html).toContain('Chơi nhanh ngay');
+    expect(html).toContain('Lập quốc gia mới');
+    expect(html).toContain('Tự thiết kế Hiến pháp (7 bước)');
+    expect(html).toContain('Phiên bản v4.1');
+    expect(html).toContain('Xem cập nhật');
     expect(html).toContain('mục Bách khoa');
+  });
+
+  it('bấm Chơi nhanh ngay trên TitleScreen vào thẳng Quý 1 với Cộng hòa Pháp quyền Hiện đại', async () => {
+    useGameStore.setState({ game: null, screen: 'title' });
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    try {
+      await act(async () => root.render(<TitleScreen />));
+      const quickStartBtn = Array.from(host.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Chơi nhanh ngay'),
+      );
+      expect(quickStartBtn).toBeTruthy();
+      await act(async () => quickStartBtn?.click());
+      const state = useGameStore.getState();
+      expect(state.screen).toBe('playing');
+      expect(state.game?.setup.name).toBe('Liên bang Tân Hải');
+      expect(state.game?.calendar.turn).toBe(1);
+    } finally {
+      await act(async () => root.unmount());
+      host.remove();
+    }
+  });
+
+  it('render ChangelogDialog hiển thị đầy đủ lịch sử phiên bản từ v1.0 đến v4.1', async () => {
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    try {
+      await act(async () => root.render(<ChangelogDialog open={true} onOpenChange={() => {}} />));
+      const html = document.body.innerHTML;
+      expect(html).toContain('Nhật ký Cập nhật');
+      expect(html).toContain('v4.1');
+      expect(html).toContain('v1.0');
+      expect(html).toContain('Lõi Hiến pháp &amp; Tam quyền Phân lập');
+      expect(html).toContain('Trải nghiệm Khởi đầu Nhanh &amp; Trực quan');
+    } finally {
+      await act(async () => root.unmount());
+      host.remove();
+    }
+  });
+
+  it('hiển thị Checklist 3 bước trong 2 Quý đầu trên Desk và cho phép Ẩn hướng dẫn', async () => {
+    useUiStore.getState().resetOnboardingChecklist();
+    useUiStore.getState().setDeskTab('urgent');
+    useGameStore.getState().startNewGame({ ...NATION_PRESETS[0].setup, seed: 411, randomizeWorld: false });
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    try {
+      await act(async () => root.render(<Desk />));
+      expect(host.textContent).toContain('Việc cần làm Quý này');
+      expect(host.textContent).toContain('Xử lý các Hồ sơ sự kiện đang chờ');
+      expect(host.textContent).toContain('Xem Thuế & Ngân sách hoặc Chính sách');
+      expect(host.textContent).toContain('Bấm nút "Kết thúc Quý" ở thanh dưới cùng để qua lượt');
+
+      const hideBtn = Array.from(host.querySelectorAll('button')).find((b) =>
+        b.textContent?.includes('Ẩn hướng dẫn'),
+      );
+      expect(hideBtn).toBeTruthy();
+      await act(async () => hideBtn?.click());
+      expect(host.textContent).not.toContain('Việc cần làm Quý này');
+
+      // Kiểm tra ghi chú Dân luật cho Việt Nam
+      expect(LEGAL_SYSTEM_MAP.civilLaw.examples).toContain('Án lệ từ năm 2015');
+    } finally {
+      await act(async () => root.unmount());
+      host.remove();
+    }
   });
 
   it('render đầu mối MacroHub, TopBar và ngoại giao: giữ thuật ngữ chuẩn, không có lặp nhãn takeaways', async () => {

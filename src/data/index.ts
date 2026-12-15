@@ -75,6 +75,7 @@ export * from './foreignDoctrines';
 export * from './advisors';
 export * from './treaties';
 export * from './infrastructure';
+export * from './changelog';
 export * from './schemas';
 
 export const CODEX_LIST: CodexEntry[] = CodexListSchema.parse(codexRaw);

@@ -166,7 +166,7 @@ export function ParliamentChart() {
                       className="mt-1 h-2.5 w-2.5 rounded-full shrink-0"
                       style={{ backgroundColor: party.color }}
                     />
-                    <span className="font-medium leading-snug text-foreground" title={party.name}>
+                    <span className="font-medium text-[10.5px] leading-tight text-foreground" title={party.name}>
                       {party.name}
                     </span>
                   </div>

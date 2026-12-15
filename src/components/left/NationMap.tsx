@@ -105,6 +105,11 @@ export function NationMap() {
                     onMouseLeave={() => setHoveredId(null)}
                     onClick={() => setSelectedRegionId(def.id)}
                   >
+                    <title>
+                      {region
+                        ? `${region.name} — Kiểm soát ${Math.round(region.control)}% • Bất mãn ${Math.round(region.discontent)}%`
+                        : def.name}
+                    </title>
                     <path d={def.svgPath} fill="hsl(var(--card))" />
                     <path
                       data-region-id={def.id}
@@ -155,10 +160,10 @@ export function NationMap() {
                     dominantBaseline="central"
                     fill="#ffffff"
                     stroke="rgba(15, 23, 42, 0.92)"
-                    strokeWidth={2.8}
+                    strokeWidth={3.1}
                     strokeLinejoin="round"
                     paintOrder="stroke"
-                    className="text-[8px] font-bold"
+                    className="text-[8.5px] font-bold"
                   >
                     <tspan x={def.labelPos[0]} dy={lines.length === 1 ? '0' : '-0.35em'}>{icon} {lines[0]}</tspan>
                     {lines[1] && <tspan x={def.labelPos[0]} dy="1.05em">{lines[1]}</tspan>}

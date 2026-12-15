@@ -58,41 +58,50 @@ export function TopBar() {
   const warningAdvisorCount = advisorInsights.filter((i) => i.severity === 'warning').length;
 
   return (
-    <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur px-3 sm:px-5 py-2.5">
-      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <FlagSvg flag={game.setup.flag} className="w-11 h-7" />
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-serif text-sm sm:text-base font-bold">{game.setup.name}</span>
-              <Badge variant="outline" className="hidden sm:inline-flex text-[10px]">
+    <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur px-3 sm:px-5 py-1.5">
+      <div className="mx-auto flex max-w-[1600px] flex-wrap lg:flex-nowrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0 shrink-0">
+          <FlagSvg flag={game.setup.flag} className="w-9 h-6 shrink-0" />
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span className="font-serif text-sm font-bold truncate">{game.setup.name}</span>
+              <Badge variant="outline" className="hidden xl:inline-flex text-[10px] shrink-0">
                 {THEME_LABELS[theme]}
               </Badge>
             </div>
-            <div className="text-[11px] text-muted-foreground">
+            <div className="text-[11px] text-muted-foreground whitespace-nowrap">
               {formatQuarterYear(game.calendar)} • Lượt {game.calendar.turn}/{game.calendar.maxTurns}
               {game.calendar.turnsUntilElection !== null
-                ? ` • Bầu cử sau ${game.calendar.turnsUntilElection} Quý`
-                : ' • Không bầu cử định kỳ'}
+                ? ` • Bầu cử: ${game.calendar.turnsUntilElection}Q`
+                : ' • Không bầu cử'}
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
-          <div className="flex items-center gap-1.5 whitespace-nowrap rounded-md border bg-background px-2.5 py-1 text-xs">
+        {/* Chỉ số đọc nhanh (tách biệt style với nút bấm) */}
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-muted/70 px-2.5 py-1 text-xs">
             <Zap className="h-3.5 w-3.5 text-amber-600 shrink-0" />
             <HoverCard openDelay={120}>
-              <HoverCardTrigger asChild><button type="button" className="text-muted-foreground hover:text-foreground">Vốn Chính trị (PC):</button></HoverCardTrigger>
+              <HoverCardTrigger asChild>
+                <button type="button" className="text-muted-foreground hover:text-foreground underline decoration-dotted underline-offset-2">
+                  Vốn Chính trị (PC):
+                </button>
+              </HoverCardTrigger>
               <HoverCardContent className="w-72 text-xs leading-relaxed">Nguồn lực chính trị dùng để vận động các nhóm lợi ích, đàm phán và thông qua quyết sách. <CodexText text="[[von_chinh_tri|Vốn Chính trị]]" /></HoverCardContent>
             </HoverCard>
-            <span className="font-bold">{game.resources.politicalCapital}</span>
+            <span className="font-bold tabular-nums">{game.resources.politicalCapital}</span>
           </div>
 
-          <div className="flex items-center gap-1.5 whitespace-nowrap rounded-md border bg-background px-2.5 py-1 text-xs">
+          <div className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-muted/70 px-2.5 py-1 text-xs">
             <Coins className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
             <span className="hidden sm:inline text-muted-foreground">Ngân sách:</span>
-            <span className="font-bold">{formatBillion(game.resources.treasury)}</span>
+            <span className="font-bold tabular-nums">{formatBillion(game.resources.treasury)}</span>
           </div>
+        </div>
+
+        {/* Cụm nút chức năng */}
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-1 shrink-0">
 
           <Button
             variant="outline"
@@ -108,7 +117,7 @@ export function TopBar() {
             title="Mở Phòng Cố vấn Chiến lược"
           >
             <UserCheck className="h-3.5 w-3.5 text-primary" />
-            <span className="hidden md:inline font-medium">Phòng Cố vấn</span>
+            <span className="hidden xl:inline font-medium">Phòng Cố vấn</span>
             {criticalAdvisorCount > 0 ? (
               <Badge variant="destructive" className="h-4 px-1 text-[10px]">
                 {criticalAdvisorCount}
@@ -128,7 +137,7 @@ export function TopBar() {
             title="Mở Bách khoa Pháp lý & Chính trị"
           >
             <BookOpen className="h-3.5 w-3.5" />
-            <span className="hidden md:inline">Bách khoa</span>
+            <span className="hidden xl:inline">Bách khoa</span>
           </Button>
 
           <Button
@@ -139,7 +148,7 @@ export function TopBar() {
             title="Lưu & Tải hồ sơ quốc gia"
           >
             <FolderOpen className="h-3.5 w-3.5" />
-            <span className="hidden md:inline">Lưu/Tải</span>
+            <span className="hidden xl:inline">Lưu/Tải</span>
           </Button>
 
           <Button
@@ -150,7 +159,7 @@ export function TopBar() {
             title="Phòng Trưng bày Danh hiệu Sử học"
           >
             <Trophy className="h-3.5 w-3.5 text-amber-600" />
-            <span className="hidden md:inline">Di sản</span>
+            <span className="hidden xl:inline">Di sản</span>
           </Button>
 
           <Button
@@ -184,9 +193,9 @@ export function TopBar() {
             {anyAudioEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
           </Button>
 
-          <Button variant="outline" size="sm" className="h-8 gap-1 text-xs" onClick={openSetup}>
+          <Button variant="outline" size="sm" className="h-8 gap-1 text-xs" onClick={openSetup} title="Kiến tạo quốc gia mới">
             <PlusCircle className="h-3.5 w-3.5" />
-            <span className="hidden md:inline">Nước mới</span>
+            <span className="hidden xl:inline">Nước mới</span>
           </Button>
 
           <Button

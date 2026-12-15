@@ -22,6 +22,7 @@ export interface ActiveStamp {
 }
 
 const TUTORIAL_DISMISSED_KEY = 'quoc-gia-moi:tutorial-dismissed';
+const ONBOARDING_CHECKLIST_HIDDEN_KEY = 'quoc-gia-moi:onboarding-checklist-hidden';
 const SOUND_ENABLED_KEY = 'quoc-gia-moi:sound-enabled';
 const BGM_ENABLED_KEY = 'quoc-gia-moi:bgm-enabled';
 const BGM_VOLUME_KEY = 'quoc-gia-moi:bgm-volume';
@@ -111,6 +112,8 @@ interface UiStoreState {
   hallOfFameOpen: boolean;
   tutorialOpen: boolean;
   tutorialDismissed: boolean;
+  onboardingChecklistHidden: boolean;
+  visitedEconomyOrPolicy: boolean;
   setDeskTab: (tab: DeskTab) => void;
   setMobileTab: (tab: MobileTab) => void;
   triggerStamp: (text: string, variant?: StampVariant, durationMs?: number) => void;
@@ -142,6 +145,8 @@ interface UiStoreState {
   openTutorial: () => void;
   closeTutorial: (dontShowAgain?: boolean) => void;
   resetTutorialPref: () => void;
+  hideOnboardingChecklist: () => void;
+  resetOnboardingChecklist: () => void;
 }
 
 let stampSeq = 0;
@@ -171,8 +176,15 @@ export const useUiStore = create<UiStoreState>((set) => ({
   hallOfFameOpen: false,
   tutorialOpen: !readBoolPref(TUTORIAL_DISMISSED_KEY, false),
   tutorialDismissed: readBoolPref(TUTORIAL_DISMISSED_KEY, false),
+  onboardingChecklistHidden: readBoolPref(ONBOARDING_CHECKLIST_HIDDEN_KEY, false),
+  visitedEconomyOrPolicy: false,
 
-  setDeskTab: (deskTab) => set({ deskTab }),
+  setDeskTab: (deskTab) =>
+    set((s) => ({
+      deskTab,
+      visitedEconomyOrPolicy:
+        s.visitedEconomyOrPolicy || deskTab === 'economy' || deskTab === 'policies',
+    })),
   setMobileTab: (mobileTab) => set({ mobileTab }),
 
   triggerStamp: (text, variant = 'red', durationMs = 700) => {
@@ -256,5 +268,13 @@ export const useUiStore = create<UiStoreState>((set) => ({
   resetTutorialPref: () => {
     writeBoolPref(TUTORIAL_DISMISSED_KEY, false);
     set({ tutorialDismissed: false, tutorialOpen: true });
+  },
+  hideOnboardingChecklist: () => {
+    writeBoolPref(ONBOARDING_CHECKLIST_HIDDEN_KEY, true);
+    set({ onboardingChecklistHidden: true });
+  },
+  resetOnboardingChecklist: () => {
+    writeBoolPref(ONBOARDING_CHECKLIST_HIDDEN_KEY, false);
+    set({ onboardingChecklistHidden: false, visitedEconomyOrPolicy: false });
   },
 }));

@@ -39,7 +39,7 @@ export function StatBar({
             <span
               title="Dự báo thay đổi khi Kết thúc Quý"
               className={cn(
-                'inline-flex items-center rounded px-1 py-0.5 text-[10px] font-semibold',
+                'inline-flex items-center shrink-0 whitespace-nowrap tabular-nums rounded px-1 py-0.5 text-[10px] font-semibold',
                 showPreviewHighlight && 'animate-pulse ring-1 ring-current/30',
                 previewDelta > 0
                   ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
@@ -53,15 +53,15 @@ export function StatBar({
           {Math.abs(delta) >= 0.1 && Math.abs(previewDelta) < 0.1 && (
             <span
               className={cn(
-                'inline-flex items-center text-[11px] font-semibold',
+                'inline-flex items-center shrink-0 whitespace-nowrap tabular-nums text-[11px] font-semibold',
                 delta > 0 ? 'text-emerald-600' : 'text-rose-600',
               )}
             >
-              {delta > 0 ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
+              {delta > 0 ? <ArrowUp className="h-3 w-3 shrink-0" /> : <ArrowDown className="h-3 w-3 shrink-0" />}
               {Math.abs(delta).toFixed(1)}
             </span>
           )}
-          <span className={cn('font-bold tabular-nums', approx && 'animate-intel-jitter')}>
+          <span className={cn('font-bold tabular-nums shrink-0 whitespace-nowrap', approx && 'animate-intel-jitter')}>
             {approx ? `~${Math.round(value)}` : Math.round(value)}/100
           </span>
         </div>

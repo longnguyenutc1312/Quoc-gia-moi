@@ -42,7 +42,7 @@ export const LEGAL_SYSTEMS: LegalSystemOption[] = [
     tagline: 'Pháp điển hóa chặt chẽ bằng bộ luật thành văn; hành pháp dễ kiểm soát chuẩn mực',
     description:
       'Theo truyền thống [[dan_luat|Dân luật]], thẩm phán chỉ áp dụng trực tiếp các điều khoản đã được Quốc hội luật hóa thành văn bản.',
-    examples: 'Pháp, Đức, Nhật Bản, Việt Nam',
+    examples: 'Pháp, Đức, Nhật Bản (Việt Nam mang nền tảng Dân luật nhưng có giao thoa áp dụng Án lệ từ năm 2015)',
     buffs: [
       'Quy trình lập pháp chuẩn hóa (+10% tốc độ thông qua luật)',
       'Giảm 10% rủi ro Tòa án diễn giải mở rộng bác luật',
