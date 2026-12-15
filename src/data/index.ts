@@ -1,6 +1,7 @@
 import codexRaw from './codex.json';
 import policiesRaw from './policies.json';
 import conflictMemosRaw from './events/conflictMemos.json';
+import warfareOccupationRaw from './events/warfareOccupation.json';
 import dilemmasRaw from './events/dilemmas.json';
 import crisesRaw from './events/crises.json';
 import diplomacyEventsRaw from './events/diplomacy.json';
@@ -94,6 +95,10 @@ export const CONFLICT_MEMOS: EventCard[] = ConflictMemoListSchema.parse(
   conflictMemosRaw,
 ) as EventCard[];
 
+export const WARFARE_OCCUPATION_EVENTS: EventCard[] = ConflictMemoListSchema.parse(
+  warfareOccupationRaw,
+) as EventCard[];
+
 export const DILEMMAS: EventCard[] = DilemmaListSchema.parse(dilemmasRaw) as EventCard[];
 
 export const CRISES: EventCard[] = CrisisListSchema.parse(crisesRaw) as EventCard[];
@@ -156,6 +161,7 @@ export const PPP_INFRA_EVENTS: EventCard[] = PppInfraEventListSchema.parse(pppIn
 
 export const ALL_EVENTS: EventCard[] = [
   ...CONFLICT_MEMOS,
+  ...WARFARE_OCCUPATION_EVENTS,
   ...DILEMMAS,
   ...CRISES,
   ...DIPLOMACY_EVENTS,

@@ -34,6 +34,33 @@ describe('v2.6 geopolitics panels server rendering', () => {
     expect(html).toContain('Quân đội');
   });
 
+  it('SecurityPanel render tĩnh khu vực chiến tranh và bốn lựa chọn hội nghị hòa bình', async () => {
+    vi.resetModules();
+    const game = createInitialState({ ...NATION_PRESETS[0].setup, seed: 2606 });
+    game.warfare = {
+      phase: 'peaceConference', conflictLevel: 'border_limited', casusBelli: 'minorityProtection',
+      mobilization: 'standing', turnsAtWar: 4, victoryPoints: 61, warExhaustion: 16,
+      internationalAlert: 10, ammunition: 52, drones: 60, electronicWarfare: 50,
+      frontline: 30, occupiedRegions: [], peaceConferenceAvailable: true, postwarPolicy: null,
+      wartimeEconomy: false, sanctionsActive: false, frozenForeignReserves: 0,
+      swiftDisconnected: false, iccWarrant: false, stimsonDoctrineLocked: false,
+    };
+    mockStore(game);
+    const { SecurityPanel } = await import('./SecurityPanel');
+    const html = renderToStaticMarkup(<SecurityPanel />);
+    expect(html).toContain('Hội nghị hòa bình');
+    expect(html).toContain('Điểm thắng lợi');
+
+    const { PeaceConferenceOptions } = await import('@/components/warfare/PeaceConferenceModal');
+    const optionsHtml = renderToStaticMarkup(<PeaceConferenceOptions onResolve={vi.fn()} />);
+    expect(optionsHtml).toContain('Hội nghị Hòa bình');
+    expect(optionsHtml).toContain('Sáp nhập trực tiếp');
+    expect(optionsHtml).toContain('Lập chính quyền vùng đệm');
+    expect(optionsHtml).toContain('Chiếm đóng quân sự tạm thời');
+    expect(optionsHtml).toContain('Đổi đất lấy nhượng bộ');
+    expect(optionsHtml).not.toMatch(/>\s*(?:Annex|Puppet|Occupation|Land for Concessions)\s*</i);
+  });
+
   it('SummitDialog render tĩnh tiếng Việt và không hiển thị nhãn nút tiếng Anh', async()=>{
     vi.resetModules();mockStore(createInitialState({...NATION_PRESETS[0].setup,seed:2603}));
     const {SummitDialog}=await import('@/components/desk/SummitDialog');

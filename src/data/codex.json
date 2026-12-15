@@ -518,7 +518,7 @@
     "term": "Cải cách Hai đường ray",
     "short": "Duy trì có kiểm soát khu vực kế hoạch và doanh nghiệp nhà nước hiện hữu, đồng thời mở không gian cho khu vực tư nhân và FDI theo tín hiệu thị trường.",
     "inGame": "Trong game: Cải cách hai đường ray hạn chế cú sốc sản lượng và thất nghiệp, nhưng cơ chế hai giá có thể nuôi tham nhũng và khiến doanh nghiệp nhà nước yếu tích tụ nợ ẩn.",
-    "source": "Cải cách kinh tế Trung Quốc từ 1978 và Việt Nam từ 1986–1987",
+    "source": "Kinh nghiệm cải cách chuyển đổi kinh tế từ kế hoạch sang thị trường tại Đông Á thập niên 1980",
     "category": "kinhTe"
   },
   {
@@ -544,8 +544,8 @@
   },
   {
     "id": "cach_mang_nhung",
-    "term": "Cách mạng Nhung (Velvet Revolution)",
-    "short": "Quá trình chuyển giao hoặc lật đổ quyền lực bằng bất tuân dân sự phi bạo lực khi mạng lưới xã hội dân sự đủ mạnh và chính quyền đương nhiệm mất chính danh.",
+    "term": "Chuyển giao Ôn hòa (Velvet Transition)",
+    "short": "Quá trình chuyển giao quyền lực theo hướng phi bạo lực thông qua tổng vận động xã hội dân sự khi chính quyền đương nhiệm mất tính chính danh.",
     "source": "Khoa học Chính trị",
     "category": "chinhTri"
   },
@@ -937,7 +937,7 @@
   {
     "id": "ngoai_giao_cay_tre",
     "term": "Ngoại giao Cây tre (Bamboo Diplomacy)",
-    "short": "Đường lối giữ vững nguyên tắc độc lập, chủ quyền (“gốc vững, thân chắc”) đồng thời ứng xử linh hoạt (“cành uyển chuyển”), gắn với chuẩn mực 4 Không của Việt Nam.",
+    "short": "Đường lối giữ vững nguyên tắc độc lập, chủ quyền (“gốc vững, thân chắc”) đồng thời ứng xử linh hoạt (“cành uyển chuyển”) và không liên minh quân sự.",
     "inGame": "Vô hiệu hóa hình phạt ngoại giao khi kết bạn đồng thời với hai siêu cường đối nghịch, nhưng khóa lựa chọn ký hiệp ước liên minh quân sự chính thức.",
     "source": "Các Trường Phái Đối Ngoại, Phần 4, mục Ngoại giao Cây tre (Bamboo Diplomacy)",
     "category": "quocTe"
@@ -1101,5 +1101,62 @@
     "inGame": "Cho phép lựa chọn linh hoạt giữa Đầu tư Công 100%, BOT, BT hoặc BOO tùy sức khỏe ngân khố và mức độ kiểm soát tham nhũng, tránh bẫy nợ công lẫn bẫy thâu tóm đất công.",
     "source": "Khung thể chế PPP quốc tế & quản trị rủi ro tài khóa dài hạn",
     "category": "kinhTe"
+  },
+  {
+    "id": "chiem_dong_trong_luat_quoc_te",
+    "term": "Chiếm đóng trong luật quốc tế",
+    "short": "Tình trạng một lãnh thổ đặt dưới quyền lực thực tế của quân đội nước ngoài; việc kiểm soát không tự làm chuyển giao chủ quyền.",
+    "inGame": "Quản lý địa bàn bị chiếm đóng đòi hỏi bảo vệ dân thường, duy trì trật tự và không áp đặt thay đổi quy chế lãnh thổ.",
+    "source": "Quy chế La Hay 1907; Công ước Geneva IV năm 1949",
+    "category": "quocTe"
+  },
+  {
+    "id": "phan_biet_dan_su_va_quan_su",
+    "term": "Nguyên tắc phân biệt dân thường và chiến binh",
+    "short": "Các bên tham chiến phải phân biệt dân thường với lực lượng chiến đấu và chỉ nhắm mục tiêu quân sự.",
+    "source": "Nghị định thư bổ sung I năm 1977 của Công ước Geneva",
+    "category": "quocTe"
+  },
+  {
+    "id": "tinh_tuong_xung_trong_tan_cong",
+    "term": "Nguyên tắc tương xứng trong tấn công",
+    "short": "Cấm cuộc tấn công dự kiến gây thiệt hại dân sự quá mức so với lợi thế quân sự cụ thể và trực tiếp dự kiến.",
+    "source": "Nghị định thư bổ sung I năm 1977, Điều 51(5)(b)",
+    "category": "quocTe"
+  },
+  {
+    "id": "bien_phap_phong_ngua_tan_cong",
+    "term": "Biện pháp phòng ngừa trong tấn công",
+    "short": "Các bên phải kiểm chứng mục tiêu, chọn phương tiện và phương pháp giảm thiểu nguy cơ gây hại cho dân thường, đồng thời hủy hoặc đình chỉ khi cần.",
+    "source": "Nghị định thư bổ sung I năm 1977, Điều 57",
+    "category": "quocTe"
+  },
+  {
+    "id": "bao_ve_dan_su_trong_chiem_dong",
+    "term": "Bảo hộ dân thường tại lãnh thổ bị chiếm đóng",
+    "short": "Cường quốc chiếm đóng có nghĩa vụ bảo vệ người dân, duy trì trật tự công cộng và bảo đảm các nhu cầu thiết yếu trong phạm vi có thể.",
+    "source": "Công ước Geneva IV năm 1949; Quy chế La Hay 1907",
+    "category": "quocTe"
+  },
+  {
+    "id": "cam_trung_phat_tap_the",
+    "term": "Cấm trừng phạt tập thể",
+    "short": "Không được áp đặt hình phạt lên cá nhân hoặc cộng đồng vì hành vi mà họ không chịu trách nhiệm riêng.",
+    "source": "Công ước Geneva IV năm 1949, Điều 33",
+    "category": "quocTe"
+  },
+  {
+    "id": "di_tan_bat_buoc",
+    "term": "Di tản và cưỡng bức di chuyển dân thường",
+    "short": "Cấm cưỡng bức chuyển dịch dân cư khỏi lãnh thổ bị chiếm đóng, trừ trường hợp an toàn dân chúng hoặc yêu cầu quân sự cấp thiết theo luật định.",
+    "source": "Công ước Geneva IV năm 1949, Điều 49",
+    "category": "quocTe"
+  },
+  {
+    "id": "tiep_can_cuu_tro_nhan_dao",
+    "term": "Tiếp cận cứu trợ nhân đạo",
+    "short": "Khi dân thường thiếu nhu yếu phẩm, các bên phải cho phép và tạo thuận lợi để hoạt động cứu trợ nhân đạo khách quan, không thiên vị được tiến hành.",
+    "source": "Công ước Geneva IV năm 1949; Nghị định thư bổ sung I năm 1977",
+    "category": "quocTe"
   }
 ]

@@ -32,9 +32,9 @@ export function StatBar({
         showPreviewHighlight && 'bg-primary/5 ring-1 ring-primary/50 px-1.5 py-1 -mx-1.5',
       )}
     >
-      <div className="flex items-center justify-between text-xs gap-1">
-        <span className="font-medium text-foreground truncate">{label}</span>
-        <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex flex-wrap items-center justify-between text-xs gap-x-1 gap-y-0.5">
+        <span className="min-w-0 flex-1 whitespace-normal break-words font-medium text-foreground">{label}</span>
+        <div className="ml-auto flex items-center gap-1.5 shrink-0">
           {Math.abs(previewDelta) >= 0.1 && (
             <span
               title="Dự báo thay đổi khi Kết thúc Quý"
@@ -46,7 +46,7 @@ export function StatBar({
                   : 'bg-rose-500/15 text-rose-700 dark:text-rose-300',
               )}
             >
-              {previewDelta > 0 ? '↑' : '↓'}
+              {previewDelta > 0 ? '↑ +' : '↓ −'}
               {Math.abs(previewDelta).toFixed(1)}
             </span>
           )}
@@ -57,7 +57,7 @@ export function StatBar({
                 delta > 0 ? 'text-emerald-600' : 'text-rose-600',
               )}
             >
-              {delta > 0 ? <ArrowUp className="h-3 w-3 shrink-0" /> : <ArrowDown className="h-3 w-3 shrink-0" />}
+              {delta > 0 ? <><ArrowUp className="h-3 w-3 shrink-0" />+</> : <><ArrowDown className="h-3 w-3 shrink-0" />−</>}
               {Math.abs(delta).toFixed(1)}
             </span>
           )}

@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CodexText } from '@/components/codex/CodexText';
+import type { CoinPolicy } from '@/engine/warfare/types';
 
 function getRegionFill(control: number, discontent: number, insurgency: number): string {
   if (control <= 0) return '#475569';
@@ -34,6 +35,8 @@ function getRegionLabelLines(name: string): string[] {
 export function NationMap() {
   const game = useGameStore((s) => s.game);
   const handleRegionSecession = useGameStore((s) => s.handleRegionSecession);
+  const warfare = useGameStore((s) => s.game?.warfare);
+  const setOccupationPolicy = useGameStore((s) => s.setOccupationPolicy);
   const selectedRegionId = useUiStore((s) => s.selectedRegionId);
   const setSelectedRegionId = useUiStore((s) => s.setSelectedRegionId);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -257,6 +260,26 @@ export function NationMap() {
                 </div>
               </div>
             )}
+          </div>
+        )}
+        {(warfare?.occupiedRegions.length ?? 0) > 0 && (
+          <div className="space-y-2 border-t pt-3">
+            <h3 className="text-xs font-semibold">Quản trị vùng chiếm đóng</h3>
+            {warfare!.occupiedRegions.map((occupied) => {
+              const region = game.regions[occupied.regionId];
+              const name = region?.name ?? occupied.regionId;
+              return (
+                <div key={occupied.regionId} className="rounded-md border bg-muted/30 p-2.5 space-y-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2"><span className="font-semibold">{name}</span><Badge variant={occupied.insurgency >= 50 ? 'destructive' : 'outline'}>Nổi dậy: {occupied.insurgency}%</Badge></div>
+                  <div className="text-muted-foreground">Đồn trú: {formatNumber(occupied.garrison)} · Dân số: {formatNumber(occupied.population)}</div>
+                  <div className="flex gap-2">
+                    {([{ id: 'heartsAndMinds', label: 'Chinh phục lòng dân' }, { id: 'hardSuppression', label: 'Trấn áp cứng rắn' }] as Array<{ id: CoinPolicy; label: string }>).map((choice) => (
+                      <Button key={choice.id} size="sm" className="h-7 flex-1 text-[10px]" variant={occupied.policy === choice.id ? 'default' : 'outline'} onClick={() => { const res = setOccupationPolicy(occupied.regionId, choice.id); if (!res.ok) toast.error(res.error ?? 'Không thể đổi chính sách chiếm đóng.'); else toast.success(`Đã áp dụng chính sách: ${choice.label}.`); }}>{choice.label}</Button>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
       </CardContent>

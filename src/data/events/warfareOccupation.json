@@ -1,0 +1,92 @@
+[
+  {
+    "id": "occupation_local_council",
+    "deck": "conflictMemo",
+    "title": "Hội đồng dân sự tại vùng mới kiểm soát",
+    "dossierPrefix": "CHIẾN SỰ #01",
+    "body": "Lực lượng quốc gia đã kiểm soát một địa bàn tranh chấp, nơi dân cư cần lương thực và dịch vụ thiết yếu. Các tổ chức quốc tế yêu cầu làm rõ thẩm quyền quản lý theo [[chiem_dong_trong_luat_quoc_te|luật về chiếm đóng]], bảo vệ thường dân và lộ trình xử lý quy chế lãnh thổ.",
+    "conditions": [],
+    "weight": 8,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      { "id": "occupation_civilian_administration", "label": "Thiết lập quản lý dân sự tạm thời", "tag": "lawful", "description": "Công bố quy chế tạm thời, duy trì dịch vụ và cho phép giám sát độc lập; chi phí hành chính tăng nhưng giảm nguy cơ lạm quyền.", "effects": [{ "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }, { "kind": "stat", "path": "core.diplomacy", "delta": 2 }, { "kind": "treasury", "pctAnnualRevenue": -0.02 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "occupation_military_command", "label": "Duy trì chỉ huy quân sự trực tiếp", "tag": "hardline", "description": "Tập trung mệnh lệnh để ổn định địa bàn nhanh, song làm suy yếu giám sát dân sự và gây thêm bất mãn.", "effects": [{ "kind": "stat", "path": "security.military.combatPower", "delta": 2 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -4 }, { "kind": "region", "target": "northMountain", "discontent": 5 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "occupation_detention_review",
+    "deck": "conflictMemo",
+    "title": "Rà soát người bị tạm giữ",
+    "dossierPrefix": "CHIẾN SỰ #02",
+    "body": "Sau đợt truy quét, nhiều người bị giữ để thẩm tra trong khi thân nhân chưa được thông báo. Hội chữ thập đỏ đề nghị tiếp cận nơi giam giữ và yêu cầu tôn trọng [[cam_trung_phat_tap_the|lệnh cấm trừng phạt tập thể]].",
+    "conditions": [],
+    "weight": 7,
+    "cooldown": 7,
+    "once": false,
+    "options": [
+      { "id": "occupation_register_detainees", "label": "Lập danh sách, cho phép giám sát nhân đạo", "tag": "lawful", "description": "Đăng ký từng trường hợp, thông báo thân nhân và rà soát căn cứ giam giữ theo thời hạn.", "effects": [{ "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }, { "kind": "stat", "path": "core.diplomacy", "delta": 2 }, { "kind": "region", "target": "northMountain", "discontent": -3 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "occupation_indefinite_detention", "label": "Gia hạn tạm giữ diện rộng", "tag": "hardline", "description": "Tạo thêm thời gian điều tra nhưng thiếu xét duyệt độc lập, làm tăng nguy cơ giam giữ tùy tiện.", "effects": [{ "kind": "stat", "path": "macro.stability", "delta": 2 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -5 }, { "kind": "region", "target": "northMountain", "discontent": 5 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "occupation_property_claims",
+    "deck": "conflictMemo",
+    "title": "Khiếu nại về nhà cửa và đất đai",
+    "dossierPrefix": "CHIẾN SỰ #03",
+    "body": "Người dân trở về phát hiện nhà ở và đất canh tác bị sử dụng cho mục đích quân sự. Chính quyền địa phương yêu cầu cơ chế tiếp nhận khiếu nại theo nghĩa vụ [[bao_ve_dan_su_trong_chiem_dong|bảo hộ dân thường]], trong khi đơn vị tại chỗ lo ngại việc rút khỏi cơ sở sẽ ảnh hưởng an ninh.",
+    "conditions": [],
+    "weight": 7,
+    "cooldown": 8,
+    "once": false,
+    "options": [
+      { "id": "occupation_property_commission", "label": "Lập hội đồng khiếu nại và bồi hoàn", "tag": "lawful", "description": "Kiểm kê tài sản, ưu tiên hoàn trả nơi có thể và bồi thường theo thủ tục công khai.", "effects": [{ "kind": "stat", "path": "core.ruleOfLaw", "delta": 3 }, { "kind": "treasury", "pctAnnualRevenue": -0.02 }, { "kind": "region", "target": "northMountain", "discontent": -4 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "occupation_requisition", "label": "Tiếp tục trưng dụng vì nhu cầu an ninh", "tag": "hardline", "description": "Giữ cơ sở phục vụ hậu cần trước mắt nhưng hoãn giải quyết quyền lợi và làm tăng bất mãn địa phương.", "effects": [{ "kind": "stat", "path": "security.military.combatPower", "delta": 2 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -3 }, { "kind": "region", "target": "northMountain", "discontent": 5 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "occupation_aid_corridor",
+    "deck": "conflictMemo",
+    "title": "Hành lang cứu trợ bị gián đoạn",
+    "dossierPrefix": "CHIẾN SỰ #04",
+    "body": "Giao tranh quanh tuyến đường chính khiến đoàn xe cứu trợ không thể đến các khu dân cư. Các bên cáo buộc nhau cản trở, còn bệnh viện báo thiếu thuốc và nhiên liệu; nhu cầu [[tiep_can_cuu_tro_nhan_dao|tiếp cận cứu trợ nhân đạo]] trở nên cấp bách.",
+    "conditions": [],
+    "weight": 9,
+    "cooldown": 6,
+    "once": false,
+    "options": [
+      { "id": "occupation_neutral_aid_corridor", "label": "Thỏa thuận hành lang cứu trợ có giám sát", "tag": "lawful", "description": "Thống nhất khung giờ và tuyến an toàn với bên trung gian, bảo đảm cứu trợ đến dân thường.", "effects": [{ "kind": "stat", "path": "core.diplomacy", "delta": 4 }, { "kind": "stat", "path": "macro.stability", "delta": 2 }, { "kind": "treasury", "pctAnnualRevenue": -0.02 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "occupation_military_convoy", "label": "Hộ tống đoàn xe bằng lực lượng vũ trang", "tag": "pragmatic", "description": "Tăng khả năng đoàn xe đi qua nhưng dễ bị coi là lợi dụng cứu trợ cho hoạt động quân sự.", "effects": [{ "kind": "stat", "path": "security.military.combatPower", "delta": 2 }, { "kind": "stat", "path": "globalOrder.globalTension", "delta": 3 }, { "kind": "region", "target": "northMountain", "discontent": -2 }], "stamp": "TỐI MẬT" }
+    ]
+  },
+  {
+    "id": "occupation_local_media",
+    "deck": "conflictMemo",
+    "title": "Phóng viên xin tiếp cận khu vực giao tranh",
+    "dossierPrefix": "CHIẾN SỰ #05",
+    "body": "Các phóng viên địa phương và quốc tế đề nghị đưa tin từ khu vực mới kiểm soát. Bộ chỉ huy viện dẫn an toàn tác nghiệp; mọi hoạt động quân sự phải tuân thủ [[phan_biet_dan_su_va_quan_su|nguyên tắc phân biệt dân thường và chiến binh]], trong khi hạn chế kéo dài khiến tin đồn lan rộng.",
+    "conditions": [],
+    "weight": 6,
+    "cooldown": 7,
+    "once": false,
+    "options": [
+      { "id": "occupation_embed_press", "label": "Cấp phép tiếp cận theo quy tắc an toàn", "tag": "pragmatic", "description": "Cho phóng viên đi cùng đoàn dân sự, công khai giới hạn an ninh và không áp đặt nội dung đưa tin.", "effects": [{ "kind": "stat", "path": "media.trust", "delta": 3 }, { "kind": "stat", "path": "core.diplomacy", "delta": 2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "occupation_press_ban", "label": "Cấm tiếp cận cho đến khi có lệnh mới", "tag": "hardline", "description": "Giảm rủi ro lộ vị trí tác chiến nhưng làm suy yếu niềm tin và cản trở xác minh độc lập.", "effects": [{ "kind": "stat", "path": "security.military.combatPower", "delta": 1 }, { "kind": "stat", "path": "media.trust", "delta": -4 }, { "kind": "stat", "path": "core.ruleOfLaw", "delta": -2 }], "stamp": "KHẨN" }
+    ]
+  },
+  {
+    "id": "occupation_withdrawal_timetable",
+    "deck": "conflictMemo",
+    "title": "Đề nghị lộ trình rút lực lượng",
+    "dossierPrefix": "CHIẾN SỰ #06",
+    "body": "Một nhóm quốc gia trung gian đề xuất lịch trình giảm hiện diện quân sự gắn với cơ chế giám sát ngừng bắn. Bộ chỉ huy cảnh báo còn nguy cơ tái diễn đụng độ, còn các đối tác yêu cầu mốc thời gian và tiêu chí kiểm chứng rõ ràng, phù hợp với [[bien_phap_phong_ngua_tan_cong|nghĩa vụ phòng ngừa]] và [[di_tan_bat_buoc|bảo vệ dân cư]].",
+    "conditions": [],
+    "weight": 7,
+    "cooldown": 10,
+    "once": false,
+    "options": [
+      { "id": "occupation_verified_timetable", "label": "Đàm phán lộ trình có giám sát quốc tế", "tag": "lawful", "description": "Gắn từng bước rút quân với ngừng bắn được kiểm chứng và bảo đảm an toàn cho dân cư.", "effects": [{ "kind": "stat", "path": "core.diplomacy", "delta": 4 }, { "kind": "stat", "path": "globalOrder.globalTension", "delta": -3 }, { "kind": "stat", "path": "security.military.combatPower", "delta": -2 }], "stamp": "ĐÃ PHÊ DUYỆT" },
+      { "id": "occupation_reject_timetable", "label": "Bác đề xuất, duy trì hiện diện hiện tại", "tag": "hardline", "description": "Giữ thế chủ động quân sự nhưng kéo dài chi phí duy trì và làm tăng sức ép ngoại giao.", "effects": [{ "kind": "stat", "path": "security.military.combatPower", "delta": 3 }, { "kind": "stat", "path": "core.diplomacy", "delta": -4 }, { "kind": "treasury", "pctAnnualRevenue": -0.02 }], "stamp": "TỐI MẬT" }
+    ]
+  }
+]

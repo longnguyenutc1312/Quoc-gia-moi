@@ -78,7 +78,7 @@ export function TitleScreen() {
 
   return (
     <TooltipProvider>
-      <div className="min-h-screen relative bg-background px-4 py-10 flex flex-col items-center justify-center overflow-hidden">
+      <div className="min-h-screen relative bg-background px-4 py-10 flex flex-col items-center justify-start sm:justify-center overflow-x-hidden overflow-y-auto">
         {/* Nền họa tiết lưới kinh tuyến/vĩ tuyến rất mờ */}
         <div
           className="absolute inset-0 -z-10 pointer-events-none"

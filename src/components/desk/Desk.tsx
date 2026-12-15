@@ -253,7 +253,7 @@ export function Desk() {
           if (sfxEnabled) playPageFlip(sfxVolume);
           setDeskTab(v as DeskTab);
         }}
-        className="pb-44"
+        className="pb-28 lg:pb-3"
       >
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-1 h-auto p-1">
           <TabsTrigger value="urgent" className="gap-1.5 py-1.5 px-2 text-xs">
@@ -473,7 +473,7 @@ export function Desk() {
       </Tabs>
 
       {/* Thanh tổng hợp gọn nhẹ & Nút Kết thúc Quý */}
-      <div className="lg:sticky lg:bottom-0 z-20 rounded-lg border bg-card/95 backdrop-blur px-3 py-2 shadow-md space-y-1.5">
+      <div className="sticky bottom-0 lg:static z-20 -mx-1 rounded-lg border bg-card/95 backdrop-blur px-3 py-2 shadow-md space-y-1.5">
         <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] min-w-0">
             <span className="font-semibold text-foreground shrink-0">Dự báo:</span>

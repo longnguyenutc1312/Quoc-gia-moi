@@ -195,7 +195,7 @@ export function BriefingReport() {
         <div className="space-y-2">
           <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
             <Clock className="h-3.5 w-3.5" />
-            Nhật ký điều hành gần đây
+            Nhật ký điều hành &amp; cập nhật gần đây
           </div>
           <ul className="space-y-1.5 text-xs">
             {game.log.slice(0, 6).map((entry, idx) => (

@@ -16,7 +16,7 @@ export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
       'Nút "Chơi nhanh ngay" trên màn hình chính: vào thẳng Quý 1 với kịch bản Cộng hòa Pháp quyền Hiện đại (seed ngẫu nhiên).',
       'Checklist "Việc cần làm Quý này" (3 bước) trong 2 Quý đầu giúp người mới làm quen nhanh chóng.',
       'Hộp thoại Nhật ký Cập nhật tóm tắt toàn bộ lộ trình phát triển từ v1.0 đến v4.1.',
-      'Chuẩn hóa ghi chú hệ thống pháp luật Việt Nam (nền tảng Dân luật giao thoa áp dụng Án lệ từ năm 2015).',
+      'Chuẩn hóa ghi chú hệ thống Dân luật (bổ sung cơ chế giao thoa áp dụng Án lệ).',
     ],
   },
   {

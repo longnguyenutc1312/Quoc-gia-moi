@@ -1,6 +1,8 @@
-import { AlertTriangle, Eye, Shield, Swords } from 'lucide-react';
+import { AlertTriangle, Eye, Shield, Swords, Crosshair } from 'lucide-react';
 import { toast } from 'sonner';
+import { useState } from 'react';
 import { NATION_MAP } from '@/data/nations';
+import type { CasusBelli, ConflictLevel, ConflictLevelInput, Mobilization } from '@/engine/warfare/types';
 import {
   getEffectiveCombatPower,
   isCoupProofingDoctrine,
@@ -13,6 +15,12 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
+import { PeaceConferenceModal } from '@/components/warfare/PeaceConferenceModal';
+
+const CONFLICT_LABELS: Record<ConflictLevel, string> = { none: 'Không có giao tranh', border_limited: 'Xung đột giới hạn', proxy: 'Chiến tranh ủy nhiệm', total_war: 'Chiến tranh tổng lực' };
+const CONFLICT_INPUT_LABELS: Record<ConflictLevelInput, string> = { limited: 'Xung đột giới hạn', proxy: 'Chiến tranh ủy nhiệm', total: 'Chiến tranh tổng lực' };
+const CASUS_LABELS: Record<CasusBelli, string> = { minorityProtection: 'Bảo vệ thiểu số đồng hương', historicalClaim: 'Yêu sách lịch sử', bufferSecurity: 'An ninh vùng đệm' };
+const MOBILIZATION_LABELS: Record<Mobilization, string> = { standing: 'Lực lượng thường trực', contract: 'Hợp đồng quân sự', general: 'Tổng động viên' };
 
 export function SecurityPanel() {
   const game = useGameStore((s) => s.game);
@@ -22,6 +30,14 @@ export function SecurityPanel() {
   const replaceIntelDirector = useGameStore((s) => s.replaceIntelDirector);
   const negotiateCeasefire = useGameStore((s) => s.negotiateCeasefire);
   const toggleCyberDefense = useGameStore((s) => s.toggleCyberDefense);
+  const warfare = useGameStore((s) => s.game?.warfare);
+  const startRegionalWar = useGameStore((s) => s.startRegionalWar);
+  const setWarfareLogistics = useGameStore((s) => s.setWarfareLogistics);
+  const resolvePeaceConference = useGameStore((s) => s.resolvePeaceConference);
+  const [conflictLevel, setConflictLevel] = useState<ConflictLevelInput>('limited');
+  const [casusBelli, setCasusBelli] = useState<CasusBelli>('minorityProtection');
+  const [mobilization, setMobilization] = useState<Mobilization>('standing');
+  const [logistics, setLogistics] = useState({ ammunition: 100, drones: 100, electronicWarfare: 50 });
 
   if (!game) return null;
 
@@ -31,6 +47,28 @@ export function SecurityPanel() {
 
   return (
     <div className="space-y-4">
+      {warfare?.phase === 'peace' && (
+        <Card>
+          <CardHeader className="pb-2"><CardTitle className="text-sm font-serif flex items-center gap-2"><Crosshair className="h-4 w-4 text-primary" />Khởi phát chiến dịch quân sự</CardTitle><CardDescription className="text-xs">Cân nhắc cớ chiến tranh, quy mô xung đột và mức huy động trước khi ra quyết định.</CardDescription></CardHeader>
+          <CardContent className="grid gap-3 sm:grid-cols-2 text-xs">
+            <label className="space-y-1">Quy mô xung đột<select className="h-9 w-full rounded-md border bg-background px-2" value={conflictLevel} onChange={(e) => setConflictLevel(e.target.value as ConflictLevelInput)}>{Object.entries(CONFLICT_INPUT_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
+            <label className="space-y-1">Căn cứ viện dẫn<select className="h-9 w-full rounded-md border bg-background px-2" value={casusBelli} onChange={(e) => setCasusBelli(e.target.value as CasusBelli)}>{Object.entries(CASUS_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
+            <label className="space-y-1">Phương thức huy động<select className="h-9 w-full rounded-md border bg-background px-2" value={mobilization} onChange={(e) => setMobilization(e.target.value as Mobilization)}>{Object.entries(MOBILIZATION_LABELS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
+            <div className="flex items-end"><Button className="w-full" onClick={() => { const res = startRegionalWar({ conflictLevel, casusBelli, mobilization }); if (!res.ok) toast.error(res.error ?? 'Không thể phát động chiến dịch.'); else toast.success('Đã phát động chiến dịch quân sự.'); }}>Phát động chiến dịch</Button></div>
+          </CardContent>
+        </Card>
+      )}
+      {warfare && warfare.phase !== 'peace' && (
+        <Card className="border-red-500/50 bg-red-500/5">
+          <CardHeader className="pb-2"><div className="flex flex-wrap items-center justify-between gap-2"><CardTitle className="text-sm font-serif flex items-center gap-2 text-red-700 dark:text-red-300"><Swords className="h-4 w-4" />Tình hình chiến sự</CardTitle><Badge variant={warfare.phase === 'peaceConference' ? 'warning' : 'destructive'}>{warfare.phase === 'front' ? 'Đang giao chiến' : warfare.phase === 'peaceConference' ? 'Hội nghị hòa bình' : 'Hậu chiến'}</Badge></div><CardDescription className="text-xs">{warfare.conflictLevel ? CONFLICT_LABELS[warfare.conflictLevel] : 'Giai đoạn hậu chiến'} · {warfare.turnsAtWar} quý giao chiến</CardDescription></CardHeader>
+          <CardContent className="space-y-3 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-md border bg-card/70 p-2"><div>Điểm thắng lợi <b>{warfare.victoryPoints}%</b></div><div>Kiệt quệ chiến tranh <b>{warfare.warExhaustion}%</b></div><div>Cảnh báo quốc tế <b>{warfare.internationalAlert}%</b></div><div>Tiền tuyến <b>{warfare.frontline}%</b></div></div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">{(['ammunition', 'drones', 'electronicWarfare'] as const).map((key) => <label key={key} className="space-y-1">{{ ammunition: 'Đạn dược', drones: 'Thiết bị bay không người lái', electronicWarfare: 'Tác chiến điện tử' }[key]}: {logistics[key]}%<input className="w-full accent-primary" type="range" min="0" max="100" value={logistics[key]} onChange={(e) => setLogistics((prev) => ({ ...prev, [key]: Number(e.target.value) }))} /></label>)}</div>
+            {warfare.phase === 'front' && <Button size="sm" variant="outline" onClick={() => { const res = setWarfareLogistics(logistics); if (!res.ok) toast.error(res.error ?? 'Không thể cập nhật hậu cần.'); else toast.success('Đã cập nhật phân bổ hậu cần.'); }}>Cập nhật hậu cần</Button>}
+          </CardContent>
+        </Card>
+      )}
+      {warfare?.phase === 'peaceConference' && <PeaceConferenceModal open={warfare.peaceConferenceAvailable} onResolve={(option, accepted) => { const res = resolvePeaceConference(option, accepted); if (!res.ok) toast.error(res.error ?? 'Không thể kết thúc hội nghị.'); else toast.success('Đã ghi nhận kết quả hội nghị hòa bình.'); }} />}
       {war && (
         <Card className="border-red-500/60 bg-red-500/5">
           <CardHeader className="pb-2">

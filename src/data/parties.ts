@@ -54,7 +54,7 @@ export const MEDIA_MODELS: MediaModelMeta[] = [
     id: 'socialMediaWar',
     name: 'Chiến tranh Mạng xã hội',
     description:
-      'Định hướng thuật toán và dư luận viên số. Phản ứng nhanh và tấn công đối thủ hiệu quả, nhưng phân cực xã hội tăng mạnh.',
+      'Định hướng thuật toán và chiến dịch truyền thông số. Phản ứng nhanh và tấn công đối thủ hiệu quả, nhưng phân cực xã hội tăng mạnh.',
     censorshipLevel: 48,
     ruleOfLawDelta: -1,
     diplomacyDelta: -0.5,
@@ -129,7 +129,7 @@ export const SPIN_OPTIONS: SpinOptionMeta[] = [
     id: 'botNetwork',
     name: 'Định hướng Mạng xã hội',
     pcCost: 7,
-    description: 'Huy động mạng lưới dư luận viên đẩy thông điệp có lợi và nhấn chìm chỉ trích.',
+    description: 'Huy động mạng lưới truyền thông số đẩy thông điệp có lợi và nhấn chìm chỉ trích.',
     effectSummary: 'Tín nhiệm +4,5, Phân cực +5, Tin cậy -4',
     effectChips: [
       { label: 'Tín nhiệm +4,5', tone: 'positive' },

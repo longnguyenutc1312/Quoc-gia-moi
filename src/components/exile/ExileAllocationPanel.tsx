@@ -24,7 +24,7 @@ const FRONTS: {
   },
   {
     key: 'media',
-    label: 'Truyền thông Hải ngoại & Vượt tường lửa',
+    label: 'Truyền thông Đối ngoại & Kênh Thông tin Độc lập',
     hint: '+1.5 Chính danh & +3.0 Mạng lưới / tỷ USD',
   },
   {

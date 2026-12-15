@@ -21,7 +21,7 @@ export const STATE_STRUCTURES: StateStructureOption[] = [
     tagline: 'Quyền lực tập trung, thống nhất từ trung ương đến địa phương',
     description:
       'Mọi đơn vị hành chính địa phương đều trực thuộc chính quyền trung ương theo mô hình [[nha_nuoc_don_nhat|Nhà nước đơn nhất]], sử dụng một hệ thống pháp luật và hiến pháp duy nhất.',
-    examples: 'Pháp, Nhật Bản, Việt Nam',
+    examples: 'Pháp, Nhật Bản, Thụy Điển',
     buffs: [
       'Tốc độ thông qua luật +30%',
       'Điều tiết ngân sách giữa các vùng thuận lợi',

@@ -44,6 +44,7 @@ import { tickGlobalOrder } from '@/engine/world/globalOrder';
 import { checkOutcome } from '@/engine/victory';
 import { tickRegimeTransition } from '@/engine/legislature/regimeTransition';
 import { tickAdvisor } from '@/engine/advisor/advisorEngine';
+import { ensureWarfareState, tickWarfare } from '@/engine/warfare/warfareEngine';
 
 /**
  * Pipeline endTurn hoàn chỉnh cho Phase 3:
@@ -58,6 +59,9 @@ import { tickAdvisor } from '@/engine/advisor/advisorEngine';
  * 9. Kiểm tra Thắng / Thua, ghi TurnSnapshot và sang Quý mới
  */
 export function endTurn(state: GameState): GameState {
+  // Preview callers may pass a frozen state; the turn pipeline owns its working copy.
+  state = structuredClone(state);
+  ensureWarfareState(state);
   if (state.outcome) return state;
   if (state.status === 'exile' && state.exile?.active) {
     return endExileTurn(state);
@@ -161,6 +165,7 @@ export function endTurn(state: GameState): GameState {
   const intelRes = tickIntelligence(next);
   next = intelRes.state;
   next = tickWar(next);
+  next = tickWarfare(next);
 
   next = tickRelations(next);
   next = tickSanctions(next);

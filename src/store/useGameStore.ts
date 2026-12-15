@@ -72,6 +72,9 @@ import { adjustIntelPower, replaceIntelDirector } from '@/engine/security/intell
 import { setMilitaryDoctrine } from '@/engine/security/military';
 import { setPoliceModel } from '@/engine/security/police';
 import { negotiateCeasefire } from '@/engine/security/war';
+import { ensureWarfareState, setWarfareLogistics as updateWarfareLogistics, startRegionalWar as beginRegionalWar } from '@/engine/warfare/warfareEngine';
+import { resolvePeaceConference as applyPeaceConference, setOccupationPolicy as applyOccupationPolicy } from '@/engine/warfare/peaceConference';
+import type { CoinPolicy, LogisticsInput, PeaceOption, StartWarInput } from '@/engine/warfare/types';
 import { toggleCyberDefense } from '@/engine/security/cyberDefense';
 import { launchAntiCorruptionCampaign, setRecruitmentModel } from '@/engine/bureaucracy';
 import { clamp, round2 } from '@/engine/core/math';
@@ -161,6 +164,10 @@ interface GameStoreState {
   adjustIntelPower: (delta: number) => ActionResult;
   replaceIntelDirector: () => ActionResult;
   negotiateCeasefire: () => ActionResult;
+  startRegionalWar: (input: StartWarInput) => ActionResult;
+  setWarfareLogistics: (input: LogisticsInput) => ActionResult;
+  resolvePeaceConference: (option: PeaceOption, opponentAccepted?: boolean) => ActionResult;
+  setOccupationPolicy: (regionId: string, policy: CoinPolicy) => ActionResult;
   handleRegionSecession: (
     regionId: string,
     action: 'crackdown' | 'autonomy' | 'referendum',
@@ -254,7 +261,7 @@ export const useGameStore = create<GameStoreState>()(
       lastElectionResult: null,
 
       startNewGame: (setup) => {
-        const initial = createInitialState(setup);
+        const initial = ensureWarfareState(createInitialState(setup));
         set((draft) => {
           draft.game = initial;
           draft.turnStartEconomy = captureBaseline(initial);
@@ -717,6 +724,37 @@ export const useGameStore = create<GameStoreState>()(
         set((draft) => {
           draft.game = res.state;
         });
+        return { ok: true };
+      },
+
+      startRegionalWar: (input) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        if (ensureWarfareState(structuredClone(current)).warfare.phase !== 'peace') return { ok: false, error: 'Đang có chiến dịch hoặc chưa kết thúc quản trị hậu chiến.' };
+        set((draft) => { if (draft.game) draft.game = beginRegionalWar(draft.game, input); });
+        return { ok: true };
+      },
+      setWarfareLogistics: (input) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        if (ensureWarfareState(structuredClone(current)).warfare.phase !== 'front') return { ok: false, error: 'Chỉ có thể điều phối hậu cần khi đang có chiến sự.' };
+        set((draft) => { if (draft.game) draft.game = updateWarfareLogistics(draft.game, input); });
+        return { ok: true };
+      },
+      resolvePeaceConference: (option, opponentAccepted = false) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const war = ensureWarfareState(structuredClone(current)).warfare;
+        if (war.phase !== 'peaceConference') return { ok: false, error: 'Hội nghị hòa bình chưa được mở.' };
+        if (option === 'landForConcessions' && !opponentAccepted) return { ok: false, error: 'Đối phương chưa chấp thuận hiệp ước.' };
+        set((draft) => { if (draft.game) draft.game = applyPeaceConference(draft.game, option, opponentAccepted); });
+        return { ok: true };
+      },
+      setOccupationPolicy: (regionId, policy) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        if (!ensureWarfareState(structuredClone(current)).warfare.occupiedRegions.some((r) => r.regionId === regionId)) return { ok: false, error: 'Không tìm thấy vùng chiếm đóng.' };
+        set((draft) => { if (draft.game) draft.game = applyOccupationPolicy(draft.game, regionId, policy); });
         return { ok: true };
       },
 
@@ -1206,6 +1244,7 @@ export const useGameStore = create<GameStoreState>()(
       },
 
       loadGameState: (state) => {
+        ensureWarfareState(state);
         set((draft) => {
           draft.game = state;
           draft.turnStartEconomy = captureBaseline(state);
@@ -1362,6 +1401,7 @@ export const useGameStore = create<GameStoreState>()(
         if (raw?.game) {
           const migrated = migrateSaveData(raw.game);
           if (migrated.ok && migrated.state) {
+            ensureWarfareState(migrated.state);
             return {
               ...raw,
               game: migrated.state,

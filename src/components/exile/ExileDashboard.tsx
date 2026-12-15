@@ -106,7 +106,7 @@ export function ExileDashboard() {
               </div>
               <Progress value={ex.network} className="h-2" />
               <p className="text-[11px] text-muted-foreground">
-                Ngưỡng Cách mạng Nhung: ≥ 75% (cùng Bất ổn ≥ 85%).
+                Ngưỡng Chuyển giao Ôn hòa: ≥ 75% (cùng Bất ổn ≥ 85%).
               </p>
             </CardContent>
           </Card>

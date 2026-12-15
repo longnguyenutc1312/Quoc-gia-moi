@@ -37,7 +37,7 @@
         "id": "leak_embezzlement_dossier",
         "label": "Tung hồ sơ tham nhũng của tướng lĩnh địch",
         "tag": "hardline",
-        "description": "Kích động dư luận hải ngoại và mạng lưới ngầm trong nước làm mất uy tín phái đoàn địch.",
+        "description": "Tạo áp lực dư luận hải ngoại và mạng lưới nội địa làm suy giảm uy tín phái đoàn địch.",
         "effects": [
           { "kind": "stat", "path": "exile.network", "delta": 5 },
           { "kind": "stat", "path": "exile.enemyInstability", "delta": 6 },
@@ -99,7 +99,7 @@
         "id": "pay_insider_bribe",
         "label": "Chuyển 2.5 tỷ USD vào tài khoản mật ở Zurich",
         "tag": "hardline",
-        "description": "Mua chuộc sĩ quan nội gián để làm tê liệt bộ máy đàn áp và kích động chia rẽ nội bộ địch.",
+        "description": "Thuyết phục sĩ quan nội bộ đứng về phía mình để làm suy yếu bộ máy đối phương.",
         "effects": [
           { "kind": "stat", "path": "exile.exileFund", "delta": -2.5 },
           { "kind": "stat", "path": "exile.enemyInstability", "delta": 12 },
@@ -159,9 +159,9 @@
   {
     "id": "exile_firewall_satellite_broadcast",
     "deck": "exile",
-    "title": "Chiến dịch Vượt tường lửa & Phát sóng Vệ tinh",
+    "title": "Chiến dịch Truyền thông Vệ tinh & Kênh Thông tin Độc lập",
     "dossierPrefix": "HỒ SƠ LƯU VONG #05",
-    "body": "Chính quyền mới siết chặt kiểm duyệt internet và tung tin giả rằng bạn đã bỏ trốn vĩnh viễn. Nhóm kỹ sư trẻ đề xuất thuê băng thông vệ tinh phủ sóng trực tiếp về nước.",
+    "body": "Chính quyền mới siết chặt kiểm soát thông tin và tung tin giả rằng bạn đã rút lui vĩnh viễn. Nhóm kỹ sư trẻ đề xuất thuê băng thông vệ tinh phủ sóng trực tiếp về nước.",
     "conditions": [],
     "weight": 11,
     "cooldown": 3,
@@ -169,9 +169,9 @@
     "options": [
       {
         "id": "launch_satellite_tv",
-        "label": "Tài trợ kênh truyền hình vệ tinh & VPN miễn phí",
+        "label": "Tài trợ kênh truyền hình vệ tinh & hạ tầng số độc lập",
         "tag": "pragmatic",
-        "description": "Phá vỡ bẫy mù thông tin, khơi dậy phong trào [[cach_mang_nhung|bất tuân dân sự]] trong giới sinh viên.",
+        "description": "Phá vỡ thế độc quyền thông tin, khơi dậy phong trào [[cach_mang_nhung|vận động dân sự ôn hòa]] trong giới sinh viên.",
         "effects": [
           { "kind": "stat", "path": "exile.exileFund", "delta": -1.4 },
           { "kind": "stat", "path": "exile.network", "delta": 9 },
@@ -198,7 +198,7 @@
     "deck": "exile",
     "title": "Đề nghị Cung cấp Vũ khí từ Lái súng Quốc tế",
     "dossierPrefix": "HỒ SƠ LƯU VONG #06",
-    "body": "Một công ty quân sự tư nhân chào bán lô vũ khí hạng nhẹ cho lực lượng du kích biên giới. Nếu chấp nhận, chính quyền địch sẽ chao đảo dữ dội, nhưng bạn có nguy cơ bị LHQ lên án.",
+    "body": "Một công ty quân sự tư nhân chào bán lô vũ khí hạng nhẹ cho lực lượng nổi dậy vùng biên giới. Nếu chấp nhận, chính quyền địch sẽ chao đảo dữ dội, nhưng bạn có nguy cơ bị LHQ lên án.",
     "conditions": [],
     "weight": 9,
     "cooldown": 4,
@@ -208,7 +208,7 @@
         "id": "reject_arms_deal",
         "label": "Từ chối thẳng thừng, giữ cam kết phi bạo lực",
         "tag": "lawful",
-        "description": "Bảo toàn uy tín với các định chế quốc tế và chuẩn bị cho con đường Cách mạng Nhung.",
+        "description": "Bảo toàn uy tín với các định chế quốc tế và chuẩn bị cho con đường Chuyển giao Ôn hòa.",
         "effects": [
           { "kind": "stat", "path": "exile.legitimacy", "delta": 6 },
           { "kind": "stat", "path": "exile.network", "delta": 3 }
@@ -293,7 +293,7 @@
       },
       {
         "id": "coordinate_peaceful_boycott",
-        "label": "Phát động chiến dịch tẩy chay thuế và làm việc cầm chừng",
+        "label": "Phát động chiến dịch bất hợp tác tài khóa và làm việc cầm chừng",
         "tag": "lawful",
         "description": "Giảm rủi ro đổ máu cho người lao động trong khi vẫn bào mòn ngân sách địch.",
         "effects": [
