@@ -4,26 +4,27 @@ import { useUiStore, type StampVariant } from '@/store/useUiStore';
 
 export function useStampSound() {
   const soundEnabled = useUiStore((s) => s.soundEnabled);
+  const sfxVolume = useUiStore((s) => s.sfxVolume);
   const triggerStamp = useUiStore((s) => s.triggerStamp);
   const reducedMotion = useUiStore((s) => s.reducedMotion);
 
   const stamp = useCallback(
     (text: string, variant: StampVariant = 'red', durationMs = 700) => {
       if (soundEnabled) {
-        playStampSound(true);
+        playStampSound(variant === 'red' ? 'reject' : 'approve', sfxVolume);
       }
       if (!reducedMotion) {
         triggerStamp(text, variant, durationMs);
       }
     },
-    [soundEnabled, reducedMotion, triggerStamp],
+    [soundEnabled, sfxVolume, reducedMotion, triggerStamp],
   );
 
   const playClickStamp = useCallback(() => {
     if (soundEnabled) {
-      playStampSound(true);
+      playStampSound('approve', sfxVolume);
     }
-  }, [soundEnabled]);
+  }, [soundEnabled, sfxVolume]);
 
   return { stamp, playClickStamp, soundEnabled };
 }

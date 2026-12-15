@@ -34,7 +34,15 @@ export function TopBar() {
   const returnToTitle = useGameStore((s) => s.returnToTitle);
   const openSetup = useGameStore((s) => s.openSetup);
   const soundEnabled = useUiStore((s) => s.soundEnabled);
-  const toggleSound = useUiStore((s) => s.toggleSound);
+  const bgmEnabled = useUiStore((s) => s.bgmEnabled);
+  const setSoundEnabled = useUiStore((s) => s.setSoundEnabled);
+  const setBgmEnabled = useUiStore((s) => s.setBgmEnabled);
+  const anyAudioEnabled = soundEnabled || bgmEnabled;
+  const handleToggleAllAudio = () => {
+    const next = !anyAudioEnabled;
+    setSoundEnabled(next);
+    setBgmEnabled(next);
+  };
   const openCodex = useUiStore((s) => s.openCodex);
   const setSaveLoadOpen = useUiStore((s) => s.setSaveLoadOpen);
   const setSettingsOpen = useUiStore((s) => s.setSettingsOpen);
@@ -169,10 +177,11 @@ export function TopBar() {
             variant="ghost"
             size="icon"
             className="h-8 w-8"
-            onClick={toggleSound}
-            title={soundEnabled ? 'Tắt âm thanh đóng dấu' : 'Bật âm thanh đóng dấu'}
+            onClick={handleToggleAllAudio}
+            title={anyAudioEnabled ? 'Tắt âm thanh (Nhạc nền & Hiệu ứng)' : 'Bật âm thanh (Nhạc nền & Hiệu ứng)'}
+            aria-label={anyAudioEnabled ? 'Tắt âm thanh' : 'Bật âm thanh'}
           >
-            {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+            {anyAudioEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
           </Button>
 
           <Button variant="outline" size="sm" className="h-8 gap-1 text-xs" onClick={openSetup}>

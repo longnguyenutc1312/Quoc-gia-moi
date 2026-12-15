@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useGameStore } from '@/store/useGameStore';
+import { useUiStore } from '@/store/useUiStore';
+import { playGavelSound, playSuccessChime, playUiClick } from '@/lib/sound';
 import { NATIONS } from '@/data/nations';
 import { TREATIES } from '@/data/treaties';
 import {
@@ -109,6 +111,8 @@ export function SummitDialogBody({
   const negotiate = useGameStore((s) => s.negotiateSummitTreaty);
   const reaction = useGameStore((s) => s.resolveSummitRivalReaction);
   const ratify = useGameStore((s) => s.ratifySummitTreaty);
+  const sfxEnabled = useUiStore((s) => s.sfxEnabled);
+  const sfxVolume = useUiStore((s) => s.sfxVolume);
 
   const [localStep, setLocalStep] = useState(() =>
     game?.diplomacy.pendingSummit
@@ -137,7 +141,10 @@ export function SummitDialogBody({
 
   const act = (result: { ok: boolean; error?: string }, success: string) => {
     if (!result.ok) toast.error(result.error);
-    else toast.success(success);
+    else {
+      if (sfxEnabled) playUiClick(sfxVolume);
+      toast.success(success);
+    }
   };
 
   const begin = () => {
@@ -171,6 +178,12 @@ export function SummitDialogBody({
     if (!result.ok) {
       toast.error(result.error);
     } else {
+      if (sfxEnabled) {
+        playGavelSound(sfxVolume);
+        if (vote === 'for') {
+          playSuccessChime(sfxVolume);
+        }
+      }
       toast.success(vote === 'against' && !provisional ? 'Đã rút lại hiệp ước trước biểu quyết.' : 'Đã xử lý hồ sơ phê chuẩn.');
       onClose?.();
       setStep(1);

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { NationSetup } from '@/types';
 import { useGameStore } from '@/store/useGameStore';
+import { useUiStore } from '@/store/useUiStore';
+import { bgmPlayer, deriveAudioMood } from '@/lib/audioEngine';
 import { applyTheme, resolveTheme, resolveThemeFromSetup, type ThemeId } from '@/theme/themes';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from '@/components/ui/sonner';
@@ -16,7 +18,26 @@ import { VictoryScreen } from '@/components/screens/VictoryScreen';
 export default function App() {
   const screen = useGameStore((s) => s.screen);
   const game = useGameStore((s) => s.game);
+  const bgmEnabled = useUiStore((s) => s.bgmEnabled);
+  const bgmVolume = useUiStore((s) => s.bgmVolume);
   const [setupPreviewTheme, setSetupPreviewTheme] = useState<ThemeId>('ruleOfLaw');
+
+  useEffect(() => {
+    bgmPlayer.initAutoplayUnlock();
+  }, []);
+
+  useEffect(() => {
+    bgmPlayer.setEnabled(bgmEnabled);
+  }, [bgmEnabled]);
+
+  useEffect(() => {
+    bgmPlayer.setVolume(bgmVolume);
+  }, [bgmVolume]);
+
+  useEffect(() => {
+    const activeState = screen === 'title' || screen === 'setup' ? null : game;
+    bgmPlayer.setMood(deriveAudioMood(activeState));
+  }, [screen, game]);
 
   useEffect(() => {
     if (screen === 'playing' && game) {

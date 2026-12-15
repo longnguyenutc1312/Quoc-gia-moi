@@ -3,7 +3,7 @@ import type { Bill } from '@/types';
 import { POLICY_MAP } from '@/data';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
-import { playStampSound } from '@/lib/sound';
+import { playGavelSound, playStampSound } from '@/lib/sound';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -22,6 +22,7 @@ interface CourtRulingDialogProps {
 export function CourtRulingDialog({ bill, open, onOpenChange }: CourtRulingDialogProps) {
   const respondToRuling = useGameStore((s) => s.respondToRuling);
   const soundEnabled = useUiStore((s) => s.soundEnabled);
+  const sfxVolume = useUiStore((s) => s.sfxVolume);
   const triggerStamp = useUiStore((s) => s.triggerStamp);
 
   if (!bill) return null;
@@ -33,7 +34,10 @@ export function CourtRulingDialog({ bill, open, onOpenChange }: CourtRulingDialo
       toast.error(res.error);
       return;
     }
-    if (soundEnabled) playStampSound();
+    if (soundEnabled) {
+      playGavelSound(sfxVolume);
+      playStampSound(response === 'pressure' ? 'reject' : 'approve', sfxVolume);
+    }
     triggerStamp(
       response === 'accept' ? 'TUÂN THỦ' : response === 'amend' ? 'TU CHỈNH' : 'CƯỠNG CHẾ',
       response === 'pressure' ? 'red' : 'blue',

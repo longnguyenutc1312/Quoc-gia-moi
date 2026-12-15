@@ -4,7 +4,7 @@ import { CRISES } from '@/data';
 import { evaluateConditions } from '@/engine/events/conditions';
 import { getQuarterLabel } from '@/engine/core/calendar';
 import { formatDossierCode } from '@/lib/format';
-import { playStampSound } from '@/lib/sound';
+import { playCrisisAlert, playStampSound } from '@/lib/sound';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
 import { CodexText } from '@/components/codex/CodexText';
@@ -16,6 +16,7 @@ export function CrisisCard() {
   const game = useGameStore((s) => s.game);
   const resolveEvent = useGameStore((s) => s.resolveEvent);
   const soundEnabled = useUiStore((s) => s.soundEnabled);
+  const sfxVolume = useUiStore((s) => s.sfxVolume);
   const triggerStamp = useUiStore((s) => s.triggerStamp);
   const setHoveredOptionEffects = useUiStore((s) => s.setHoveredOptionEffects);
 
@@ -100,7 +101,10 @@ export function CrisisCard() {
                               toast.error(res.error ?? 'Không thể thực hiện.');
                               return;
                             }
-                            if (soundEnabled) playStampSound();
+                            if (soundEnabled) {
+                              playCrisisAlert(sfxVolume);
+                              playStampSound('reject', sfxVolume);
+                            }
                             triggerStamp(opt.stamp, 'red');
                             toast.warning(`Đã xử lý khủng hoảng: ${opt.label}`);
                           }}

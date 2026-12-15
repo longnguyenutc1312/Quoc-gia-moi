@@ -5,7 +5,7 @@ import type { Bill } from '@/types';
 import { POLICY_MAP } from '@/data';
 import { useGameStore } from '@/store/useGameStore';
 import { useUiStore } from '@/store/useUiStore';
-import { playStampSound } from '@/lib/sound';
+import { playStampSound, playGavelSound, playUiClick } from '@/lib/sound';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,6 +20,7 @@ export function BillCard() {
   const voteBill = useGameStore((s) => s.voteBill);
   const withdrawBill = useGameStore((s) => s.withdrawBill);
   const soundEnabled = useUiStore((s) => s.soundEnabled);
+  const sfxVolume = useUiStore((s) => s.sfxVolume);
   const triggerStamp = useUiStore((s) => s.triggerStamp);
 
   const [lobbyBillTarget, setLobbyBillTarget] = useState<Bill | null>(null);
@@ -37,7 +38,10 @@ export function BillCard() {
       toast.error(res.error);
       return;
     }
-    if (soundEnabled) playStampSound();
+    if (soundEnabled) {
+      playGavelSound(sfxVolume);
+      playStampSound(res.passed && res.verdict !== 'unconstitutional' ? 'approve' : 'reject', sfxVolume);
+    }
 
     if (!res.passed) {
       triggerStamp('BỊ BÁC BỎ', 'red');
@@ -133,7 +137,10 @@ export function BillCard() {
                           size="sm"
                           variant="outline"
                           className="h-7 text-xs gap-1"
-                          onClick={() => setLobbyBillTarget(bill)}
+                          onClick={() => {
+                            if (soundEnabled) playUiClick(sfxVolume);
+                            setLobbyBillTarget(bill);
+                          }}
                         >
                           <Megaphone className="h-3 w-3" />
                           Vận động hành lang
@@ -150,7 +157,10 @@ export function BillCard() {
                           size="sm"
                           variant="ghost"
                           className="h-7 text-xs gap-1 text-muted-foreground"
-                          onClick={() => withdrawBill(bill.id)}
+                          onClick={() => {
+                            if (soundEnabled) playUiClick(sfxVolume);
+                            withdrawBill(bill.id);
+                          }}
                         >
                           <XCircle className="h-3 w-3" />
                           Rút
@@ -170,7 +180,10 @@ export function BillCard() {
                         onClick={() => {
                           const res = passBillPreReview(bill.id);
                           if (!res.ok) toast.error(res.error);
-                          else toast.info('Đã hoàn tất tiền kiểm.');
+                          else {
+                            if (soundEnabled) playUiClick(sfxVolume);
+                            toast.info('Đã hoàn tất tiền kiểm.');
+                          }
                         }}
                       >
                         <ShieldCheck className="h-3 w-3" />

@@ -22,6 +22,9 @@ export interface ActiveStamp {
 
 const TUTORIAL_DISMISSED_KEY = 'quoc-gia-moi:tutorial-dismissed';
 const SOUND_ENABLED_KEY = 'quoc-gia-moi:sound-enabled';
+const BGM_ENABLED_KEY = 'quoc-gia-moi:bgm-enabled';
+const BGM_VOLUME_KEY = 'quoc-gia-moi:bgm-volume';
+const SFX_VOLUME_KEY = 'quoc-gia-moi:sfx-volume';
 const REDUCED_MOTION_KEY = 'quoc-gia-moi:reduced-motion';
 const QUARTERLY_BRIEFING_AUTO_KEY = 'quoc-gia-moi:auto-quarterly-briefing';
 
@@ -36,6 +39,21 @@ function readBoolPref(key: string, fallback: boolean): boolean {
 function writeBoolPref(key: string, val: boolean): void {
   if (typeof window === 'undefined' || !window.localStorage) return;
   window.localStorage.setItem(key, val ? 'true' : 'false');
+}
+
+function readNumPref(key: string, fallback: number): number {
+  if (typeof window === 'undefined' || !window.localStorage) return fallback;
+  const raw = window.localStorage.getItem(key);
+  if (raw === null) return fallback;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed)) return fallback;
+  return Math.max(0, Math.min(1, parsed));
+}
+
+function writeNumPref(key: string, val: number): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
+  const clamped = Math.max(0, Math.min(1, val));
+  window.localStorage.setItem(key, String(clamped));
 }
 
 export interface TurnSummaryHighlight {
@@ -72,6 +90,10 @@ interface UiStoreState {
   mobileTab: MobileTab;
   activeStamp: ActiveStamp | null;
   soundEnabled: boolean;
+  sfxEnabled: boolean;
+  sfxVolume: number;
+  bgmEnabled: boolean;
+  bgmVolume: number;
   reducedMotion: boolean;
   selectedRegionId: string;
   hoveredOptionEffects: Effect[] | null;
@@ -93,6 +115,11 @@ interface UiStoreState {
   clearStamp: () => void;
   toggleSound: () => void;
   setSoundEnabled: (enabled: boolean) => void;
+  setSfxEnabled: (enabled: boolean) => void;
+  setSfxVolume: (volume: number) => void;
+  toggleBgm: () => void;
+  setBgmEnabled: (enabled: boolean) => void;
+  setBgmVolume: (volume: number) => void;
   setReducedMotion: (reduced: boolean) => void;
   setSelectedRegionId: (id: string) => void;
   setHoveredOptionEffects: (effects: Effect[] | null) => void;
@@ -121,6 +148,10 @@ export const useUiStore = create<UiStoreState>((set) => ({
   mobileTab: 'desk',
   activeStamp: null,
   soundEnabled: readBoolPref(SOUND_ENABLED_KEY, true),
+  sfxEnabled: readBoolPref(SOUND_ENABLED_KEY, true),
+  sfxVolume: readNumPref(SFX_VOLUME_KEY, 0.65),
+  bgmEnabled: readBoolPref(BGM_ENABLED_KEY, true),
+  bgmVolume: readNumPref(BGM_VOLUME_KEY, 0.35),
   reducedMotion: readBoolPref(REDUCED_MOTION_KEY, false),
   selectedRegionId: 'capitalRegion',
   hoveredOptionEffects: null,
@@ -155,11 +186,35 @@ export const useUiStore = create<UiStoreState>((set) => ({
     set((s) => {
       const next = !s.soundEnabled;
       writeBoolPref(SOUND_ENABLED_KEY, next);
-      return { soundEnabled: next };
+      return { soundEnabled: next, sfxEnabled: next };
     }),
   setSoundEnabled: (enabled) => {
     writeBoolPref(SOUND_ENABLED_KEY, enabled);
-    set({ soundEnabled: enabled });
+    set({ soundEnabled: enabled, sfxEnabled: enabled });
+  },
+  setSfxEnabled: (enabled) => {
+    writeBoolPref(SOUND_ENABLED_KEY, enabled);
+    set({ soundEnabled: enabled, sfxEnabled: enabled });
+  },
+  setSfxVolume: (volume) => {
+    const clamped = Math.max(0, Math.min(1, volume));
+    writeNumPref(SFX_VOLUME_KEY, clamped);
+    set({ sfxVolume: clamped });
+  },
+  toggleBgm: () =>
+    set((s) => {
+      const next = !s.bgmEnabled;
+      writeBoolPref(BGM_ENABLED_KEY, next);
+      return { bgmEnabled: next };
+    }),
+  setBgmEnabled: (enabled) => {
+    writeBoolPref(BGM_ENABLED_KEY, enabled);
+    set({ bgmEnabled: enabled });
+  },
+  setBgmVolume: (volume) => {
+    const clamped = Math.max(0, Math.min(1, volume));
+    writeNumPref(BGM_VOLUME_KEY, clamped);
+    set({ bgmVolume: clamped });
   },
   setReducedMotion: (reduced) => {
     writeBoolPref(REDUCED_MOTION_KEY, reduced);

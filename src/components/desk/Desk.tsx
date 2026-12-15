@@ -7,6 +7,7 @@ import { useGameStore } from '@/store/useGameStore';
 import { useUiStore, type DeskTab, type TurnSummaryHighlight } from '@/store/useUiStore';
 import { usePreviewImpact } from '@/hooks/usePreviewImpact';
 import { useStampSound } from '@/hooks/useStampSound';
+import { playCrisisAlert, playPageFlip } from '@/lib/sound';
 import { formatBillion } from '@/lib/format';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -38,6 +39,8 @@ export function Desk() {
   const openAnnualReport = useUiStore((s) => s.openAnnualReport);
   const autoQuarterlyBriefing = useUiStore((s) => s.autoQuarterlyBriefing);
   const openQuarterlyBriefing = useUiStore((s) => s.openQuarterlyBriefing);
+  const sfxEnabled = useUiStore((s) => s.sfxEnabled);
+  const sfxVolume = useUiStore((s) => s.sfxVolume);
   const { stamp } = useStampSound();
   const { coreDeltas, macroDeltas, pendingChanges } = usePreviewImpact();
 
@@ -62,6 +65,16 @@ export function Desk() {
     const { completedYear } = endTurn();
     const next = useGameStore.getState().game;
     stamp('KẾT THÚC QUÝ', 'blue', 700);
+    if (sfxEnabled) {
+      playPageFlip(sfxVolume);
+      if (
+        next &&
+        (next.events.activeCrises.length > prev.events.activeCrises.length ||
+          (next.security.war !== null && prev.security.war === null))
+      ) {
+        playCrisisAlert(sfxVolume);
+      }
+    }
 
     if (next) {
       const activatedPolicies = Object.entries(next.policies.enacted)
@@ -209,7 +222,14 @@ export function Desk() {
 
   return (
     <div className="flex flex-col lg:min-h-full justify-between gap-3">
-      <Tabs value={effectiveTab} onValueChange={(v) => setDeskTab(v as DeskTab)} className="pb-32">
+      <Tabs
+        value={effectiveTab}
+        onValueChange={(v) => {
+          if (sfxEnabled) playPageFlip(sfxVolume);
+          setDeskTab(v as DeskTab);
+        }}
+        className="pb-32"
+      >
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-1 h-auto p-1">
           <TabsTrigger value="urgent" className="gap-1.5 py-1.5 px-2 text-xs">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" />

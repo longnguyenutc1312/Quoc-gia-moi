@@ -1,6 +1,9 @@
+import { useEffect } from 'react';
 import { Award, Infinity as InfinityIcon, RotateCcw } from 'lucide-react';
 import { buildLegacyRecord } from '@/engine/legacy/archetypes';
 import { useGameStore } from '@/store/useGameStore';
+import { useUiStore } from '@/store/useUiStore';
+import { playSuccessChime, playUiClick } from '@/lib/sound';
 import { formatBillion } from '@/lib/format';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -14,6 +17,14 @@ export function VictoryScreen() {
   const game = useGameStore((s) => s.game);
   const enableEndlessMode = useGameStore((s) => s.enableEndlessMode);
   const returnToTitle = useGameStore((s) => s.returnToTitle);
+  const sfxEnabled = useUiStore((s) => s.sfxEnabled);
+  const sfxVolume = useUiStore((s) => s.sfxVolume);
+
+  useEffect(() => {
+    if (game?.outcome?.kind === 'victory' && sfxEnabled) {
+      playSuccessChime(sfxVolume);
+    }
+  }, [game?.outcome?.kind, sfxEnabled, sfxVolume]);
 
   if (!game || !game.outcome || game.outcome.kind !== 'victory') return null;
 
@@ -80,11 +91,24 @@ export function VictoryScreen() {
           </Tabs>
 
           <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <Button onClick={enableEndlessMode} className="gap-1.5">
+            <Button
+              onClick={() => {
+                if (sfxEnabled) playUiClick(sfxVolume);
+                enableEndlessMode();
+              }}
+              className="gap-1.5"
+            >
               <InfinityIcon className="h-4 w-4" />
               Tiếp tục cầm quyền
             </Button>
-            <Button variant="outline" onClick={returnToTitle} className="gap-1.5">
+            <Button
+              variant="outline"
+              onClick={() => {
+                if (sfxEnabled) playUiClick(sfxVolume);
+                returnToTitle();
+              }}
+              className="gap-1.5"
+            >
               <RotateCcw className="h-4 w-4" />
               Về Màn hình chính
             </Button>

@@ -39,6 +39,8 @@ import {
   UNICORN_TIER_LABELS,
 } from '@/engine/economy/unicorns';
 import { useGameStore } from '@/store/useGameStore';
+import { useUiStore } from '@/store/useUiStore';
+import { playCoinTick } from '@/lib/sound';
 import { CodexText } from '@/components/codex/CodexText';
 import { formatBillion } from '@/lib/format';
 import { Badge } from '@/components/ui/badge';
@@ -728,6 +730,8 @@ export function MacroHub({ initialSubTab = 'macro' }: { initialSubTab?: 'macro' 
                                 toast.error(res.error ?? 'Không thể trợ vốn.');
                                 return;
                               }
+                              const { sfxEnabled, sfxVolume } = useUiStore.getState();
+                              if (sfxEnabled) playCoinTick(sfxVolume);
                               toast.success(res.message);
                             }}
                           >
