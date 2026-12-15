@@ -43,6 +43,8 @@ import { activateDoctrineSkill, switchForeignDoctrine } from '@/engine/diplomacy
 import { dismissAdvisor, hireAdvisor } from '@/engine/advisor/advisorEngine';
 import { computeRivalReaction, negotiateTreaty, ratifyTreaty, startSummit } from '@/engine/diplomacy/summits';
 import { resolveEventCard } from '@/engine/events/deck';
+import { asEventOption, getContextualEventOptions } from '@/engine/events/dynamicOptions';
+import { createDecisionFallout, implementCabinetDebate, type CabinetDebateAction } from '@/engine/events/cabinetDebate';
 import { chooseCitizenshipPolicy } from '@/engine/newborn/citizenship';
 import {
   selectCurrencyRegime,
@@ -95,6 +97,8 @@ import { computeDerivedModifiers } from '@/engine/modifiers';
 import { createInitialState } from '@/engine/setup/createInitialState';
 import { endTurn as runEndTurn } from '@/engine/turn/endTurn';
 import { checkOutcome } from '@/engine/victory';
+import { EVENT_MAP } from '@/data';
+import { useUiStore } from '@/store/useUiStore';
 
 export interface EconomyBaseline {
   taxes: TaxRates;
@@ -149,6 +153,8 @@ interface GameStoreState {
   appeaseFaction: (factionId: FactionId) => ActionResult;
   clearLastElectionResult: () => void;
   resolveEvent: (eventId: string, optionId: string) => ActionResult;
+  resolveContextualEvent: (eventId: string, optionId: string) => ActionResult;
+  resolveCabinetDebate: (eventId: string, optionId: string, action: CabinetDebateAction) => ActionResult;
   resolveConflictMemo: (eventId: string, optionId: string) => ActionResult;
   setMilitaryDoctrine: (doctrine: MilitaryState['doctrine']) => ActionResult;
   setPoliceModel: (model: PoliceState['model']) => ActionResult;
@@ -580,6 +586,78 @@ export const useGameStore = create<GameStoreState>()(
           draft.game = res.state;
           if (res.state.outcome) draft.screen = res.state.outcome.kind;
         });
+        const card = EVENT_MAP[eventId];
+        if (card) useUiStore.getState().setLastDecisionFallout(createDecisionFallout(current, res.state, card, optionId));
+        return { ok: true };
+      },
+
+      resolveContextualEvent: (eventId, optionId) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const card = EVENT_MAP[eventId];
+        if (!card || !current.events.hand.some((item) => item.eventId === eventId)) {
+          return { ok: false, error: 'Không tìm thấy thẻ sự kiện đang chờ xử lý.' };
+        }
+        const contextual = getContextualEventOptions(current, card).find((option) => option.id === optionId);
+        if (!contextual && !card.options.some((option) => option.id === optionId)) return { ok: false, error: 'Phương án không hợp lệ.' };
+        if (contextual && !contextual.unlocked) return { ok: false, error: contextual.lockReason ?? 'Phương án hiện đang bị khóa.' };
+        if (contextual?.action === 'delay') {
+          if (current.events.flags[`contextualDelayUsed:${eventId}`] === true) {
+            return { ok: false, error: 'Thẻ này đã được trì hoãn một lần.' };
+          }
+          if (current.resources.politicalCapital < 3) return { ok: false, error: 'Cần 3 Vốn CT để trì hoãn thẻ.' };
+          const next = structuredClone(current);
+          next.resources.politicalCapital = round2(next.resources.politicalCapital - 3);
+          next.events.flags[`contextualDelayUsed:${eventId}`] = true;
+          next.events.hand = next.events.hand.filter((item) => item.eventId !== eventId);
+          next.events.scheduledEvents ??= [];
+          next.events.scheduledEvents.push({ eventId, triggerTurn: next.calendar.turn + 1 });
+          next.log = [{ turn: next.calendar.turn, category: 'event' as const, text: `Đã trì hoãn “${card.title}” một Quý, chi 3 Vốn CT.` }, ...next.log].slice(0, 50);
+          set((draft) => { draft.game = next; });
+          return { ok: true };
+        }
+        const contextualCard = contextual
+          ? { ...card, options: [...card.options, asEventOption(contextual)] }
+          : card;
+        const res = resolveEventCard(current, eventId, optionId, { [eventId]: contextualCard });
+        if (!res.ok) return { ok: false, error: res.error };
+        if (res.state.outcome && !res.state.legacy) {
+          res.state.legacy = buildLegacyRecord(res.state);
+          saveLegacyRecord(res.state.legacy);
+        }
+        set((draft) => {
+          draft.game = res.state;
+          if (res.state.outcome) draft.screen = res.state.outcome.kind;
+        });
+        useUiStore.getState().setLastDecisionFallout(createDecisionFallout(current, res.state, contextualCard, optionId));
+        return { ok: true };
+      },
+
+      resolveCabinetDebate: (eventId, optionId, action) => {
+        const current = get().game;
+        if (!current) return { ok: false, error: 'Chưa có dữ liệu quốc gia.' };
+        const card = EVENT_MAP[eventId];
+        if (!card || !current.events.hand.some((item) => item.eventId === eventId)) return { ok: false, error: 'Không tìm thấy thẻ sự kiện đang chờ xử lý.' };
+        const contextual = getContextualEventOptions(current, card).find((option) => option.id === optionId);
+        const selectedBaseId = contextual?.delegatedOptionId ?? optionId;
+        if (!contextual && !card.options.some((option) => option.id === selectedBaseId)) return { ok: false, error: 'Phương án tranh luận không hợp lệ.' };
+        if (contextual && !contextual.unlocked) return { ok: false, error: contextual.lockReason ?? 'Phương án hiện đang bị khóa.' };
+        if (contextual?.action === 'delay') return { ok: false, error: 'Không thể trì hoãn thẻ trong lúc đang triển khai tranh luận Nội các.' };
+        const resolutionCard = contextual
+          ? { ...card, options: [...card.options, asEventOption(contextual)] }
+          : card;
+        const result = implementCabinetDebate(current, resolutionCard, contextual?.delegatedOptionId ?? optionId, action);
+        const resolved = resolveEventCard(result.state, eventId, optionId, { [eventId]: resolutionCard });
+        if (!resolved.ok) return { ok: false, error: resolved.error };
+        if (resolved.state.outcome && !resolved.state.legacy) {
+          resolved.state.legacy = buildLegacyRecord(resolved.state);
+          saveLegacyRecord(resolved.state.legacy);
+        }
+        set((draft) => {
+          draft.game = resolved.state;
+          if (resolved.state.outcome) draft.screen = resolved.state.outcome.kind;
+        });
+        useUiStore.getState().setLastDecisionFallout(createDecisionFallout(current, resolved.state, resolutionCard, optionId));
         return { ok: true };
       },
 

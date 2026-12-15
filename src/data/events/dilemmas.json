@@ -4,7 +4,7 @@
     "deck": "dilemma",
     "title": "Yêu sách Ly khai tại Vùng Bản sắc",
     "dossierPrefix": "LN-QT",
-    "body": "Hội đồng địa phương tại một vùng bản sắc gửi kiến nghị đòi thực thi [[quyen_tu_quyet|Quyền tự quyết]]. Nếu chính quyền trung ương từ chối đối thoại và đàn áp, họ dọa sẽ viện dẫn học thuyết [[ly_khai_khac_phuc|Ly khai khắc phục]] để tìm kiếm sự công nhận từ cộng đồng quốc tế.",
+      "body": "BÁO CÁO KHẨN, Kính trình Nguyên thủ: Hội đồng địa phương tại vùng bản sắc vừa gửi tối hậu thư, yêu cầu thực thi [[quyen_tu_quyet|Quyền tự quyết]]. Lãnh đạo khu vực cảnh báo: nếu Trung ương khước từ đối thoại hoặc dùng vũ lực, họ sẽ viện dẫn học thuyết [[ly_khai_khac_phuc|Ly khai khắc phục]] và vận động quốc tế công nhận. Tình hình đang nóng lên từng giờ; một quyết định thiếu tính toán có thể đẩy đất nước tới khủng hoảng toàn vẹn lãnh thổ.",
     "conditions": [],
     "weight": 10,
     "cooldown": 8,
@@ -39,9 +39,9 @@
     "options": [
       {
         "id": "grant_autonomy",
-        "label": "Trao quyền Tự quyết bên trong (Tự trị văn hóa & thuế)",
+          "label": "Phê chuẩn quy chế tự trị, mở đối thoại khẩn cấp",
         "tag": "lawful",
-        "description": "Ký quy chế tự trị mở rộng, giữ vững toàn vẹn lãnh thổ theo luật quốc tế nhưng tốn ngân sách chuyển giao.",
+          "description": "Kính trình phương án: trao quyền tự quản về văn hóa và thuế trong khuôn khổ quốc gia, lập bàn đàm phán ngay. Có thể hạ nhiệt bất mãn và giữ tranh chấp trong trật tự pháp lý, nhưng ngân sách chuyển giao sẽ tăng đáng kể.",
         "cost": {
           "politicalCapital": 6
         },
@@ -71,9 +71,9 @@
       },
       {
         "id": "crackdown_secession",
-        "label": "Đàn áp cứng rắn, giải tán hội đồng ly khai",
+          "label": "Ban bố tình trạng khẩn cấp, giải tán hội đồng",
         "tag": "hardline",
-        "description": "Khẳng định chủ quyền tuyệt đối bằng lực lượng vũ trang, nhưng kích hoạt rủi ro cấm vận mục tiêu.",
+          "description": "Kính trình phương án cưỡng chế: huy động lực lượng để tái lập quyền kiểm soát tức thời. Biện pháp có thể trấn an phe chủ trương cứng rắn, song nguy cơ thương vong, phản kháng kéo dài và cấm vận có mục tiêu đang ở mức báo động.",
         "effects": [
           {
             "kind": "stat",
@@ -112,7 +112,7 @@
     "deck": "dilemma",
     "title": "Đảo chính Quân sự tại Nước Láng giềng",
     "dossierPrefix": "LN-QT",
-    "body": "Tướng lĩnh tại Cộng hòa Maravia vừa lật đổ chính phủ dân cử. Bộ Ngoại giao đang chia rẽ giữa việc áp dụng [[hoc_thuyet_estrada|Học thuyết Estrada]] (im lặng, duy trì quan hệ cấp quốc gia) hay công khai lên án và cắt quan hệ ngoại giao.",
+      "body": "ĐIỆN KHẨN, Kính trình Nguyên thủ: Rạng sáng nay, các tướng lĩnh tại Cộng hòa Maravia đã lật đổ chính phủ dân cử và chiếm đài phát thanh quốc gia. Bộ Ngoại giao chưa thống nhất phản ứng: áp dụng [[hoc_thuyet_estrada|Học thuyết Estrada]], giữ quan hệ mà không phán xét chính quyền mới, hay công khai lên án và đình chỉ quan hệ. Mỗi giờ chậm trễ đều khiến các đối tác và dư luận trong nước chờ đợi lập trường của chúng ta.",
     "conditions": [],
     "weight": 10,
     "cooldown": 10,
@@ -136,9 +136,9 @@
     "options": [
       {
         "id": "estrada_silence",
-        "label": "Áp dụng Học thuyết Estrada (Giữ im lặng, bảo toàn giao thương)",
+          "label": "Giữ im lặng theo Học thuyết Estrada, duy trì quan hệ",
         "tag": "pragmatic",
-        "description": "Không phán xét tính chính danh của chính quyền mới, giữ ổn định thương mại biên giới.",
+          "description": "Chỉ duy trì quan hệ ngoại giao và các kênh liên lạc, không tuyên bố công nhận hay phán xét tính chính danh. Giao thương biên giới có cơ hội tiếp tục, nhưng công chúng và phe đối lập có thể xem đây là sự dung túng đảo chính.",
         "effects": [
           {
             "kind": "relation",
@@ -160,9 +160,9 @@
       },
       {
         "id": "condemn_coup",
-        "label": "Lên án đảo chính & Tạm đình chỉ quan hệ",
+          "label": "Lên án cuộc đảo chính, đình chỉ quan hệ ngoại giao",
         "tag": "lawful",
-        "description": "Đứng về phía chuẩn mực dân chủ quốc tế, chịu đứt gãy thương mại biên giới.",
+          "description": "Ra tuyên bố lên án việc lật đổ chính quyền dân cử và tạm đình chỉ quan hệ. Lập trường bảo vệ chuẩn mực dân chủ có thể củng cố uy tín với đối tác, nhưng thương mại biên giới và quan hệ với Maravia sẽ chịu đòn giáng nặng.",
         "effects": [
           {
             "kind": "stat",
@@ -198,7 +198,7 @@
     "deck": "dilemma",
     "title": "Tàu Lạ Xâm nhập Lãnh hải",
     "dossierPrefix": "LN-BD",
-    "body": "Một tàu tuần tra không treo cờ của Liên minh Surya tiến vào vùng lãnh hải 12 hải lý. Theo [[unclos_1982|UNCLOS 1982]], tàu nước ngoài có quyền đi qua không gây hại, nhưng Bộ Tư lệnh Hải quân đòi nổ súng cảnh cáo để thị uy.",
+      "body": "BÁO ĐỘNG TRÊN BIỂN, Kính trình Nguyên thủ: Một tàu tuần tra không treo cờ của Liên minh Surya vừa tiến vào vùng lãnh hải 12 hải lý. Bộ Tư lệnh Hải quân đề nghị nổ súng cảnh cáo; Bộ Ngoại giao nhắc rằng [[unclos_1982|UNCLOS 1982]] bảo đảm quyền đi qua không gây hại của tàu nước ngoài. Trong lúc nhận dạng và ý định của con tàu chưa rõ, một phát súng có thể biến vụ việc thành khủng hoảng quốc tế.",
     "conditions": [],
     "weight": 11,
     "cooldown": 6,
@@ -219,9 +219,9 @@
     "options": [
       {
         "id": "shadow_unclos",
-        "label": "Bám sát đúng chuẩn UNCLOS 1982, phát loa yêu cầu rời đi",
+          "label": "Tuân thủ UNCLOS 1982, phát loa yêu cầu rời lãnh hải",
         "tag": "lawful",
-        "description": "Tuân thủ luật biển quốc tế, giữ uy tín ngoại giao nhưng bị phe dân tộc chỉ trích.",
+          "description": "Duy trì giám sát, phát cảnh báo và yêu cầu tàu rời đi mà không sử dụng vũ lực. Cách xử lý phù hợp luật biển giúp giữ thế chính danh, nhưng các lực lượng chủ trương cứng rắn có thể cáo buộc Chính phủ mềm yếu.",
         "effects": [
           {
             "kind": "stat",
@@ -248,9 +248,9 @@
       },
       {
         "id": "warning_shots",
-        "label": "Nổ súng cảnh cáo & Đâm va xua đuổi",
+          "label": "Nổ súng cảnh cáo, cưỡng chế tàu rời đi",
         "tag": "hardline",
-        "description": "Kích thích tinh thần dân tộc trong nước, nhưng đẩy căng thẳng với Surya lên mức báo động.",
+          "description": "Ra lệnh phô trương sức mạnh và buộc tàu rời khu vực. Biện pháp có thể được đón nhận trong nước, song nguy cơ thương vong, trả đũa và leo thang đối đầu với Surya lập tức tăng cao.",
         "effects": [
           {
             "kind": "stat",
@@ -287,7 +287,7 @@
     "deck": "dilemma",
     "title": "Quyền Miễn trừ Ngoại giao & Tai nạn Giao thông",
     "dossierPrefix": "LN-QT",
-    "body": "Tham tán cao cấp của Liên bang Valeria lái xe gây tai nạn nghiêm trọng cho công dân nước bạn rồi chạy vào Đại sứ quán cố thủ. Dư luận phẫn nộ đòi bắt giữ, bất chấp [[cong_uoc_vien_1961|Công ước Viên 1961]].",
+      "body": "TIN KHẨN TỪ THỦ ĐÔ, Kính trình Nguyên thủ: Một tham tán cao cấp của Liên bang Valeria gây tai nạn giao thông nghiêm trọng rồi vào Đại sứ quán cố thủ. Nạn nhân đang được cấp cứu; đám đông tụ tập bên ngoài, yêu cầu bắt giữ ngay. Tuy nhiên, [[cong_uoc_vien_1961|Công ước Viên 1961]] bảo vệ quyền bất khả xâm phạm của cơ quan đại diện ngoại giao. Cảnh sát xin chỉ thị trước khi đám đông hoặc một quyết định nóng vội vượt khỏi tầm kiểm soát.",
     "conditions": [],
     "weight": 9,
     "cooldown": 10,
@@ -295,9 +295,9 @@
     "options": [
       {
         "id": "persona_non_grata",
-        "label": "Tuyên bố Persona non grata và trục xuất về nước",
+          "label": "Tuyên bố Persona non grata, yêu cầu hồi hương",
         "tag": "lawful",
-        "description": "Dùng đúng công cụ [[persona_non_grata|Persona non grata]] trong luật ngoại giao; giữ luật quốc tế nhưng dân chúng phẫn nộ.",
+          "description": "Thông báo người này không còn được chấp nhận làm viên chức ngoại giao và yêu cầu Valeria đưa về nước theo [[persona_non_grata|Persona non grata]]. Giữ nguyên tắc bất khả xâm phạm, nhưng dư luận có thể cho rằng công lý chưa được thực thi.",
         "effects": [
           {
             "kind": "stat",
@@ -324,9 +324,9 @@
       },
       {
         "id": "storm_embassy",
-        "label": "Xông vào Đại sứ quán bắt giữ khẩn cấp",
+          "label": "Cho lực lượng tiến vào Đại sứ quán bắt giữ",
         "tag": "hardline",
-        "description": "Thỏa mãn cơn giận dữ của công chúng nhưng phá vỡ quyền bất khả xâm phạm ngoại giao.",
+          "description": "Ra lệnh bắt giữ bất chấp ranh giới ngoại giao, đáp ứng sức ép phẫn nộ trước mắt. Hành động có thể châm ngòi khủng hoảng với Valeria, kéo theo trả đũa và chế tài quốc tế.",
         "effects": [
           {
             "kind": "stat",
@@ -359,7 +359,7 @@
     "deck": "dilemma",
     "title": "Làn sóng Tị nạn tại Biên giới",
     "dossierPrefix": "LN-NQ",
-    "body": "50.000 người tị nạn từ Maravia tràn tới biên giới chạy trốn chiến sự. Theo nguyên tắc [[non_refoulement|Không đẩy trả (Non-refoulement)]], bạn bị cấm đẩy họ về vùng nguy hiểm dù ngân sách đang eo hẹp.",
+      "body": "BÁO CÁO BIÊN GIỚI KHẨN CẤP, Kính trình Nguyên thủ: Khoảng 50.000 người từ Maravia đang dồn về các cửa khẩu để chạy khỏi chiến sự; năng lực tiếp nhận địa phương gần chạm ngưỡng. Nguyên tắc [[non_refoulement|Không đẩy trả (Non-refoulement)]] không cho phép đưa họ trở lại nơi có nguy cơ bị hại. Ngân sách dự phòng eo hẹp, trong khi lực lượng biên phòng cần chỉ thị ngay để tránh hỗn loạn và khủng hoảng nhân đạo.",
     "conditions": [],
     "weight": 10,
     "cooldown": 8,
@@ -367,9 +367,9 @@
     "options": [
       {
         "id": "open_camps",
-        "label": "Mở cửa lập trại tị nạn nhân đạo",
+          "label": "Mở hành lang tiếp nhận, lập trại tị nạn khẩn cấp",
         "tag": "lawful",
-        "description": "Tuân thủ Công ước 1951, nhận sự hoan nghênh từ LHQ nhưng tăng gánh nặng ngân sách và dân số không quốc tịch.",
+          "description": "Tổ chức tiếp nhận có đăng ký, dựng nơi trú ẩn và phối hợp cứu trợ theo Công ước 1951. Đây là cách ứng phó nhân đạo, nhưng chi phí ngân sách và áp lực lên dịch vụ địa phương sẽ tăng mạnh.",
         "effects": [
           {
             "kind": "stat",
@@ -401,9 +401,9 @@
       },
       {
         "id": "close_border",
-        "label": "Đóng chặt biên giới, dùng quân đội đẩy ngược lại",
+          "label": "Đóng cửa khẩu, triển khai quân đội chặn dòng người",
         "tag": "hardline",
-        "description": "Bảo vệ ngân sách và an ninh nội địa trước mắt, nhưng bị các tổ chức nhân quyền lên án gay gắt.",
+          "description": "Siết biên giới để giảm áp lực tức thời lên ngân sách và an ninh nội địa. Nếu người chạy nạn bị đẩy về vùng nguy hiểm, Chính phủ có thể vi phạm nghĩa vụ quốc tế và đối mặt làn sóng lên án gay gắt.",
         "effects": [
           {
             "kind": "stat",
@@ -435,7 +435,7 @@
     "deck": "dilemma",
     "title": "Phiến quân Xuyên biên giới",
     "dossierPrefix": "LN-QP",
-    "body": "Nhóm vũ trang đóng căn cứ bên đất Maravia liên tục tập kích làng mạc biên giới. Cố vấn an ninh đề xuất viện dẫn [[dieu_51_lhq|Điều 51 Hiến chương LHQ]] để đánh phủ đầu vượt biên giới.",
+      "body": "Nhóm vũ trang đóng căn cứ bên đất Maravia liên tục tập kích làng mạc biên giới. Cố vấn an ninh đề xuất viện dẫn [[dieu_51_lhq|Điều 51 Hiến chương LHQ]] để đánh phủ đầu vượt biên giới.",
     "conditions": [],
     "weight": 9,
     "cooldown": 9,
@@ -443,9 +443,9 @@
     "options": [
       {
         "id": "preemptive_strike",
-        "label": "Vượt biên giới tiêu diệt căn cứ phiến quân",
+          "label": "Vượt biên giới tiêu diệt căn cứ phiến quân",
         "tag": "hardline",
-        "description": "Bảo vệ dân biên giới và củng cố toàn vẹn lãnh thổ, nhưng bị chỉ trích vi phạm chủ quyền nước láng giềng.",
+          "description": "Bảo vệ dân biên giới và củng cố toàn vẹn lãnh thổ, nhưng bị chỉ trích vi phạm chủ quyền nước láng giềng.",
         "cost": {
           "politicalCapital": 5
         },
@@ -475,9 +475,9 @@
       },
       {
         "id": "defend_and_protest",
-        "label": "Phòng thủ trong biên giới & Gửi công hàm lên LHQ",
+          "label": "Phòng thủ trong biên giới & Gửi công hàm lên LHQ",
         "tag": "lawful",
-        "description": "Giữ vững nguyên tắc chủ quyền lãnh thổ, nhưng phiến quân vẫn quấy phá trong vài Quý tới.",
+          "description": "Giữ vững nguyên tắc chủ quyền lãnh thổ, nhưng phiến quân vẫn quấy phá trong vài Quý tới.",
         "effects": [
           {
             "kind": "stat",
@@ -515,7 +515,7 @@
     "deck": "dilemma",
     "title": "Phán quyết Trọng tài ICSID về Quốc hữu hóa",
     "dossierPrefix": "LN-KT",
-    "body": "Tòa Trọng tài Quốc tế vừa ra phán quyết buộc nước bạn bồi thường cho tập đoàn khai khoáng nước ngoài theo [[hoc_thuyet_hull|Học thuyết Hull]] sau thương vụ thu hồi mỏ tài nguyên.",
+      "body": "Tòa Trọng tài Quốc tế vừa ra phán quyết buộc nước bạn bồi thường cho tập đoàn khai khoáng nước ngoài theo [[hoc_thuyet_hull|Học thuyết Hull]] sau thương vụ thu hồi mỏ tài nguyên.",
     "conditions": [],
     "weight": 9,
     "cooldown": 10,
@@ -523,9 +523,9 @@
     "options": [
       {
         "id": "pay_hull_compensation",
-        "label": "Chấp nhận phán quyết, xuất ngân sách đền bù",
+          "label": "Chấp nhận phán quyết, xuất ngân sách đền bù",
         "tag": "lawful",
-        "description": "Tốn khoản tiền lớn nhưng giữ được niềm tin nhà đầu tư FDI và uy tín pháp quyền.",
+          "description": "Tốn khoản tiền lớn nhưng giữ được niềm tin nhà đầu tư FDI và uy tín pháp quyền.",
         "effects": [
           {
             "kind": "treasury",
@@ -551,9 +551,9 @@
       },
       {
         "id": "ignore_icsid",
-        "label": "Phớt lờ phán quyết của Tòa Trọng tài",
+          "label": "Phớt lờ phán quyết của Tòa Trọng tài",
         "tag": "hardline",
-        "description": "Giữ tiền mặt trong ngắn hạn nhưng gây [[chay_mau_von|Chảy máu vốn]] và đóng băng tài sản ở nước ngoài.",
+          "description": "Giữ tiền mặt trong ngắn hạn nhưng gây [[chay_mau_von|Chảy máu vốn]] và đóng băng tài sản ở nước ngoài.",
         "effects": [
           {
             "kind": "stat",
@@ -584,7 +584,7 @@
     "deck": "dilemma",
     "title": "Giàn khoan Trái phép trong Vùng Đặc quyền Kinh tế",
     "dossierPrefix": "LN-BD",
-    "body": "Tập đoàn năng lượng của Surya hạ đặt giàn khoan thăm dò nằm sâu 40 hải lý trong [[vung_dac_quyen_kinh_te|Vùng Đặc quyền Kinh tế (EEZ)]] của nước bạn.",
+      "body": "Tập đoàn năng lượng của Surya hạ đặt giàn khoan thăm dò nằm sâu 40 hải lý trong [[vung_dac_quyen_kinh_te|Vùng Đặc quyền Kinh tế (EEZ)]] của nước bạn.",
     "conditions": [],
     "weight": 10,
     "cooldown": 8,
@@ -592,9 +592,9 @@
     "options": [
       {
         "id": "international_arbitration",
-        "label": "Khởi kiện ra Tòa án Luật Biển & Công bố hải đồ",
+          "label": "Khởi kiện ra Tòa án Luật Biển & Công bố hải đồ",
         "tag": "lawful",
-        "description": "Đấu tranh pháp lý hòa bình theo [[unclos_1982|UNCLOS 1982]], thu hút ủng hộ quốc tế.",
+          "description": "Đấu tranh pháp lý hòa bình theo [[unclos_1982|UNCLOS 1982]], thu hút ủng hộ quốc tế.",
         "cost": {
           "politicalCapital": 6
         },
@@ -624,9 +624,9 @@
       },
       {
         "id": "naval_blockade",
-        "label": "Điều tàu hải quân phong tỏa khu vực giàn khoan",
+          "label": "Điều tàu hải quân phong tỏa khu vực giàn khoan",
         "tag": "hardline",
-        "description": "Gây sức ép trực tiếp buộc giàn khoan rút lui nhưng đẩy khu vực đến sát bờ vực xung đột.",
+          "description": "Gây sức ép trực tiếp buộc giàn khoan rút lui nhưng đẩy khu vực đến sát bờ vực xung đột.",
         "effects": [
           {
             "kind": "stat",
@@ -658,7 +658,7 @@
     "deck": "dilemma",
     "title": "Hợp thức hóa Quy chế Người Không Quốc tịch",
     "dossierPrefix": "LN-DS",
-    "body": "Hơn 120.000 [[nguoi_khong_quoc_tich|Người không quốc tịch]] sinh sống qua ba thế hệ tại vùng biên giới đang không có quyền bầu cử hay bảo hiểm y tế. Cao ủy LHQ thúc giục cải cách luật quốc tịch.",
+      "body": "Hơn 120.000 [[nguoi_khong_quoc_tich|Người không quốc tịch]] sinh sống qua ba thế hệ tại vùng biên giới đang không có quyền bầu cử hay bảo hiểm y tế. Cao ủy LHQ thúc giục cải cách luật quốc tịch.",
     "conditions": [],
     "weight": 8,
     "cooldown": 10,
@@ -666,9 +666,9 @@
     "options": [
       {
         "id": "grant_citizenship",
-        "label": "Ban hành lộ trình nhập tịch & Cấp thẻ cư trú",
+          "label": "Ban hành lộ trình nhập tịch & Cấp thẻ cư trú",
         "tag": "lawful",
-        "description": "Mở rộng nhân quyền và lực lượng lao động hợp pháp, nhưng phe dân tộc lo ngại thay đổi nhân khẩu.",
+          "description": "Mở rộng nhân quyền và lực lượng lao động hợp pháp, nhưng phe dân tộc lo ngại thay đổi nhân khẩu.",
         "effects": [
           {
             "kind": "stat",
@@ -697,9 +697,9 @@
       },
       {
         "id": "keep_status_quo",
-        "label": "Giữ nguyên luật quốc tịch hiện hành",
+          "label": "Giữ nguyên luật quốc tịch hiện hành",
         "tag": "pragmatic",
-        "description": "Tránh xáo trộn chính trị nội bộ nhưng bất mãn âm ỉ trong cộng đồng biên giới.",
+          "description": "Tránh xáo trộn chính trị nội bộ nhưng bất mãn âm ỉ trong cộng đồng biên giới.",
         "effects": [
           {
             "kind": "popGroup",
@@ -726,7 +726,7 @@
     "deck": "dilemma",
     "title": "Yêu cầu Dẫn độ Nhà Bất đồng Chính kiến",
     "dossierPrefix": "LN-QT",
-    "body": "Siêu cường Korsakov yêu cầu dẫn độ một nhà báo điều tra đang tị nạn tại thủ đô của bạn với cáo buộc 'phá hoại an ninh quốc gia', kèm lời đe dọa cắt nguồn cung khí đốt.",
+      "body": "Siêu cường Korsakov yêu cầu dẫn độ một nhà báo điều tra đang tị nạn tại thủ đô của bạn với cáo buộc 'phá hoại an ninh quốc gia', kèm lời đe dọa cắt nguồn cung khí đốt.",
     "conditions": [],
     "weight": 9,
     "cooldown": 9,
@@ -748,9 +748,9 @@
     "options": [
       {
         "id": "refuse_extradition",
-        "label": "Từ chối dẫn độ, bảo vệ quyền tị nạn chính trị",
+          "label": "Từ chối dẫn độ, bảo vệ quyền tị nạn chính trị",
         "tag": "lawful",
-        "description": "Giữ vững [[nha_nuoc_phap_quyen|Nhà nước pháp quyền]] nhưng giá năng lượng và quan hệ với Korsakov căng thẳng.",
+          "description": "Giữ vững [[nha_nuoc_phap_quyen|Nhà nước pháp quyền]] nhưng giá năng lượng và quan hệ với Korsakov căng thẳng.",
         "effects": [
           {
             "kind": "stat",
@@ -777,9 +777,9 @@
       },
       {
         "id": "approve_extradition",
-        "label": "Chấp thuận dẫn độ để đổi lấy hợp đồng năng lượng",
+          "label": "Chấp thuận dẫn độ để đổi lấy hợp đồng năng lượng",
         "tag": "pragmatic",
-        "description": "Giữ nguồn khí đốt giá rẻ từ Korsakov nhưng gây phẫn nộ trong nước và giới truyền thông.",
+          "description": "Giữ nguồn khí đốt giá rẻ từ Korsakov nhưng gây phẫn nộ trong nước và giới truyền thông.",
         "effects": [
           {
             "kind": "relation",
@@ -810,7 +810,7 @@
     "deck": "dilemma",
     "title": "Sức ép Cấm vận Chip Bán dẫn",
     "dossierPrefix": "LN-KT",
-    "body": "Liên bang Valeria yêu cầu nước bạn ngừng xuất khẩu linh kiện quang học sang Korsakov nếu không muốn bị đưa vào danh sách hạn chế công nghệ lõi.",
+      "body": "CÔNG ĐIỆN KHẨN VỀ KIỂM SOÁT CÔNG NGHỆ, Kính trình Nguyên thủ: Liên bang Valeria yêu cầu chúng ta ngừng xuất khẩu linh kiện quang học sang Korsakov, nếu không sẽ đưa doanh nghiệp trong nước vào danh sách hạn chế công nghệ lõi. Các hợp đồng hiện hữu có giá trị lớn và chuỗi cung ứng đang chờ chỉ thị. Tuân thủ có thể giữ cửa tiếp cận công nghệ phương Tây; khước từ có thể bảo toàn thị trường Korsakov nhưng kéo theo biện pháp trừng phạt.",
     "conditions": [],
     "weight": 9,
     "cooldown": 8,
@@ -818,9 +818,9 @@
     "options": [
       {
         "id": "comply_valeria",
-        "label": "Tuân thủ kiểm soát xuất khẩu theo chuẩn Valeria",
+          "label": "Tuân thủ yêu cầu kiểm soát xuất khẩu của Valeria",
         "tag": "pragmatic",
-        "description": "Bảo toàn chuỗi cung ứng công nghệ cao nhưng mất thị trường Korsakov.",
+          "description": "Dừng xuất khẩu mặt hàng bị nêu trong yêu cầu và phối hợp rà soát giấy phép. Có thể bảo vệ khả năng tiếp cận công nghệ lõi, nhưng doanh nghiệp sẽ mất đơn hàng Korsakov và phải gánh chi phí điều chỉnh chuỗi cung ứng.",
         "effects": [
           {
             "kind": "relation",
@@ -846,9 +846,9 @@
       },
       {
         "id": "hedge_tech_trade",
-        "label": "Duy trì bán hàng qua trung gian Taldor (Đi dây)",
+          "label": "Duy trì giao thương qua trung gian Taldor",
         "tag": "concession",
-        "description": "Áp dụng chiến lược [[hedging|Đi dây]] để giữ cả hai thị trường nhưng tăng nguy cơ bị trừng phạt công nghệ.",
+          "description": "Tiếp tục xuất khẩu qua trung gian Taldor nhằm giữ đầu ra ở cả hai phía theo chiến lược [[hedging|Đi dây]]. Lợi ích thương mại có thể được duy trì, nhưng nếu bị phát hiện, doanh nghiệp và Nhà nước sẽ đối mặt nguy cơ chế tài công nghệ nghiêm trọng.",
         "effects": [
           {
             "kind": "gdpGrowth",

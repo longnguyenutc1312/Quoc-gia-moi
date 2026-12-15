@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { Effect } from '@/types';
+import type { DecisionFallout } from '@/engine/events/cabinetDebate';
 
 export type DeskTab =
   | 'urgent'
@@ -101,6 +102,7 @@ interface UiStoreState {
   annualReportTurn: number | null;
   autoQuarterlyBriefing: boolean;
   quarterlyBriefing: QuarterlyBriefingData | null;
+  lastDecisionFallout: DecisionFallout | null;
   codexOpen: boolean;
   codexSearch: string;
   saveLoadOpen: boolean;
@@ -129,6 +131,7 @@ interface UiStoreState {
   setAutoQuarterlyBriefing: (enabled: boolean) => void;
   openQuarterlyBriefing: (data: QuarterlyBriefingData) => void;
   closeQuarterlyBriefing: () => void;
+  setLastDecisionFallout: (fallout: DecisionFallout | null) => void;
   openCodex: (search?: string) => void;
   closeCodex: () => void;
   setCodexSearch: (search: string) => void;
@@ -159,6 +162,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   annualReportTurn: null,
   autoQuarterlyBriefing: readBoolPref(QUARTERLY_BRIEFING_AUTO_KEY, true),
   quarterlyBriefing: null,
+  lastDecisionFallout: null,
   codexOpen: false,
   codexSearch: '',
   saveLoadOpen: false,
@@ -231,6 +235,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   },
   openQuarterlyBriefing: (quarterlyBriefing) => set({ quarterlyBriefing }),
   closeQuarterlyBriefing: () => set({ quarterlyBriefing: null }),
+  setLastDecisionFallout: (lastDecisionFallout) => set({ lastDecisionFallout }),
   openCodex: (search = '') => set({ codexOpen: true, codexSearch: search }),
   closeCodex: () => set({ codexOpen: false }),
   setCodexSearch: (codexSearch) => set({ codexSearch }),
