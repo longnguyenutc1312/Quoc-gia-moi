@@ -7,6 +7,7 @@ import { applyTheme, resolveTheme, resolveThemeFromSetup, type ThemeId } from '@
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Toaster } from '@/components/ui/sonner';
 import { StampOverlay } from '@/components/desk/StampOverlay';
+import { DisclaimerScreen } from '@/components/screens/DisclaimerScreen';
 import { TitleScreen } from '@/components/screens/TitleScreen';
 import { SetupWizard } from '@/components/setup/SetupWizard';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
@@ -21,6 +22,7 @@ export default function App() {
   const bgmEnabled = useUiStore((s) => s.bgmEnabled);
   const bgmVolume = useUiStore((s) => s.bgmVolume);
   const [setupPreviewTheme, setSetupPreviewTheme] = useState<ThemeId>('ruleOfLaw');
+  const [disclaimerAccepted, setDisclaimerAccepted] = useState(false);
 
   useEffect(() => {
     bgmPlayer.initAutoplayUnlock();
@@ -55,14 +57,20 @@ export default function App() {
 
   return (
     <TooltipProvider>
-      {screen === 'title' && <TitleScreen />}
-      {screen === 'setup' && <SetupWizard onPreviewThemeChange={handlePreviewThemeChange} />}
-      {screen === 'playing' && game && <DashboardLayout />}
-      {screen === 'exile' && game && game.exile?.active && <ExileDashboard />}
-      {screen === 'gameOver' && game && <GameOverScreen />}
-      {screen === 'victory' && game && <VictoryScreen />}
-      <HallOfFameDialog />
-      <StampOverlay />
+      {!disclaimerAccepted ? (
+        <DisclaimerScreen onAccept={() => setDisclaimerAccepted(true)} />
+      ) : (
+        <>
+          {screen === 'title' && <TitleScreen />}
+          {screen === 'setup' && <SetupWizard onPreviewThemeChange={handlePreviewThemeChange} />}
+          {screen === 'playing' && game && <DashboardLayout />}
+          {screen === 'exile' && game && game.exile?.active && <ExileDashboard />}
+          {screen === 'gameOver' && game && <GameOverScreen />}
+          {screen === 'victory' && game && <VictoryScreen />}
+          <HallOfFameDialog />
+          <StampOverlay />
+        </>
+      )}
       <Toaster />
     </TooltipProvider>
   );
