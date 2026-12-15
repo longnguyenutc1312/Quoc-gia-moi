@@ -144,7 +144,7 @@ export function NationDioramaCanvas({
         </Button>
       </div>
 
-      <div className="overflow-hidden rounded border-2 border-slate-800/80 bg-slate-950">
+      <div className="relative overflow-hidden rounded border border-slate-800/80">
         <canvas
           ref={canvasRef}
           width={SCENE_WIDTH}
@@ -152,10 +152,13 @@ export function NationDioramaCanvas({
           aria-label={`Toàn cảnh Pixel Art của ${game.setup.name}`}
           style={{ imageRendering: 'pixelated' }}
           className={cn(
-            'w-full h-auto block',
-            compact ? 'max-h-40 object-contain' : '',
+            'w-full h-auto aspect-[3/1] block',
+            compact ? 'max-w-xl' : '',
           )}
         />
+        <div className="pointer-events-none absolute top-1.5 left-1.5 rounded bg-slate-950/75 px-2 py-0.5 text-[10px] font-medium text-amber-300 backdrop-blur-[1px] border border-amber-400/25">
+          ★ {visuals.prestigeLabel} • {visuals.strategicPartnerCount} Đối tác Chiến lược • {visuals.unicornCount} Kỳ lân
+        </div>
       </div>
 
       <div className="flex flex-wrap gap-1">

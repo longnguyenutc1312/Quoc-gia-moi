@@ -11,11 +11,18 @@ import { useUiStore } from '@/store/useUiStore';
 describe('pixelArt — SSR / renderToStaticMarkup smoke tests', () => {
   it('render NationDioramaCanvas và PixelBadgeCanvas không lỗi runtime', () => {
     const state = createInitialState({ ...NATION_PRESETS[0].setup, seed: 901 });
+    state.core.diplomacy = 72;
+    state.diplomacy.recognitionLevel = 'deJure';
 
     const dioramaHtml = renderToStaticMarkup(
       <NationDioramaCanvas game={state} showExportActions />,
     );
     expect(dioramaHtml).toContain('Toàn cảnh Quốc gia:');
+    expect(dioramaHtml).toContain('width="360"');
+    expect(dioramaHtml).toContain('height="120"');
+    expect(dioramaHtml).toContain('aspect-[3/1]');
+    expect(dioramaHtml).toContain('Cường quốc Khu vực');
+    expect(dioramaHtml).toContain('Đối tác Chiến lược');
     expect(dioramaHtml).toContain('image-rendering:pixelated');
     expect(dioramaHtml).toContain('Tải Bưu thiếp Di sản (.PNG)');
     expect(dioramaHtml).toContain('Xuất Video Kỷ niệm (.WebM)');

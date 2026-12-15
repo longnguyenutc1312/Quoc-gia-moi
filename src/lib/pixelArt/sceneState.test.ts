@@ -131,6 +131,75 @@ describe('pixelArt — sceneState & badges', () => {
     expect(deriveNationVisuals(victoryState).skyMode).toBe('golden');
   });
 
+  it('deriveNationVisuals phân loại đúng 4 Tầng Vị thế Quốc gia, partnerFlagCount và diplomaticFlightActive', () => {
+    // Cấp 1: Quốc gia Non trẻ (diplomacy < 40 hoặc unrecognized/adHoc)
+    const tier1 = createInitialState(baseSetup);
+    tier1.core.diplomacy = 32;
+    tier1.diplomacy.recognitionLevel = 'deFacto';
+    tier1.diplomacy.activeTreaties = [];
+    const v1 = deriveNationVisuals(tier1);
+    expect(v1.prestigeTier).toBe(1);
+    expect(v1.prestigeLabel).toBe('Quốc gia Non trẻ');
+    expect(v1.partnerFlagCount).toBe(0);
+    expect(v1.diplomaticFlightActive).toBe(false);
+
+    // Dù diplomacy >= 65 nhưng chưa được công nhận chính thức (adHoc) vẫn là Cấp 1
+    const tier1Unrecognized = createInitialState(baseSetup);
+    tier1Unrecognized.core.diplomacy = 70;
+    tier1Unrecognized.diplomacy.recognitionLevel = 'adHoc';
+    expect(deriveNationVisuals(tier1Unrecognized).prestigeTier).toBe(1);
+
+    // Cấp 2: Quốc gia Đang vươn lên (diplomacy 40..64, recognized)
+    const tier2 = createInitialState(baseSetup);
+    tier2.core.diplomacy = 52;
+    tier2.diplomacy.recognitionLevel = 'deJure';
+    tier2.diplomacy.activeTreaties = [];
+    const v2 = deriveNationVisuals(tier2);
+    expect(v2.prestigeTier).toBe(2);
+    expect(v2.prestigeLabel).toBe('Quốc gia Đang vươn lên');
+    expect(v2.diplomaticFlightActive).toBe(false);
+
+    // Cấp 3: Cường quốc Khu vực (diplomacy 65..84 hoặc >= 2 Đối tác Chiến lược)
+    const tier3 = createInitialState(baseSetup);
+    tier3.core.diplomacy = 55;
+    tier3.diplomacy.recognitionLevel = 'deJure';
+    const nationKeys = Object.keys(tier3.diplomacy.nations);
+    expect(nationKeys.length).toBeGreaterThanOrEqual(2);
+    tier3.diplomacy.nations[nationKeys[0]].partnershipTier = 'strategic';
+    tier3.diplomacy.nations[nationKeys[1]].partnershipTier = 'csp';
+    const v3 = deriveNationVisuals(tier3);
+    expect(v3.prestigeTier).toBe(3);
+    expect(v3.prestigeLabel).toBe('Cường quốc Khu vực');
+    expect(v3.partnerFlagCount).toBe(2);
+    expect(v3.diplomaticFlightActive).toBe(true);
+
+    // Cấp 4: Siêu cường Toàn cầu (diplomacy >= 85 hoặc coreTech >= 75 + Kỳ lân)
+    const tier4 = createInitialState(baseSetup);
+    tier4.core.diplomacy = 88;
+    tier4.diplomacy.recognitionLevel = 'deJure';
+    nationKeys.slice(0, 5).forEach((k) => {
+      tier4.diplomacy.nations[k].partnershipTier = 'strategic';
+    });
+    const v4 = deriveNationVisuals(tier4);
+    expect(v4.prestigeTier).toBe(4);
+    expect(v4.prestigeLabel).toBe('Siêu cường Toàn cầu');
+    expect(v4.partnerFlagCount).toBe(4); // capped at 4
+    expect(v4.diplomaticFlightActive).toBe(true);
+
+    const tier4Tech = createInitialState(baseSetup);
+    tier4Tech.core.diplomacy = 60;
+    tier4Tech.diplomacy.recognitionLevel = 'deJure';
+    tier4Tech.industrial = {
+      fdiStock: 100,
+      unicorns: 1,
+      coreTech: 78,
+      siliconShieldActive: true,
+      techTransfer: 1,
+      antitrust: 0.3,
+    };
+    expect(deriveNationVisuals(tier4Tech).prestigeTier).toBe(4);
+  });
+
   it('toàn bộ ma trận 16x16 trong badges.ts có kích thước hợp lệ và ký tự màu hợp lệ', () => {
     const validKeys = new Set(Object.keys(BADGE_PALETTE));
 

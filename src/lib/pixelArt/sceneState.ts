@@ -6,6 +6,7 @@ import type { PixelBadgeId } from './badges';
 export type SkyMode = 'clear' | 'smog' | 'martial' | 'golden';
 export type EnergyVisualType = 'fossil' | 'renewable' | 'nuclear';
 export type HousingTier = 'slum' | 'standard' | 'modern';
+export type PrestigeTier = 1 | 2 | 3 | 4;
 
 export type MilestoneId =
   | 'silicon_shield'
@@ -34,6 +35,12 @@ export interface NationVisualState {
   unrestVisual: boolean;
   flagColors: [string, string, string];
   flagLayout: FlagConfig['layout'];
+  prestigeTier: PrestigeTier;
+  prestigeLabel: string;
+  partnerFlagCount: number; // 0..4
+  strategicPartnerCount: number;
+  unicornCount: number;
+  diplomaticFlightActive: boolean;
   unlockedMilestones: NationMilestone[];
   activeLandmarks: string[];
 }
@@ -211,6 +218,47 @@ export function deriveNationVisuals(state: GameState): NationVisualState {
     });
   }
 
+  // 9b. Prestige Tier (4 Tầng Vị thế Quốc gia)
+  const diplomacy = state.core.diplomacy ?? 0;
+  const coreTech = state.industrial?.coreTech ?? 0;
+  const recognitionLevel = state.diplomacy.recognitionLevel ?? 'unrecognized';
+  const strategicPartnerCount = Object.values(state.diplomacy.nations).filter(
+    (n) => n.partnershipTier === 'strategic' || n.partnershipTier === 'csp',
+  ).length;
+  const partnerFlagCount = Math.min(4, strategicPartnerCount);
+
+  let prestigeTier: PrestigeTier = 1;
+  if (
+    diplomacy < 40 ||
+    recognitionLevel === 'unrecognized' ||
+    recognitionLevel === 'adHoc'
+  ) {
+    prestigeTier = 1;
+  } else if (
+    diplomacy >= 85 ||
+    (coreTech >= 75 && (unicorns > 0 || decacornCount > 0))
+  ) {
+    prestigeTier = 4;
+  } else if (
+    diplomacy >= 65 ||
+    strategicPartnerCount >= 2 ||
+    unicorns >= 2 ||
+    decacornCount > 0
+  ) {
+    prestigeTier = 3;
+  } else {
+    prestigeTier = 2;
+  }
+
+  const PRESTIGE_LABELS: Record<PrestigeTier, string> = {
+    1: 'Quốc gia Non trẻ',
+    2: 'Quốc gia Đang vươn lên',
+    3: 'Cường quốc Khu vực',
+    4: 'Siêu cường Toàn cầu',
+  };
+  const prestigeLabel = PRESTIGE_LABELS[prestigeTier];
+  const diplomaticFlightActive = prestigeTier >= 3 || activeTreatyCount > 0;
+
   // 10. Active Landmarks (for caption chips)
   const activeLandmarks: string[] = ['Phủ Nguyên thủ'];
 
@@ -244,6 +292,14 @@ export function deriveNationVisuals(state: GameState): NationVisualState {
     activeLandmarks.push('Đường sắt Cao tốc');
   }
 
+  if (prestigeTier >= 3) {
+    activeLandmarks.push('Cầu Dây văng Hiện đại');
+  }
+
+  if (prestigeTier === 4) {
+    activeLandmarks.push('Tháp Biểu tượng Quốc gia');
+  }
+
   if (hasMegaPort) {
     activeLandmarks.push('Cảng Biển Quốc tế');
   }
@@ -263,6 +319,12 @@ export function deriveNationVisuals(state: GameState): NationVisualState {
     unrestVisual,
     flagColors,
     flagLayout,
+    prestigeTier,
+    prestigeLabel,
+    partnerFlagCount,
+    strategicPartnerCount,
+    unicornCount: unicorns,
+    diplomaticFlightActive,
     unlockedMilestones,
     activeLandmarks,
   };
